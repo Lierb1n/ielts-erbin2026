@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ielts7-pwa-7ab4a0979bf4';
+const CACHE_NAME = 'ielts7-pwa-b8ca76a2a651';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -29,9 +29,10 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  if (event.request.headers.has('range')) return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.endsWith('/sw.js')) return;
+  if (url.pathname.endsWith('/sw.js') || url.pathname.includes('/audio/')) return;
 
   event.respondWith(
     caches.match(event.request).then((cached) => {
