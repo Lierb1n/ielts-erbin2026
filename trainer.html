@@ -747,12 +747,12 @@
 
     /* Character-level Diff & Result Reveal */
     .result-box {
-      margin-top: 14px;
-      border-top: 1px solid var(--border);
-      padding-top: 14px;
+      margin-top: 8px;
+      padding-top: 0;
+      border-top: none;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 8px;
     }
 
     .verdict-banner {
@@ -779,6 +779,75 @@
       padding: 8px 12px;
       font-size: 13px;
       font-weight: 800;
+      line-height: 1.45;
+    }
+
+    /* Unified Red Mistake & Diff Card */
+    .mistake-compare-card {
+      background: #fffafb;
+      border: 1.5px solid var(--crimson-bd);
+      border-left: 4px solid var(--crimson);
+      border-radius: 12px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .mistake-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px 8px;
+    }
+    .mistake-status {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--crimson);
+      line-height: 1.35;
+    }
+    .mistake-reason {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--amber);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-bd);
+      padding: 1px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .mistake-compare-body {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 14px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--crimson-bd);
+      font-size: 13px;
+    }
+    .mistake-pair-item {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .mistake-pair-lbl {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .mistake-user-val {
+      font-family: var(--font-mono);
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--crimson);
+      background: #ffe4e6;
+      padding: 1px 6px;
+      border-radius: 5px;
+      word-break: break-word;
+    }
+    .mistake-compare-card .diff-stream {
+      font-size: 17px;
       line-height: 1.45;
     }
 
@@ -957,50 +1026,59 @@
       font-weight: 800;
     }
 
-    .answer-hero-card {
+    /* Unified Blue Full Word Detail Card */
+    .word-detail-card {
       background: var(--paper);
       border: 1.5px solid var(--cobalt-bd);
       border-left: 4px solid var(--cobalt);
       border-radius: 12px;
-      padding: 11px 14px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .word-detail-top {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .word-detail-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 8px 0;
+    }
+
+    .word-detail-body {
       display: flex;
       flex-direction: column;
       gap: 5px;
-    }
-
-    .detail-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
     }
 
     .detail-header {
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
-      gap: 8px;
+      gap: 7px;
     }
 
     .detail-word {
       font-family: var(--font-serif);
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 800;
       color: var(--ink);
     }
 
     .detail-ipa {
       font-family: var(--font-mono);
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--cobalt);
       font-weight: 700;
     }
 
     .detail-meaning {
-      font-size: 15.5px;
+      font-size: 14.5px;
       font-weight: 800;
       color: var(--ink);
     }
@@ -1045,8 +1123,8 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding-top: 10px;
+      gap: 6px;
+      padding-top: 6px;
       border-top: 1px dashed var(--border);
     }
 
@@ -1467,10 +1545,10 @@
       background: var(--cobalt-soft);
       border: 1.5px solid var(--cobalt-bd);
       border-radius: 11px;
-      padding: 11px 13px;
+      padding: 8px 10px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
     .retype-box.is-done {
       background: var(--emerald-soft);
@@ -1486,7 +1564,7 @@
       flex: 1 1 180px;
       font-size: 16px !important;
       line-height: 1.4;
-      padding: 9px 12px;
+      padding: 7px 10px;
       border: 1.5px solid var(--cobalt-bd);
       border-radius: 9px;
       background: var(--paper);
@@ -1553,6 +1631,7 @@
       .prompt-word { font-size: 25px; margin-bottom: 4px; }
       .audio-btn { min-height: 38px; padding: 6px 11px; font-size: 13px; }
       .answer-input { min-height: 44px; padding: 8px 11px; }
+      .mistake-compare-card, .word-detail-card, .retype-box { padding: 8px 10px; }
       .btn { min-height: 38px; padding: 6px 11px; font-size: 13.5px; }
       .accent-toggle { margin-left: 0; }
     }
@@ -2864,6 +2943,39 @@
         return findings;
       }
 
+      function getConciseTypoReason(userStr, targetStr) {
+        const u = String(userStr || '').trim().toLowerCase();
+        const t = String(targetStr || '').trim().toLowerCase();
+        if (!u || !t || u === t) return '';
+        if (u.length === t.length) {
+          for (let i = 0; i < u.length - 1; i++) {
+            if (u[i] !== t[i] && u[i] === t[i + 1] && u[i + 1] === t[i]) {
+              return '把「' + t[i] + t[i + 1] + '」写反成了「' + u[i] + u[i + 1] + '」';
+            }
+          }
+        }
+        const ops = computeCharDiff(u, t);
+        const ins = ops.filter(o => o.type === 'ins').map(o => o.ch);
+        const dels = ops.filter(o => o.type === 'del').map(o => o.ch);
+        if (ins.length === 1 && dels.length === 1) {
+          return '把「' + ins[0] + '」误写成了「' + dels[0] + '」';
+        }
+        for (let i = 0; i < t.length - 1; i++) {
+          if (t[i] === t[i + 1] && /[a-z]/i.test(t[i]) && ins.includes(t[i]) && !u.includes(t[i] + t[i])) {
+            return '漏写了双写「' + t[i] + t[i] + '」';
+          }
+        }
+        for (let i = 0; i < u.length - 1; i++) {
+          if (u[i] === u[i + 1] && /[a-z]/i.test(u[i]) && dels.includes(u[i]) && !t.includes(u[i] + u[i])) {
+            return '多写了双写「' + u[i] + u[i] + '」';
+          }
+        }
+        const parts = [];
+        if (ins.length) parts.push('漏写「' + ins.join('') + '」');
+        if (dels.length) parts.push('多写「' + dels.join('') + '」');
+        return parts.join('，');
+      }
+
       function relatedMentionsSynonym(targetObj, userLower) {
         const relText = String((targetObj && targetObj.related) || '');
         if (!relText || !userLower) return false;
@@ -4040,6 +4152,7 @@
           synBar.classList.add('hidden');
         }
 
+        document.getElementById('vocabForm').classList.remove('hidden');
         document.getElementById('btnHint').classList.toggle('hidden', currentQType === 'en2zh');
         document.getElementById('preSubmitRow').classList.remove('hidden');
         document.getElementById('vocabResultBox').classList.add('hidden');
@@ -4140,7 +4253,7 @@
         return { prevStatus, nextStatus, transitionType, transitionMsg };
       }
 
-      function buildCompactStatusBanner({ tone = 'info', lead = '', rightText = '', outcome = null, retryLabel = '', showRetry = false }) {
+      function formatStatusSummary({ lead = '', outcome = null, retryLabel = '', showRetry = false }) {
         let statusChange = '';
         if (outcome && outcome.transitionType === 'demote') {
           statusChange = '降级为 🔴 高频遗忘';
@@ -4158,12 +4271,42 @@
         } else if (showRetry && retryLabel) {
           summary += ' · ' + retryLabel;
         }
+        return summary;
+      }
 
+      function buildCompactStatusBanner({ tone = 'info', lead = '', rightText = '', outcome = null, retryLabel = '', showRetry = false }) {
+        const summary = formatStatusSummary({ lead, outcome, retryLabel, showRetry });
         const cls = tone === 'ok'
           ? 'verdict-ok'
           : (tone === 'err' ? 'verdict-err' : 'verdict-info');
         const rightSpan = rightText ? '<span>' + esc(rightText) + '</span>' : '';
         return '<div class="verdict-banner ' + cls + '"><span>' + esc(summary) + '</span>' + rightSpan + '</div>';
+      }
+
+      function buildMistakeCompareCard({ statusText = '', reasonText = '', userText = '', diffHtml = '', isChinese = false }) {
+        const hasBody = Boolean(userText || diffHtml);
+        let bodyHtml = '';
+        if (hasBody) {
+          if (isChinese) {
+            bodyHtml =
+              '<div class="mistake-compare-body">' +
+                '<div class="mistake-pair-item"><span class="mistake-pair-lbl">你的回答：</span><span class="mistake-user-val">' + esc(userText) + '</span></div>' +
+              '</div>';
+          } else {
+            bodyHtml =
+              '<div class="mistake-compare-body">' +
+                (userText ? '<div class="mistake-pair-item"><span class="mistake-pair-lbl">你的输入：</span><code class="mistake-user-val">' + esc(userText) + '</code></div>' : '') +
+                (diffHtml ? '<div class="mistake-pair-item"><span class="mistake-pair-lbl">逐字母对比：</span><span class="diff-stream">' + diffHtml + '</span></div>' : '') +
+              '</div>';
+          }
+        }
+        return '<div class="mistake-compare-card">' +
+          '<div class="mistake-head">' +
+            '<span class="mistake-status">' + esc(statusText) + '</span>' +
+            (reasonText ? '<span class="mistake-reason">' + esc(reasonText) + '</span>' : '') +
+          '</div>' +
+          bodyHtml +
+        '</div>';
       }
 
       function recordAttempt(isCorrect) {
@@ -4184,7 +4327,7 @@
         });
       }
 
-      function renderVocabReveal({ verdictHtml, explainHtml = '', diffHtml = '', meaningHtml, showSelfEval = false, isCorrect = false, allowRetype = false, overrideLabel = '意思对/手误，算过' }) {
+      function renderVocabReveal({ topFeedbackHtml = '', verdictHtml = '', explainHtml = '', meaningHtml, showSelfEval = false, isCorrect = false, allowRetype = false, overrideLabel = '意思对/手误，算过' }) {
         const w = currentCard;
         const st = getWordStatus(w);
         refreshCardHeaderBadges(w);
@@ -4202,17 +4345,6 @@
             '</div>'
           : '';
 
-        const answerHeroHtml =
-          '<div class="answer-hero-card">' +
-            '<div class="detail-header">' +
-              '<span class="detail-word">' + esc(w.word) + '</span>' +
-              '<span class="detail-ipa">' + esc(w.ipa) + '</span>' +
-              '<span class="prompt-pos" style="margin:0;">' + esc(w.pos) + '</span>' +
-              '<button type="button" class="audio-btn btn-sm" id="btnRevealSpeak" data-speak="' + esc(w.speechText) + '">🔊 朗读</button>' +
-            '</div>' +
-            '<div class="detail-meaning">' + meaningHtml + '</div>' +
-          '</div>';
-
         const detailLinesHtml =
           (w.mnemonic ? '<div class="det-line"><span class="det-tag tag-mem">💡 记忆法</span><span>' + esc(w.mnemonic) + '</span></div>' : '') +
           (w.collocation ? '<div class="det-line"><span class="det-tag tag-col">🔗 雅思搭配</span><span><strong>' + esc(w.collocation) + '</strong>' + (w.collocationTrans ? '（' + esc(w.collocationTrans) + '）' : '') + '</span></div>' : '') +
@@ -4220,13 +4352,25 @@
           (w.related ? '<div class="det-line"><span class="det-tag tag-rel">🔀 关联对比</span><span>' + esc(w.related) + '</span></div>' : '') +
           (w.note ? '<div class="det-line"><span class="det-tag tag-mem">⚠️ 提醒</span><span>' + esc(w.note) + '</span></div>' : '');
 
+        const wordDetailCardHtml =
+          '<div class="word-detail-card">' +
+            '<div class="word-detail-top">' +
+              '<div class="detail-header">' +
+                '<span class="detail-word">' + esc(w.word) + '</span>' +
+                '<span class="detail-ipa">' + esc(w.ipa) + '</span>' +
+                '<span class="prompt-pos" style="margin:0;">' + esc(w.pos) + '</span>' +
+                '<button type="button" class="audio-btn btn-sm" id="btnRevealSpeak" data-speak="' + esc(w.speechText) + '">🔊 朗读</button>' +
+              '</div>' +
+              '<div class="detail-meaning">' + meaningHtml + '</div>' +
+            '</div>' +
+            (detailLinesHtml ? '<div class="word-detail-divider"></div><div class="word-detail-body">' + detailLinesHtml + '</div>' : '') +
+          '</div>';
+
         box.innerHTML =
-          answerHeroHtml +
-          verdictHtml +
-          diffHtml +
-          explainHtml +
+          (topFeedbackHtml || verdictHtml) +
+          wordDetailCardHtml +
           retypeHtml +
-          (detailLinesHtml ? '<div class="detail-card">' + detailLinesHtml + '</div>' : '') +
+          explainHtml +
           '<div class="quick-status-bar">' +
             '<div class="status-btns" id="quickStatusBtns">' +
               '<button type="button" class="qs-btn' + (st === 'starred' ? ' active-star' : '') + '" data-setst="starred">☆ 重灾区</button>' +
@@ -4243,6 +4387,7 @@
           '</div>';
 
         box.classList.remove('hidden');
+        document.getElementById('vocabForm').classList.add('hidden');
         document.getElementById('preSubmitRow').classList.add('hidden');
         document.getElementById('vocabInput').disabled = true;
 
@@ -4388,13 +4533,15 @@
                 rightText: '你的回答：' + userVal.trim(),
                 outcome
               })
-            : buildCompactStatusBanner({
-                tone: outcome && outcome.transitionType === 'escalate' ? 'err' : 'err',
-                lead: '❌ 未命中核心释义',
-                rightText: '你的回答：' + userVal.trim(),
-                outcome,
-                retryLabel,
-                showRetry: true
+            : buildMistakeCompareCard({
+                statusText: formatStatusSummary({
+                  lead: '❌ 未命中核心释义',
+                  outcome,
+                  retryLabel,
+                  showRetry: true
+                }),
+                userText: userVal.trim(),
+                isChinese: true
               });
           let zhExplainHtml = '';
           if (!evalRes.hit) {
@@ -4407,7 +4554,7 @@
             }
           }
           renderVocabReveal({
-            verdictHtml: vHtml,
+            topFeedbackHtml: vHtml,
             explainHtml: zhExplainHtml,
             meaningHtml: highlightChineseHits(w.meaning, evalRes),
             isCorrect: evalRes.hit
@@ -4424,14 +4571,15 @@
           if (dateRound.active) requeueCurrentRoundWord(w.id);
           updateDateFilterUI();
           renderVocabReveal({
-            verdictHtml: buildCompactStatusBanner({
-              tone: outcome && outcome.transitionType === 'escalate' ? 'err' : 'err',
-              lead: '👀 已揭晓',
-              outcome,
-              retryLabel,
-              showRetry: true
+            topFeedbackHtml: buildMistakeCompareCard({
+              statusText: formatStatusSummary({
+                lead: '👀 已揭晓',
+                outcome,
+                retryLabel,
+                showRetry: true
+              })
             }),
-            diffHtml: '',
+            explainHtml: '',
             meaningHtml: esc(w.meaning),
             isCorrect: false,
             allowRetype: true
@@ -4479,86 +4627,60 @@
         }
         updateDateFilterUI();
 
-        let vHtml = '';
+        let topFeedbackHtml = '';
         if (isExact && usedHintThisTurn && dateRound.active) {
-          vHtml = buildCompactStatusBanner({
+          topFeedbackHtml = buildCompactStatusBanner({
             tone: 'info',
             lead: '💡 拼写正确（用了提示）',
             retryLabel,
             showRetry: true
           });
         } else if (isExact) {
-          vHtml = buildCompactStatusBanner({
+          topFeedbackHtml = buildCompactStatusBanner({
             tone: 'ok',
             lead: '✅ 拼写完全正确',
             outcome
           });
-        } else if (diag.kind === 'synonym') {
-          vHtml = buildCompactStatusBanner({
-            tone: 'err',
-            lead: '🎧 听音有误：你写了近义词「' + userVal.trim() + '」',
-            outcome,
-            retryLabel,
-            showRetry: true
-          });
-        } else if (diag.kind === 'pos_family') {
-          vHtml = buildCompactStatusBanner({
-            tone: 'info',
-            lead: '🧩 词根正确但词性不符（需 ' + w.pos + '）',
-            outcome,
-            retryLabel,
-            showRetry: true
-          });
-        } else if (diag.kind === 'confusable') {
-          vHtml = buildCompactStatusBanner({
-            tone: 'err',
-            lead: '👀 触发形近易混词：「' + userVal.trim() + '」',
-            outcome,
-            retryLabel,
-            showRetry: true
-          });
-        } else if (diag.kind === 'antonym') {
-          vHtml = buildCompactStatusBanner({
-            tone: 'err',
-            lead: '🔄 写成了反义词「' + userVal.trim() + '」',
-            outcome,
-            retryLabel,
-            showRetry: true
-          });
-        } else if (diag.kind === 'wrong_vocab_word') {
-          vHtml = buildCompactStatusBanner({
-            tone: 'err',
-            lead: '📚 串词为「' + userVal.trim() + '」',
-            outcome,
-            retryLabel,
-            showRetry: true
-          });
         } else {
-          vHtml = buildCompactStatusBanner({
-            tone: 'err',
-            lead: '❌ 拼写有误',
-            outcome,
-            retryLabel,
-            showRetry: true
+          let lead = '❌ 拼写有误';
+          let reasonText = '';
+          if (diag.kind === 'synonym') {
+            lead = '🎧 听音有误：你写了近义词「' + userVal.trim() + '」';
+          } else if (diag.kind === 'pos_family') {
+            lead = '🧩 词根正确但词性不符（需 ' + w.pos + '）';
+          } else if (diag.kind === 'confusable') {
+            lead = '👀 触发形近易混词：「' + userVal.trim() + '」';
+            reasonText = getConciseTypoReason(userVal, diag.diffRes.bestTarget);
+          } else if (diag.kind === 'antonym') {
+            lead = '🔄 写成了反义词「' + userVal.trim() + '」';
+          } else if (diag.kind === 'wrong_vocab_word') {
+            lead = '📚 串词为「' + userVal.trim() + '」';
+          } else {
+            reasonText = getConciseTypoReason(userVal, diag.diffRes.bestTarget);
+          }
+          topFeedbackHtml = buildMistakeCompareCard({
+            statusText: formatStatusSummary({
+              lead,
+              outcome,
+              retryLabel,
+              showRetry: true
+            }),
+            reasonText,
+            userText: userVal.trim(),
+            diffHtml: diag.diffRes.html
           });
         }
 
-        const dHtml = (isExact || diag.showCharDiff)
-          ? '<div class="diff-panel">' +
-              '<div class="diff-label">逐字母对比（绿=对 · 红划=多写 · 红框=漏写/应为）</div>' +
-              '<div class="diff-stream">' + diag.diffRes.html + '</div>' +
-            '</div>'
-          : '';
-
-        const explainHtml = isExact ? '' : renderDiagnosisExplainCard(diag, w, currentQType);
+        const explainHtml = (isExact || diag.kind === 'typo' || diag.kind === 'far_miss')
+          ? ''
+          : renderDiagnosisExplainCard(diag, w, currentQType);
         const overrideLabel = diag.kind === 'synonym'
           ? '✅ 近义表达算过'
           : (diag.kind === 'pos_family' ? '✅ 词根对/手误，算过' : '意思对/手误，算过');
 
         renderVocabReveal({
-          verdictHtml: vHtml,
+          topFeedbackHtml,
           explainHtml,
-          diffHtml: dHtml,
           meaningHtml: esc(w.meaning),
           isCorrect: isExact,
           allowRetype: !isExact,
