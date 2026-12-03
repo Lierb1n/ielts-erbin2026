@@ -1,0 +1,3163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01_雅思语法体系手册 · 自测 & 写作骨架版</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --paper: #ffffff;
+      --surface: #f8fafc;
+      --ink: #1e293b;
+      --ink-2: #334155;
+      --muted: #64748b;
+      --border: #dbe2ea;
+      --indigo: #1e3a8a;
+      --indigo-soft: #eff6ff;
+      --indigo-bd: #bfdbfe;
+      --burgundy: #881337;
+      --burgundy-soft: #fff1f2;
+      --burgundy-bd: #fecdd3;
+      --forest: #065f46;
+      --forest-soft: #ecfdf5;
+      --forest-bd: #a7f3d0;
+      --plum: #5b21b6;
+      --plum-soft: #f5f3ff;
+      --plum-bd: #ddd6fe;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+      --font-serif: "Georgia", "Noto Serif SC", "Songti SC", serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    button, a, [role="button"] {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 18px 86px;
+    }
+
+    /* Header & Top Anchor Navigation */
+    .hero {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--indigo);
+      border-radius: 12px;
+      padding: 22px 24px 18px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+      margin-bottom: 16px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--indigo);
+      background: var(--indigo-soft);
+      border: 1px solid var(--indigo-bd);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-family: var(--font-serif);
+      font-size: 26px;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .kpi-strip {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .kpi-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      text-align: center;
+      min-width: 84px;
+    }
+
+    .kpi-box strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      color: var(--indigo);
+      line-height: 1.1;
+    }
+
+    .kpi-box span {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      padding: 9px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+
+    .sticky-nav {
+      position: sticky;
+      top: 10px;
+      z-index: 25;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+      margin-bottom: 22px;
+    }
+
+    .nav-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 7px 12px;
+      font-size: 13.5px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--indigo);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+    }
+
+    .cloze-toggle-btn {
+      border: 1.5px solid var(--indigo);
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 12.8px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .cloze-toggle-btn.is-on {
+      background: var(--indigo);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+    }
+
+    .cloze-all-btn {
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--ink-2);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12.2px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cloze-all-btn[hidden] { display: none; }
+
+    .nav-meta {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .nav-chip:hover {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      transform: translateY(-1px);
+    }
+
+    .nav-chip.is-new {
+      border-color: var(--burgundy-bd);
+      background: var(--burgundy-soft);
+      color: var(--burgundy);
+    }
+
+    .nav-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      opacity: 0.78;
+    }
+
+    .new-pill {
+      font-size: 10px;
+      font-weight: 800;
+      background: var(--burgundy);
+      color: #ffffff;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    /* Topic Sections */
+    .topic-section {
+      margin-bottom: 30px;
+      scroll-margin-top: 130px;
+    }
+
+    .topic-header {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--indigo);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+    }
+
+    .topic-section.tone-burgundy .topic-header { border-left-color: var(--burgundy); }
+    .topic-section.tone-forest .topic-header { border-left-color: var(--forest); }
+    .topic-section.tone-plum .topic-header { border-left-color: var(--plum); }
+
+    .topic-badge-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+      min-width: 116px;
+    }
+
+    .topic-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--indigo);
+      letter-spacing: 0.06em;
+    }
+    .topic-section.tone-burgundy .topic-num { color: var(--burgundy); }
+    .topic-section.tone-forest .topic-num { color: var(--forest); }
+    .topic-section.tone-plum .topic-num { color: var(--plum); }
+
+    .topic-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink-2);
+      width: fit-content;
+    }
+
+    .topic-head-main { flex: 1; }
+
+    .topic-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .topic-title-row h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      color: var(--ink);
+    }
+
+    .topic-en {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .topic-summary {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }
+
+    /* Four-Step Grammar Cards */
+    .cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .grammar-card, .output-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .grammar-card.is-hidden, .output-card.is-hidden { display: none; }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .card-index {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #ffffff;
+      background: var(--indigo);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .topic-section.tone-burgundy .card-index { background: var(--burgundy); }
+    .topic-section.tone-forest .card-index { background: var(--forest); }
+    .topic-section.tone-plum .card-index { background: var(--plum); }
+
+    .card-head h3 {
+      margin: 0;
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    .card-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--burgundy);
+      background: var(--burgundy-soft);
+      border: 1px solid var(--burgundy-bd);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .four-step-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .step-block {
+      background: var(--paper);
+      padding: 12px 15px;
+    }
+
+    .step-block.step-examples {
+      grid-column: span 2;
+      background: #fcfdff;
+    }
+
+    .step-block.step-pitfall {
+      grid-column: span 2;
+      background: #fff8f9;
+      border-top: 2px solid var(--burgundy-bd);
+    }
+
+    .pitfall-compare {
+      margin-top: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .pf-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 13.4px;
+      line-height: 1.48;
+    }
+
+    .pf-row.pf-wrong {
+      background: #ffe4e6;
+      border-left: 3.5px solid #9f1239;
+      color: #881337;
+    }
+
+    .pf-row.pf-right {
+      background: #ecfdf5;
+      border-left: 3.5px solid #047857;
+      color: #065f46;
+    }
+
+    .pf-badge {
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .pf-sent {
+      font-family: var(--font-serif);
+      font-weight: 600;
+    }
+
+    .pf-row.pf-wrong .pf-sent {
+      text-decoration: line-through rgba(136, 19, 55, 0.35);
+    }
+
+    .pf-row.pf-right .pf-sent {
+      font-weight: 700;
+    }
+
+    .step-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+      color: var(--indigo);
+    }
+
+    .step-examples .step-label { color: var(--forest); }
+    .step-pitfall .step-label { color: var(--burgundy); }
+
+    .step-body {
+      font-size: 13.8px;
+      color: var(--ink-2);
+    }
+
+    /* Writing Output Card */
+    .output-card {
+      border: 1.5px solid var(--forest-bd);
+      border-left: 5px solid var(--forest);
+    }
+
+    .output-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: var(--forest-soft);
+      border-bottom: 1px solid var(--forest-bd);
+    }
+
+    .output-head h3 {
+      margin: 0;
+      font-size: 15.2px;
+      color: var(--forest);
+    }
+
+    .output-pill {
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--forest);
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .output-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .output-item {
+      background: var(--paper);
+      padding: 12px 15px;
+    }
+
+    .output-task {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--forest);
+      margin-bottom: 5px;
+    }
+
+    .output-formula {
+      margin-bottom: 7px;
+    }
+
+    .output-en {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .output-zh {
+      font-size: 12.6px;
+      color: var(--muted);
+    }
+
+    /* Cloze Self-Test Blanks */
+    .cloze-blank {
+      border-bottom: 1.5px dashed rgba(30, 58, 138, 0.35);
+      padding: 0 2px;
+      border-radius: 3px;
+      transition: all 0.14s ease;
+    }
+
+    body.cloze-mode .cloze-blank {
+      display: inline-block;
+      min-width: 58px;
+      text-align: center;
+      background: #1e3a8a;
+      color: transparent;
+      border-bottom: none;
+      border-radius: 5px;
+      padding: 0 7px;
+      margin: 0 2px;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      box-shadow: inset 0 -2px 0 rgba(255,255,255,0.22);
+    }
+
+    body.cloze-mode .cloze-blank::after {
+      content: "点击填写/揭晓";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #dbeafe;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    body.cloze-mode .cloze-blank.is-revealed {
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-weight: 800;
+      border: 1px solid #93c5fd;
+      min-width: auto;
+      user-select: text;
+    }
+
+    body.cloze-mode .cloze-blank.is-revealed::after {
+      display: none;
+    }
+
+    /* Dark-Tone High-Contrast Marks */
+    mark.hl-core {
+      background: #1e3a8a;
+      color: #ffffff;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 12.8px;
+    }
+
+    mark.hl-alert {
+      background: #881337;
+      color: #ffffff;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 12.8px;
+    }
+
+    mark.hl-trap {
+      background: #92400e;
+      color: #ffffff;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 12.8px;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      background: #eef2ff;
+      color: #1e3a8a;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid #dbeafe;
+    }
+
+    .example-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ex-en {
+      font-family: var(--font-serif);
+      font-size: 14.4px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .ex-zh {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Floating Bottom-Right Actions + Mobile TOC Drawer */
+    .fab-group {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 50;
+      display: flex;
+      gap: 8px;
+    }
+
+    .fab-btn {
+      background: var(--indigo);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 15px;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(30, 58, 138, 0.28);
+    }
+
+    .fab-btn.fab-toc {
+      background: var(--burgundy);
+      box-shadow: 0 6px 18px rgba(136, 19, 55, 0.28);
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      z-index: 80;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .drawer-backdrop[hidden] { display: none; }
+
+    .drawer-panel {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 82vh;
+      overflow-y: auto;
+      padding: 16px;
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.24);
+    }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-head h3 { margin: 0; font-size: 16px; color: var(--ink); }
+
+    .drawer-close {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .drawer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .drawer-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .drawer-link.is-new {
+      background: var(--burgundy-soft);
+      border-color: var(--burgundy-bd);
+    }
+
+    .drawer-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--indigo);
+    }
+
+    .drawer-title {
+      flex: 1;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .drawer-badge {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    @media (max-width: 780px) {
+      .four-step-grid, .output-grid { grid-template-columns: 1fr; }
+      .step-block.step-examples, .step-block.step-pitfall { grid-column: span 1; }
+      .topic-header { flex-direction: column; gap: 8px; }
+      .sticky-nav {
+        position: static;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: #ffffff;
+      }
+      .nav-grid { display: none; }
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 12px; }
+      .sticky-nav, .fab-group, .drawer-backdrop { display: none; }
+      .grammar-card, .output-card { break-inside: avoid; }
+    }
+  </style>
+
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="雅思7分训练台" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+</head>
+<body>
+
+  <noscript>
+    <div style="max-width:640px;margin:20px auto;padding:16px 18px;background:#fffbeb;border:2px solid #f59e0b;border-radius:12px;color:#92400e;font-family:-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.6;">
+      <strong>⚠️ 当前预览环境未启用 JavaScript（例如 iPhone 自带「文件」App）</strong><br/>
+      请改用 <strong>Safari 浏览器</strong> 打开在线网址，或使用 iPhone <strong>Documents App</strong> 打开。
+    </div>
+  </noscript>
+
+
+  <div id="webHomeStrip" style="max-width:1120px;margin:6px auto 0;padding:0 10px;">
+    <a href="./index.html" style="display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:3px 10px;border-radius:999px;background:#ffffff;border:1px solid #dbe2ea;color:#1d4ed8;font-size:12px;font-weight:800;text-decoration:none;box-shadow:0 2px 6px rgba(30,58,138,0.06);touch-action:manipulation;-webkit-tap-highlight-color:transparent;">← 返回总控制台首页</a>
+  </div>
+
+  <div class="shell" id="top">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <span class="eyebrow">IELTS 7.0+ GRAMMAR SYSTEM · 自测填空 & 高分写作骨架版</span>
+          <h1>01_雅思语法体系手册</h1>
+          <p class="subtitle">11 大专题 × 四段式精简卡片 + 【🎯 雅思大小作文高分输出骨架】· 支持一键开启核心考点填空自测与移动端目录抽屉</p>
+        </div>
+        <div class="kpi-strip">
+          <div class="kpi-box"><strong>11</strong><span>语法专题</span></div>
+          <div class="kpi-box"><strong>28</strong><span>精简卡片</span></div>
+          <div class="kpi-box"><strong>11</strong><span>写作骨架卡</span></div>
+          <div class="kpi-box"><strong>81</strong><span>精校例句</span></div>
+        </div>
+      </div>
+
+      <div class="legend-bar">
+        <span><strong>深色高亮说明：</strong></span>
+        <span><mark class="hl-core">深藏蓝底</mark> = 核心触发词 / 必背公式</span>
+        <span><mark class="hl-alert">深酒红底</mark> = 失分红线 / 绝对禁区</span>
+        <span><mark class="hl-trap">深琥珀底</mark> = 易混辨析 / 细节陷阱</span>
+      </div>
+    </header>
+
+    <nav class="sticky-nav" aria-label="语法专题导航">
+      <div class="nav-controls">
+        <input type="search" id="grammarSearch" class="search-input" placeholder="🔍 搜索语法点（如：强调句、主谓一致、连写句、倒装、虚拟、非谓语）..." />
+        <button type="button" id="clozeToggleBtn" class="cloze-toggle-btn" aria-pressed="false">🙈 语法自测模式</button>
+        <button type="button" id="clozeRevealAllBtn" class="cloze-all-btn" hidden>👁️ 全部揭晓</button>
+        <span class="nav-meta" id="searchStatus">显示全部 11 个专题</span>
+      </div>
+      <div class="nav-grid">
+        
+  <a class="nav-chip tone-indigo" href="#topic-01-skeleton">
+    <span class="nav-num">01</span>
+    <span class="nav-label">句子骨架与十大词性</span>
+    
+  </a>
+
+  <a class="nav-chip tone-burgundy" href="#topic-02-nouns">
+    <span class="nav-num">02</span>
+    <span class="nav-label">名词、冠词与代词</span>
+    
+  </a>
+
+  <a class="nav-chip tone-indigo" href="#topic-03-tenses">
+    <span class="nav-num">03</span>
+    <span class="nav-label">八大核心时态全景</span>
+    
+  </a>
+
+  <a class="nav-chip tone-forest" href="#topic-04-passive">
+    <span class="nav-num">04</span>
+    <span class="nav-label">被动语态全景矩阵</span>
+    
+  </a>
+
+  <a class="nav-chip tone-indigo" href="#topic-05-clauses">
+    <span class="nav-num">05</span>
+    <span class="nav-label">三大从句体系</span>
+    
+  </a>
+
+  <a class="nav-chip tone-plum" href="#topic-06-nonfinite">
+    <span class="nav-num">06</span>
+    <span class="nav-label">非谓语动词全解</span>
+    
+  </a>
+
+  <a class="nav-chip tone-indigo" href="#topic-07-parallel-comp">
+    <span class="nav-num">07</span>
+    <span class="nav-label">并列与比较结构</span>
+    
+  </a>
+
+  <a class="nav-chip tone-burgundy" href="#topic-08-subjunctive">
+    <span class="nav-num">08</span>
+    <span class="nav-label">虚拟语气全景</span>
+    
+  </a>
+
+  <a class="nav-chip tone-burgundy" href="#topic-09-inversion">
+    <span class="nav-num">09</span>
+    <span class="nav-label">倒装句专题（Inversion）</span>
+    
+  </a>
+
+  <a class="nav-chip tone-plum is-new" href="#topic-10-cleft">
+    <span class="nav-num">10</span>
+    <span class="nav-label">强调句专题（Cleft Sentences）</span>
+    <span class="new-pill">NEW</span>
+  </a>
+
+  <a class="nav-chip tone-burgundy is-new" href="#topic-11-common-errors">
+    <span class="nav-num">11</span>
+    <span class="nav-label">雅思六大常见语法错误排雷</span>
+    <span class="new-pill">NEW</span>
+  </a>
+
+      </div>
+    </nav>
+
+    <main>
+      
+  <section class="topic-section tone-indigo" id="topic-01-skeleton">
+    <header class="topic-header">
+      <div class="topic-badge-col">
+        <span class="topic-num">TOPIC 01</span>
+        <span class="topic-tag">底层地基</span>
+      </div>
+      <div class="topic-head-main">
+        <div class="topic-title-row">
+          <h2>句子骨架与十大词性</h2>
+          <span class="topic-en">Sentence Skeletons &amp; Parts of Speech</span>
+        </div>
+        <p class="topic-summary">所有雅思长难句本质都是“拍电影”：先锁定唯一主角（主语）和唯一核心动作（谓语），再剥离美颜滤镜（定语）与背景板（状语）。</p>
+      </div>
+    </header>
+
+    <div class="cards-stack">
+      
+        <article class="grammar-card" data-searchable="句子骨架与十大词性 一句一谓语 &amp; 五大基本句型骨架 核心底层铁律 再长的英文句子也只有 5 种承重骨架（主谓 / 主谓宾 / 主系表 / 主谓双宾 / 主谓宾补）；简单句里只能有 1 个谓语动词当主角动作，其余多余动作必须降级为非谓语动词。 五大骨架：S+V（主角自己动）· S+V+O（主角操作对象）· S+V+P（主角=标签，系动词 be/become/seem/remain）· S+V+IO+DO（给人某物）· S+V+O+C（让对象变成某样）｜ 长难句剥洋葱顺序：先去句首/句尾状语 → 再去名词前后定语 → 露出主谓宾。 绝对禁止在一个没有连词的简单句中出现两个谓语动词（如误写 There are many people choose... 必须改为 choosing 或 who choose）。">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <span class="card-index">01.1</span>
+              <h3>一句一谓语 &amp; 五大基本句型骨架</h3>
+            </div>
+            <span class="card-pill">核心底层铁律</span>
+          </div>
+
+          <div class="four-step-grid">
+            <div class="step-block step-essence">
+              <div class="step-label"><span class="step-num">①</span> 通俗人话本质</div>
+              <div class="step-body">再长的英文句子也只有 5 种承重骨架（主谓 / 主谓宾 / 主系表 / 主谓双宾 / 主谓宾补）；简单句里<mark class="hl-alert">只能有 1 个谓语动词</mark>当主角动作，其余多余动作必须降级为非谓语动词。</div>
+            </div>
+
+            <div class="step-block step-triggers">
+              <div class="step-label"><span class="step-num">②</span> 触发条件与信号词（深色高亮）</div>
+              <div class="step-body"><mark class="hl-core">五大骨架</mark>：<code>S+V</code>（主角自己动）· <code>S+V+O</code>（主角操作对象）· <code>S+V+P</code>（主角=标签，系动词 be/become/seem/remain）· <code>S+V+IO+DO</code>（给人某物）· <code>S+V+O+C</code>（让对象变成某样）｜ <mark class="hl-core">长难句剥洋葱顺序</mark>：先去句首/句尾状语 → 再去名词前后定语 → 露出主谓宾。</div>
+            </div>
+
+            <div class="step-block step-examples">
+              <div class="step-label"><span class="step-num">③</span> 干净例句与中文翻译</div>
+              <div class="step-body">
+                <ul class="example-list">
+                  
+                    <li>
+                      <div class="ex-en"><span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">Having examined</span> the destructive mining site yesterday, the experienced researchers who came from London quickly <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">pinpointed</span> the root cause of urban pollution.</div>
+                      <div class="ex-zh">在昨天勘查了那处破坏性采矿场后，来自伦敦的资深研究人员迅速定位了城市污染的根本原因。（骨架：Researchers pinpointed the root cause.）</div>
+                    </li>
+                  
+                    <li>
+                      <div class="ex-en">Meaningful feedback <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">keeps</span> teams <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">motivated</span>.</div>
+                      <div class="ex-zh">有意义的反馈能让团队保持动力。（主 + 谓 + 宾 + 宾补）</div>
+                    </li>
+                  
+                </ul>
+              </div>
+            </div>
+
+            <div class="step-block step-pitfall">
+              <div class="step-label"><span class="step-num">④</span> 雅思读写避坑红线</div>
+              <div class="step-body">
+                <div>绝对禁止在一个没有连词的简单句中出现两个谓语动词（如误写 <em>There are many people choose...</em> 必须改为 <em>choosing</em> 或 <em>who choose</em>）。</div>
+                
+                  <div class="pitfall-compare">
+                    <div class="pf-row pf-wrong"><span class="pf-badge">❌ 错句</span><span class="pf-sent">There are many students choose online courses because of flexibility.</span></div>
+                    <div class="pf-row pf-right"><span class="pf-badge">✅ 改写</span><span class="pf-sent">There are many students choosing (or who choose) online courses because of flexibility.</span></div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="grammar-card" data-searchable="句子骨架与十大词性 十大词性分工与“形修名、副修动形副”铁律 小作文词性转换 90% 考点 名词演主角/宾语，动词演核心动作，形容词是“名词专属美颜滤镜”，副词是“动作/程度调节器”，介词是“胶水”（后面必须粘名词或动名词）。 形修名：adj. + n.（如 a sharp increase）｜ 副修动形副：v. + adv. / adv. + adj.（如 increase sharply / environmentally friendly）｜ 介词胶水：in / despite / without / to(介词) + n. / doing 动词绝不能直接坐上主语位置（须变 doing），形容词也绝不能直接修饰动词（不可写 increase sharp 或 work efficient）。">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <span class="card-index">01.2</span>
+              <h3>十大词性分工与“形修名、副修动形副”铁律</h3>
+            </div>
+            <span class="card-pill">小作文词性转换 90% 考点</span>
+          </div>
+
+          <div class="four-step-grid">
+            <div class="step-block step-essence">
+              <div class="step-label"><span class="step-num">①</span> 通俗人话本质</div>
+              <div class="step-body">名词演主角/宾语，动词演核心动作，形容词是“名词专属美颜滤镜”，副词是“动作/程度调节器”，介词是“胶水”（后面必须粘名词或动名词）。</div>
+            </div>
+
+            <div class="step-block step-triggers">
+              <div class="step-label"><span class="step-num">②</span> 触发条件与信号词（深色高亮）</div>
+              <div class="step-body"><mark class="hl-core">形修名</mark>：<code>adj. + n.</code>（如 <code>a sharp increase</code>）｜ <mark class="hl-core">副修动形副</mark>：<code>v. + adv.</code> / <code>adv. + adj.</code>（如 <code>increase sharply</code> / <code>environmentally friendly</code>）｜ <mark class="hl-trap">介词胶水</mark>：<code>in / despite / without / to(介词) + n. / doing</code></div>
+            </div>
+
+            <div class="step-block step-examples">
+              <div class="step-label"><span class="step-num">③</span> 干净例句与中文翻译</div>
+              <div class="step-body">
+                <ul class="example-list">
+                  
+                    <li>
+                      <div class="ex-en">There was a <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">sharp</span> increase in fuel consumption, and prices rose <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">sharply</span>.</div>
+                      <div class="ex-zh">燃料消耗出现了急剧增长（形容词 sharp 修饰名词 increase），价格也随之急剧上升（副词 sharply 修饰动词 rose）。</div>
+                    </li>
+                  
+                    <li>
+                      <div class="ex-en"><span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">Swimming</span> is an effective way to stay healthy without <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">spending</span> much money.</div>
+                      <div class="ex-zh">游泳是在不花太多钱的情况下保持健康的有效方式。（动词加 -ing 穿名词外衣当主语；介词 without 后接 spending）</div>
+                    </li>
+                  
+                </ul>
+              </div>
+            </div>
+
+            <div class="step-block step-pitfall">
+              <div class="step-label"><span class="step-num">④</span> 雅思读写避坑红线</div>
+              <div class="step-body">
+                <div>动词绝不能直接坐上主语位置（须变 <code>doing</code>），形容词也绝不能直接修饰动词（不可写 <em>increase sharp</em> 或 <em>work efficient</em>）。</div>
+                
+                  <div class="pitfall-compare">
+                    <div class="pf-row pf-wrong"><span class="pf-badge">❌ 错句</span><span class="pf-sent">Renewable energy production increased sharp, while teams worked efficient.</span></div>
+                    <div class="pf-row pf-right"><span class="pf-badge">✅ 改写</span><span class="pf-sent">Renewable energy production increased sharply, while teams worked efficiently.</span></div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </article>
+      
+      
+    <article class="output-card" data-searchable="句子骨架与十大词性 🎯 雅思大小作文高分输出骨架（骨架升级 &amp; 形副双轨切换） Task 1 小作文 · 趋势双轨句式 There was a + adj. + 趋势名词 + in..., while... + 趋势动词 + adv. There was a dramatic surge in solar output between 2015 and 2020, while coal consumption declined steadily. Task 2 大作文 · 动词主语 + 宾补骨架 Doing sth. + keeps/makes + 宾语 + adj./done + by + doing... Expanding urban green spaces keeps city residents motivated to exercise outdoors without spending extra money.">
+      <div class="output-head">
+        <h3>🎯 雅思大小作文高分输出骨架（骨架升级 &amp; 形副双轨切换）</h3>
+        <span class="output-pill">Band 7.5+ 直接套用</span>
+      </div>
+      <div class="output-grid">
+        
+          <div class="output-item">
+            <div class="output-task">Task 1 小作文 · 趋势双轨句式</div>
+            <div class="output-formula"><code>There was a + adj. + 趋势名词 + in..., while... + 趋势动词 + adv.</code></div>
+            <div class="output-en">There was a <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">dramatic</span> surge in solar output between 2015 and 2020, while coal consumption declined <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">steadily</span>.</div>
+            <div class="output-zh">2015 年至 2020 年间太阳能发电量急剧激增，而煤炭消耗量则稳步下降。</div>
+          </div>
+        
+          <div class="output-item">
+            <div class="output-task">Task 2 大作文 · 动词主语 + 宾补骨架</div>
+            <div class="output-formula"><code>Doing sth. + keeps/makes + 宾语 + adj./done + by + doing...</code></div>
+            <div class="output-en"><span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">Expanding</span> urban green spaces keeps city residents <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">motivated</span> to exercise outdoors without <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">spending</span> extra money.</div>
+            <div class="output-zh">扩建城市绿地能让城市居民保持户外锻炼的动力，而无需额外花钱。</div>
+          </div>
+        
+      </div>
+    </article>
+  
+    </div>
+  </section>
+
+  <section class="topic-section tone-burgundy" id="topic-02-nouns">
+    <header class="topic-header">
+      <div class="topic-badge-col">
+        <span class="topic-num">TOPIC 02</span>
+        <span class="topic-tag">听力拼写 &amp; 写作防裸奔</span>
+      </div>
+      <div class="topic-head-main">
+        <div class="topic-title-row">
+          <h2>名词、冠词与代词</h2>
+          <span class="topic-en">Nouns, Articles &amp; Pronouns</span>
+        </div>
+        <p class="topic-summary">雅思写作 GRA 6 分停滞和听力填空失分的头号隐形杀手：可数单数名词裸奔、不可数名词乱加 -s、a/an 看字母不看读音、复数所有格撇号错位。</p>
+      </div>
+    </header>
+
+    <div class="cards-stack">
+      
+        <article class="grammar-card" data-searchable="名词、冠词与代词 可数名词防裸奔 vs. 不可数名词防护服 写作 GRA 必避红线 英文里的可数名词单数不能光溜溜单独出门，要么前面“戴帽子”（冠词/物主代词），要么“穿团服”变复数；而不可数名词自带防护服，既不能戴 a/an 的帽子，也不能加 -s。 可数单数必穿衣：plan, limitation, mistake, proposal, solution, approach → 必须写 a/an/the/my + 单数 或 复数 -s ｜ 高频不可数清单：feedback, progress, damage, evidence, information, advice, research, stress, behavior（禁加 a/an 与 -s，量化用 a piece of / substantial）。 切勿写出 a useful feedback / many advices / make mistake；同时牢记单复数同形词 headquarters（永远带 -s）、不规则复数 stimulus → stimuli、phenomenon → phenomena、medium → media。">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <span class="card-index">02.1</span>
+              <h3>可数名词防裸奔 vs. 不可数名词防护服</h3>
+            </div>
+            <span class="card-pill">写作 GRA 必避红线</span>
+          </div>
+
+          <div class="four-step-grid">
+            <div class="step-block step-essence">
+              <div class="step-label"><span class="step-num">①</span> 通俗人话本质</div>
+              <div class="step-body">英文里的可数名词单数不能光溜溜单独出门，要么前面“戴帽子”（冠词/物主代词），要么“穿团服”变复数；而不可数名词自带防护服，既不能戴 <code>a/an</code> 的帽子，也不能加 <code>-s</code>。</div>
+            </div>
+
+            <div class="step-block step-triggers">
+              <div class="step-label"><span class="step-num">②</span> 触发条件与信号词（深色高亮）</div>
+              <div class="step-body"><mark class="hl-alert">可数单数必穿衣</mark>：<code>plan, limitation, mistake, proposal, solution, approach</code> → 必须写 <code>a/an/the/my + 单数</code> 或 <code>复数 -s</code> ｜ <mark class="hl-trap">高频不可数清单</mark>：<code>feedback, progress, damage, evidence, information, advice, research, stress, behavior</code>（禁加 <code>a/an</code> 与 <code>-s</code>，量化用 <code>a piece of / substantial</code>）。</div>
+            </div>
+
+            <div class="step-block step-examples">
+              <div class="step-label"><span class="step-num">③</span> 干净例句与中文翻译</div>
+              <div class="step-body">
+                <ul class="example-list">
+                  
+                    <li>
+                      <div class="ex-en">We need to find <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">an alternative solution</span> to this problem, as the current plan has clear <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">limitations</span>.</div>
+                      <div class="ex-zh">我们需要找到解决这个问题的替代方案，因为当前计划存在明显局限性。</div>
+                    </li>
+                  
+                    <li>
+                      <div class="ex-en">The tutor gave me <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">useful feedback</span>, which helped me make <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">significant progress</span>.</div>
+                      <div class="ex-zh">导师给了我很有用的反馈，这帮助我取得了显著进步。</div>
+                    </li>
+                  
+                </ul>
+              </div>
+            </div>
+
+            <div class="step-block step-pitfall">
+              <div class="step-label"><span class="step-num">④</span> 雅思读写避坑红线</div>
+              <div class="step-body">
+                <div>切勿写出 <em>a useful feedback / many advices / make mistake</em>；同时牢记单复数同形词 <code>headquarters</code>（永远带 -s）、不规则复数 <code>stimulus → stimuli</code>、<code>phenomenon → phenomena</code>、<code>medium → media</code>。</div>
+                
+                  <div class="pitfall-compare">
+                    <div class="pf-row pf-wrong"><span class="pf-badge">❌ 错句</span><span class="pf-sent">The tutor gave me a useful feedback on how to avoid making mistake.</span></div>
+                    <div class="pf-row pf-right"><span class="pf-badge">✅ 改写</span><span class="pf-sent">The tutor gave me useful feedback on how to avoid making mistakes.</span></div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="grammar-card" data-searchable="名词、冠词与代词 冠词 a / an / the 与名词复数/所有格 听力拼写高频陷阱 a 还是 an 只看“耳朵听到的第一个音素”，不看拼写字母；the 表示“双方都知道特指哪一个”；复数所有格以 -s 结尾时只加撇号 ’。 a + 辅音音素：a university / a European country / a useful phrase ｜ an + 元音音素：an hour / an honest tutor / an initial appraisal ｜ 复数所有格：the students’ dormitory（以 s 结尾只加 ’）；无生命用 of（the end of the story）。 听力填空遇到 students’ / teachers’ 复数所有格切勿写成单数 student’s；遇到国家、语言与第一人称 I 务必首字母大写。">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <span class="card-index">02.2</span>
+              <h3>冠词 a / an / the 与名词复数/所有格</h3>
+            </div>
+            <span class="card-pill">听力拼写高频陷阱</span>
+          </div>
+
+          <div class="four-step-grid">
+            <div class="step-block step-essence">
+              <div class="step-label"><span class="step-num">①</span> 通俗人话本质</div>
+              <div class="step-body"><code>a</code> 还是 <code>an</code> 只看“耳朵听到的第一个音素”，不看拼写字母；<code>the</code> 表示“双方都知道特指哪一个”；复数所有格以 <code>-s</code> 结尾时只加撇号 <code>’</code>。</div>
+            </div>
+
+            <div class="step-block step-triggers">
+              <div class="step-label"><span class="step-num">②</span> 触发条件与信号词（深色高亮）</div>
+              <div class="step-body"><mark class="hl-core">a + 辅音音素</mark>：<code>a university / a European country / a useful phrase</code> ｜ <mark class="hl-core">an + 元音音素</mark>：<code>an hour / an honest tutor / an initial appraisal</code> ｜ <mark class="hl-trap">复数所有格</mark>：<code>the students’ dormitory</code>（以 s 结尾只加 <code>’</code>）；无生命用 <code>of</code>（<code>the end of the story</code>）。</div>
+            </div>
+
+            <div class="step-block step-examples">
+              <div class="step-label"><span class="step-num">③</span> 干净例句与中文翻译</div>
+              <div class="step-body">
+                <ul class="example-list">
+                  
+                    <li>
+                      <div class="ex-en">She holds <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">a</span> university degree and spent <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">an</span> hour reviewing the <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">students’</span> proposals.</div>
+                      <div class="ex-zh">她拥有大学学位，并花了一小时审阅学生们的提案。</div>
+                    </li>
+                  
+                    <li>
+                      <div class="ex-en"><span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">China’s</span> economy has achieved remarkable growth over the past decade.</div>
+                      <div class="ex-zh">中国经济在过去十年里实现了显著增长。（国家/时间可用 ’s）</div>
+                    </li>
+                  
+                </ul>
+              </div>
+            </div>
+
+            <div class="step-block step-pitfall">
+              <div class="step-label"><span class="step-num">④</span> 雅思读写避坑红线</div>
+              <div class="step-body">
+                <div>听力填空遇到 <code>students’ / teachers’</code> 复数所有格切勿写成单数 <code>student’s</code>；遇到国家、语言与第一人称 <code>I</code> 务必首字母大写。</div>
+                
+                  <div class="pitfall-compare">
+                    <div class="pf-row pf-wrong"><span class="pf-badge">❌ 错句</span><span class="pf-sent">He graduated from an university and visited the student’s dormitories.</span></div>
+                    <div class="pf-row pf-right"><span class="pf-badge">✅ 改写</span><span class="pf-sent">He graduated from a university and visited the students’ dormitories.</span></div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="grammar-card" data-searchable="名词、冠词与代词 高频代词分工：either / neither &amp; it / that / those 主谓一致 &amp; 比较替代 代词是名词的替身演员。either 指“两者之一”，neither 指“两者都不”；比较对象同类替代时，单数/不可数用 that，复数用 those。 either / neither：作主语时正式写作谓语用单数（Neither of the two proposals is...）｜ that / those 同类替代：the weather ... than that in Beijing / emissions ... than those in 2010。 避免把 He is taller than Beijing（人与城市比较）写进作文，必须用 that / those 补齐比较对象。">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <span class="card-index">02.3</span>
+              <h3>高频代词分工：either / neither &amp; it / that / those</h3>
+            </div>
+            <span class="card-pill">主谓一致 &amp; 比较替代</span>
+          </div>
+
+          <div class="four-step-grid">
+            <div class="step-block step-essence">
+              <div class="step-label"><span class="step-num">①</span> 通俗人话本质</div>
+              <div class="step-body">代词是名词的替身演员。<code>either</code> 指“两者之一”，<code>neither</code> 指“两者都不”；比较对象同类替代时，单数/不可数用 <code>that</code>，复数用 <code>those</code>。</div>
+            </div>
+
+            <div class="step-block step-triggers">
+              <div class="step-label"><span class="step-num">②</span> 触发条件与信号词（深色高亮）</div>
+              <div class="step-body"><mark class="hl-core">either / neither</mark>：作主语时正式写作谓语用<mark class="hl-alert">单数</mark>（<code>Neither of the two proposals is...</code>）｜ <mark class="hl-core">that / those 同类替代</mark>：<code>the weather ... than that in Beijing</code> / <code>emissions ... than those in 2010</code>。</div>
+            </div>
+
+            <div class="step-block step-examples">
+              <div class="step-label"><span class="step-num">③</span> 干净例句与中文翻译</div>
+              <div class="step-body">
+                <ul class="example-list">
+                  
+                    <li>
+                      <div class="ex-en"><span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">Neither</span> of the two proposals <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">is</span> financially viable at this stage.</div>
+                      <div class="ex-zh">这两份提案在现阶段在财务上都不可行。</div>
+                    </li>
+                  
+                    <li>
+                      <div class="ex-en">The air quality in this city is far better than <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">that</span> in industrial towns.</div>
+                      <div class="ex-zh">这座城市的空气质量远好于工业城镇的空气质量。</div>
+                    </li>
+                  
+                </ul>
+              </div>
+            </div>
+
+            <div class="step-block step-pitfall">
+              <div class="step-label"><span class="step-num">④</span> 雅思读写避坑红线</div>
+              <div class="step-body">
+                <div>避免把 <em>He is taller than Beijing</em>（人与城市比较）写进作文，必须用 <code>that / those</code> 补齐比较对象。</div>
+                
+                  <div class="pitfall-compare">
+                    <div class="pf-row pf-wrong"><span class="pf-badge">❌ 错句</span><span class="pf-sent">Neither of the two plans are viable, and Shanghai’s weather is hotter than Beijing.</span></div>
+                    <div class="pf-row pf-right"><span class="pf-badge">✅ 改写</span><span class="pf-sent">Neither of the two plans is viable, and Shanghai’s weather is hotter than that in Beijing.</span></div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </article>
+      
+      
+    <article class="output-card" data-searchable="名词、冠词与代词 🎯 雅思大小作文高分输出骨架（同类替代 &amp; 不可数学术表达） Task 1 小作文 · 同类复数/单数数据对比 The figures for A were higher than those for B / The rate in A exceeded that in B. Carbon emissions in Country A were nearly twice as high as those in Country B in 2020. Task 2 大作文 · 不可数抽象名词 + 不定代词评价 Neither of... + 单数谓语 + without substantial evidence / constructive feedback. Neither of these short-term measures is effective without substantial evidence and public cooperation.">
+      <div class="output-head">
+        <h3>🎯 雅思大小作文高分输出骨架（同类替代 &amp; 不可数学术表达）</h3>
+        <span class="output-pill">Band 7.5+ 直接套用</span>
+      </div>
+      <div class="output-grid">
+        
+          <div class="output-item">
+            <div class="output-task">Task 1 小作文 · 同类复数/单数数据对比</div>
+            <div class="output-formula"><code>The figures for A were higher than those for B / The rate in A exceeded that in B.</code></div>
+            <div class="output-en">Carbon emissions in Country A were nearly twice as high as <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">those</span> in Country B in 2020.</div>
+            <div class="output-zh">2020 年 A 国的碳排放量几乎是 B 国的两倍。</div>
+          </div>
+        
+          <div class="output-item">
+            <div class="output-task">Task 2 大作文 · 不可数抽象名词 + 不定代词评价</div>
+            <div class="output-formula"><code>Neither of... + 单数谓语 + without substantial evidence / constructive feedback.</code></div>
+            <div class="output-en"><span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">Neither</span> of these short-term measures <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">is</span> effective without <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">substantial evidence</span> and public cooperation.</div>
+            <div class="output-zh">在没有确凿证据和公众配合的情况下，这两项短期举措均难以奏效。</div>
+          </div>
+        
+      </div>
+    </article>
+  
+    </div>
+  </section>
+
+  <section class="topic-section tone-indigo" id="topic-03-tenses">
+    <header class="topic-header">
+      <div class="topic-badge-col">
+        <span class="topic-num">TOPIC 03</span>
+        <span class="topic-tag">小作文 &amp; 口语核心</span>
+      </div>
+      <div class="topic-head-main">
+        <div class="topic-title-row">
+          <h2>八大核心时态全景</h2>
+          <span class="topic-en">Core Tenses &amp; Time Anchors</span>
+        </div>
+        <p class="topic-summary">英语时态的灵魂是“时间锚点”：现在完成时脚踩过去眼看现在，过去完成时必须锚定在另一个过去点之前，将来完成时专攻未来截止年份。</p>
+      </div>
+    </header>
+
+    <div class="cards-stack">
+      
+        <article class="grammar-card" data-searchable="八大核心时态全景 现在完成时 vs. 一般过去时 小作文 &amp; 口语 Part 2 红线 现在完成时（have/has + done）强调“过去发生但影响延续至今或结果仍在”；一般过去时（did）纯粹陈述“过去某封闭时间点已翻篇的事”。 现在完成时标志：for + 时长, since + 起点, so far, up to now, recently, ever since, already, yet ｜ 封闭过去标志（必用 did）：yesterday, last week, in 2010, between 2000 and 2020, two days ago。 小作文遇到 in 2015 / from 2000 to 2010 等历史时间段，绝对禁止使用现在完成时 has increased！">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <span class="card-index">03.1</span>
+              <h3>现在完成时 vs. 一般过去时</h3>
+            </div>
+            <span class="card-pill">小作文 &amp; 口语 Part 2 红线</span>
+          </div>
+
+          <div class="four-step-grid">
+            <div class="step-block step-essence">
+              <div class="step-label"><span class="step-num">①</span> 通俗人话本质</div>
+              <div class="step-body">现在完成时（<code>have/has + done</code>）强调“过去发生但影响延续至今或结果仍在”；一般过去时（<code>did</code>）纯粹陈述“过去某封闭时间点已翻篇的事”。</div>
+            </div>
+
+            <div class="step-block step-triggers">
+              <div class="step-label"><span class="step-num">②</span> 触发条件与信号词（深色高亮）</div>
+              <div class="step-body"><mark class="hl-core">现在完成时标志</mark>：<code>for + 时长, since + 起点, so far, up to now, recently, ever since, already, yet</code> ｜ <mark class="hl-alert">封闭过去标志（必用 did）</mark>：<code>yesterday, last week, in 2010, between 2000 and 2020, two days ago</code>。</div>
+            </div>
+
+            <div class="step-block step-examples">
+              <div class="step-label"><span class="step-num">③</span> 干净例句与中文翻译</div>
+              <div class="step-body">
+                <ul class="example-list">
+                  
+                    <li>
+                      <div class="ex-en">She <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">moved</span> to London in 2021, and she <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">has lived</span> there ever since.</div>
+                      <div class="ex-zh">她 2021 年搬到伦敦，从那以后一直住在那里。</div>
+                    </li>
+                  
+                    <li>
+                      <div class="ex-en">Between 2010 and 2020, urban emissions <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">increased</span> steadily by 15%.</div>
+                      <div class="ex-zh">2010 年至 2020 年间，城市排放量稳步上升了 15%。（封闭历史年份用一般过去时）</div>
+                    </li>
+                  
+                </ul>
+              </div>
+            </div>
+
+            <div class="step-block step-pitfall">
+              <div class="step-label"><span class="step-num">④</span> 雅思读写避坑红线</div>
+              <div class="step-body">
+                <div>小作文遇到 <code>in 2015 / from 2000 to 2010</code> 等历史时间段，绝对禁止使用现在完成时 <em>has increased</em>！</div>
+                
+                  <div class="pitfall-compare">
+                    <div class="pf-row pf-wrong"><span class="pf-badge">❌ 错句</span><span class="pf-sent">Urban carbon emissions have increased sharply in 2015.</span></div>
+                    <div class="pf-row pf-right"><span class="pf-badge">✅ 改写</span><span class="pf-sent">Urban carbon emissions increased sharply in 2015.</span></div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="grammar-card" data-searchable="八大核心时态全景 过去完成时（had + done）：“过去的过去” 大作文历史对比加分 站在过去的某个时间点回头看，“在那之前已经做完或发生的事”才用 had + done；绝不能脱离过去参照点孤立使用。 过去完成时锚点：by the time + 过去时 / before + 过去时 / when + 过去动作 / had done ... before ... did；也用于与过去事实相反的虚拟语气。 句中或上文若没有出现任何一般过去时参照动作，绝不能凭空写出 had done。">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <span class="card-index">03.2</span>
+              <h3>过去完成时（had + done）：“过去的过去”</h3>
+            </div>
+            <span class="card-pill">大作文历史对比加分</span>
+          </div>
+
+          <div class="four-step-grid">
+            <div class="step-block step-essence">
+              <div class="step-label"><span class="step-num">①</span> 通俗人话本质</div>
+              <div class="step-body">站在过去的某个时间点回头看，“在那之前已经做完或发生的事”才用 <code>had + done</code>；绝不能脱离过去参照点孤立使用。</div>
+            </div>
+
+            <div class="step-block step-triggers">
+              <div class="step-label"><span class="step-num">②</span> 触发条件与信号词（深色高亮）</div>
+              <div class="step-body"><mark class="hl-core">过去完成时锚点</mark>：<code>by the time + 过去时</code> / <code>before + 过去时</code> / <code>when + 过去动作</code> / <code>had done ... before ... did</code>；也用于与过去事实相反的虚拟语气。</div>
+            </div>
+
+            <div class="step-block step-examples">
+              <div class="step-label"><span class="step-num">③</span> 干净例句与中文翻译</div>
+              <div class="step-body">
+                <ul class="example-list">
+                  
+                    <li>
+                      <div class="ex-en">Although years of unchecked mining <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">had severely degraded</span> the ecosystem before restoration began, collaboration <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">has laid</span> a solid foundation.</div>
+                      <div class="ex-zh">尽管在修复启动前多年无节制采矿已严重破坏了生态，但协作已奠定了坚实基础。</div>
+                    </li>
+                  
+                    <li>
+                      <div class="ex-en">By the time the environmental report was released, pollution levels <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">had already surged</span>.</div>
+                      <div class="ex-zh">到环境报告发布时，污染水平已经激增了。</div>
+                    </li>
+                  
+                </ul>
+              </div>
+            </div>
+
+            <div class="step-block step-pitfall">
+              <div class="step-label"><span class="step-num">④</span> 雅思读写避坑红线</div>
+              <div class="step-body">
+                <div>句中或上文若没有出现任何一般过去时参照动作，绝不能凭空写出 <code>had done</code>。</div>
+                
+                  <div class="pitfall-compare">
+                    <div class="pf-row pf-wrong"><span class="pf-badge">❌ 错句</span><span class="pf-sent">By the time the report was released, air pollution surged to a record high.</span></div>
+                    <div class="pf-row pf-right"><span class="pf-badge">✅ 改写</span><span class="pf-sent">By the time the report was released, air pollution had surged to a record high.</span></div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="grammar-card" data-searchable="八大核心时态全景 表达将来的五种形式 &amp; 将来进行时 / 将来完成时 小作文未来预测图杀手锏 根据“临时预测、事先打算、时刻表、未来进行、到未来某时已完成”精准选型；小作文写 2030/2035 等未来年份数据时，will have (been) done 最能拉开分数差距。 五种将来式：will do（客观预测）· be going to do（打算/迹象）· am/is/are doing（敲定日程）· do/does（时刻表）· be to do（官方正式安排）｜ 将来进行：will be doing ｜ 将来完成：by + 将来时间（by 2035） → will have (been) done。 助动词/情态动词 will / can / must 后永远接动词原形；时间/条件状语从句中用一般现在时表将来（by the time he arrives），不用 will。">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <span class="card-index">03.3</span>
+              <h3>表达将来的五种形式 &amp; 将来进行时 / 将来完成时</h3>
+            </div>
+            <span class="card-pill">小作文未来预测图杀手锏</span>
+          </div>
+
+          <div class="four-step-grid">
+            <div class="step-block step-essence">
+              <div class="step-label"><span class="step-num">①</span> 通俗人话本质</div>
+              <div class="step-body">根据“临时预测、事先打算、时刻表、未来进行、到未来某时已完成”精准选型；小作文写 2030/2035 等未来年份数据时，<code>will have (been) done</code> 最能拉开分数差距。</div>
+            </div>
+
+            <div class="step-block step-triggers">
+              <div class="step-label"><span class="step-num">②</span> 触发条件与信号词（深色高亮）</div>
+              <div class="step-body"><mark class="hl-core">五种将来式</mark>：<code>will do</code>（客观预测）· <code>be going to do</code>（打算/迹象）· <code>am/is/are doing</code>（敲定日程）· <code>do/does</code>（时刻表）· <code>be to do</code>（官方正式安排）｜ <mark class="hl-core">将来进行</mark>：<code>will be doing</code> ｜ <mark class="hl-alert">将来完成</mark>：<code>by + 将来时间（by 2035）</code> → <code>will have (been) done</code>。</div>
+            </div>
+
+            <div class="step-block step-examples">
+              <div class="step-label"><span class="step-num">③</span> 干净例句与中文翻译</div>
+              <div class="step-body">
+                <ul class="example-list">
+                  
+                    <li>
+                      <div class="ex-en">By 2035, carbon emissions from mining are projected to <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">have been reduced</span> significantly, while degraded land <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">will have been reclaimed</span>.</div>
+                      <div class="ex-zh">到 2035 年，采矿业的碳排放预计将大幅减少，同时退化土地也将完成复垦。</div>
+                    </li>
+                  
+                    <li>
+                      <div class="ex-en">By next July, I <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">will have lived</span> in this city for five years.</div>
+                      <div class="ex-zh">到明年七月，我就将在这座城市住满五年了。</div>
+                    </li>
+                  
+                </ul>
+              </div>
+            </div>
+
+            <div class="step-block step-pitfall">
+              <div class="step-label"><span class="step-num">④</span> 雅思读写避坑红线</div>
+              <div class="step-body">
+                <div>助动词/情态动词 <code>will / can / must</code> 后永远接动词原形；时间/条件状语从句中用一般现在时表将来（<code>by the time he arrives</code>），不用 <code>will</code>。</div>
+                
+                  <div class="pitfall-compare">
+                    <div class="pf-row pf-wrong"><span class="pf-badge">❌ 错句</span><span class="pf-sent">By the time he will arrive tomorrow, we will finished the report.</span></div>
+                    <div class="pf-row pf-right"><span class="pf-badge">✅ 改写</span><span class="pf-sent">By the time he arrives tomorrow, we will have finished the report.</span></div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </article>
+      
+      
+    <article class="output-card" data-searchable="八大核心时态全景 🎯 雅思大小作文高分输出骨架（未来截止预测 &amp; 过去今昔对照） Task 1 小作文 · 未来年份预测图神仙句 By + 未来年份, 主语 + will have been done / is projected to have done... By 2040, renewable sources will have replaced over half of fossil fuels in urban power grids. Task 2 大作文 · 过去积累影响当下趋势 Since + 过去年份, 主语 + has/have done..., whereas prior to that, ... had done... Since 2010, remote learning has expanded rapidly, whereas previously traditional lectures had dominated higher education.">
+      <div class="output-head">
+        <h3>🎯 雅思大小作文高分输出骨架（未来截止预测 &amp; 过去今昔对照）</h3>
+        <span class="output-pill">Band 7.5+ 直接套用</span>
+      </div>
+      <div class="output-grid">
+        
+          <div class="output-item">
+            <div class="output-task">Task 1 小作文 · 未来年份预测图神仙句</div>
+            <div class="output-formula"><code>By + 未来年份, 主语 + will have been done / is projected to have done...</code></div>
+            <div class="output-en">By 2040, renewable sources <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">will have replaced</span> over half of fossil fuels in urban power grids.</div>
+            <div class="output-zh">到 2040 年，可再生能源将已取代城市电网中超过一半的化石燃料。</div>
+          </div>
+        
+          <div class="output-item">
+            <div class="output-task">Task 2 大作文 · 过去积累影响当下趋势</div>
+            <div class="output-formula"><code>Since + 过去年份, 主语 + has/have done..., whereas prior to that, ... had done...</code></div>
+            <div class="output-en">Since 2010, remote learning <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">has expanded</span> rapidly, whereas previously traditional lectures <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">had dominated</span> higher education.</div>
+            <div class="output-zh">自 2010 年以来远程学习迅速扩展，而在此之前传统面授一直主导着高等教育。</div>
+          </div>
+        
+      </div>
+    </article>
+  
+    </div>
+  </section>
+
+  <section class="topic-section tone-forest" id="topic-04-passive">
+    <header class="topic-header">
+      <div class="topic-badge-col">
+        <span class="topic-num">TOPIC 04</span>
+        <span class="topic-tag">Task 1 流程图 &amp; 地图核心</span>
+      </div>
+      <div class="topic-head-main">
+        <div class="topic-title-row">
+          <h2>被动语态全景矩阵</h2>
+          <span class="topic-en">Complete Passive Voice Matrix</span>
+        </div>
+        <p class="topic-summary">万能公式 be + done：时态全部交给 be 动词去变形，过去分词 done 永远保持不变。学术写作与雅思流程图用被动呈现客观性。</p>
+      </div>
+    </header>
+
+    <div class="cards-stack">
+      
+        <article class="grammar-card" data-searchable="被动语态全景矩阵 9 种被动语态变化矩阵（be + done） 流程图 &amp; 地图题 70% 句型底座 把“被操作的对象”推到主语位置。只要记住“时态给 be，实义动词永远变 done”，所有时态的被动都能一秒拼出来。 一般态：am/is/are done（流程图）· was/were done · will be done ｜ 进行态（勿漏 being）：am/is/are being done · was/were being done ｜ 完成态（勿漏 been）：has/have been done（地图题从过去到现在变化）· had been done · will have been done ｜ 情态被动：can/must/should + be + done。 进行被动漏写 being、完成被动漏写 been 是高频笔误；此外在 Task 1 中除非需要交代具体主体，一般省略 by ...。">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <span class="card-index">04.1</span>
+              <h3>9 种被动语态变化矩阵（be + done）</h3>
+            </div>
+            <span class="card-pill">流程图 &amp; 地图题 70% 句型底座</span>
+          </div>
+
+          <div class="four-step-grid">
+            <div class="step-block step-essence">
+              <div class="step-label"><span class="step-num">①</span> 通俗人话本质</div>
+              <div class="step-body">把“被操作的对象”推到主语位置。只要记住“时态给 <code>be</code>，实义动词永远变 <code>done</code>”，所有时态的被动都能一秒拼出来。</div>
+            </div>
+
+            <div class="step-block step-triggers">
+              <div class="step-label"><span class="step-num">②</span> 触发条件与信号词（深色高亮）</div>
+              <div class="step-body"><mark class="hl-core">一般态</mark>：<code>am/is/are done</code>（流程图）· <code>was/were done</code> · <code>will be done</code> ｜ <mark class="hl-alert">进行态（勿漏 being）</mark>：<code>am/is/are being done</code> · <code>was/were being done</code> ｜ <mark class="hl-alert">完成态（勿漏 been）</mark>：<code>has/have been done</code>（地图题从过去到现在变化）· <code>had been done</code> · <code>will have been done</code> ｜ <mark class="hl-core">情态被动</mark>：<code>can/must/should + be + done</code>。</div>
+            </div>
+
+            <div class="step-block step-examples">
+              <div class="step-label"><span class="step-num">③</span> 干净例句与中文翻译</div>
+              <div class="step-body">
+                <ul class="example-list">
+                  
+                    <li>
+                      <div class="ex-en">Substantial resources <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">must be allocated</span> to investigating the primary source of urban pollution.</div>
+                      <div class="ex-zh">必须投入大量资源来调查城市污染的主要源头。（情态被动）</div>
+                    </li>
+                  
+                    <li>
+                      <div class="ex-en">Over the past decade, the old industrial zone <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">has been transformed</span> into a green residential park.</div>
+                      <div class="ex-zh">在过去十年里，旧工业区已被改造成绿色住宅公园。（地图题现在完成被动）</div>
+                    </li>
+                  
+                </ul>
+              </div>
+            </div>
+
+            <div class="step-block step-pitfall">
+              <div class="step-label"><span class="step-num">④</span> 雅思读写避坑红线</div>
+              <div class="step-body">
+                <div>进行被动漏写 <code>being</code>、完成被动漏写 <code>been</code> 是高频笔误；此外在 Task 1 中除非需要交代具体主体，一般省略 <code>by ...</code>。</div>
+                
+                  <div class="pitfall-compare">
+                    <div class="pf-row pf-wrong"><span class="pf-badge">❌ 错句</span><span class="pf-sent">The old library is renovating now, and two wings have completed.</span></div>
+                    <div class="pf-row pf-right"><span class="pf-badge">✅ 改写</span><span class="pf-sent">The old library is being renovated now, and two wings have been completed.</span></div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="grammar-card" data-searchable="被动语态全景矩阵 不及物动词“绝对禁用被动语态”红线 小作文 &amp; 阅读极高频错点 只有能接动作对象的及物动词才有被动语态；表示“发生、出现、自行上升/下降、消失”的不及物动词本身没有承受者，绝不能写成 be + done。 绝对禁用被动清单：happen, occur, take place, appear, disappear, emerge, decrease, decline, rise, fall, surge, dwindle, shrink（自行发生或趋势变化只用主动语态）。 写动态图趋势时直接写 figures fell / emissions declined / changes took place，切勿多此一举加 be 动词。">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <span class="card-index">04.2</span>
+              <h3>不及物动词“绝对禁用被动语态”红线</h3>
+            </div>
+            <span class="card-pill">小作文 &amp; 阅读极高频错点</span>
+          </div>
+
+          <div class="four-step-grid">
+            <div class="step-block step-essence">
+              <div class="step-label"><span class="step-num">①</span> 通俗人话本质</div>
+              <div class="step-body">只有能接动作对象的及物动词才有被动语态；表示“发生、出现、自行上升/下降、消失”的不及物动词本身没有承受者，绝不能写成 <code>be + done</code>。</div>
+            </div>
+
+            <div class="step-block step-triggers">
+              <div class="step-label"><span class="step-num">②</span> 触发条件与信号词（深色高亮）</div>
+              <div class="step-body"><mark class="hl-alert">绝对禁用被动清单</mark>：<code>happen, occur, take place, appear, disappear, emerge, decrease, decline, rise, fall, surge, dwindle, shrink</code>（自行发生或趋势变化只用主动语态）。</div>
+            </div>
+
+            <div class="step-block step-examples">
+              <div class="step-label"><span class="step-num">③</span> 干净例句与中文翻译</div>
+              <div class="step-body">
+                <ul class="example-list">
+                  
+                    <li>
+                      <div class="ex-en">A sudden surge in dust pollution <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">occurred</span> near the mining site last month.</div>
+                      <div class="ex-zh">上个月采矿场附近出现了粉尘污染激增。（绝不可写 was occurred）</div>
+                    </li>
+                  
+                    <li>
+                      <div class="ex-en">The intensity of pollution <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">decreases</span> steadily with distance.</div>
+                      <div class="ex-zh">污染强度随距离增加而稳步减弱。（绝不可写 is decreased）</div>
+                    </li>
+                  
+                </ul>
+              </div>
+            </div>
+
+            <div class="step-block step-pitfall">
+              <div class="step-label"><span class="step-num">④</span> 雅思读写避坑红线</div>
+              <div class="step-body">
+                <div>写动态图趋势时直接写 <code>figures fell / emissions declined / changes took place</code>，切勿多此一举加 <code>be</code> 动词。</div>
+                
+                  <div class="pitfall-compare">
+                    <div class="pf-row pf-wrong"><span class="pf-badge">❌ 错句</span><span class="pf-sent">A sudden surge in energy costs was occurred after oil output was decreased.</span></div>
+                    <div class="pf-row pf-right"><span class="pf-badge">✅ 改写</span><span class="pf-sent">A sudden surge in energy costs occurred after oil output decreased.</span></div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </article>
+      
+      
+    <article class="output-card" data-searchable="被动语态全景矩阵 🎯 雅思大小作文高分输出骨架（地图题完成被动 &amp; 大作文客观情态被动） Task 1 地图题 · 变迁标准被动句 Over the given period, 区域 + has been + replaced by / converted into + 新设施. Over the twenty-year period, the southern farmland has been converted into a modern sports complex. Task 2 大作文 · 客观建议情态被动 Stricter regulations + should be enforced + so that + 目的结果 + can be achieved. Stricter safety standards should be enforced immediately so that workplace injuries can be minimized.">
+      <div class="output-head">
+        <h3>🎯 雅思大小作文高分输出骨架（地图题完成被动 &amp; 大作文客观情态被动）</h3>
+        <span class="output-pill">Band 7.5+ 直接套用</span>
+      </div>
+      <div class="output-grid">
+        
+          <div class="output-item">
+            <div class="output-task">Task 1 地图题 · 变迁标准被动句</div>
+            <div class="output-formula"><code>Over the given period, 区域 + has been + replaced by / converted into + 新设施.</code></div>
+            <div class="output-en">Over the twenty-year period, the southern farmland <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">has been converted</span> into a modern sports complex.</div>
+            <div class="output-zh">在这二十年间，南部的农田已被改建为一座现代化体育综合体。</div>
+          </div>
+        
+          <div class="output-item">
+            <div class="output-task">Task 2 大作文 · 客观建议情态被动</div>
+            <div class="output-formula"><code>Stricter regulations + should be enforced + so that + 目的结果 + can be achieved.</code></div>
+            <div class="output-en">Stricter safety standards <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">should be enforced</span> immediately so that workplace injuries <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">can be minimized</span>.</div>
+            <div class="output-zh">应当立即执行更严格的安全标准，从而使职场伤害降至最低。</div>
+          </div>
+        
+      </div>
+    </article>
+  
+    </div>
+  </section>
+
+  <section class="topic-section tone-indigo" id="topic-05-clauses">
+    <header class="topic-header">
+      <div class="topic-badge-col">
+        <span class="topic-num">TOPIC 05</span>
+        <span class="topic-tag">写作 GRA 7.0+ 骨架</span>
+      </div>
+      <div class="topic-head-main">
+        <div class="topic-title-row">
+          <h2>三大从句体系</h2>
+          <span class="topic-en">Noun, Relative &amp; Adverbial Clauses</span>
+        </div>
+        <p class="topic-summary">三大从句本质分工：名词性从句＝整句话当名词；定语从句＝给名词加超长美颜滤镜；状语从句＝给主句交代时间/原因/让步背景板。</p>
+      </div>
+    </header>
+
+    <div class="cards-stack">
+      
+        <article class="grammar-card" data-searchable="三大从句体系 名词性从句（主语 / 宾语 / 表语 / 同位语从句） 陈述语序 &amp; whether 铁律 把一整句话打包成“名词积木”，用来当主角（主语从句）、动作对象（宾语从句）、贴标签（表语从句）或解释 fact / idea / argument 等抽象名词（同位语从句）。 引导词三分法：连词 that / whether / if（不作成分）· 连接代词 what / who / which / whose（作主宾定）· 连接副词 when / where / how / why（作状语）｜ 铁律：① 内部必用陈述语序（主语+谓语）；② 句首主语从句、表语从句、介词后、紧接 or not 时只能用 whether，禁写 if。 不要把宾语从句写成疑问语序（误：I don’t know where is the library → 正：where the library is）。">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <span class="card-index">05.1</span>
+              <h3>名词性从句（主语 / 宾语 / 表语 / 同位语从句）</h3>
+            </div>
+            <span class="card-pill">陈述语序 &amp; whether 铁律</span>
+          </div>
+
+          <div class="four-step-grid">
+            <div class="step-block step-essence">
+              <div class="step-label"><span class="step-num">①</span> 通俗人话本质</div>
+              <div class="step-body">把一整句话打包成“名词积木”，用来当主角（主语从句）、动作对象（宾语从句）、贴标签（表语从句）或解释 <code>fact / idea / argument</code> 等抽象名词（同位语从句）。</div>
+            </div>
+
+            <div class="step-block step-triggers">
+              <div class="step-label"><span class="step-num">②</span> 触发条件与信号词（深色高亮）</div>
+              <div class="step-body"><mark class="hl-core">引导词三分法</mark>：连词 <code>that / whether / if</code>（不作成分）· 连接代词 <code>what / who / which / whose</code>（作主宾定）· 连接副词 <code>when / where / how / why</code>（作状语）｜ <mark class="hl-alert">铁律</mark>：① 内部必用<mark class="hl-core">陈述语序（主语+谓语）</mark>；② 句首主语从句、表语从句、介词后、紧接 <code>or not</code> 时<mark class="hl-alert">只能用 whether，禁写 if</mark>。</div>
+            </div>
+
+            <div class="step-block step-examples">
+              <div class="step-label"><span class="step-num">③</span> 干净例句与中文翻译</div>
+              <div class="step-body">
+                <ul class="example-list">
+                  
+                    <li>
+                      <div class="ex-en"><span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">Whether</span> cities can curb fuel consumption will determine the future of urban sustainability.</div>
+                      <div class="ex-zh">城市能否控制燃料消耗将决定城市可持续发展的未来。（句首主语从句只能用 Whether）</div>
+                    </li>
+                  
+                    <li>
+                      <div class="ex-en">There is a compelling argument <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">that</span> universities should foster critical thinking skills.</div>
+                      <div class="ex-zh">有一个极具说服力的观点认为，大学应当培养批判性思维能力。（同位语从句展开解释 argument）</div>
+                    </li>
+                  
+                </ul>
+              </div>
+            </div>
+
+            <div class="step-block step-pitfall">
+              <div class="step-label"><span class="step-num">④</span> 雅思读写避坑红线</div>
+              <div class="step-body">
+                <div>不要把宾语从句写成疑问语序（误：<em>I don’t know where is the library</em> → 正：<code>where the library is</code>）。</div>
+                
+                  <div class="pitfall-compare">
+                    <div class="pf-row pf-wrong"><span class="pf-badge">❌ 错句</span><span class="pf-sent">If cities can cut waste matters, and I don’t know where is the data.</span></div>
+                    <div class="pf-row pf-right"><span class="pf-badge">✅ 改写</span><span class="pf-sent">Whether cities can cut waste matters, and I don’t know where the data is.</span></div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="grammar-card" data-searchable="三大从句体系 定语从句（限制性 vs. 非限制性，关系代词 vs. 关系副词） 非限制性禁 that 红线 紧跟先行词后面做修饰滤镜。判断用关系代词还是关系副词，只看一件事：从句里缺不缺主角（主语）或对象（宾语）——缺就用代词，主谓宾完整只缺时间/地点/原因背景就用副词。 缺主/宾/定：who / whom / whose / which / that ｜ 主谓宾完整（= 介词+which）：when / where / why ｜ 逗号后非限制性定语从句：对前面名词或整句补充评价，只能用 , which / , who，绝对禁用 that。 大作文里用 , which ... 总结前句影响是最稳的 7 分句式，但只要在逗号后面误写 , that ... 就会直接扣分！">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <span class="card-index">05.2</span>
+              <h3>定语从句（限制性 vs. 非限制性，关系代词 vs. 关系副词）</h3>
+            </div>
+            <span class="card-pill">非限制性禁 that 红线</span>
+          </div>
+
+          <div class="four-step-grid">
+            <div class="step-block step-essence">
+              <div class="step-label"><span class="step-num">①</span> 通俗人话本质</div>
+              <div class="step-body">紧跟先行词后面做修饰滤镜。判断用关系代词还是关系副词，只看一件事：<mark class="hl-core">从句里缺不缺主角（主语）或对象（宾语）</mark>——缺就用代词，主谓宾完整只缺时间/地点/原因背景就用副词。</div>
+            </div>
+
+            <div class="step-block step-triggers">
+              <div class="step-label"><span class="step-num">②</span> 触发条件与信号词（深色高亮）</div>
+              <div class="step-body"><mark class="hl-core">缺主/宾/定</mark>：<code>who / whom / whose / which / that</code> ｜ <mark class="hl-core">主谓宾完整（= 介词+which）</mark>：<code>when / where / why</code> ｜ <mark class="hl-alert">逗号后非限制性定语从句</mark>：对前面名词或整句补充评价，只能用 <code>, which / , who</code>，<mark class="hl-alert">绝对禁用 that</mark>。</div>
+            </div>
+
+            <div class="step-block step-examples">
+              <div class="step-label"><span class="step-num">③</span> 干净例句与中文翻译</div>
+              <div class="step-body">
+                <ul class="example-list">
+                  
+                    <li>
+                      <div class="ex-en">This is the stressful setting <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">where</span> employees need greater autonomy.</div>
+                      <div class="ex-zh">这就是员工需要更大自主权的高压环境。（从句 employees need autonomy 主谓宾完整，缺地点状语用 where）</div>
+                    </li>
+                  
+                    <li>
+                      <div class="ex-en">An effective manager fosters trust and respects autonomy, <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">which</span> ultimately reinforces positive behavior.</div>
+                      <div class="ex-zh">高效的管理者培养信任并尊重自主权，这最终会强化积极行为。（逗号后用 which 指代前整句）</div>
+                    </li>
+                  
+                </ul>
+              </div>
+            </div>
+
+            <div class="step-block step-pitfall">
+              <div class="step-label"><span class="step-num">④</span> 雅思读写避坑红线</div>
+              <div class="step-body">
+                <div>大作文里用 <code>, which ...</code> 总结前句影响是最稳的 7 分句式，但只要在逗号后面误写 <code>, that ...</code> 就会直接扣分！</div>
+                
+                  <div class="pitfall-compare">
+                    <div class="pf-row pf-wrong"><span class="pf-badge">❌ 错句</span><span class="pf-sent">Cities invest in clean buses, that reduces traffic noise in the setting which we live.</span></div>
+                    <div class="pf-row pf-right"><span class="pf-badge">✅ 改写</span><span class="pf-sent">Cities invest in clean buses, which reduces traffic noise in the setting where we live.</span></div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="grammar-card" data-searchable="三大从句体系 九类状语从句与“中式连词禁叠用”红线 写作 CC 连贯与衔接 把时间、地点、原因、目的、结果、条件、让步对比等整句背景板挂在主句前后，交代清晰逻辑关系。 高频高分连接词：让步对比 although / even though / whereas / while · 条件 if / unless / as long as / provided that · 目的 so that / in order that · 原因 because / since / as ｜ 中式叠用禁令：同一句中从属连词与并列连词二选一！ 严禁写出 Although ... but ... 或 Because ... so ...；同时牢记 unless / if / when 引导的条件/时间状语从句遵循“主将从现”。">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <span class="card-index">05.3</span>
+              <h3>九类状语从句与“中式连词禁叠用”红线</h3>
+            </div>
+            <span class="card-pill">写作 CC 连贯与衔接</span>
+          </div>
+
+          <div class="four-step-grid">
+            <div class="step-block step-essence">
+              <div class="step-label"><span class="step-num">①</span> 通俗人话本质</div>
+              <div class="step-body">把时间、地点、原因、目的、结果、条件、让步对比等整句背景板挂在主句前后，交代清晰逻辑关系。</div>
+            </div>
+
+            <div class="step-block step-triggers">
+              <div class="step-label"><span class="step-num">②</span> 触发条件与信号词（深色高亮）</div>
+              <div class="step-body"><mark class="hl-core">高频高分连接词</mark>：让步对比 <code>although / even though / whereas / while</code> · 条件 <code>if / unless / as long as / provided that</code> · 目的 <code>so that / in order that</code> · 原因 <code>because / since / as</code> ｜ <mark class="hl-alert">中式叠用禁令</mark>：同一句中从属连词与并列连词二选一！</div>
+            </div>
+
+            <div class="step-block step-examples">
+              <div class="step-label"><span class="step-num">③</span> 干净例句与中文翻译</div>
+              <div class="step-body">
+                <ul class="example-list">
+                  
+                    <li>
+                      <div class="ex-en"><span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">Whereas</span> an aggressive leader tends to dominate discussions, a good leader shows compassion.</div>
+                      <div class="ex-zh">好斗的领导者往往主导讨论，而优秀的领导者则富有同情心。（Whereas 强对比）</div>
+                    </li>
+                  
+                    <li>
+                      <div class="ex-en"><span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">Although</span> the budget was tight, the team delivered high-quality results.</div>
+                      <div class="ex-zh">尽管预算紧张，团队还是交付了高质量成果。（用了 Although 绝不加 but）</div>
+                    </li>
+                  
+                </ul>
+              </div>
+            </div>
+
+            <div class="step-block step-pitfall">
+              <div class="step-label"><span class="step-num">④</span> 雅思读写避坑红线</div>
+              <div class="step-body">
+                <div>严禁写出 <mark class="hl-alert">Although ... but ...</mark> 或 <mark class="hl-alert">Because ... so ...</mark>；同时牢记 <code>unless / if / when</code> 引导的条件/时间状语从句遵循“主将从现”。</div>
+                
+                  <div class="pitfall-compare">
+                    <div class="pf-row pf-wrong"><span class="pf-badge">❌ 错句</span><span class="pf-sent">Although the budget was tight, but the team delivered great results.</span></div>
+                    <div class="pf-row pf-right"><span class="pf-badge">✅ 改写</span><span class="pf-sent">Although the budget was tight, the team delivered great results.</span></div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </article>
+      
+      
+    <article class="output-card" data-searchable="三大从句体系 🎯 雅思大小作文高分输出骨架（非限制性定语从句 &amp; 让步对比从句） Task 2 大作文 · 让步 + 非限制性定语双复合句 While + 让步分句, 主句 + , which + 评价整句影响. While online courses expand access to education, face-to-face tutorials foster deeper dialogue, which remains vital for young learners. Task 2 大作文 · 观点引入同位语从句 There is a widespread belief that + 核心论点..., as + 原因状语从句. There is a compelling argument that cities should subsidize clean transit, as whether commuters switch depends on cost.">
+      <div class="output-head">
+        <h3>🎯 雅思大小作文高分输出骨架（非限制性定语从句 &amp; 让步对比从句）</h3>
+        <span class="output-pill">Band 7.5+ 直接套用</span>
+      </div>
+      <div class="output-grid">
+        
+          <div class="output-item">
+            <div class="output-task">Task 2 大作文 · 让步 + 非限制性定语双复合句</div>
+            <div class="output-formula"><code>While + 让步分句, 主句 + , which + 评价整句影响.</code></div>
+            <div class="output-en"><span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">While</span> online courses expand access to education, face-to-face tutorials foster deeper dialogue, <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">which</span> remains vital for young learners.</div>
+            <div class="output-zh">尽管网课扩大了受教育机会，但面对面辅导能促进更深度的交流，这对年轻学习者而言依然至关重要。</div>
+          </div>
+        
+          <div class="output-item">
+            <div class="output-task">Task 2 大作文 · 观点引入同位语从句</div>
+            <div class="output-formula"><code>There is a widespread belief that + 核心论点..., as + 原因状语从句.</code></div>
+            <div class="output-en">There is a compelling argument <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">that</span> cities should subsidize clean transit, as <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">whether</span> commuters switch depends on cost.</div>
+            <div class="output-zh">一个极具说服力的观点认为城市应补贴清洁交通，因为通勤者是否换乘取决于成本。</div>
+          </div>
+        
+      </div>
+    </article>
+  
+    </div>
+  </section>
+
+  <section class="topic-section tone-plum" id="topic-06-nonfinite">
+    <header class="topic-header">
+      <div class="topic-badge-col">
+        <span class="topic-num">TOPIC 06</span>
+        <span class="topic-tag">6.5 冲 7.0 分水岭</span>
+      </div>
+      <div class="topic-head-main">
+        <div class="topic-title-row">
+          <h2>非谓语动词全解</h2>
+          <span class="topic-en">Gerunds, Infinitives &amp; Participles</span>
+        </div>
+        <p class="topic-summary">一个简单句只有 1 个谓语动词，其余动作必须“改行当配角”：动名词当名词、不定式表目的将来、分词当定语滤镜或状语背景板。</p>
+      </div>
+    </header>
+
+    <div class="cards-stack">
+      
+        <article class="grammar-card" data-searchable="非谓语动词全解 动名词（doing）4 大功能、时态语态与 17 组必背搭配 介词 to + doing 必考陷阱 动名词就是“穿名词外衣的动词”，能做主语、动词/介词宾语、表语及表用途的定语（如 a swimming pool）。作主语时谓语用单数。 必接 doing 动词/短语：admit, avoid, consider, delay, enjoy, finish, give up, imagine, practise, suggest, be worth（主动表被动）, can’t help, feel like, It’s no use/good ｜ 介词 to + doing（必考！）：look forward to / be used to / devote ... to / allocate ... to / object to / contribute to ｜ 完成被动式：having been done。 区分 be used to doing（习惯于做，to 是介词）与 used to do（过去常常做）；非谓语否定词 not 永远放最前面（not to lament / not doing）。">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <span class="card-index">06.1</span>
+              <h3>动名词（doing）4 大功能、时态语态与 17 组必背搭配</h3>
+            </div>
+            <span class="card-pill">介词 to + doing 必考陷阱</span>
+          </div>
+
+          <div class="four-step-grid">
+            <div class="step-block step-essence">
+              <div class="step-label"><span class="step-num">①</span> 通俗人话本质</div>
+              <div class="step-body">动名词就是“穿名词外衣的动词”，能做主语、动词/介词宾语、表语及表用途的定语（如 <code>a swimming pool</code>）。作主语时谓语用<mark class="hl-alert">单数</mark>。</div>
+            </div>
+
+            <div class="step-block step-triggers">
+              <div class="step-label"><span class="step-num">②</span> 触发条件与信号词（深色高亮）</div>
+              <div class="step-body"><mark class="hl-core">必接 doing 动词/短语</mark>：<code>admit, avoid, consider, delay, enjoy, finish, give up, imagine, practise, suggest, be worth（主动表被动）, can’t help, feel like, It’s no use/good</code> ｜ <mark class="hl-alert">介词 to + doing（必考！）</mark>：<code>look forward to / be used to / devote ... to / allocate ... to / object to / contribute to</code> ｜ <mark class="hl-core">完成被动式</mark>：<code>having been done</code>。</div>
+            </div>
+
+            <div class="step-block step-examples">
+              <div class="step-label"><span class="step-num">③</span> 干净例句与中文翻译</div>
+              <div class="step-body">
+                <ul class="example-list">
+                  
+                    <li>
+                      <div class="ex-en">Devoting genuine effort to <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">fostering</span> trust rather than <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">clinging</span> to a rigid mindset <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">is</span> essential for modern leaders.</div>
+                      <div class="ex-zh">将真诚努力投入到培养信任中而非固守僵化思维，对现代领导者至关重要。（介词 to 后接 fostering；动名词作主语配单数谓语 is）</div>
+                    </li>
+                  
+                    <li>
+                      <div class="ex-en">The proposal is well worth <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">examining</span> carefully, and it is no use <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">delaying</span> the decision.</div>
+                      <div class="ex-zh">这份提案非常值得仔细审查，推迟决定是没有用的。（be worth doing 主动表被动）</div>
+                    </li>
+                  
+                </ul>
+              </div>
+            </div>
+
+            <div class="step-block step-pitfall">
+              <div class="step-label"><span class="step-num">④</span> 雅思读写避坑红线</div>
+              <div class="step-body">
+                <div>区分 <code>be used to doing</code>（习惯于做，to 是介词）与 <code>used to do</code>（过去常常做）；非谓语否定词 <code>not</code> 永远放最前面（<code>not to lament / not doing</code>）。</div>
+                
+                  <div class="pitfall-compare">
+                    <div class="pf-row pf-wrong"><span class="pf-badge">❌ 错句</span><span class="pf-sent">I look forward to hear from you, and he learned to not lament the past.</span></div>
+                    <div class="pf-row pf-right"><span class="pf-badge">✅ 改写</span><span class="pf-sent">I look forward to hearing from you, and he learned not to lament the past.</span></div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="grammar-card" data-searchable="非谓语动词全解 现在分词（主动/进行）vs. 过去分词（被动/完成）与状语铁律 严防垂悬分词病句 分词是“穿形容词和副词外衣的动词”：主动进行用 doing，被动完成用 done；先于主句完成用 having done / having been done。 情感词区分：-ing（令人……的，修饰事物：an exciting game）vs. -ed（感到……的，修饰人：excited fans）｜ 分词状语黄金法则：句首分词的逻辑主语必须与逗号后主句主语严格一致！ 绝不能写 Used properly, we can apply this tool（垂悬分词错句——被使用的是 tool，不是 we），必须让主句主语也是 this tool！">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <span class="card-index">06.2</span>
+              <h3>现在分词（主动/进行）vs. 过去分词（被动/完成）与状语铁律</h3>
+            </div>
+            <span class="card-pill">严防垂悬分词病句</span>
+          </div>
+
+          <div class="four-step-grid">
+            <div class="step-block step-essence">
+              <div class="step-label"><span class="step-num">①</span> 通俗人话本质</div>
+              <div class="step-body">分词是“穿形容词和副词外衣的动词”：主动进行用 <code>doing</code>，被动完成用 <code>done</code>；先于主句完成用 <code>having done / having been done</code>。</div>
+            </div>
+
+            <div class="step-block step-triggers">
+              <div class="step-label"><span class="step-num">②</span> 触发条件与信号词（深色高亮）</div>
+              <div class="step-body"><mark class="hl-trap">情感词区分</mark>：<code>-ing</code>（令人……的，修饰事物：<code>an exciting game</code>）vs. <code>-ed</code>（感到……的，修饰人：<code>excited fans</code>）｜ <mark class="hl-alert">分词状语黄金法则</mark>：句首分词的逻辑主语必须与逗号后主句主语<mark class="hl-alert">严格一致</mark>！</div>
+            </div>
+
+            <div class="step-block step-examples">
+              <div class="step-label"><span class="step-num">③</span> 干净例句与中文翻译</div>
+              <div class="step-body">
+                <ul class="example-list">
+                  
+                    <li>
+                      <div class="ex-en"><span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">Having been thoroughly examined</span> in an initial appraisal, the new technique can shrink emissions significantly.</div>
+                      <div class="ex-zh">在初步评估中经过彻底审查后，这项新技术能够大幅削减排放。（逻辑主语 technique 与 examine 为先完成且被动关系）</div>
+                    </li>
+                  
+                    <li>
+                      <div class="ex-en"><span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">Used</span> properly, this tool can be very helpful. / <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">Hearing</span> the news, they jumped with joy.</div>
+                      <div class="ex-zh">如果使用得当，这个工具会很有帮助。 / 听到消息，他们高兴得跳了起来。</div>
+                    </li>
+                  
+                </ul>
+              </div>
+            </div>
+
+            <div class="step-block step-pitfall">
+              <div class="step-label"><span class="step-num">④</span> 雅思读写避坑红线</div>
+              <div class="step-body">
+                <div>绝不能写 <em>Used properly, we can apply this tool</em>（垂悬分词错句——被使用的是 tool，不是 we），必须让主句主语也是 <code>this tool</code>！</div>
+                
+                  <div class="pitfall-compare">
+                    <div class="pf-row pf-wrong"><span class="pf-badge">❌ 错句</span><span class="pf-sent">Used properly, we can apply this tool to solve the problem.</span></div>
+                    <div class="pf-row pf-right"><span class="pf-badge">✅ 改写</span><span class="pf-sent">Used properly, this tool can help us solve the problem.</span></div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </article>
+      
+      
+    <article class="output-card" data-searchable="非谓语动词全解 🎯 雅思大小作文高分输出骨架（结果分词伴随 &amp; 动名词主语论证） Task 1 小作文 · 趋势 + 分词伴随收尾 主句数据变化..., + reaching / accounting for / marking + 极值. Online retail sales rose steadily throughout the decade, reaching a peak of 42% and accounting for nearly half of total revenue. Task 2 大作文 · 过去分词条件状语 + 动名词 Implemented effectively, + 主语 + can..., thereby + doing... Implemented consistently, congestion charges can curb peak traffic, thereby cutting urban air pollution.">
+      <div class="output-head">
+        <h3>🎯 雅思大小作文高分输出骨架（结果分词伴随 &amp; 动名词主语论证）</h3>
+        <span class="output-pill">Band 7.5+ 直接套用</span>
+      </div>
+      <div class="output-grid">
+        
+          <div class="output-item">
+            <div class="output-task">Task 1 小作文 · 趋势 + 分词伴随收尾</div>
+            <div class="output-formula"><code>主句数据变化..., + reaching / accounting for / marking + 极值.</code></div>
+            <div class="output-en">Online retail sales rose steadily throughout the decade, <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">reaching</span> a peak of 42% and <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">accounting</span> for nearly half of total revenue.</div>
+            <div class="output-zh">网络零售额在整个十年间稳步攀升，达到 42% 的峰值，并占到总营收的近一半。</div>
+          </div>
+        
+          <div class="output-item">
+            <div class="output-task">Task 2 大作文 · 过去分词条件状语 + 动名词</div>
+            <div class="output-formula"><code>Implemented effectively, + 主语 + can..., thereby + doing...</code></div>
+            <div class="output-en"><span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">Implemented</span> consistently, congestion charges can curb peak traffic, thereby <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">cutting</span> urban air pollution.</div>
+            <div class="output-zh">只要持续有效实施，拥堵费就能遏制高峰交通流量，从而削减城市空气污染。</div>
+          </div>
+        
+      </div>
+    </article>
+  
+    </div>
+  </section>
+
+  <section class="topic-section tone-indigo" id="topic-07-parallel-comp">
+    <header class="topic-header">
+      <div class="topic-badge-col">
+        <span class="topic-num">TOPIC 07</span>
+        <span class="topic-tag">Task 1 数据对比 &amp; 避错</span>
+      </div>
+      <div class="topic-head-main">
+        <div class="topic-title-row">
+          <h2>并列与比较结构</h2>
+          <span class="topic-en">Parallelism &amp; Comparatives</span>
+        </div>
+        <p class="topic-summary">并列讲究“语法天平两端词性/形式对称”；比较讲究“同类相比较、绝不双重叠加、than/as 从句不用将来时”。</p>
+      </div>
+    </header>
+
+    <div class="cards-stack">
+      
+        <article class="grammar-card" data-searchable="并列与比较结构 FANBOYS 逗号铁律 &amp; 五大关联并列连词就近原则 消灭逗号拼接病句 FANBOYS（for, and, nor, but, or, yet, so）和五大关联连词把语法角色完全对称的成分拼在一起；连接两个完整独立句子时，前面必须有逗号（或分号）。 主谓一致：both A and B 永远用复数；not only...but also / either...or / neither...nor 遵循就近原则（看第二个主语）｜ 倒装触发：nor 或 Not only 放句首须部分倒装。 严禁把两个独立完整句只用逗号连接（Comma Splice）；使用 and / or 时两端必须是同词性（如 outnumbering ... and ranking ...）。">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <span class="card-index">07.1</span>
+              <h3>FANBOYS 逗号铁律 &amp; 五大关联并列连词就近原则</h3>
+            </div>
+            <span class="card-pill">消灭逗号拼接病句</span>
+          </div>
+
+          <div class="four-step-grid">
+            <div class="step-block step-essence">
+              <div class="step-label"><span class="step-num">①</span> 通俗人话本质</div>
+              <div class="step-body"><code>FANBOYS</code>（for, and, nor, but, or, yet, so）和五大关联连词把语法角色完全对称的成分拼在一起；连接两个完整独立句子时，前面必须有逗号（或分号）。</div>
+            </div>
+
+            <div class="step-block step-triggers">
+              <div class="step-label"><span class="step-num">②</span> 触发条件与信号词（深色高亮）</div>
+              <div class="step-body"><mark class="hl-core">主谓一致</mark>：<code>both A and B</code> 永远用复数；<code>not only...but also / either...or / neither...nor</code> 遵循<mark class="hl-alert">就近原则</mark>（看第二个主语）｜ <mark class="hl-alert">倒装触发</mark>：<code>nor</code> 或 <code>Not only</code> 放句首须部分倒装。</div>
+            </div>
+
+            <div class="step-block step-examples">
+              <div class="step-label"><span class="step-num">③</span> 干净例句与中文翻译</div>
+              <div class="step-body">
+                <ul class="example-list">
+                  
+                    <li>
+                      <div class="ex-en">Neither the manager nor the employees <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">were</span> satisfied, nor <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">did they accept</span> the delay.</div>
+                      <div class="ex-zh">经理和员工都不满意，他们也不接受这次延误。（employees 复数决定 were；nor 放句首倒装）</div>
+                    </li>
+                  
+                    <li>
+                      <div class="ex-en">Not only <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">does green infrastructure curb</span> pollution, but it also fosters public health.</div>
+                      <div class="ex-zh">绿色基础设施不仅遏制污染，还能促进公众健康。（前倒后不倒）</div>
+                    </li>
+                  
+                </ul>
+              </div>
+            </div>
+
+            <div class="step-block step-pitfall">
+              <div class="step-label"><span class="step-num">④</span> 雅思读写避坑红线</div>
+              <div class="step-body">
+                <div>严禁把两个独立完整句只用逗号连接（Comma Splice）；使用 <code>and / or</code> 时两端必须是同词性（如 <code>outnumbering ... and ranking ...</code>）。</div>
+                
+                  <div class="pitfall-compare">
+                    <div class="pf-row pf-wrong"><span class="pf-badge">❌ 错句</span><span class="pf-sent">Cities grow rapidly, air pollution gets worse. / Neither the tutor nor the students is ready.</span></div>
+                    <div class="pf-row pf-right"><span class="pf-badge">✅ 改写</span><span class="pf-sent">Cities grow rapidly, so air pollution gets worse. / Neither the tutor nor the students are ready.</span></div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="grammar-card" data-searchable="并列与比较结构 比较等级、倍数公式与阅读 no / not + 比较级陷阱 Task 1 倍数 &amp; 阅读 TFNG 比较级和最高级不能双重叠加；倍数对比牢记 倍数 + as + 原级 + as；阅读判断题最爱用 no + 比较级 + than 隐蔽地否定双方。 小作文高频公式：twice / three times as high as that in... · the second highest · by far the best · the more..., the more... ｜ 阅读 TFNG 陷阱：no + 比较级 + than = 两者都不……（如 no richer than = 一样穷）；not + 比较级 + than = 不如……；no less ... than = 和……一样（肯定双方）。 ① 严禁写 more better / more bigger；② 最高级前绝不能漏加 the；③ than / as 比较从句不用将来时（正：than his father is）；④ superior / inferior 后接 to 不接 than。">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <span class="card-index">07.2</span>
+              <h3>比较等级、倍数公式与阅读 no / not + 比较级陷阱</h3>
+            </div>
+            <span class="card-pill">Task 1 倍数 &amp; 阅读 TFNG</span>
+          </div>
+
+          <div class="four-step-grid">
+            <div class="step-block step-essence">
+              <div class="step-label"><span class="step-num">①</span> 通俗人话本质</div>
+              <div class="step-body">比较级和最高级不能双重叠加；倍数对比牢记 <code>倍数 + as + 原级 + as</code>；阅读判断题最爱用 <code>no + 比较级 + than</code> 隐蔽地否定双方。</div>
+            </div>
+
+            <div class="step-block step-triggers">
+              <div class="step-label"><span class="step-num">②</span> 触发条件与信号词（深色高亮）</div>
+              <div class="step-body"><mark class="hl-core">小作文高频公式</mark>：<code>twice / three times as high as that in...</code> · <code>the second highest</code> · <code>by far the best</code> · <code>the more..., the more...</code> ｜ <mark class="hl-alert">阅读 TFNG 陷阱</mark>：<code>no + 比较级 + than</code> = <mark class="hl-alert">两者都不……</mark>（如 <code>no richer than</code> = 一样穷）；<code>not + 比较级 + than</code> = 不如……；<code>no less ... than</code> = 和……一样（肯定双方）。</div>
+            </div>
+
+            <div class="step-block step-examples">
+              <div class="step-label"><span class="step-num">③</span> 干净例句与中文翻译</div>
+              <div class="step-body">
+                <ul class="example-list">
+                  
+                    <li>
+                      <div class="ex-en">Renewable energy consumption in Country A was more than <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">twice as high as</span> <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">that</span> in Country B.</div>
+                      <div class="ex-zh">A 国的可再生能源消耗量是 B 国的两倍多。（that 替代 consumption）</div>
+                    </li>
+                  
+                    <li>
+                      <div class="ex-en">He is <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">no richer than</span> I am. / <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">The more</span> you practice, <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">the better</span> you will become.</div>
+                      <div class="ex-zh">他和我都一样穷（两人都没钱）。 / 你练习得越多，就会变得越优秀。</div>
+                    </li>
+                  
+                </ul>
+              </div>
+            </div>
+
+            <div class="step-block step-pitfall">
+              <div class="step-label"><span class="step-num">④</span> 雅思读写避坑红线</div>
+              <div class="step-body">
+                <div>① 严禁写 <em>more better / more bigger</em>；② 最高级前绝不能漏加 <code>the</code>；③ <code>than / as</code> 比较从句不用将来时（正：<code>than his father is</code>）；④ <code>superior / inferior</code> 后接 <code>to</code> 不接 <code>than</code>。</div>
+                
+                  <div class="pitfall-compare">
+                    <div class="pf-row pf-wrong"><span class="pf-badge">❌ 错句</span><span class="pf-sent">Solar power is more better and far superior than coal, and it is best option.</span></div>
+                    <div class="pf-row pf-right"><span class="pf-badge">✅ 改写</span><span class="pf-sent">Solar power is better and far superior to coal, and it is the best option.</span></div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </article>
+      
+      
+    <article class="output-card" data-searchable="并列与比较结构 🎯 雅思大小作文高分输出骨架（倍数排名 &amp; 越……越……因果链） Task 1 小作文 · 倍数 + 序数词最高级 A was twice as high as that in B, ranking as the second highest figure... Spending on healthcare was twice as high as that on transport, ranking as the second largest budget item. Task 2 大作文 · the more..., the more... 对称递进 The more + adv./adj. + 主语 + 一般现在时, the more + adj. + 主语 + will become. The more aggressively cities invest in clean transit, the more sustainable modern neighborhoods will become.">
+      <div class="output-head">
+        <h3>🎯 雅思大小作文高分输出骨架（倍数排名 &amp; 越……越……因果链）</h3>
+        <span class="output-pill">Band 7.5+ 直接套用</span>
+      </div>
+      <div class="output-grid">
+        
+          <div class="output-item">
+            <div class="output-task">Task 1 小作文 · 倍数 + 序数词最高级</div>
+            <div class="output-formula"><code>A was twice as high as that in B, ranking as the second highest figure...</code></div>
+            <div class="output-en">Spending on healthcare was <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">twice as high as</span> <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">that</span> on transport, ranking as <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">the second largest</span> budget item.</div>
+            <div class="output-zh">医疗支出是交通支出的两倍，位居第二大预算项目。</div>
+          </div>
+        
+          <div class="output-item">
+            <div class="output-task">Task 2 大作文 · the more..., the more... 对称递进</div>
+            <div class="output-formula"><code>The more + adv./adj. + 主语 + 一般现在时, the more + adj. + 主语 + will become.</code></div>
+            <div class="output-en"><span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">The more</span> aggressively cities invest in clean transit, <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">the more</span> sustainable modern neighborhoods will become.</div>
+            <div class="output-zh">城市越是大力度投资清洁交通，现代社区就会变得越可持续。</div>
+          </div>
+        
+      </div>
+    </article>
+  
+    </div>
+  </section>
+
+  <section class="topic-section tone-burgundy" id="topic-08-subjunctive">
+    <header class="topic-header">
+      <div class="topic-badge-col">
+        <span class="topic-num">TOPIC 08</span>
+        <span class="topic-tag">Task 2 GRA 7.5+ 核心</span>
+      </div>
+      <div class="topic-head-main">
+        <div class="topic-title-row">
+          <h2>虚拟语气全景</h2>
+          <span class="topic-en">Subjunctive Mood &amp; Counterfactuals</span>
+        </div>
+        <p class="topic-summary">核心思想是“所说非所是”：表达反事实假设时动词时态往过去退一格；建议/命令/要求/重要类从句锁死 (should) + 动词原形。</p>
+      </div>
+    </header>
+
+    <div class="cards-stack">
+      
+        <article class="grammar-card" data-searchable="虚拟语气全景 if 三大反事实条件句（时态往过去退一格） 口语 Part 2/3 &amp; 写作假设论证 把条件句的动作时态往过去推一步，暗示“实际并非如此”：对现在退到一般过去式（be 用 were），对过去退到过去完成式，对将来小概率用 should / were to。 与现在相反：If + 主 + did/were → 主句 would/could/might + do ｜ 与过去相反：If + 主 + had done → 主句 would/could/might have done ｜ 与将来相反：If + 主 + should / were to + do → 主句 would/could/might + do。 两大禁区：① if 从句内部绝不可出现 would；② 雅思书面语中与现在相反的 be 动词一律写 were，不写 was。">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <span class="card-index">08.1</span>
+              <h3>if 三大反事实条件句（时态往过去退一格）</h3>
+            </div>
+            <span class="card-pill">口语 Part 2/3 &amp; 写作假设论证</span>
+          </div>
+
+          <div class="four-step-grid">
+            <div class="step-block step-essence">
+              <div class="step-label"><span class="step-num">①</span> 通俗人话本质</div>
+              <div class="step-body">把条件句的动作时态往过去推一步，暗示“实际并非如此”：对现在退到一般过去式（be 用 <code>were</code>），对过去退到过去完成式，对将来小概率用 <code>should / were to</code>。</div>
+            </div>
+
+            <div class="step-block step-triggers">
+              <div class="step-label"><span class="step-num">②</span> 触发条件与信号词（深色高亮）</div>
+              <div class="step-body"><mark class="hl-core">与现在相反</mark>：<code>If + 主 + did/were</code> → 主句 <code>would/could/might + do</code> ｜ <mark class="hl-core">与过去相反</mark>：<code>If + 主 + had done</code> → 主句 <code>would/could/might have done</code> ｜ <mark class="hl-core">与将来相反</mark>：<code>If + 主 + should / were to + do</code> → 主句 <code>would/could/might + do</code>。</div>
+            </div>
+
+            <div class="step-block step-examples">
+              <div class="step-label"><span class="step-num">③</span> 干净例句与中文翻译</div>
+              <div class="step-body">
+                <ul class="example-list">
+                  
+                    <li>
+                      <div class="ex-en">If I <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">were</span> you, I <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">would accept</span> that job. / If you <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">had worked</span> harder, you <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">would have passed</span> the exam.</div>
+                      <div class="ex-zh">如果我是你，我会接受那份工作。 / 如果你当初更努力，早就通过考试了。</div>
+                    </li>
+                  
+                    <li>
+                      <div class="ex-en">If it <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">should rain</span> tomorrow, the picnic would be <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">cancelled</span>.</div>
+                      <div class="ex-zh">万一明天下雨，野餐就会被取消。（英式 cancelled 双写 l）</div>
+                    </li>
+                  
+                </ul>
+              </div>
+            </div>
+
+            <div class="step-block step-pitfall">
+              <div class="step-label"><span class="step-num">④</span> 雅思读写避坑红线</div>
+              <div class="step-body">
+                <div>两大禁区：① <code>if</code> 从句内部<mark class="hl-alert">绝不可出现 would</mark>；② 雅思书面语中与现在相反的 be 动词一律写 <code>were</code>，不写 <code>was</code>。</div>
+                
+                  <div class="pitfall-compare">
+                    <div class="pf-row pf-wrong"><span class="pf-badge">❌ 错句</span><span class="pf-sent">If I would have enough time, or if I was you, I would accept it.</span></div>
+                    <div class="pf-row pf-right"><span class="pf-badge">✅ 改写</span><span class="pf-sent">If I had enough time, or if I were you, I would accept it.</span></div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="grammar-card" data-searchable="虚拟语气全景 四大从句虚拟：(should) do、as if 与 wish 大作文建议段单三必避红线 在“建议、命令、要求、重要/迫切”触发词后的宾语/主语从句中，should 常被省略但“原形魔力”仍在；as if 与 wish 则遵循时间退格规则。 触发动词/形容词（接 (should) + 动词原形）：suggest, insist, recommend, demand, request, order, advise · It is important / necessary / essential / imperative / advisable / suggested / demanded / requested that... ｜ 双义辨析：suggest 表“表明客观事实”/insist 表“坚持说”时用正常陈述语气 ｜ as if / wish：现在退 did/were、过去退 had done、wish 将来用 would/could/might do。 写 It is essential that the government... 时切勿顺手写单三 takes 或过去式，必须用动词原形 take 或被动 be taken；wish 后表达将来愿望不用 will。">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <span class="card-index">08.2</span>
+              <h3>四大从句虚拟：(should) do、as if 与 wish</h3>
+            </div>
+            <span class="card-pill">大作文建议段单三必避红线</span>
+          </div>
+
+          <div class="four-step-grid">
+            <div class="step-block step-essence">
+              <div class="step-label"><span class="step-num">①</span> 通俗人话本质</div>
+              <div class="step-body">在“建议、命令、要求、重要/迫切”触发词后的宾语/主语从句中，<code>should</code> 常被省略但“原形魔力”仍在；<code>as if</code> 与 <code>wish</code> 则遵循时间退格规则。</div>
+            </div>
+
+            <div class="step-block step-triggers">
+              <div class="step-label"><span class="step-num">②</span> 触发条件与信号词（深色高亮）</div>
+              <div class="step-body"><mark class="hl-alert">触发动词/形容词（接 (should) + 动词原形）</mark>：<code>suggest, insist, recommend, demand, request, order, advise</code> · <code>It is important / necessary / essential / imperative / advisable / suggested / demanded / requested that...</code> ｜ <mark class="hl-trap">双义辨析</mark>：<code>suggest</code> 表“表明客观事实”/<code>insist</code> 表“坚持说”时用正常陈述语气 ｜ <mark class="hl-core">as if / wish</mark>：现在退 <code>did/were</code>、过去退 <code>had done</code>、<code>wish</code> 将来用 <code>would/could/might do</code>。</div>
+            </div>
+
+            <div class="step-block step-examples">
+              <div class="step-label"><span class="step-num">③</span> 干净例句与中文翻译</div>
+              <div class="step-body">
+                <ul class="example-list">
+                  
+                    <li>
+                      <div class="ex-en">I suggest that he <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">see</span> a doctor. / It is imperative that every student <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">have</span> equal access.</div>
+                      <div class="ex-zh">我建议他去看医生。 / 每位学生都享有平等机会势在必行。（单数主语后仍用原形 see / have）</div>
+                    </li>
+                  
+                    <li>
+                      <div class="ex-en">He talks as if he <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">knew</span> everything. / She looked as though she <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">had seen</span> a ghost. / I wish I <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">were</span> taller.</div>
+                      <div class="ex-zh">他说话好像什么都懂似的。 / 她当时看起来好像见了鬼。 / 我真希望自己更高一点。</div>
+                    </li>
+                  
+                </ul>
+              </div>
+            </div>
+
+            <div class="step-block step-pitfall">
+              <div class="step-label"><span class="step-num">④</span> 雅思读写避坑红线</div>
+              <div class="step-body">
+                <div>写 <code>It is essential that the government...</code> 时切勿顺手写单三 <em>takes</em> 或过去式，必须用动词原形 <code>take</code> 或被动 <code>be taken</code>；<code>wish</code> 后表达将来愿望不用 <code>will</code>。</div>
+                
+                  <div class="pitfall-compare">
+                    <div class="pf-row pf-wrong"><span class="pf-badge">❌ 错句</span><span class="pf-sent">It is imperative that the government takes strict measures immediately.</span></div>
+                    <div class="pf-row pf-right"><span class="pf-badge">✅ 改写</span><span class="pf-sent">It is imperative that the government take (or should take) strict measures immediately.</span></div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </article>
+      
+      
+    <article class="output-card" data-searchable="虚拟语气全景 🎯 雅思大小作文高分输出骨架（呼吁建议虚拟 &amp; 反事实含蓄虚拟） Task 2 大作文 · 结尾呼吁万能模板 It is imperative that + 主语 + 动词原形 / be done... It is imperative that municipal authorities enforce strict emission rules and invest in clean transit. Task 2 大作文 · 反事实后果论证 Without / But for + 名词短语, 主语 + would + 动词原形 / have done. Without sustained public investment, rural healthcare clinics would struggle to retain qualified doctors.">
+      <div class="output-head">
+        <h3>🎯 雅思大小作文高分输出骨架（呼吁建议虚拟 &amp; 反事实含蓄虚拟）</h3>
+        <span class="output-pill">Band 7.5+ 直接套用</span>
+      </div>
+      <div class="output-grid">
+        
+          <div class="output-item">
+            <div class="output-task">Task 2 大作文 · 结尾呼吁万能模板</div>
+            <div class="output-formula"><code>It is imperative that + 主语 + 动词原形 / be done...</code></div>
+            <div class="output-en">It is imperative that municipal authorities <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">enforce</span> strict emission rules and <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">invest</span> in clean transit.</div>
+            <div class="output-zh">市政当局严格执行排放法规并投资清洁交通势在必行。</div>
+          </div>
+        
+          <div class="output-item">
+            <div class="output-task">Task 2 大作文 · 反事实后果论证</div>
+            <div class="output-formula"><code>Without / But for + 名词短语, 主语 + would + 动词原形 / have done.</code></div>
+            <div class="output-en">Without sustained public investment, rural healthcare clinics <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">would struggle</span> to retain qualified doctors.</div>
+            <div class="output-zh">若没有持续的公共投资，农村医疗诊所将很难留住合格医生。</div>
+          </div>
+        
+      </div>
+    </article>
+  
+    </div>
+  </section>
+
+  <section class="topic-section tone-burgundy" id="topic-09-inversion">
+    <header class="topic-header">
+      <div class="topic-badge-col">
+        <span class="topic-num">TOPIC 09</span>
+        <span class="topic-tag">GRA 7.5+ 核武器</span>
+      </div>
+      <div class="topic-head-main">
+        <div class="topic-title-row">
+          <h2>倒装句专题（Inversion）</h2>
+          <span class="topic-en">Full Inversion &amp; Partial Inversion</span>
+        </div>
+        <p class="topic-summary">将句子中的谓语动词或其中一部分（助动词/情态动词/be 动词）提到主语前面的强调句型。分清“完全倒装”与“部分倒装”的触发边界即可零失误。</p>
+      </div>
+    </header>
+
+    <div class="cards-stack">
+      
+        <article class="grammar-card" data-searchable="倒装句专题（Inversion） 一、完全倒装：整个谓语动词提到主语前 地点/方向/表语提前 · 代词不倒装 为了场景描绘或强调，把“地点/方向或表语”搬到句首，然后把整个谓语动词直接搬到主语前面（即 地点/表语 + 谓语 + 名词主语）。 三大触发条件：① 句首为地点/方向副词（here, there, out, in, up, down, away）+ 名词主语；② 句首为表示地点的介词短语（On the hill / From the valley / In front of...）；③ 表语置于句首表强调（Such was... / Gone are...）。核心特例：当主语是人称代词（it / he / she / they）时，绝对不倒装！ ① 见到 Here / Away 开头先看主语是名词还是代词——Away went the boy（对），Away he went（对，代词不倒装）；② Such was... that... 句型前后时态必须保持一致（同为一般过去时 was / were）。">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <span class="card-index">09.1</span>
+              <h3>一、完全倒装：整个谓语动词提到主语前</h3>
+            </div>
+            <span class="card-pill">地点/方向/表语提前 · 代词不倒装</span>
+          </div>
+
+          <div class="four-step-grid">
+            <div class="step-block step-essence">
+              <div class="step-label"><span class="step-num">①</span> 通俗人话本质</div>
+              <div class="step-body">为了场景描绘或强调，把“地点/方向或表语”搬到句首，然后把<strong>整个谓语动词</strong>直接搬到主语前面（即 <code>地点/表语 + 谓语 + 名词主语</code>）。</div>
+            </div>
+
+            <div class="step-block step-triggers">
+              <div class="step-label"><span class="step-num">②</span> 触发条件与信号词（深色高亮）</div>
+              <div class="step-body"><mark class="hl-core">三大触发条件</mark>：① 句首为地点/方向副词（<code>here, there, out, in, up, down, away</code>）+ <strong>名词主语</strong>；② 句首为表示地点的介词短语（<code>On the hill / From the valley / In front of...</code>）；③ 表语置于句首表强调（<code>Such was... / Gone are...</code>）。<br><mark class="hl-alert">核心特例</mark>：当主语是<strong>人称代词（it / he / she / they）</strong>时，<strong>绝对不倒装</strong>！</div>
+            </div>
+
+            <div class="step-block step-examples">
+              <div class="step-label"><span class="step-num">③</span> 干净例句与中文翻译</div>
+              <div class="step-body">
+                <ul class="example-list">
+                  
+                    <li>
+                      <div class="ex-en">Here <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">comes the bus</span>. / Away <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">flew the bird</span>. （对比特例：Here <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">it comes</span>. / Away <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">he went</span>.）</div>
+                      <div class="ex-zh">公交车来了。 / 鸟飞走了。（特例：主语为代词 it / he 时不倒装！）</div>
+                    </li>
+                  
+                    <li>
+                      <div class="ex-en">On the hill <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">stands</span> an ancient temple. / From the valley <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">came</span> a strange sound. / In front of the house <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">sat</span> a little girl.</div>
+                      <div class="ex-zh">山顶上矗立着一座古庙。 / 山谷里传来一阵奇怪的声音。 / 房子前面坐着一个小女孩。</div>
+                    </li>
+                  
+                    <li>
+                      <div class="ex-en">Such <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">was</span> the force of the explosion that all the windows <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">were broken</span>. / Gone <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">are</span> the days when we played together.</div>
+                      <div class="ex-zh">爆炸的威力如此之大，以至于所有的窗户都被震碎了。（已修正为过去时态一致 was... were broken） / 我们一起玩耍的日子一去不复返了。</div>
+                    </li>
+                  
+                </ul>
+              </div>
+            </div>
+
+            <div class="step-block step-pitfall">
+              <div class="step-label"><span class="step-num">④</span> 雅思读写避坑红线</div>
+              <div class="step-body">
+                <div>① 见到 <code>Here / Away</code> 开头先看主语是名词还是代词——<code>Away went the boy</code>（对），<code>Away he went</code>（对，代词不倒装）；② <code>Such was... that...</code> 句型前后时态必须保持一致（同为一般过去时 <code>was / were</code>）。</div>
+                
+                  <div class="pitfall-compare">
+                    <div class="pf-row pf-wrong"><span class="pf-badge">❌ 错句</span><span class="pf-sent">Away went he, and such was the force that all the windows are broken.</span></div>
+                    <div class="pf-row pf-right"><span class="pf-badge">✅ 改写</span><span class="pf-sent">Away he went, and such was the force that all the windows were broken.</span></div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="grammar-card" data-searchable="倒装句专题（Inversion） 二、部分倒装（1）：否定词、only+状语、so/such 句首提前 一般疑问句语序（只提助/情/be） 只把“助动词 / 情态动词 / be 动词”提到主语前，实义动词依然留在主语后面（即变成一般疑问句语序），专门用来制造强烈的否定或程度强调。 否定/半否定词置句首：never, seldom, rarely, little, hardly, not only...（Not only 句型记住前倒后不倒）｜ only + 状语置句首：only + 副词 / 介词短语 / 状语从句（注意：only 修饰主语时不倒装）｜ so / such...that 提前：So + adj./adv. + 助动词 + 主语 + ... + that... ① Only 必须带状语放句首才倒装，如 Only in this way can we...，切勿看到 Only students can...（修饰主语）也倒装；② Not only ... but also ... 千万不能把后半句也倒装！">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <span class="card-index">09.2</span>
+              <h3>二、部分倒装（1）：否定词、only+状语、so/such 句首提前</h3>
+            </div>
+            <span class="card-pill">一般疑问句语序（只提助/情/be）</span>
+          </div>
+
+          <div class="four-step-grid">
+            <div class="step-block step-essence">
+              <div class="step-label"><span class="step-num">①</span> 通俗人话本质</div>
+              <div class="step-body">只把“助动词 / 情态动词 / be 动词”提到主语前，实义动词依然留在主语后面（即变成一般疑问句语序），专门用来制造强烈的否定或程度强调。</div>
+            </div>
+
+            <div class="step-block step-triggers">
+              <div class="step-label"><span class="step-num">②</span> 触发条件与信号词（深色高亮）</div>
+              <div class="step-body"><mark class="hl-alert">否定/半否定词置句首</mark>：<code>never, seldom, rarely, little, hardly, not only...</code>（<code>Not only</code> 句型记住<mark class="hl-alert">前倒后不倒</mark>）｜ <mark class="hl-core">only + 状语置句首</mark>：<code>only + 副词 / 介词短语 / 状语从句</code>（注意：<code>only</code> 修饰<strong>主语</strong>时不倒装）｜ <mark class="hl-core">so / such...that 提前</mark>：<code>So + adj./adv. + 助动词 + 主语 + ... + that...</code></div>
+            </div>
+
+            <div class="step-block step-examples">
+              <div class="step-label"><span class="step-num">③</span> 干净例句与中文翻译</div>
+              <div class="step-body">
+                <ul class="example-list">
+                  
+                    <li>
+                      <div class="ex-en">Never <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">have I seen</span> such a beautiful sunset. / Not only <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">is he</span> smart, but <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">he is</span> also hardworking.</div>
+                      <div class="ex-zh">我从未见过如此美丽的日落。 / 他不仅聪明，而且工作非常努力。（Not only 分句倒装，but also 分句保持正常语序）</div>
+                    </li>
+                  
+                    <li>
+                      <div class="ex-en">Only then <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">did I realize</span> the importance of health.</div>
+                      <div class="ex-zh">直到那时我才意识到健康的重要性。（若为 Only he knows the truth 修饰主语，则不倒装）</div>
+                    </li>
+                  
+                    <li>
+                      <div class="ex-en">So quickly <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">did he run</span> that we couldn’t catch up.</div>
+                      <div class="ex-zh">他跑得如此之快，以至于我们追不上。</div>
+                    </li>
+                  
+                </ul>
+              </div>
+            </div>
+
+            <div class="step-block step-pitfall">
+              <div class="step-label"><span class="step-num">④</span> 雅思读写避坑红线</div>
+              <div class="step-body">
+                <div>① <code>Only</code> 必须带状语放句首才倒装，如 <code>Only in this way can we...</code>，切勿看到 <code>Only students can...</code>（修饰主语）也倒装；② <code>Not only ... but also ...</code> 千万不能把后半句也倒装！</div>
+                
+                  <div class="pitfall-compare">
+                    <div class="pf-row pf-wrong"><span class="pf-badge">❌ 错句</span><span class="pf-sent">Not only is he smart, but also is he hardworking. / Only then I realized it.</span></div>
+                    <div class="pf-row pf-right"><span class="pf-badge">✅ 改写</span><span class="pf-sent">Not only is he smart, but he is also hardworking. / Only then did I realize it.</span></div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="grammar-card" data-searchable="倒装句专题（Inversion） 三、部分倒装（2）：省略 if 虚拟倒装 &amp; “也 / 也不”呼应特例 so + 主 + 助（确认不倒装） 正式文体省略 if 时把 were / had / should 提至句首；回应别人“我也一样 / 我也不”时用倒装，但如果是赞同确认“的确如此”则不倒装。 省略 if 虚拟倒装：将 were / had / should 提至句首（如 Were I you / Had I known / Should it rain）｜ 表“也 / 也不”：“也不” neither / nor + 助动词 + 主语；“另一主语也……” so + 助动词 + 主语 ｜ 确认特例（不倒装）：表示“的确如此”时用 so + 主语 + 助动词。 核心触发条件速记对比：完全倒装看“地点/方向/表语在句首 + 名词主语”；部分倒装看“否定词、only+状语、so/such 在句首、省略 if 虚拟句，或表另一人‘也/也不’的 so/neither/nor”；省略 if 倒装严禁提普通实义动词，且 not 留在主语后。">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <span class="card-index">09.3</span>
+              <h3>三、部分倒装（2）：省略 if 虚拟倒装 &amp; “也 / 也不”呼应特例</h3>
+            </div>
+            <span class="card-pill">so + 主 + 助（确认不倒装）</span>
+          </div>
+
+          <div class="four-step-grid">
+            <div class="step-block step-essence">
+              <div class="step-label"><span class="step-num">①</span> 通俗人话本质</div>
+              <div class="step-body">正式文体省略 <code>if</code> 时把 <code>were / had / should</code> 提至句首；回应别人“我也一样 / 我也不”时用倒装，但如果是赞同确认“的确如此”则不倒装。</div>
+            </div>
+
+            <div class="step-block step-triggers">
+              <div class="step-label"><span class="step-num">②</span> 触发条件与信号词（深色高亮）</div>
+              <div class="step-body"><mark class="hl-core">省略 if 虚拟倒装</mark>：将 <code>were / had / should</code> 提至句首（如 <code>Were I you / Had I known / Should it rain</code>）｜ <mark class="hl-core">表“也 / 也不”</mark>：“也不” <code>neither / nor + 助动词 + 主语</code>；“另一主语也……” <code>so + 助动词 + 主语</code> ｜ <mark class="hl-alert">确认特例（不倒装）</mark>：表示“的确如此”时用 <code>so + 主语 + 助动词</code>。</div>
+            </div>
+
+            <div class="step-block step-examples">
+              <div class="step-label"><span class="step-num">③</span> 干净例句与中文翻译</div>
+              <div class="step-body">
+                <ul class="example-list">
+                  
+                    <li>
+                      <div class="ex-en"><span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">Were I</span> you, I would go. / <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">Had I known</span> earlier, I would have told you.</div>
+                      <div class="ex-zh">如果我是你，我会去的。 / 要是我早知道，我早就告诉你了。</div>
+                    </li>
+                  
+                    <li>
+                      <div class="ex-en">I don’t like smoking. — <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">Neither do I</span>. / I love reading. — <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">So do I</span>.</div>
+                      <div class="ex-zh">我不喜欢抽烟。——我也不喜欢。 / 我喜欢阅读。——我也是。（两句皆为另一主语“也/也不”，须倒装）</div>
+                    </li>
+                  
+                    <li>
+                      <div class="ex-en">It’s raining. — <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">So it is</span>.</div>
+                      <div class="ex-zh">下雨了。——的确如此啊。（同一件事的赞同确认，用 So + 主语 + 助动词，不倒装）</div>
+                    </li>
+                  
+                </ul>
+              </div>
+            </div>
+
+            <div class="step-block step-pitfall">
+              <div class="step-label"><span class="step-num">④</span> 雅思读写避坑红线</div>
+              <div class="step-body">
+                <div><strong>核心触发条件速记对比</strong>：完全倒装看“地点/方向/表语在句首 + 名词主语”；部分倒装看“否定词、<code>only+状语</code>、<code>so/such</code> 在句首、省略 <code>if</code> 虚拟句，或表另一人‘也/也不’的 <code>so/neither/nor</code>”；省略 <code>if</code> 倒装严禁提普通实义动词，且 <code>not</code> 留在主语后。</div>
+                
+                  <div class="pitfall-compare">
+                    <div class="pf-row pf-wrong"><span class="pf-badge">❌ 错句</span><span class="pf-sent">Hadn’t I known earlier, I would have failed. / It’s raining. — So is it.</span></div>
+                    <div class="pf-row pf-right"><span class="pf-badge">✅ 改写</span><span class="pf-sent">Had I not known earlier, I would have failed. / It’s raining. — So it is.</span></div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </article>
+      
+      
+    <article class="output-card" data-searchable="倒装句专题（Inversion） 🎯 雅思大小作文高分输出骨架（Only + 状语倒装 &amp; 省略 if 虚拟倒装） Task 2 大作文 · Only + 介词短语/从句部分倒装 Only by + doing / Only when + 从句 + 助动词/情态动词 + 主语 + 动词原形... Only by coordinating public and private investment can cities build truly resilient transport networks. Task 2 大作文 · 省略 if 虚拟条件倒装 Should + 主语 + fail to do..., 主语 + would... / Had + 主语 + done..., 主语 + would have done... Should policymakers fail to regulate digital monopolies now, small innovators would lose fair market access.">
+      <div class="output-head">
+        <h3>🎯 雅思大小作文高分输出骨架（Only + 状语倒装 &amp; 省略 if 虚拟倒装）</h3>
+        <span class="output-pill">Band 7.5+ 直接套用</span>
+      </div>
+      <div class="output-grid">
+        
+          <div class="output-item">
+            <div class="output-task">Task 2 大作文 · Only + 介词短语/从句部分倒装</div>
+            <div class="output-formula"><code>Only by + doing / Only when + 从句 + 助动词/情态动词 + 主语 + 动词原形...</code></div>
+            <div class="output-en">Only by coordinating public and private investment <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">can cities build</span> truly resilient transport networks.</div>
+            <div class="output-zh">唯有协调公共与私营投资，城市才能建设真正具有韧性的交通网络。</div>
+          </div>
+        
+          <div class="output-item">
+            <div class="output-task">Task 2 大作文 · 省略 if 虚拟条件倒装</div>
+            <div class="output-formula"><code>Should + 主语 + fail to do..., 主语 + would... / Had + 主语 + done..., 主语 + would have done...</code></div>
+            <div class="output-en"><span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">Should policymakers fail</span> to regulate digital monopolies now, small innovators would lose fair market access.</div>
+            <div class="output-zh">倘若决策者现在未能监管数字垄断企业，小型创新者将失去公平的市场准入机会。</div>
+          </div>
+        
+      </div>
+    </article>
+  
+    </div>
+  </section>
+
+  <section class="topic-section tone-plum" id="topic-10-cleft">
+    <header class="topic-header">
+      <div class="topic-badge-col">
+        <span class="topic-num">TOPIC 10</span>
+        <span class="topic-tag">今日新增 · 舞台聚光灯句型</span>
+      </div>
+      <div class="topic-head-main">
+        <div class="topic-title-row">
+          <h2>强调句专题（Cleft Sentences）</h2>
+          <span class="topic-en">It is/was ... that/who Emphasis &amp; Restoration Test</span>
+        </div>
+        <p class="topic-summary">用 &lt;code&gt;It is/was + [被强调部分] + that/who/whom + 其余部分&lt;/code&gt; 把句子主角、对象、地点、时间或方式单独打上聚光灯，并用“还原法”一秒验明真假强调句。</p>
+      </div>
+    </header>
+
+    <div class="cards-stack">
+      
+        <article class="grammar-card" data-searchable="强调句专题（Cleft Sentences） 一、基本结构与五大可强调成分（主 / 宾 / 地 / 时 / 方） 连接词选择 &amp; 时态一致 把原句的某一个成分（主语、宾语、地点状语、时间状语或方式状语）拎到 It is/was 后面聚焦，其余部分原封不动放到 that/who/whom 后面。 基本公式：It + is/was + [被强调部分] + that/who/whom + 其它部分 ｜ 连接词铁律：指人可用 who / whom / that，其余（物、时间、地点、方式）一律用 that，严禁用 where / when / which ｜ 时态一致：原句现在/将来用 It is，原句过去用 It was。 强调地点状语（in the park）或时间状语（yesterday）时，绝对不能受中文影响误用 where 或 when！">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <span class="card-index">10.1</span>
+              <h3>一、基本结构与五大可强调成分（主 / 宾 / 地 / 时 / 方）</h3>
+            </div>
+            <span class="card-pill">连接词选择 &amp; 时态一致</span>
+          </div>
+
+          <div class="four-step-grid">
+            <div class="step-block step-essence">
+              <div class="step-label"><span class="step-num">①</span> 通俗人话本质</div>
+              <div class="step-body">把原句的某一个成分（主语、宾语、地点状语、时间状语或方式状语）拎到 <code>It is/was</code> 后面聚焦，其余部分原封不动放到 <code>that/who/whom</code> 后面。</div>
+            </div>
+
+            <div class="step-block step-triggers">
+              <div class="step-label"><span class="step-num">②</span> 触发条件与信号词（深色高亮）</div>
+              <div class="step-body"><mark class="hl-core">基本公式</mark>：<code>It + is/was + [被强调部分] + that/who/whom + 其它部分</code> ｜ <mark class="hl-alert">连接词铁律</mark>：指人可用 <code>who / whom / that</code>，其余（物、时间、地点、方式）<mark class="hl-alert">一律用 that</mark>，严禁用 <code>where / when / which</code> ｜ <mark class="hl-core">时态一致</mark>：原句现在/将来用 <code>It is</code>，原句过去用 <code>It was</code>。</div>
+            </div>
+
+            <div class="step-block step-examples">
+              <div class="step-label"><span class="step-num">③</span> 干净例句与中文翻译</div>
+              <div class="step-body">
+                <ul class="example-list">
+                  
+                    <li>
+                      <div class="ex-en">It <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">was</span> Tom <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">that/who</span> met my sister in the park yesterday. / It was my sister <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">that/whom</span> Tom met.</div>
+                      <div class="ex-zh">昨天在公园遇见我妹妹的正是汤姆。 / 汤姆昨天在公园遇见的正是我妹妹。</div>
+                    </li>
+                  
+                    <li>
+                      <div class="ex-en">It was <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">in the park that</span> Tom met my sister yesterday. / It was <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">in this way that</span> she solved the problem.</div>
+                      <div class="ex-zh">汤姆昨天正是在公园里遇见了我妹妹。 / 她正是用这种方法解决了问题。（地点与方式一律用 that）</div>
+                    </li>
+                  
+                </ul>
+              </div>
+            </div>
+
+            <div class="step-block step-pitfall">
+              <div class="step-label"><span class="step-num">④</span> 雅思读写避坑红线</div>
+              <div class="step-body">
+                <div>强调地点状语（<code>in the park</code>）或时间状语（<code>yesterday</code>）时，绝对不能受中文影响误用 <em>where</em> 或 <em>when</em>！</div>
+                
+                  <div class="pitfall-compare">
+                    <div class="pf-row pf-wrong"><span class="pf-badge">❌ 错句</span><span class="pf-sent">It was in the park where Tom met my sister yesterday.</span></div>
+                    <div class="pf-row pf-right"><span class="pf-badge">✅ 改写</span><span class="pf-sent">It was in the park that Tom met my sister yesterday.</span></div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="grammar-card" data-searchable="强调句专题（Cleft Sentences） 二、强调句的疑问句与否定句结构（一般 / 特殊 / 否定对比） 特殊疑问语序 is/was + it 把强调句变成一般疑问句只需把 is/was 提至句首；变成特殊疑问句遵循“特殊疑问词 + is/was + it + that”；否定句在 is/was 后加 not。 一般疑问句：Is/Was + it + [被强调部分] + that/who ...? ｜ 特殊疑问句：特殊疑问词 + is/was + it + that ...? ｜ 否定与对比：It is/was not + [被强调部分] + that ...（高分升级：It is not A but B that ...）。 特殊疑问句务必把 is/was 放在 it 前面（如 Who was it that...），绝不能写成陈述语序 Who it was that...（作宾语从句除外）。">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <span class="card-index">10.2</span>
+              <h3>二、强调句的疑问句与否定句结构（一般 / 特殊 / 否定对比）</h3>
+            </div>
+            <span class="card-pill">特殊疑问语序 is/was + it</span>
+          </div>
+
+          <div class="four-step-grid">
+            <div class="step-block step-essence">
+              <div class="step-label"><span class="step-num">①</span> 通俗人话本质</div>
+              <div class="step-body">把强调句变成一般疑问句只需把 <code>is/was</code> 提至句首；变成特殊疑问句遵循“特殊疑问词 + <code>is/was + it + that</code>”；否定句在 <code>is/was</code> 后加 <code>not</code>。</div>
+            </div>
+
+            <div class="step-block step-triggers">
+              <div class="step-label"><span class="step-num">②</span> 触发条件与信号词（深色高亮）</div>
+              <div class="step-body"><mark class="hl-core">一般疑问句</mark>：<code>Is/Was + it + [被强调部分] + that/who ...?</code> ｜ <mark class="hl-alert">特殊疑问句</mark>：<code>特殊疑问词 + is/was + it + that ...?</code> ｜ <mark class="hl-core">否定与对比</mark>：<code>It is/was not + [被强调部分] + that ...</code>（高分升级：<code>It is not A but B that ...</code>）。</div>
+            </div>
+
+            <div class="step-block step-examples">
+              <div class="step-label"><span class="step-num">③</span> 干净例句与中文翻译</div>
+              <div class="step-body">
+                <ul class="example-list">
+                  
+                    <li>
+                      <div class="ex-en"><span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">Was it</span> yesterday that Tom met your sister? / <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">Who was it that</span> met your sister in the park?</div>
+                      <div class="ex-zh">汤姆是在昨天遇见你妹妹的吗？ / 究竟是谁在公园遇见了你妹妹？</div>
+                    </li>
+                  
+                    <li>
+                      <div class="ex-en"><span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">When was it that</span> Tom met your sister? / It <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">was not</span> Tom that I met.</div>
+                      <div class="ex-zh">汤姆究竟是什么时候遇见你妹妹的？ / 我遇见的并不是汤姆。</div>
+                    </li>
+                  
+                </ul>
+              </div>
+            </div>
+
+            <div class="step-block step-pitfall">
+              <div class="step-label"><span class="step-num">④</span> 雅思读写避坑红线</div>
+              <div class="step-body">
+                <div>特殊疑问句务必把 <code>is/was</code> 放在 <code>it</code> 前面（如 <code>Who was it that...</code>），绝不能写成陈述语序 <em>Who it was that...</em>（作宾语从句除外）。</div>
+                
+                  <div class="pitfall-compare">
+                    <div class="pf-row pf-wrong"><span class="pf-badge">❌ 错句</span><span class="pf-sent">When it was that Tom met your sister?</span></div>
+                    <div class="pf-row pf-right"><span class="pf-badge">✅ 改写</span><span class="pf-sent">When was it that Tom met your sister?</span></div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="grammar-card" data-searchable="强调句专题（Cleft Sentences） 三、不能强调的成分与“还原法”辨析其他 it 句型 黄金验证法：去掉 It is/was ... that It is/was...that 不能直接强调谓语动词（强调谓语用 do/does/did + 动词原形）；判断它是不是真强调句，只需把 It is/was 和 that 一起删掉，看剩下的词能不能拼成一句完整通顺的话！ 不能直接强调：谓语动词（改用 do/does/did + V原形）与表语形容词 ｜ 验证方式：还原法：去掉 It is/was ... that 后句子完整通顺 = 真强调句；去掉后残缺不通 = 主语从句/时间状语等其他 it 句型。 阅读和写作中切勿混淆 It is + adj. + that（形式主语）与强调句；用“还原法”一划便知真伪！">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <span class="card-index">10.3</span>
+              <h3>三、不能强调的成分与“还原法”辨析其他 it 句型</h3>
+            </div>
+            <span class="card-pill">黄金验证法：去掉 It is/was ... that</span>
+          </div>
+
+          <div class="four-step-grid">
+            <div class="step-block step-essence">
+              <div class="step-label"><span class="step-num">①</span> 通俗人话本质</div>
+              <div class="step-body"><code>It is/was...that</code> 不能直接强调谓语动词（强调谓语用 <code>do/does/did + 动词原形</code>）；判断它是不是真强调句，只需把 <code>It is/was</code> 和 <code>that</code> 一起删掉，看剩下的词能不能拼成一句完整通顺的话！</div>
+            </div>
+
+            <div class="step-block step-triggers">
+              <div class="step-label"><span class="step-num">②</span> 触发条件与信号词（深色高亮）</div>
+              <div class="step-body"><mark class="hl-alert">不能直接强调</mark>：谓语动词（改用 <code>do/does/did + V原形</code>）与表语形容词 ｜ <mark class="hl-core">验证方式：还原法</mark>：去掉 <code>It is/was ... that</code> 后<mark class="hl-core">句子完整通顺 = 真强调句</mark>；去掉后残缺不通 = 主语从句/时间状语等其他 it 句型。</div>
+            </div>
+
+            <div class="step-block step-examples">
+              <div class="step-label"><span class="step-num">③</span> 干净例句与中文翻译</div>
+              <div class="step-body">
+                <ul class="example-list">
+                  
+                    <li>
+                      <div class="ex-en">【强调句】It is <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">consistent practice that</span> builds confidence. → 还原：<span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">Consistent practice builds confidence.</span></div>
+                      <div class="ex-zh">正是持续练习建立了信心。（去掉 It is...that 后完全通顺 = 真强调句）</div>
+                    </li>
+                  
+                    <li>
+                      <div class="ex-en">【非强调句·主语从句】It is essential <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">that</span> students <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">practise</span> daily. （去掉 It is...that 后剩 essential students practise 不成句）</div>
+                      <div class="ex-zh">学生每天练习至关重要。（此为形式主语 + 主语从句，非强调句）</div>
+                    </li>
+                  
+                </ul>
+              </div>
+            </div>
+
+            <div class="step-block step-pitfall">
+              <div class="step-label"><span class="step-num">④</span> 雅思读写避坑红线</div>
+              <div class="step-body">
+                <div>阅读和写作中切勿混淆 <code>It is + adj. + that</code>（形式主语）与强调句；用“还原法”一划便知真伪！</div>
+                
+                  <div class="pitfall-compare">
+                    <div class="pf-row pf-wrong"><span class="pf-badge">❌ 错句</span><span class="pf-sent">It was meet my sister that Tom did in the park yesterday.</span></div>
+                    <div class="pf-row pf-right"><span class="pf-badge">✅ 改写</span><span class="pf-sent">Tom did meet my sister in the park yesterday. / It was my sister that Tom met in the park yesterday.</span></div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </article>
+      
+      
+    <article class="output-card" data-searchable="强调句专题（Cleft Sentences） 🎯 雅思大小作文高分输出骨架（对比强调 not A but B &amp; 强调核心方式） Task 2 大作文 · 对比反驳核心观点（It is not A but B that...） It is not + 表象原因 + but + 深层本质原因 + that + 谓语动词... It is not a lack of funding but short-term priority setting that constrains cities from upgrading public facilities. Task 2 大作文 · 强调核心解决途径（It is by doing ... that ...） It is by + doing sth. + that + 主语 + can + 动词原形... It is by incorporating ethical judgment into technical training that universities can prepare graduates for AI.">
+      <div class="output-head">
+        <h3>🎯 雅思大小作文高分输出骨架（对比强调 not A but B &amp; 强调核心方式）</h3>
+        <span class="output-pill">Band 7.5+ 直接套用</span>
+      </div>
+      <div class="output-grid">
+        
+          <div class="output-item">
+            <div class="output-task">Task 2 大作文 · 对比反驳核心观点（It is not A but B that...）</div>
+            <div class="output-formula"><code>It is not + 表象原因 + but + 深层本质原因 + that + 谓语动词...</code></div>
+            <div class="output-en">It is not <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">a lack of funding</span> but <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">short-term priority setting</span> that constrains cities from upgrading public facilities.</div>
+            <div class="output-zh">制约城市升级公共设施的并非资金匮乏，而是短视的优先级排序。</div>
+          </div>
+        
+          <div class="output-item">
+            <div class="output-task">Task 2 大作文 · 强调核心解决途径（It is by doing ... that ...）</div>
+            <div class="output-formula"><code>It is by + doing sth. + that + 主语 + can + 动词原形...</code></div>
+            <div class="output-en">It is <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">by incorporating</span> ethical judgment into technical training <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">that</span> universities can prepare graduates for AI.</div>
+            <div class="output-zh">正是通过将伦理判断融入技术培训，大学才能让毕业生做好应对人工智能的准备。</div>
+          </div>
+        
+      </div>
+    </article>
+  
+    </div>
+  </section>
+
+  <section class="topic-section tone-burgundy" id="topic-11-common-errors">
+    <header class="topic-header">
+      <div class="topic-badge-col">
+        <span class="topic-num">TOPIC 11</span>
+        <span class="topic-tag">今日新增 · GRA 6→7 零失误清单</span>
+      </div>
+      <div class="topic-head-main">
+        <div class="topic-title-row">
+          <h2>雅思六大常见语法错误排雷</h2>
+          <span class="topic-en">6 High-Frequency GRA Error Traps &amp; Self-Audit Checklist</span>
+        </div>
+        <p class="topic-summary">考官判定写作 GRA 能否上 7.0 的第一道门槛，就是能否清零&lt;strong&gt;主谓一致、时态、指代、冠词、介词、五大结构病句&lt;/strong&gt;这六类高频失分错误。</p>
+      </div>
+    </header>
+
+    <div class="cards-stack">
+      
+        <article class="grammar-card" data-searchable="雅思六大常见语法错误排雷 一、主谓一致（4 陷阱）&amp; 二、时态混用与不一致（2 陷阱） 考场高频丢分 TOP 1 写长主语时别被中间的介词短语带偏，写条件/时间从句时别误塞 will，同一段背景叙述别突然乱跳时态。 主谓一致 4 陷阱：① 忽略真正主语（介词短语前才是主语）② and 连接复合主语（表两物用复数）③ or / nor 连接主语（就近原则）④ 不定代词作主语（everyone / someone / each 一律单数）｜ 时态 2 陷阱：① 条件/时间状语从句误用将来时（主将从现）② 时态随意跳跃。 看见 The cost / impact / volume of + 复数名词 时，谓语一定要跟 of 前面的单数核心词保持一致；if / when / before / until 引导从句表将来时禁用 will。">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <span class="card-index">11.1</span>
+              <h3>一、主谓一致（4 陷阱）&amp; 二、时态混用与不一致（2 陷阱）</h3>
+            </div>
+            <span class="card-pill">考场高频丢分 TOP 1</span>
+          </div>
+
+          <div class="four-step-grid">
+            <div class="step-block step-essence">
+              <div class="step-label"><span class="step-num">①</span> 通俗人话本质</div>
+              <div class="step-body">写长主语时别被中间的介词短语带偏，写条件/时间从句时别误塞 <code>will</code>，同一段背景叙述别突然乱跳时态。</div>
+            </div>
+
+            <div class="step-block step-triggers">
+              <div class="step-label"><span class="step-num">②</span> 触发条件与信号词（深色高亮）</div>
+              <div class="step-body"><mark class="hl-alert">主谓一致 4 陷阱</mark>：① 忽略真正主语（介词短语前才是主语）② <code>and</code> 连接复合主语（表两物用复数）③ <code>or / nor</code> 连接主语（就近原则）④ 不定代词作主语（<code>everyone / someone / each</code> 一律单数）｜ <mark class="hl-alert">时态 2 陷阱</mark>：① 条件/时间状语从句误用将来时（主将从现）② 时态随意跳跃。</div>
+            </div>
+
+            <div class="step-block step-examples">
+              <div class="step-label"><span class="step-num">③</span> 干净例句与中文翻译</div>
+              <div class="step-body">
+                <ul class="example-list">
+                  
+                    <li>
+                      <div class="ex-en">The quality of public facilities across these regions <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">depends</span> on continuous funding, and everyone <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">benefits</span> from it.</div>
+                      <div class="ex-zh">这些地区公共设施的质量取决于持续资金，且每个人都从中受益。（真正主语 quality 与不定代词 everyone 均为单数）</div>
+                    </li>
+                  
+                    <li>
+                      <div class="ex-en">If the city <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">scales up</span> clean power grids next year, residents <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">will enjoy</span> more reliable electricity.</div>
+                      <div class="ex-zh">如果该市明年扩大清洁电网规模，居民将享受到更可靠的电力。（条件从句用一般现在时 scales up）</div>
+                    </li>
+                  
+                </ul>
+              </div>
+            </div>
+
+            <div class="step-block step-pitfall">
+              <div class="step-label"><span class="step-num">④</span> 雅思读写避坑红线</div>
+              <div class="step-body">
+                <div>看见 <code>The cost / impact / volume of + 复数名词</code> 时，谓语一定要跟 <code>of</code> 前面的单数核心词保持一致；<code>if / when / before / until</code> 引导从句表将来时禁用 <code>will</code>。</div>
+                
+                  <div class="pitfall-compare">
+                    <div class="pf-row pf-wrong"><span class="pf-badge">❌ 错句</span><span class="pf-sent">The volume of urban vehicles are rising, and if governments will invest more, traffic improve.</span></div>
+                    <div class="pf-row pf-right"><span class="pf-badge">✅ 改写</span><span class="pf-sent">The volume of urban vehicles is rising, and if governments invest more, traffic will improve.</span></div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="grammar-card" data-searchable="雅思六大常见语法错误排雷 三、代词指代 + 四、冠词误用 + 五、介词固定搭配 细节地道度三道防线 让每个代词都能一眼找对主人，让每个可数单数名词穿好冠词外衣，让动词/形容词牵手正确的介词。 三、代词指代：① 指代不清（两个复数名词后笼统用 they）② 缺少明确指代对象 ｜ 四、冠词误用：① 可数名词单数前缺少冠词（裸奔）② 定冠词 the 与不定冠词 a/an 混淆 ｜ 五、介词误用：① 动介搭配（correspond to/with, concern oneself with）② 形介搭配（be available to, constrained by）③ 时间/地点介词（at/on/in）。 可数名词单数（如 facility, asset, priority, region）绝对不能单独“裸奔”；前句同时出现多个名词时，重复核心词或用 the former / the latter 替代模糊的 they / it。">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <span class="card-index">11.2</span>
+              <h3>三、代词指代 + 四、冠词误用 + 五、介词固定搭配</h3>
+            </div>
+            <span class="card-pill">细节地道度三道防线</span>
+          </div>
+
+          <div class="four-step-grid">
+            <div class="step-block step-essence">
+              <div class="step-label"><span class="step-num">①</span> 通俗人话本质</div>
+              <div class="step-body">让每个代词都能一眼找对主人，让每个可数单数名词穿好冠词外衣，让动词/形容词牵手正确的介词。</div>
+            </div>
+
+            <div class="step-block step-triggers">
+              <div class="step-label"><span class="step-num">②</span> 触发条件与信号词（深色高亮）</div>
+              <div class="step-body"><mark class="hl-core">三、代词指代</mark>：① 指代不清（两个复数名词后笼统用 <code>they</code>）② 缺少明确指代对象 ｜ <mark class="hl-core">四、冠词误用</mark>：① 可数名词单数前缺少冠词（裸奔）② 定冠词 <code>the</code> 与不定冠词 <code>a/an</code> 混淆 ｜ <mark class="hl-core">五、介词误用</mark>：① 动介搭配（<code>correspond to/with, concern oneself with</code>）② 形介搭配（<code>be available to, constrained by</code>）③ 时间/地点介词（<code>at/on/in</code>）。</div>
+            </div>
+
+            <div class="step-block step-examples">
+              <div class="step-label"><span class="step-num">③</span> 干净例句与中文翻译</div>
+              <div class="step-body">
+                <ul class="example-list">
+                  
+                    <li>
+                      <div class="ex-en">When a city builds <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">a new facility</span>, <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">the facility</span> becomes <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">a valuable asset</span> to residents.</div>
+                      <div class="ex-zh">当城市修建一座新设施时，这座设施就会成为居民的宝贵资产。（首次泛指用 a，再次特指用 the）</div>
+                    </li>
+                  
+                    <li>
+                      <div class="ex-en">Young graduates should <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">concern themselves with</span> skills that <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">correspond to</span> current market demand.</div>
+                      <div class="ex-zh">年轻毕业生应当关注与当前市场需求相契合的技能。（固定动介搭配）</div>
+                    </li>
+                  
+                </ul>
+              </div>
+            </div>
+
+            <div class="step-block step-pitfall">
+              <div class="step-label"><span class="step-num">④</span> 雅思读写避坑红线</div>
+              <div class="step-body">
+                <div>可数名词单数（如 <code>facility, asset, priority, region</code>）绝对不能单独“裸奔”；前句同时出现多个名词时，重复核心词或用 <code>the former / the latter</code> 替代模糊的 <code>they / it</code>。</div>
+                
+                  <div class="pitfall-compare">
+                    <div class="pf-row pf-wrong"><span class="pf-badge">❌ 错句</span><span class="pf-sent">Students love new facilities and teachers support them, though they often fail to correspond with budget.</span></div>
+                    <div class="pf-row pf-right"><span class="pf-badge">✅ 改写</span><span class="pf-sent">Students love new facilities and teachers support them, though these facilities often fail to correspond to the budget.</span></div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="grammar-card" data-searchable="雅思六大常见语法错误排雷 六、其他五大常见结构错误（悬垂 / 不平行 / 形副 / 残缺 / 连写） GRA 6.0 封顶硬伤红线 把这五种中式病句全部清除，你的句子结构就不再有明显硬伤：逻辑主语对齐、并列对称、副词修动词、每句有谓语、拒绝逗号拼接。 五大结构错误：① 悬垂修饰语（句首分词主语与主句主语不一致）② 并列结构不平行（and/or 两端词性不一致）③ 混淆形容词与副词（动词后误用形容词）④ 句子不完整（缺谓语或只写从句）⑤ 连写句 / 逗号拼接（两完整句之间只用逗号连接）。 最隐蔽的两个硬伤是逗号拼接（用逗号直接连两句）和从句当整句（只写 Because traffic is heavy. 就打句号）。">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <span class="card-index">11.3</span>
+              <h3>六、其他五大常见结构错误（悬垂 / 不平行 / 形副 / 残缺 / 连写）</h3>
+            </div>
+            <span class="card-pill">GRA 6.0 封顶硬伤红线</span>
+          </div>
+
+          <div class="four-step-grid">
+            <div class="step-block step-essence">
+              <div class="step-label"><span class="step-num">①</span> 通俗人话本质</div>
+              <div class="step-body">把这五种中式病句全部清除，你的句子结构就不再有明显硬伤：逻辑主语对齐、并列对称、副词修动词、每句有谓语、拒绝逗号拼接。</div>
+            </div>
+
+            <div class="step-block step-triggers">
+              <div class="step-label"><span class="step-num">②</span> 触发条件与信号词（深色高亮）</div>
+              <div class="step-body"><mark class="hl-alert">五大结构错误</mark>：① <strong>悬垂修饰语</strong>（句首分词主语与主句主语不一致）② <strong>并列结构不平行</strong>（<code>and/or</code> 两端词性不一致）③ <strong>混淆形容词与副词</strong>（动词后误用形容词）④ <strong>句子不完整</strong>（缺谓语或只写从句）⑤ <strong>连写句 / 逗号拼接</strong>（两完整句之间只用逗号连接）。</div>
+            </div>
+
+            <div class="step-block step-examples">
+              <div class="step-label"><span class="step-num">③</span> 干净例句与中文翻译</div>
+              <div class="step-body">
+                <ul class="example-list">
+                  
+                    <li>
+                      <div class="ex-en"><span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">Facing intense pressure</span>, small businesses adapted <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">quickly</span> and performed <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">substantially</span> better.</div>
+                      <div class="ex-zh">面对巨大压力，小型企业迅速作出调整，并取得了显著更佳的表现。（逻辑主语一致 + 副词修饰动词）</div>
+                    </li>
+                  
+                    <li>
+                      <div class="ex-en">Public transit reduces traffic volume<span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">; moreover,</span> it lowers emissions and improves air quality.</div>
+                      <div class="ex-zh">公共交通降低了交通流量；此外，它还减少排放并改善空气质量。（分号消除逗号拼接 + 动词平行）</div>
+                    </li>
+                  
+                </ul>
+              </div>
+            </div>
+
+            <div class="step-block step-pitfall">
+              <div class="step-label"><span class="step-num">④</span> 雅思读写避坑红线</div>
+              <div class="step-body">
+                <div>最隐蔽的两个硬伤是<strong>逗号拼接</strong>（用逗号直接连两句）和<strong>从句当整句</strong>（只写 <em>Because traffic is heavy.</em> 就打句号）。</div>
+                
+                  <div class="pitfall-compare">
+                    <div class="pf-row pf-wrong"><span class="pf-badge">❌ 错句</span><span class="pf-sent">Traffic is rising rapid, cities should build more subways, this will help.</span></div>
+                    <div class="pf-row pf-right"><span class="pf-badge">✅ 改写</span><span class="pf-sent">Traffic is rising rapidly; therefore, cities should build more subways, which will help.</span></div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </article>
+      
+      
+    <article class="output-card" data-searchable="雅思六大常见语法错误排雷 🎯 雅思考前 3 分钟语法排雷改写骨架（零硬伤 7.5+ 范式） 排雷范式 ① · 长主语主谓一致 + 三项动词平行并列 The + 核心单数名词 + of ... + 单数谓语（helps/enables）... to V1, V2, and V3. The continuous expansion of public rail networks enables commuters to save time, cut travel costs, and reduce emissions. 排雷范式 ② · 消除悬垂分词 + 消除逗号拼接 过去/现在分词短语, 同一逻辑主语 + 谓语...; consequently, 完整结果句. Guided by clear priorities, local leaders allocated substantial funds; consequently, rural facilities improved rapidly.">
+      <div class="output-head">
+        <h3>🎯 雅思考前 3 分钟语法排雷改写骨架（零硬伤 7.5+ 范式）</h3>
+        <span class="output-pill">Band 7.5+ 直接套用</span>
+      </div>
+      <div class="output-grid">
+        
+          <div class="output-item">
+            <div class="output-task">排雷范式 ① · 长主语主谓一致 + 三项动词平行并列</div>
+            <div class="output-formula"><code>The + 核心单数名词 + of ... + 单数谓语（helps/enables）... to V1, V2, and V3.</code></div>
+            <div class="output-en">The continuous expansion of public rail networks <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">enables</span> commuters to save time, <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">cut</span> travel costs, and <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">reduce</span> emissions.</div>
+            <div class="output-zh">公共交通铁路网的持续扩张使通勤者能够节省时间、削减出行成本并减少排放。</div>
+          </div>
+        
+          <div class="output-item">
+            <div class="output-task">排雷范式 ② · 消除悬垂分词 + 消除逗号拼接</div>
+            <div class="output-formula"><code>过去/现在分词短语, 同一逻辑主语 + 谓语...; consequently, 完整结果句.</code></div>
+            <div class="output-en"><span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">Guided by</span> clear priorities, local leaders allocated substantial funds; <span class="cloze-blank" tabindex="0" role="button" title="自测模式下点击揭晓">consequently,</span> rural facilities improved rapidly.</div>
+            <div class="output-zh">在明确优先事项的指引下，地方领导者拨付了大量资金；因此，乡村设施迅速得到了改善。</div>
+          </div>
+        
+      </div>
+    </article>
+  
+    </div>
+  </section>
+
+    </main>
+  </div>
+
+  <div class="fab-group">
+    <button type="button" id="openDrawerBtn" class="fab-btn fab-toc">☰ 目录</button>
+    <a class="fab-btn" href="#top">↑ 顶部</a>
+  </div>
+
+  <div class="drawer-backdrop" id="tocDrawer" hidden>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h3>☰ 雅思语法专题快速跳转</h3>
+        <button type="button" id="closeDrawerBtn" class="drawer-close">✕ 关闭</button>
+      </div>
+      <div class="drawer-list">
+        
+  <a class="drawer-link" href="#topic-01-skeleton">
+    <span class="drawer-num">01</span>
+    <span class="drawer-title">句子骨架与十大词性</span>
+    <span class="drawer-badge">底层地基</span>
+  </a>
+
+  <a class="drawer-link" href="#topic-02-nouns">
+    <span class="drawer-num">02</span>
+    <span class="drawer-title">名词、冠词与代词</span>
+    <span class="drawer-badge">听力拼写 &amp; 写作防裸奔</span>
+  </a>
+
+  <a class="drawer-link" href="#topic-03-tenses">
+    <span class="drawer-num">03</span>
+    <span class="drawer-title">八大核心时态全景</span>
+    <span class="drawer-badge">小作文 &amp; 口语核心</span>
+  </a>
+
+  <a class="drawer-link" href="#topic-04-passive">
+    <span class="drawer-num">04</span>
+    <span class="drawer-title">被动语态全景矩阵</span>
+    <span class="drawer-badge">Task 1 流程图 &amp; 地图核心</span>
+  </a>
+
+  <a class="drawer-link" href="#topic-05-clauses">
+    <span class="drawer-num">05</span>
+    <span class="drawer-title">三大从句体系</span>
+    <span class="drawer-badge">写作 GRA 7.0+ 骨架</span>
+  </a>
+
+  <a class="drawer-link" href="#topic-06-nonfinite">
+    <span class="drawer-num">06</span>
+    <span class="drawer-title">非谓语动词全解</span>
+    <span class="drawer-badge">6.5 冲 7.0 分水岭</span>
+  </a>
+
+  <a class="drawer-link" href="#topic-07-parallel-comp">
+    <span class="drawer-num">07</span>
+    <span class="drawer-title">并列与比较结构</span>
+    <span class="drawer-badge">Task 1 数据对比 &amp; 避错</span>
+  </a>
+
+  <a class="drawer-link" href="#topic-08-subjunctive">
+    <span class="drawer-num">08</span>
+    <span class="drawer-title">虚拟语气全景</span>
+    <span class="drawer-badge">Task 2 GRA 7.5+ 核心</span>
+  </a>
+
+  <a class="drawer-link" href="#topic-09-inversion">
+    <span class="drawer-num">09</span>
+    <span class="drawer-title">倒装句专题（Inversion）</span>
+    <span class="drawer-badge">GRA 7.5+ 核武器</span>
+  </a>
+
+  <a class="drawer-link is-new" href="#topic-10-cleft">
+    <span class="drawer-num">10</span>
+    <span class="drawer-title">强调句专题（Cleft Sentences）</span>
+    <span class="drawer-badge">今日新增 · 舞台聚光灯句型</span>
+  </a>
+
+  <a class="drawer-link is-new" href="#topic-11-common-errors">
+    <span class="drawer-num">11</span>
+    <span class="drawer-title">雅思六大常见语法错误排雷</span>
+    <span class="drawer-badge">今日新增 · GRA 6→7 零失误清单</span>
+  </a>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const input = document.getElementById('grammarSearch');
+      const status = document.getElementById('searchStatus');
+      const sections = Array.from(document.querySelectorAll('.topic-section'));
+      const clozeToggleBtn = document.getElementById('clozeToggleBtn');
+      const clozeRevealAllBtn = document.getElementById('clozeRevealAllBtn');
+      const blanks = Array.from(document.querySelectorAll('.cloze-blank'));
+      const openDrawerBtn = document.getElementById('openDrawerBtn');
+      const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+      const tocDrawer = document.getElementById('tocDrawer');
+
+      const totalCards = 28;
+      let allRevealed = false;
+
+      input.addEventListener('input', function () {
+        const q = input.value.trim().toLowerCase();
+        let visible = 0;
+
+        sections.forEach(sec => {
+          const cards = Array.from(sec.querySelectorAll('.grammar-card, .output-card'));
+          let secVisible = 0;
+          cards.forEach(card => {
+            const hay = (card.getAttribute('data-searchable') || '') + ' ' + card.textContent.toLowerCase();
+            const match = !q || hay.toLowerCase().includes(q);
+            card.classList.toggle('is-hidden', !match);
+            if (match) {
+              visible++;
+              secVisible++;
+            }
+          });
+          sec.style.display = secVisible > 0 ? '' : 'none';
+        });
+
+        status.textContent = q
+          ? '匹配到 ' + visible + ' 张卡片'
+          : '显示全部 ' + 11 + ' 个专题';
+      });
+
+      // Cloze self-test mode
+      clozeToggleBtn.addEventListener('click', function () {
+        const on = !document.body.classList.contains('cloze-mode');
+        document.body.classList.toggle('cloze-mode', on);
+        clozeToggleBtn.classList.toggle('is-on', on);
+        clozeToggleBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        clozeToggleBtn.textContent = on ? '👁️ 退出语法自测' : '🙈 语法自测模式';
+        clozeRevealAllBtn.hidden = !on;
+        allRevealed = false;
+        clozeRevealAllBtn.textContent = '👁️ 全部揭晓';
+        blanks.forEach(b => b.classList.remove('is-revealed'));
+      });
+
+      clozeRevealAllBtn.addEventListener('click', function () {
+        allRevealed = !allRevealed;
+        blanks.forEach(b => b.classList.toggle('is-revealed', allRevealed));
+        clozeRevealAllBtn.textContent = allRevealed ? '🙈 重新遮挡' : '👁️ 全部揭晓';
+      });
+
+      document.addEventListener('click', function (e) {
+        const blank = e.target.closest('.cloze-blank');
+        if (blank && document.body.classList.contains('cloze-mode')) {
+          blank.classList.toggle('is-revealed');
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('cloze-blank') && document.body.classList.contains('cloze-mode')) {
+          e.preventDefault();
+          e.target.classList.toggle('is-revealed');
+        }
+      });
+
+      // Mobile / Floating TOC Drawer
+      openDrawerBtn.addEventListener('click', () => { tocDrawer.hidden = false; });
+      closeDrawerBtn.addEventListener('click', () => { tocDrawer.hidden = true; });
+      tocDrawer.addEventListener('click', e => {
+        if (e.target === tocDrawer || e.target.closest('.drawer-link')) {
+          tocDrawer.hidden = true;
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      if (!('serviceWorker' in navigator)) return;
+      if (location.protocol !== 'https:' && location.hostname !== 'localhost') return;
+      var hadController = Boolean(navigator.serviceWorker.controller);
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+      });
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (!hadController || document.getElementById('pwaUpdateBanner')) return;
+        var bar = document.createElement('div');
+        bar.id = 'pwaUpdateBanner';
+        bar.style.cssText = 'position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#1d4ed8;color:#ffffff;font-size:12.5px;font-weight:700;box-shadow:0 8px 24px rgba(29,78,216,0.32);cursor:pointer;white-space:nowrap;';
+        bar.innerHTML = '<span>✨ 词库已更新 · 点此加载新版</span><span id="pwaUpdateClose" style="opacity:0.85;padding:0 4px;">×</span>';
+        bar.addEventListener('click', function (e) {
+          if (e.target && e.target.id === 'pwaUpdateClose') { bar.remove(); return; }
+          location.reload();
+        });
+        document.body.appendChild(bar);
+      });
+    })();
+  </script>
+</body>
+</html>

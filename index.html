@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>雅思 7.0 冲刺总控制台</title>
+  
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="雅思7分训练台" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --paper: #ffffff;
+      --surface: #f8fafc;
+      --ink: #1e293b;
+      --ink-2: #334155;
+      --muted: #64748b;
+      --border: #dbe2ea;
+      --cobalt: #1d4ed8;
+      --cobalt-soft: #eff6ff;
+      --cobalt-bd: #bfdbfe;
+      --crimson: #be123c;
+      --crimson-soft: #fff1f2;
+      --crimson-bd: #fecdd3;
+      --emerald: #047857;
+      --emerald-soft: #ecfdf5;
+      --emerald-bd: #a7f3d0;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", sans-serif;
+      --font-serif: "Georgia", "Noto Serif SC", "Songti SC", serif;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    button, a, [role="button"] {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      padding: 16px 14px calc(36px + env(safe-area-inset-bottom));
+    }
+    .shell { max-width: 820px; margin: 0 auto; }
+    .hero {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--cobalt);
+      border-radius: 16px;
+      padding: 20px 18px;
+      box-shadow: 0 8px 24px rgba(30, 58, 138, 0.06);
+      margin-bottom: 14px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--cobalt);
+      background: var(--cobalt-soft);
+      border: 1px solid var(--cobalt-bd);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      line-height: 1.25;
+    }
+    .sub { margin: 0; color: var(--muted); font-size: 14px; }
+    .grid { display: flex; flex-direction: column; gap: 12px; margin-bottom: 14px; }
+    .nav-card {
+      display: block;
+      text-decoration: none;
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 16px 18px;
+      color: var(--ink);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .nav-card:hover { border-color: var(--cobalt); transform: translateY(-1px); }
+    .nav-card.featured {
+      border-color: var(--cobalt-bd);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+      border-left: 5px solid var(--cobalt);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .card-title { font-family: var(--font-serif); font-size: 18.5px; font-weight: 800; }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .pill-blue { background: var(--cobalt-soft); color: var(--cobalt); border: 1px solid var(--cobalt-bd); }
+    .pill-red { background: var(--crimson-soft); color: var(--crimson); border: 1px solid var(--crimson-bd); }
+    .pill-green { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald-bd); }
+    .card-desc { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+    .guide-box {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }
+    .guide-box h2 { margin: 0 0 6px; font-size: 15px; color: var(--ink); }
+    .guide-box ol { margin: 0; padding-left: 18px; }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <span class="eyebrow">IELTS 6.5 → 7.0 SPRINT · 三端实时同步版</span>
+      <h1>雅思 7.0 综合冲刺总控制台</h1>
+      <p class="sub">两台电脑 + iPhone Safari 通用入口 · Supabase 云端实时同步（口令：<code>erbin2026</code>）</p>
+    </header>
+
+    <section class="grid">
+      <a class="nav-card featured" href="./trainer.html">
+        <div class="card-top">
+          <span class="card-title">🧠 03 · 雅思听说读写综合实战训练台</span>
+          <span class="pill pill-blue">听说读写全科主力</span>
+        </div>
+        <p class="card-desc">483 独立词汇三题型刷词 · 36 句剑21精听连读听写 · 56 组听/读同义替换 · 34 道语法造句 + 6 组 PEEL 段落微写作 · 8 大口语 Part 2/3 演练 · 云端同步。</p>
+      </a>
+
+      <a class="nav-card" href="./vocab.html">
+        <div class="card-top">
+          <span class="card-title">📖 02 · 雅思动态词汇本</span>
+          <span class="pill pill-red">词汇检索 & 三态自测</span>
+        </div>
+        <p class="card-desc">按 ☆重灾区 / 遗忘 / 新词 / 已掌握分组查阅（共 455 词条，含 12.03 场景词 10 组），支持遮中文/遮英文自测与英音朗读。</p>
+      </a>
+
+      <a class="nav-card" href="./grammar.html">
+        <div class="card-top">
+          <span class="card-title">📐 01 · 雅思语法体系手册</span>
+          <span class="pill pill-green">11 大语法专题</span>
+        </div>
+        <p class="card-desc">Topic 01–11（含强调句、六大常见错误排雷、倒装句、虚拟语气、非谓语、三大从句），支持填空自测与 Band 7.5+ 高分骨架。</p>
+      </a>
+    </section>
+
+    <section class="guide-box">
+      <h2>📱 iPhone Safari 添加到主屏幕（变身独立 App，2 步完成）</h2>
+      <ol>
+        <li>在 iPhone 用 <strong>Safari 浏览器</strong> 打开本网页，点击底部工具栏中间的 <strong>「分享」图标（方框带向上箭头）</strong>。</li>
+        <li>向下滑动选择 <strong>「添加到主屏幕」</strong> → 点击右上角「添加」，即可直接从手机桌面秒开刷题！</li>
+      </ol>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      if (!('serviceWorker' in navigator)) return;
+      if (location.protocol !== 'https:' && location.hostname !== 'localhost') return;
+      var hadController = Boolean(navigator.serviceWorker.controller);
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+      });
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (!hadController || document.getElementById('pwaUpdateBanner')) return;
+        var bar = document.createElement('div');
+        bar.id = 'pwaUpdateBanner';
+        bar.style.cssText = 'position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#1d4ed8;color:#ffffff;font-size:12.5px;font-weight:700;box-shadow:0 8px 24px rgba(29,78,216,0.32);cursor:pointer;white-space:nowrap;';
+        bar.innerHTML = '<span>✨ 词库已更新 · 点此加载新版</span><span id="pwaUpdateClose" style="opacity:0.85;padding:0 4px;">×</span>';
+        bar.addEventListener('click', function (e) {
+          if (e.target && e.target.id === 'pwaUpdateClose') { bar.remove(); return; }
+          location.reload();
+        });
+        document.body.appendChild(bar);
+      });
+    })();
+  </script>
+
+</body>
+</html>
