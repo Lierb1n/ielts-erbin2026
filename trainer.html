@@ -1843,6 +1843,9 @@
     .rd-sent-en {
       line-height: 1.82;
     }
+    .rd-sent-tail {
+      white-space: nowrap;
+    }
     .rd-sent-zh-btn {
       display: inline-block;
       font-family: var(--font-sans);
@@ -1964,6 +1967,10 @@
       border-radius: 12px;
       padding: 12px 14px;
       margin-bottom: 12px;
+    }
+    .rd-peek-card.is-inline {
+      margin: 8px 0 4px;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
     }
     .rd-q-box {
       display: flex;
@@ -2475,11 +2482,11 @@
           </div>
 
           <h2 class="grammar-rule-title" id="readingTitle" style="margin-bottom:6px;"></h2>
-          <div class="rd-hint-line" id="readingHintLine">点击文中任意单词即查即读、可收藏入生词本；点句末「译」可单句展开译文</div>
+          <div class="rd-hint-line" id="readingHintLine">点击文中任意单词就地查词与发音（再点一次隐藏），可收藏入生词本；点句末「译」可单句展开译文</div>
 
           <div class="reading-passage-body" id="readingBody"></div>
 
-          <div class="rd-peek-card hidden" id="readingPeekCard"></div>
+          <div id="readingPeekHome"><div class="rd-peek-card hidden" id="readingPeekCard"></div></div>
 
           <div class="rd-q-box" id="readingQuestionsBox"></div>
 
@@ -2489,6 +2496,19 @@
           </div>
           <div class="rd-bt-box hidden" id="readingBackTransBox"></div>
         </article>
+
+        <details class="drawer" id="btUpgradeDrawer" style="margin-top:10px;">
+          <summary>
+            <span>⭐ 我的汉译英 &amp; 7.5+ 升级句库（共 <span id="btSavedCount">0</span> 句 · 云端同步）</span>
+            <span>点击展开 ▾</span>
+          </summary>
+          <div style="margin-top:10px;">
+            <div class="btn-row" style="margin-bottom:8px;">
+              <button type="button" class="btn btn-violet btn-sm" id="btnCopyBtUpgrades">📋 复制全部 7.5+ 升级句</button>
+            </div>
+            <div class="mini-list" id="btUpgradeList"></div>
+          </div>
+        </details>
       </div>
 
       <div id="readingFeedPane" class="hidden">
@@ -3060,7 +3080,7 @@
         notebookIds: [],
         customNotebook: [],
         notebookSeeded_20261204: false,
-        readingStats: { readIds: [], savedPassages: [] },
+        readingStats: { readIds: [], savedPassages: [], backTransRecords: {} },
         aiConfig: { ...DEFAULT_AI_CFG },
         listeningStats: { done: 0, right: 0, masteredIds: [] },
         paraphraseStats: { done: 0, right: 0, masteredIds: [] },
@@ -3083,7 +3103,7 @@
           st.notebookSeeded_20261204 = true;
         }
         if (!st.readingStats || typeof st.readingStats !== 'object') {
-          st.readingStats = { readIds: [], savedPassages: [] };
+          st.readingStats = { readIds: [], savedPassages: [], backTransRecords: {} };
         }
         if (!Array.isArray(st.readingStats.readIds)) st.readingStats.readIds = [];
         st.readingStats.readIds = [...new Set(st.readingStats.readIds)];
@@ -3091,6 +3111,14 @@
         st.readingStats.savedPassages = st.readingStats.savedPassages
           .filter(p => p && typeof p === 'object' && p.id && p.title && (p.body || (Array.isArray(p.sentences) && p.sentences.length)))
           .slice(0, 30);
+        if (!st.readingStats.backTransRecords || typeof st.readingStats.backTransRecords !== 'object') {
+          st.readingStats.backTransRecords = {};
+        }
+        const btEntries = Object.entries(st.readingStats.backTransRecords)
+          .filter(([, v]) => v && typeof v === 'object')
+          .sort((a, b) => Number((b[1] && b[1].updatedAt) || 0) - Number((a[1] && a[1].updatedAt) || 0))
+          .slice(0, 15);
+        st.readingStats.backTransRecords = Object.fromEntries(btEntries);
         if (!Array.isArray(st.customNotebook)) st.customNotebook = [];
         const seenCustom = new Set();
         st.customNotebook = st.customNotebook
@@ -6182,11 +6210,42 @@
         setVocabSubMode(btn.getAttribute('data-vsub'));
       });
 
+      function makeCustomColdWord(cw) {
+        const wStr = String((cw && cw.word) || '').trim();
+        return {
+          id: 'custom:' + wStr.toLowerCase(),
+          isCustom: true,
+          word: wStr,
+          ipa: String((cw && cw.ipa) || ''),
+          pos: String((cw && cw.pos) || '阅读摘录'),
+          meaning: String((cw && cw.meaning) || ''),
+          collocation: String((cw && cw.collocation) || ''),
+          collocationTrans: '',
+          mnemonic: '',
+          example_en: String((cw && cw.example_en) || ''),
+          example_zh: String((cw && cw.example_zh) || ''),
+          speechText: wStr,
+          defaultStatus: 'forgotten'
+        };
+      }
+
+      function resolveColdWordById(id) {
+        const sid = String(id || '');
+        if (sid.startsWith('custom:')) {
+          const targetLow = sid.slice(7);
+          const cw = (appState.customNotebook || []).find(x => String(x.word || '').toLowerCase() === targetLow);
+          return cw ? makeCustomColdWord(cw) : null;
+        }
+        return wordById.get(sid) || null;
+      }
+
       function getColdSourceWords() {
         if (coldScope === 'notebook') {
           const nbSet = new Set(appState.notebookIds || []);
-          const list = VOCAB_DATA.filter(w => nbSet.has(w.id));
-          return list.length ? list : VOCAB_DATA.filter(w => getWordStatus(w) !== 'mastered');
+          const coreList = VOCAB_DATA.filter(w => nbSet.has(w.id));
+          const customList = (appState.customNotebook || []).map(makeCustomColdWord);
+          const merged = [...customList, ...coreList];
+          return merged.length ? merged : VOCAB_DATA.filter(w => getWordStatus(w) !== 'mastered');
         }
         if (coldScope === 'colddue') {
           const due = VOCAB_DATA.filter(w => isDueColdReview(w));
@@ -6245,21 +6304,21 @@
         }
 
         const nextId = coldQueue.shift();
-        const w = wordById.get(nextId);
+        const w = resolveColdWordById(nextId);
         if (!w) { pickNextColdCard(); return; }
         coldCurrent = w;
         coldDone++;
 
-        const st = getWordStatus(w);
+        const st = w.isCustom ? 'new' : getWordStatus(w);
         const stEl = document.getElementById('coldStatusBadge');
-        stEl.textContent = STATUS_LABELS[st];
+        stEl.textContent = w.isCustom ? '📖 阅读摘录' : STATUS_LABELS[st];
         stEl.className = 'status-badge st-' + st;
 
         const coolEl = document.getElementById('coldCoolingBadge');
-        if (isDueColdReview(w)) {
+        if (!w.isCustom && isDueColdReview(w)) {
           coolEl.textContent = '⏰ 到期冷测（答对直接晋升）';
           coolEl.className = 'cooling-badge is-due';
-        } else if (isCooling(w)) {
+        } else if (!w.isCustom && isCooling(w)) {
           const hrs = Math.max(1, Math.ceil((getWordStat(w).coolingUntil - Date.now()) / 3600000));
           coolEl.textContent = '🧊 冷静中（约 ' + hrs + 'h 后可晋升）';
           coolEl.className = 'cooling-badge';
@@ -6304,27 +6363,31 @@
 
         if (!claimedKnown) {
           recordAttempt(false);
-          const stat = getWordStat(w);
-          const prevSt = getWordStatus(w);
-          stat.streak = 0;
-          stat.spellStreak = 0;
-          stat.en2zhPassed = 0;
-          stat.spellPassed = 0;
-          stat.coolingUntil = 0;
-          stat.wrongStreak += 1;
-          stat.totalWrong += 1;
-          saveWordStat(w, stat);
-          if (prevSt === 'mastered' || prevSt === 'new') {
-            setWordStatus(w, 'forgotten');
-          } else if (prevSt === 'forgotten' && (stat.wrongStreak >= 2 || stat.totalWrong >= 3)) {
-            setWordStatus(w, 'starred');
+          if (w.isCustom) {
+            if (!coldQueue.includes(w.id)) coldQueue.push(w.id);
           } else {
-            markDirtyAndSync();
-            updateKPIs();
+            const stat = getWordStat(w);
+            const prevSt = getWordStatus(w);
+            stat.streak = 0;
+            stat.spellStreak = 0;
+            stat.en2zhPassed = 0;
+            stat.spellPassed = 0;
+            stat.coolingUntil = 0;
+            stat.wrongStreak += 1;
+            stat.totalWrong += 1;
+            saveWordStat(w, stat);
+            if (prevSt === 'mastered' || prevSt === 'new') {
+              setWordStatus(w, 'forgotten');
+            } else if (prevSt === 'forgotten' && (stat.wrongStreak >= 2 || stat.totalWrong >= 3)) {
+              setWordStatus(w, 'starred');
+            } else {
+              markDirtyAndSync();
+              updateKPIs();
+            }
+            addWordToNotebook(w.id);
+            renderNotebookDrawer();
+            if (!coldQueue.includes(w.id)) coldQueue.push(w.id);
           }
-          addWordToNotebook(w.id);
-          renderNotebookDrawer();
-          if (!coldQueue.includes(w.id)) coldQueue.push(w.id);
         }
 
         const chunkHtml = w.collocation
@@ -6337,11 +6400,15 @@
 
         const bannerHtml = claimedKnown
           ? '<div class="verdict-banner verdict-info"><span>⏱️ 反应耗时 ' + (elapsedMs / 1000).toFixed(1) + 's · 请对照下方核实是否真的想对</span></div>'
-          : '<div class="verdict-banner verdict-err"><span>❌ 裸词反应未通过 · 已加入生词本并插回本批末尾重测</span></div>';
+          : ('<div class="verdict-banner verdict-err"><span>❌ 裸词反应未通过 · ' + (w.isCustom ? '已放回本批末尾重测' : '已加入生词本并插回本批末尾重测') + '</span></div>');
 
         const actionBtnsHtml = claimedKnown
-          ? '<button type="button" class="btn btn-success btn-sm" id="btnColdConfirmOk">👍 确实想对了（通过）</button>' +
-            '<button type="button" class="btn btn-danger btn-sm" id="btnColdConfirmMiss">😅 记偏了，标红并加生词本</button>'
+          ? (w.isCustom
+              ? '<button type="button" class="btn btn-success btn-sm" id="btnColdConfirmOk">👍 确实想对了（通过）</button>' +
+                '<button type="button" class="btn btn-primary btn-sm" id="btnColdCustomGraduate">✓ 已吃透，移出生词本</button>' +
+                '<button type="button" class="btn btn-danger btn-sm" id="btnColdConfirmMiss">😅 记偏了，末尾重测</button>'
+              : '<button type="button" class="btn btn-success btn-sm" id="btnColdConfirmOk">👍 确实想对了（通过）</button>' +
+                '<button type="button" class="btn btn-danger btn-sm" id="btnColdConfirmMiss">😅 记偏了，标红并加生词本</button>')
           : '<button type="button" class="btn btn-primary btn-sm" id="btnColdNext">下一词 →</button>';
 
         box.innerHTML =
@@ -6370,11 +6437,16 @@
         speak(w.speechText);
 
         const okBtn = document.getElementById('btnColdConfirmOk');
+        const gradBtn = document.getElementById('btnColdCustomGraduate');
         const missBtn = document.getElementById('btnColdConfirmMiss');
         const nextBtn = document.getElementById('btnColdNext');
         if (okBtn) {
           okBtn.addEventListener('click', () => {
             recordAttempt(true);
+            if (w.isCustom) {
+              pickNextColdCard();
+              return;
+            }
             const stNow = getWordStatus(w);
             const stat = getWordStat(w);
             stat.en2zhPassed += 1;
@@ -6405,9 +6477,23 @@
             pickNextColdCard();
           });
         }
+        if (gradBtn && w.isCustom) {
+          gradBtn.addEventListener('click', () => {
+            recordAttempt(true);
+            toggleCustomNotebookWord({ word: w.word });
+            showToast('🏆 已吃透，已移出阅读生词本');
+            pickNextColdCard();
+          });
+        }
         if (missBtn) {
           missBtn.addEventListener('click', () => {
             recordAttempt(false);
+            if (w.isCustom) {
+              if (!coldQueue.includes(w.id)) coldQueue.push(w.id);
+              showToast('已放回本批末尾继续冷测');
+              pickNextColdCard();
+              return;
+            }
             const stat = getWordStat(w);
             const prevSt = getWordStatus(w);
             stat.streak = 0;
@@ -7392,6 +7478,104 @@
       let btHints = new Set();
       let btAiReviews = {};
       let btGradingIdx = -1;
+      let btSaveTimer = null;
+      let activePeekSentIdx = -1;
+
+      function loadPassageBtRecord(passageId) {
+        const recs = (appState.readingStats && appState.readingStats.backTransRecords) || {};
+        const rec = recs[passageId];
+        btDrafts = (rec && rec.drafts && typeof rec.drafts === 'object') ? { ...rec.drafts } : {};
+        btAiReviews = (rec && rec.reviews && typeof rec.reviews === 'object') ? { ...rec.reviews } : {};
+        btRevealed = new Set(Object.keys(btAiReviews).map(k => Number(k)).filter(Number.isFinite));
+      }
+
+      function persistPassageBtState(p) {
+        if (!p || !p.id) return;
+        if (!appState.readingStats) appState.readingStats = { readIds: [], savedPassages: [], backTransRecords: {} };
+        if (!appState.readingStats.backTransRecords || typeof appState.readingStats.backTransRecords !== 'object') {
+          appState.readingStats.backTransRecords = {};
+        }
+        const cleanDrafts = {};
+        for (const [k, v] of Object.entries(btDrafts || {})) {
+          if (String(v || '').trim()) cleanDrafts[k] = String(v);
+        }
+        const cleanReviews = {};
+        for (const [k, v] of Object.entries(btAiReviews || {})) {
+          if (v && typeof v === 'object' && v.score !== '⚠️ 批改请求失败') cleanReviews[k] = v;
+        }
+        if (!Object.keys(cleanDrafts).length && !Object.keys(cleanReviews).length) {
+          delete appState.readingStats.backTransRecords[p.id];
+        } else {
+          appState.readingStats.backTransRecords[p.id] = {
+            title: p.title || p.topic || '阅读练习',
+            updatedAt: Date.now(),
+            drafts: cleanDrafts,
+            reviews: cleanReviews
+          };
+          const entries = Object.entries(appState.readingStats.backTransRecords)
+            .sort((a, b) => Number((b[1] && b[1].updatedAt) || 0) - Number((a[1] && a[1].updatedAt) || 0))
+            .slice(0, 15);
+          appState.readingStats.backTransRecords = Object.fromEntries(entries);
+        }
+        markDirtyAndSync();
+        renderBtUpgradeDrawer();
+      }
+
+      function getSavedBtUpgradesList() {
+        const recs = (appState.readingStats && appState.readingStats.backTransRecords) || {};
+        const items = [];
+        for (const [pid, rec] of Object.entries(recs)) {
+          if (!rec || typeof rec !== 'object' || !rec.reviews) continue;
+          for (const [sIdx, rv] of Object.entries(rec.reviews)) {
+            if (!rv || typeof rv !== 'object' || (!rv.upgraded && !rv.verdict)) continue;
+            items.push({
+              pid,
+              sIdx,
+              title: rec.title || '阅读回译',
+              zh: rv.zh || '',
+              userEn: rv.userEn || (rec.drafts && rec.drafts[sIdx]) || '',
+              refEn: rv.refEn || '',
+              score: rv.score || '已批改',
+              verdict: rv.verdict || '',
+              fixes: rv.fixes || '',
+              upgraded: rv.upgraded || '',
+              savedAt: Number(rv.savedAt || rec.updatedAt || 0)
+            });
+          }
+        }
+        items.sort((a, b) => b.savedAt - a.savedAt);
+        return items;
+      }
+
+      function renderBtUpgradeDrawer() {
+        const cntEl = document.getElementById('btSavedCount');
+        const listEl = document.getElementById('btUpgradeList');
+        const items = getSavedBtUpgradesList();
+        if (cntEl) cntEl.textContent = items.length;
+        if (!listEl) return;
+        if (!items.length) {
+          listEl.innerHTML = '<div style="padding:10px;color:var(--muted);font-size:13px;">暂无已保存的回译点评；在短文底部点「✍️ 读后汉译英 → 🤖 AI 考官批改」后，升级金句与草稿会自动保存在此并三端同步。</div>';
+          return;
+        }
+        listEl.innerHTML = items.map(it => {
+          return '<div class="mini-row" style="align-items:flex-start;">' +
+            '<div style="min-width:0;flex:1;">' +
+              '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">' +
+                '<span class="date-badge">' + esc(it.title) + '</span>' +
+                '<span class="status-badge st-mastered">' + esc(it.score) + '</span>' +
+              '</div>' +
+              (it.zh ? '<div style="font-size:12.5px;color:var(--muted);margin-bottom:2px;">🇨🇳 ' + esc(it.zh) + '</div>' : '') +
+              (it.userEn ? '<div style="font-size:12.5px;color:var(--ink-2);margin-bottom:2px;">✍️ 我的试译：' + esc(it.userEn) + '</div>' : '') +
+              (it.upgraded ? '<div style="font-size:13.5px;font-weight:700;color:var(--cobalt);font-family:var(--font-serif);">⭐ 7.5+ 升级：' + esc(it.upgraded) + '</div>' : '') +
+              (it.fixes ? '<div style="font-size:12px;color:var(--ink-2);margin-top:2px;">💡 ' + esc(it.fixes) + '</div>' : '') +
+            '</div>' +
+            '<div style="display:flex;gap:5px;flex-shrink:0;">' +
+              (it.upgraded ? '<button type="button" class="audio-btn btn-sm" data-speak="' + esc(it.upgraded) + '" style="min-height:28px;padding:2px 8px;font-size:12px;">🔊</button>' : '') +
+              '<button type="button" class="btn btn-sm" data-btdel-pid="' + esc(it.pid) + '" data-btdel-sidx="' + esc(it.sIdx) + '" title="删除此条">✕</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
 
       function resetPassageSessionState() {
         expandedSentZh = new Set();
@@ -7399,11 +7583,9 @@
         btOpen = false;
         btShowAll = false;
         btActivePos = 0;
-        btDrafts = {};
-        btRevealed = new Set();
-        btHints = new Set();
-        btAiReviews = {};
         btGradingIdx = -1;
+        clearTimeout(btSaveTimer);
+        loadPassageBtRecord((getCurrentPassage() || {}).id);
         closeReadingPeekCard();
       }
 
@@ -7816,6 +7998,8 @@
         if (ta) {
           ta.addEventListener('input', e => {
             btDrafts[sIdx] = e.target.value;
+            clearTimeout(btSaveTimer);
+            btSaveTimer = setTimeout(() => { persistPassageBtState(p); }, 700);
           });
         }
         const scopeBtn = document.getElementById('btnBtToggleScope');
@@ -7910,9 +8094,14 @@
             score: String(parsed.score || '已批改'),
             verdict: String(parsed.verdict || ''),
             fixes: String(parsed.fixes || ''),
-            upgraded: String(parsed.upgraded || '')
+            upgraded: String(parsed.upgraded || ''),
+            zh: zhText,
+            refEn,
+            userEn,
+            savedAt: Date.now()
           };
-          showToast('✅ AI 批改完成');
+          persistPassageBtState(getCurrentPassage());
+          showToast('✅ AI 批改完成并已存入 7.5+ 升级句库');
         } catch (err) {
           clearTimeout(tid);
           btAiReviews[sentIdx] = {
@@ -7925,6 +8114,15 @@
           btGradingIdx = -1;
           renderBackTransBox();
         }
+      }
+
+      function glueSentenceTailWithBtn(enHtml, tailBtnHtml) {
+        if (!tailBtnHtml) return enHtml;
+        const tailRx = /(<span class="rd-word"[^>]*>[^<]*<\/span>[^<]*)$/;
+        if (tailRx.test(enHtml)) {
+          return enHtml.replace(tailRx, '<span class="rd-sent-tail">$1 ' + tailBtnHtml + '</span>');
+        }
+        return enHtml + ' ' + tailBtnHtml;
       }
 
       function renderReadingPassage() {
@@ -7949,6 +8147,9 @@
         zhBtn.textContent = readingShowZh ? '🙈 收起全篇译文' : '🈶 逐句译文';
         zhBtn.classList.toggle('is-on', readingShowZh);
 
+        const peekWasOpen = activePeekSentIdx >= 0 && !document.getElementById('readingPeekCard').classList.contains('hidden');
+        parkReadingPeekCard();
+
         const sentSpans = splitBodyIntoSentenceSpans(p.body);
         const zhLines = alignZhToEnSentences(p, sentSpans.length);
         currentRenderedSentencePlainTexts = sentSpans.map(sp => sp.plainText);
@@ -7958,14 +8159,20 @@
           const enHtml = renderSentenceBodyHtml(sp, sIdx);
           const zhText = zhLines[sIdx] || '';
           const zhOpen = readingShowZh || expandedSentZh.has(sIdx);
-          return '<div class="rd-sent-block">' +
+          const tailBtn = zhText
+            ? '<button type="button" class="rd-sent-zh-btn' + (zhOpen ? ' is-open' : '') + '" data-sztoggle="' + sIdx + '" title="展开/收起本句译文">译</button>'
+            : '';
+          return '<div class="rd-sent-block" data-sent-block="' + sIdx + '">' +
             '<div class="rd-sent-en">' +
-              enHtml +
-              (zhText ? ' <button type="button" class="rd-sent-zh-btn' + (zhOpen ? ' is-open' : '') + '" data-sztoggle="' + sIdx + '" title="展开/收起本句译文">译</button>' : '') +
+              glueSentenceTailWithBtn(enHtml, tailBtn) +
             '</div>' +
             (zhOpen && zhText ? '<div class="rd-sent-zh">' + esc(zhText) + '</div>' : '') +
           '</div>';
         }).join('');
+
+        if (peekWasOpen) {
+          mountReadingPeekCardAtSentence(activePeekSentIdx);
+        }
 
         const qBox = document.getElementById('readingQuestionsBox');
         qBox.innerHTML = (p.questions || []).map((q, qIdx) => {
@@ -7988,12 +8195,39 @@
         }).join('');
 
         renderBackTransBox();
+        renderBtUpgradeDrawer();
+      }
+
+      function parkReadingPeekCard() {
+        const card = document.getElementById('readingPeekCard');
+        const home = document.getElementById('readingPeekHome');
+        if (card) card.classList.remove('is-inline');
+        if (card && home && card.parentNode !== home) {
+          home.appendChild(card);
+        }
+      }
+
+      function mountReadingPeekCardAtSentence(sentIdx) {
+        const card = document.getElementById('readingPeekCard');
+        const block = Number.isFinite(sentIdx)
+          ? document.querySelector('#readingBody [data-sent-block="' + sentIdx + '"]')
+          : null;
+        if (card && block) {
+          card.classList.add('is-inline');
+          block.appendChild(card);
+          activePeekSentIdx = sentIdx;
+        } else {
+          parkReadingPeekCard();
+          activePeekSentIdx = -1;
+        }
       }
 
       function closeReadingPeekCard() {
         const card = document.getElementById('readingPeekCard');
         if (card) card.classList.add('hidden');
         document.querySelectorAll('#readingBody .rd-word').forEach(x => x.classList.remove('is-active'));
+        activePeekSentIdx = -1;
+        parkReadingPeekCard();
       }
 
       function renderExternalPeekCard(displayWord, info, sentIdx) {
@@ -8316,6 +8550,7 @@
       });
 
       document.getElementById('readingBody').addEventListener('click', e => {
+        if (e.target.closest('#readingPeekCard')) return;
         const szBtn = e.target.closest('[data-sztoggle]');
         if (szBtn) {
           const sIdx = Number(szBtn.getAttribute('data-sztoggle'));
@@ -8334,12 +8569,52 @@
         }
         const tok = e.target.closest('.rd-word');
         if (tok) {
+          const peekCardEl = document.getElementById('readingPeekCard');
+          const alreadyActive = tok.classList.contains('is-active') && peekCardEl && !peekCardEl.classList.contains('hidden');
+          if (alreadyActive) {
+            closeReadingPeekCard();
+            return;
+          }
           document.querySelectorAll('#readingBody .rd-word').forEach(x => x.classList.remove('is-active'));
           tok.classList.add('is-active');
           const sIdx = Number(tok.getAttribute('data-sent'));
+          mountReadingPeekCardAtSentence(sIdx);
           const sentText = Number.isFinite(sIdx) ? (currentRenderedSentencePlainTexts[sIdx] || '') : '';
           showReadingPeekCard(tok.getAttribute('data-raw') || tok.getAttribute('data-word'), tok.getAttribute('data-canon') || '', sentText, sIdx);
           return;
+        }
+        closeReadingPeekCard();
+      });
+
+      const btUpgradeDrawer = document.getElementById('btUpgradeDrawer');
+      if (btUpgradeDrawer) {
+        btUpgradeDrawer.addEventListener('toggle', e => {
+          if (e.target.open) renderBtUpgradeDrawer();
+        });
+      }
+      document.getElementById('btnCopyBtUpgrades').addEventListener('click', () => {
+        const items = getSavedBtUpgradesList().filter(it => it.upgraded);
+        if (!items.length) { showToast('暂无已保存的 7.5+ 升级句'); return; }
+        const text = items.map((it, i) =>
+          (i + 1) + '. [' + it.title + ']\n中文：' + it.zh + '\n⭐ 7.5+：' + it.upgraded
+        ).join('\n\n');
+        copyTextSafely(text, '⭐ 雅思 7.5+ 升级句库');
+      });
+      document.getElementById('btUpgradeList').addEventListener('click', e => {
+        const delBtn = e.target.closest('[data-btdel-pid]');
+        if (!delBtn) return;
+        const pid = delBtn.getAttribute('data-btdel-pid');
+        const sIdx = delBtn.getAttribute('data-btdel-sidx');
+        const recs = appState.readingStats && appState.readingStats.backTransRecords;
+        if (recs && recs[pid] && recs[pid].reviews) {
+          delete recs[pid].reviews[sIdx];
+          if (getCurrentPassage().id === pid) {
+            delete btAiReviews[Number(sIdx)];
+            renderBackTransBox();
+          }
+          markDirtyAndSync();
+          renderBtUpgradeDrawer();
+          showToast('已删除该条升级句记录');
         }
       });
 
@@ -9904,11 +10179,13 @@
         renderNotebookDrawer();
         renderConfusedPairsDrawer();
         renderSentenceHistory();
+        renderBtUpgradeDrawer();
         syncAiCfgInputs();
         if (appState.aiConfig && appState.aiConfig.apiKey) {
           setAiStatus('☁️ 已同步 API 配置（模型：' + appState.aiConfig.model + '），可直接随机抽词生成', 'ok');
         }
         if (currentCard) renderVocabCard(false);
+        loadPassageBtRecord((getCurrentPassage() || {}).id);
         if (activeTab === 'reading') {
           renderReadingNav();
           renderReadingPassage();
@@ -10174,6 +10451,7 @@
       });
 
       // Hydrate persisted control states & boot
+      loadPassageBtRecord((getCurrentPassage() || {}).id);
       applyHydratedUi();
       syncDateRoundWithFilter(false);
       renderReadingNav();
