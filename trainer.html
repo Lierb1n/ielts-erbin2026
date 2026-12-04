@@ -2262,7 +2262,7 @@
             <div class="ctrl-row">
               <button type="button" class="btn btn-violet btn-sm" id="btnAiGenerate">✨ 立即随机抽词生成短文</button>
               <button type="button" class="btn btn-sm" id="btnToggleAiCfg" aria-expanded="false">⚙️ 接口设置（云影 API / DeepSeek）</button>
-              <span class="ai-status-line" id="aiGenStatus">免 VPN 直连（预设云影 API，Key 仅存本机浏览器）</span>
+              <span class="ai-status-line" id="aiGenStatus">免 VPN 直连（预设云影 API · Key 随云端同步口令三端共享，不写入公开源码）</span>
             </div>
           </div>
 
@@ -2279,7 +2279,7 @@
                 <input type="text" id="aiBaseUrlInput" class="ai-input" placeholder="https://www.yyapi.cloud/v1" />
               </div>
               <div class="ai-field">
-                <label for="aiApiKeyInput">API Key（🔒 仅存本机浏览器，不上传云端）</label>
+                <label for="aiApiKeyInput">API Key（☁️ 随 Supabase 口令三端同步，不写入公开源码；建议后台设小额上限）</label>
                 <div style="display:flex;gap:5px;">
                   <input type="password" id="aiApiKeyInput" class="ai-input" placeholder="粘贴 sk-..." autocomplete="off" />
                   <button type="button" class="btn btn-sm" id="btnToggleKeyVis" style="flex:0 0 auto;min-height:36px;">👁️</button>
@@ -2288,17 +2288,17 @@
               <div class="ai-field" style="grid-column:1 / -1;">
                 <label for="aiModelInput">模型名称（可直接点选常用或点“拉取可用模型”）</label>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:5px;">
-                  <input type="text" id="aiModelInput" class="ai-input" style="flex:1 1 200px;" placeholder="gpt-4o-mini" />
+                  <input type="text" id="aiModelInput" class="ai-input" style="flex:1 1 200px;" placeholder="deepseek-chat" />
                   <select id="aiModelSelect" class="ai-input hidden" style="flex:1 1 200px;"></select>
                   <button type="button" class="btn btn-sm" id="btnAiFetchModels" style="min-height:36px;">🔍 拉取可用模型</button>
                   <button type="button" class="btn btn-sm" id="btnAiTestConn" style="min-height:36px;">🧪 测试连接</button>
-                  <button type="button" class="btn btn-primary btn-sm" id="btnAiSaveCfg" style="min-height:36px;">💾 保存配置</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="btnAiSaveCfg" style="min-height:36px;">💾 保存并同步云端</button>
                 </div>
                 <div class="ctrl-row" id="aiQuickModelRow">
-                  <button type="button" class="chip-btn" data-aimodel="gpt-4o-mini">gpt-4o-mini</button>
-                  <button type="button" class="chip-btn" data-aimodel="deepseek-chat">deepseek-chat</button>
+                  <button type="button" class="chip-btn" data-aimodel="deepseek-chat">deepseek-chat（国产首选）</button>
+                  <button type="button" class="chip-btn" data-aimodel="qwen-plus">qwen-plus</button>
                   <button type="button" class="chip-btn" data-aimodel="gemini-2.5-flash">gemini-2.5-flash</button>
-                  <button type="button" class="chip-btn" data-aimodel="Qwen/Qwen2.5-7B-Instruct">Qwen2.5-7B</button>
+                  <button type="button" class="chip-btn" data-aimodel="gpt-4o-mini">gpt-4o-mini</button>
                 </div>
               </div>
             </div>
@@ -2805,36 +2805,77 @@
 
       const COOLING_MS = 4 * 60 * 60 * 1000;
       const AI_CFG_STORAGE_KEY = 'ielts_trainer_ai_cfg_v1';
+      const DEFAULT_AI_CFG = { baseUrl: 'https://www.yyapi.cloud/v1', apiKey: '', model: 'deepseek-chat' };
       const SEED_NOTEBOOK_IDS = [
         'w-conclusion', 'w-generate', 'w-agile', 'w-item', 'w-foster',
         'w-landscape', 'w-concept', 'w-facility', 'w-project', 'w-coordinate',
         'w-comic', 'w-feeble', 'w-exhibition', 'w-structure'
       ];
 
+      function normalizeAiConfig(st) {
+        const cur = st && st.aiConfig && typeof st.aiConfig === 'object' ? st.aiConfig : {};
+        let normalized = {
+          baseUrl: String(cur.baseUrl || DEFAULT_AI_CFG.baseUrl).trim() || DEFAULT_AI_CFG.baseUrl,
+          apiKey: String(cur.apiKey || '').trim(),
+          model: String(cur.model || DEFAULT_AI_CFG.model).trim() || DEFAULT_AI_CFG.model
+        };
+        if (!normalized.apiKey) {
+          try {
+            const raw = localStorage.getItem(AI_CFG_STORAGE_KEY);
+            if (raw) {
+              const p = JSON.parse(raw);
+              const legacyKey = String((p && p.apiKey) || '').trim();
+              if (legacyKey) {
+                normalized = {
+                  baseUrl: String((p && p.baseUrl) || normalized.baseUrl).trim() || DEFAULT_AI_CFG.baseUrl,
+                  apiKey: legacyKey,
+                  model: String((p && p.model) || normalized.model).trim() || DEFAULT_AI_CFG.model
+                };
+              }
+            }
+          } catch (e) {}
+        }
+        if (st && typeof st === 'object') st.aiConfig = normalized;
+        if (normalized.apiKey) {
+          try { localStorage.setItem(AI_CFG_STORAGE_KEY, JSON.stringify(normalized)); } catch (e) {}
+        }
+        return normalized;
+      }
+
       function loadAiCfg() {
-        const base = { baseUrl: 'https://www.yyapi.cloud/v1', apiKey: '', model: 'gpt-4o-mini' };
+        if (typeof appState !== 'undefined' && appState && appState.aiConfig) {
+          return normalizeAiConfig(appState);
+        }
         try {
           const raw = localStorage.getItem(AI_CFG_STORAGE_KEY);
           if (raw) {
             const p = JSON.parse(raw);
             return {
-              baseUrl: String(p.baseUrl || base.baseUrl).trim(),
-              apiKey: String(p.apiKey || '').trim(),
-              model: String(p.model || base.model).trim()
+              baseUrl: String((p && p.baseUrl) || DEFAULT_AI_CFG.baseUrl).trim() || DEFAULT_AI_CFG.baseUrl,
+              apiKey: String((p && p.apiKey) || '').trim(),
+              model: String((p && p.model) || DEFAULT_AI_CFG.model).trim() || DEFAULT_AI_CFG.model
             };
           }
         } catch (e) {}
-        return base;
+        return { ...DEFAULT_AI_CFG };
       }
 
-      function saveAiCfg(cfg) {
+      function saveAiCfg(cfg, opts = {}) {
+        const next = {
+          baseUrl: String((cfg && cfg.baseUrl) || DEFAULT_AI_CFG.baseUrl).trim() || DEFAULT_AI_CFG.baseUrl,
+          apiKey: String((cfg && cfg.apiKey) || '').trim(),
+          model: String((cfg && cfg.model) || DEFAULT_AI_CFG.model).trim() || DEFAULT_AI_CFG.model
+        };
+        if (typeof appState !== 'undefined' && appState) {
+          appState.aiConfig = next;
+        }
         try {
-          localStorage.setItem(AI_CFG_STORAGE_KEY, JSON.stringify({
-            baseUrl: String(cfg.baseUrl || 'https://www.yyapi.cloud/v1').trim(),
-            apiKey: String(cfg.apiKey || '').trim(),
-            model: String(cfg.model || 'gpt-4o-mini').trim()
-          }));
+          localStorage.setItem(AI_CFG_STORAGE_KEY, JSON.stringify(next));
         } catch (e) {}
+        if (typeof appState !== 'undefined' && appState) {
+          if (opts.sync !== false) markDirtyAndSync();
+          else saveState();
+        }
       }
 
       const defaultState = () => ({
@@ -2854,6 +2895,7 @@
         notebookIds: [],
         notebookSeeded_20261204: false,
         readingStats: { readIds: [], savedPassages: [] },
+        aiConfig: { ...DEFAULT_AI_CFG },
         listeningStats: { done: 0, right: 0, masteredIds: [] },
         paraphraseStats: { done: 0, right: 0, masteredIds: [] },
         speakingNotes: {},
@@ -2883,6 +2925,7 @@
         st.readingStats.savedPassages = st.readingStats.savedPassages
           .filter(p => p && typeof p === 'object' && p.id && p.title && p.body)
           .slice(0, 30);
+        normalizeAiConfig(st);
       }
 
       function normalizeClientDateFilter(df) {
@@ -7460,7 +7503,7 @@
         return {
           baseUrl: (u ? u.value : 'https://www.yyapi.cloud/v1').trim() || 'https://www.yyapi.cloud/v1',
           apiKey: (k ? k.value : '').trim(),
-          model: (m ? m.value : 'gpt-4o-mini').trim() || 'gpt-4o-mini'
+          model: (m ? m.value : 'deepseek-chat').trim() || 'deepseek-chat'
         };
       }
 
@@ -7498,7 +7541,7 @@
       }
 
       function extractJsonObject(rawText) {
-        const s = String(rawText || '').trim();
+        const s = String(rawText || '').replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
         const first = s.indexOf('{');
         const last = s.lastIndexOf('}');
         if (first === -1 || last === -1 || last <= first) {
@@ -7610,7 +7653,7 @@
         const modEl = document.getElementById('aiModelInput');
         if (p === 'yyapi') {
           urlEl.value = 'https://www.yyapi.cloud/v1';
-          if (!modEl.value.trim()) modEl.value = 'gpt-4o-mini';
+          if (!modEl.value.trim()) modEl.value = 'deepseek-chat';
         } else if (p === 'deepseek') {
           urlEl.value = 'https://api.deepseek.com/v1';
           modEl.value = 'deepseek-chat';
@@ -7639,8 +7682,9 @@
       document.getElementById('btnAiSaveCfg').addEventListener('click', () => {
         const cfg = readAiCfgFromInputs();
         saveAiCfg(cfg);
-        setAiStatus('✅ 已保存接口配置到本地浏览器（不会上传云端）', 'ok');
-        showToast('💾 API 配置已保存在本机');
+        pushCloudProgress(false);
+        setAiStatus('✅ 已保存并同步至云端（台式机 / 笔记本 / 手机同口令自动生效）', 'ok');
+        showToast('☁️ API 配置已保存并同步到云端');
       });
 
       document.getElementById('btnAiFetchModels').addEventListener('click', async () => {
@@ -7708,7 +7752,7 @@
           document.getElementById('aiCfgBox').classList.remove('hidden');
           document.getElementById('btnToggleAiCfg').setAttribute('aria-expanded', 'true');
           document.getElementById('aiApiKeyInput').focus();
-          setAiStatus('⚠️ 请先粘贴你的云影 API Key（仅存本机浏览器）', 'err');
+          setAiStatus('⚠️ 请先粘贴 API Key 并点“保存并同步云端”（只需填一次，三端共享）', 'err');
           showToast('请先填写 API Key');
           return;
         }
@@ -8924,6 +8968,10 @@
         renderNotebookDrawer();
         renderConfusedPairsDrawer();
         renderSentenceHistory();
+        syncAiCfgInputs();
+        if (appState.aiConfig && appState.aiConfig.apiKey) {
+          setAiStatus('☁️ 已同步 API 配置（模型：' + appState.aiConfig.model + '），可直接随机抽词生成', 'ok');
+        }
         if (currentCard) renderVocabCard(false);
         if (activeTab === 'reading') {
           renderReadingNav();
@@ -9004,6 +9052,9 @@
               if (!merged.confusedPairs || typeof merged.confusedPairs !== 'object') merged.confusedPairs = {};
               merged.dateFilter = normalizeClientDateFilter(merged.dateFilter);
               normalizeNotebookAndReading(merged);
+              if ((!merged.aiConfig || !merged.aiConfig.apiKey) && appState.aiConfig && appState.aiConfig.apiKey) {
+                merged.aiConfig = { ...appState.aiConfig };
+              }
               if (merged.todayDate !== getTodayKey()) {
                 merged.todayDate = getTodayKey();
                 merged.todayDone = 0;
@@ -9024,7 +9075,7 @@
               await pushCloudProgress(false);
               return;
             }
-          } else if (Number(appState.updatedAt || 0) > 0 || Object.keys(appState.statuses || {}).length > 0) {
+          } else if (Number(appState.updatedAt || 0) > 0 || Object.keys(appState.statuses || {}).length > 0 || (appState.aiConfig && appState.aiConfig.apiKey)) {
             await pushCloudProgress(false);
             return;
           }
