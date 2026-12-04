@@ -1692,44 +1692,164 @@
     }
 
     /* Contextual Micro-Reading Lab */
-    .reading-passage-body {
-      font-family: var(--font-serif);
-      font-size: 17px;
-      line-height: 1.95;
-      color: var(--ink);
-      background: var(--surface);
+    .rd-top-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--paper);
       border: 1px solid var(--border);
       border-radius: 13px;
-      padding: 16px 18px;
-      margin-bottom: 12px;
+      padding: 8px 11px;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.03);
     }
-    .rd-token {
-      display: inline-block;
-      padding: 0 5px;
-      margin: 0 1px;
-      border-radius: 6px;
-      background: var(--cobalt-soft);
-      color: var(--cobalt);
-      font-weight: 700;
-      border: 1px solid var(--cobalt-bd);
+    .rd-seg {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 2px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .rd-seg-btn {
+      min-height: 30px;
+      padding: 3px 10px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 800;
       cursor: pointer;
-      line-height: 1.5;
+      white-space: nowrap;
       transition: all 0.14s ease;
     }
-    .rd-token:hover, .rd-token.is-active {
+    .rd-seg-btn.active {
+      background: var(--paper);
+      color: var(--cobalt);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+    .rd-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex: 1 1 240px;
+      min-width: 0;
+    }
+    .rd-nav-group.hidden { display: none; }
+    .rd-select {
+      flex: 1 1 160px;
+      min-width: 0;
+      min-height: 34px;
+      padding: 4px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .rd-icon-btn {
+      min-width: 34px;
+      min-height: 34px;
+      padding: 0 9px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .rd-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .rd-meta-line {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .rd-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .rd-act-btn {
+      min-height: 30px;
+      padding: 3px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .rd-act-btn:hover { border-color: var(--cobalt-bd); color: var(--cobalt); }
+    .rd-act-btn.is-on { background: var(--cobalt-soft); border-color: var(--cobalt-bd); color: var(--cobalt); }
+    .rd-act-btn.is-done { background: var(--emerald-soft); border-color: var(--emerald-bd); color: var(--emerald); }
+    .rd-act-btn.is-danger { color: var(--crimson); }
+    .rd-act-btn.is-danger:hover { background: var(--crimson-soft); border-color: var(--crimson-bd); }
+    .rd-hint-line {
+      font-size: 12px;
+      color: var(--muted);
+      margin: -4px 0 10px;
+    }
+    .reading-passage-body {
+      font-family: var(--font-serif);
+      font-size: 17.5px;
+      line-height: 1.92;
+      color: var(--ink);
+      background: #fcfdff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 12px;
+    }
+    .rd-word {
+      display: inline;
+      padding: 1px 2px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+    .rd-word:hover {
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+    }
+    .rd-word.is-active {
       background: var(--cobalt);
       color: #ffffff;
-      border-color: var(--cobalt);
     }
-    .rd-token.is-weak {
-      background: var(--crimson-soft);
-      color: var(--crimson);
-      border-color: var(--crimson-bd);
+    .rd-sent-block {
+      margin-bottom: 13px;
     }
-    .rd-token.is-weak.is-active {
-      background: var(--crimson);
-      color: #ffffff;
-      border-color: var(--crimson);
+    .rd-sent-block:last-child {
+      margin-bottom: 0;
+    }
+    .rd-sent-en {
+      line-height: 1.78;
+    }
+    .rd-sent-zh {
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: var(--muted);
+      margin-top: 4px;
+      padding-left: 10px;
+      border-left: 2.5px solid var(--cobalt-bd);
     }
     .rd-blank {
       display: inline-flex;
@@ -1805,16 +1925,6 @@
       border-left: 4px solid var(--cobalt);
       border-radius: 12px;
       padding: 12px 14px;
-      margin-bottom: 12px;
-    }
-    .rd-zh-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 12px 14px;
-      font-size: 14px;
-      line-height: 1.75;
-      color: var(--ink-2);
       margin-bottom: 12px;
     }
     .rd-q-box {
@@ -1959,7 +2069,9 @@
       .kpi-pill span { font-size: 9px; }
       .mode-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
       .mode-tab { min-height: 35px; padding: 3px 2px; font-size: 11.5px; gap: 2px; border-radius: 8px; }
-      .reading-passage-body { font-size: 15.5px; padding: 12px 13px; line-height: 1.85; }
+      .reading-passage-body { font-size: 16px; padding: 14px 14px; line-height: 1.85; }
+      .rd-top-bar { padding: 7px 9px; gap: 6px; }
+      .rd-nav-group { flex: 1 1 100%; }
       .filter-summary-bar { padding: 5px 8px; margin-bottom: 7px; }
       .filter-summary-text { font-size: 11.5px; }
       .filter-toggle-btn { min-height: 26px; padding: 3px 8px; font-size: 11px; }
@@ -2226,29 +2338,21 @@
 
     <!-- MODULE 1C: CONTEXTUAL MICRO-READING LAB -->
     <section id="tabReading" class="hidden">
-      <div class="submode-bar" id="readingSubBar">
-        <button type="button" class="submode-btn active" data-rsub="passages">📖 精编 + AI 微短文（16+篇）</button>
-        <button type="button" class="submode-btn" data-rsub="myfeed">🧩 我的生词/错词连句阅读</button>
+      <div class="rd-top-bar">
+        <div class="rd-seg" id="readingSubBar">
+          <button type="button" class="rd-seg-btn active" data-rsub="passages">📖 微短文 (16)</button>
+          <button type="button" class="rd-seg-btn" data-rsub="myfeed">🧩 生词连句</button>
+        </div>
+        <div class="rd-nav-group" id="readingPassageNavWrap">
+          <button type="button" class="btn btn-sm rd-icon-btn" id="btnReadPrev" title="上一篇">‹</button>
+          <select id="readingPassageSelect" class="rd-select" aria-label="选择微短文"></select>
+          <button type="button" class="btn btn-sm rd-icon-btn" id="btnReadNext" title="下一篇">›</button>
+          <button type="button" class="btn btn-sm" id="btnReadRandom" title="随机抽一篇未读短文">🎲 随机</button>
+          <button type="button" class="btn btn-violet btn-sm" id="btnToggleAiGen" aria-expanded="false">✨ AI 生成</button>
+        </div>
       </div>
 
       <div id="readingPassagesPane">
-        <div class="panel">
-          <div class="ctrl-group">
-            <div class="ctrl-row" id="readingNavRow"></div>
-            <div class="ctrl-row">
-              <span class="ctrl-label">阅读训练</span>
-              <button type="button" class="chip-btn active" id="btnReadModePeek">👁️ 点词即查模式</button>
-              <button type="button" class="chip-btn" id="btnReadModeCloze">🙈 语境挖空填词</button>
-              <button type="button" class="btn btn-primary btn-sm" id="btnReadRandom">🎲 随机抽一篇</button>
-              <button type="button" class="btn btn-violet btn-sm" id="btnToggleAiGen" aria-expanded="false">✨ AI 随机抽词生成 ▾</button>
-              <button type="button" class="btn btn-sm" id="btnReadSpeakAll">🔊 朗读全文</button>
-              <button type="button" class="btn btn-sm" id="btnReadToggleZh">🈶 显示译文</button>
-              <button type="button" class="btn btn-danger btn-sm hidden" id="btnReadDeleteAi">🗑️ 删除此篇</button>
-              <button type="button" class="btn btn-success btn-sm" id="btnReadMarkDone" style="margin-left:auto;">✅ 标为已读</button>
-            </div>
-          </div>
-        </div>
-
         <div class="ai-gen-panel hidden" id="aiGenPanel">
           <div class="ctrl-group">
             <div class="ctrl-row" id="aiPoolRow">
@@ -2317,15 +2421,26 @@
         </div>
 
         <article class="train-card" id="readingCard">
-          <div class="card-meta-top">
-            <div class="meta-badges">
-              <span class="qtype-badge qt-en2zh" id="readingBadge">⭐ 专攻短文</span>
-              <span class="date-badge" id="readingTopicTag">城市科技</span>
+          <div class="rd-card-head">
+            <div class="rd-meta-line">
+              <span id="readingBadge">⭐ 专攻短文</span>
+              <span>·</span>
+              <span id="readingProgressInfo">已读 0 / 16 篇</span>
             </div>
-            <span class="queue-info" id="readingProgressInfo">已读 0 / 16 篇</span>
+            <div class="rd-card-actions">
+              <div class="rd-seg">
+                <button type="button" class="rd-seg-btn active" id="btnReadModePeek">点词查词</button>
+                <button type="button" class="rd-seg-btn" id="btnReadModeCloze">挖空填词</button>
+              </div>
+              <button type="button" class="rd-act-btn" id="btnReadSpeakAll">🔊 朗读</button>
+              <button type="button" class="rd-act-btn" id="btnReadToggleZh">🈶 译文</button>
+              <button type="button" class="rd-act-btn" id="btnReadMarkDone">✓ 已读</button>
+              <button type="button" class="rd-act-btn is-danger hidden" id="btnReadDeleteAi" title="删除此篇 AI 短文">🗑️</button>
+            </div>
           </div>
 
-          <h2 class="grammar-rule-title" id="readingTitle" style="margin-bottom:10px;"></h2>
+          <h2 class="grammar-rule-title" id="readingTitle" style="margin-bottom:8px;"></h2>
+          <div class="rd-hint-line" id="readingHintLine">点击文中任意单词即可查词与发音</div>
 
           <div class="reading-passage-body" id="readingBody"></div>
 
@@ -2340,7 +2455,6 @@
           </div>
 
           <div class="rd-peek-card hidden" id="readingPeekCard"></div>
-          <div class="rd-zh-box hidden" id="readingZhBox"></div>
 
           <div class="rd-q-box" id="readingQuestionsBox"></div>
         </article>
@@ -7152,12 +7266,93 @@
       let readingQuestionAnswers = {}; // qIdx -> optIdx
       let feedSource = 'notebook'; // 'notebook' | 'weak' | 'cold'
       let feedHideZh = false;
+      let currentRenderedSentencePlainTexts = [];
+      let peekReqSeq = 0;
+
+      const EXT_DICT_CACHE_KEY = 'ielts_ext_dict_cache_v1';
+      let extDictCache = {};
+      try {
+        const rawDict = localStorage.getItem(EXT_DICT_CACHE_KEY);
+        if (rawDict) {
+          const parsedDict = JSON.parse(rawDict);
+          if (parsedDict && typeof parsedDict === 'object') extDictCache = parsedDict;
+        }
+      } catch (e) {}
+
+      function saveExtDictCache() {
+        try {
+          const keys = Object.keys(extDictCache);
+          if (keys.length > 400) {
+            for (let i = 0; i < keys.length - 400; i++) delete extDictCache[keys[i]];
+          }
+          localStorage.setItem(EXT_DICT_CACHE_KEY, JSON.stringify(extDictCache));
+        } catch (e) {}
+      }
+
+      const irregularToBase = new Map();
+      for (const baseKey of Object.keys(IRREGULAR_FORMS)) {
+        for (const form of IRREGULAR_FORMS[baseKey]) {
+          irregularToBase.set(String(form).toLowerCase(), baseKey);
+        }
+      }
+
+      function resolveVocabWord(rawWord, canonHint) {
+        if (canonHint) {
+          const c = String(canonHint).toLowerCase().trim();
+          if (wordByLower.has(c)) return wordByLower.get(c);
+        }
+        const low = String(rawWord || '').toLowerCase().trim().replace(/^[^a-z]+|[^a-z]+$/g, '');
+        if (!low) return null;
+        if (wordByLower.has(low)) return wordByLower.get(low);
+        const irr = irregularToBase.get(low);
+        if (irr && wordByLower.has(irr)) return wordByLower.get(irr);
+
+        const cands = [];
+        if (low.endsWith('ies') && low.length > 4) cands.push(low.slice(0, -3) + 'y');
+        if (low.endsWith('es') && low.length > 3) cands.push(low.slice(0, -2));
+        if (low.endsWith('s') && low.length > 3) cands.push(low.slice(0, -1));
+        if (low.endsWith('ied') && low.length > 4) cands.push(low.slice(0, -3) + 'y');
+        if (low.endsWith('ed') && low.length > 3) {
+          cands.push(low.slice(0, -2));
+          cands.push(low.slice(0, -1));
+          const stem = low.slice(0, -2);
+          if (stem.length >= 3 && stem[stem.length - 1] === stem[stem.length - 2]) {
+            cands.push(stem.slice(0, -1));
+          }
+        }
+        if (low.endsWith('ing') && low.length > 4) {
+          const stem = low.slice(0, -3);
+          cands.push(stem);
+          cands.push(stem + 'e');
+          if (stem.length >= 3 && stem[stem.length - 1] === stem[stem.length - 2]) {
+            cands.push(stem.slice(0, -1));
+          }
+        }
+        if (low.endsWith('ly') && low.length > 4) {
+          cands.push(low.slice(0, -2));
+          if (low.endsWith('ily')) cands.push(low.slice(0, -3) + 'y');
+        }
+        if (low.endsWith('er') && low.length > 4) {
+          cands.push(low.slice(0, -2));
+          cands.push(low.slice(0, -1));
+        }
+        if (low.endsWith('est') && low.length > 5) {
+          cands.push(low.slice(0, -3));
+          cands.push(low.slice(0, -2));
+        }
+        for (const cand of cands) {
+          if (wordByLower.has(cand)) return wordByLower.get(cand);
+        }
+        return null;
+      }
 
       function setReadingSubMode(sub) {
         readingSubMode = sub === 'myfeed' ? 'myfeed' : 'passages';
         document.querySelectorAll('#readingSubBar [data-rsub]').forEach(b => {
           b.classList.toggle('active', b.getAttribute('data-rsub') === readingSubMode);
         });
+        const navWrap = document.getElementById('readingPassageNavWrap');
+        if (navWrap) navWrap.classList.toggle('hidden', readingSubMode !== 'passages');
         document.getElementById('readingPassagesPane').classList.toggle('hidden', readingSubMode !== 'passages');
         document.getElementById('readingFeedPane').classList.toggle('hidden', readingSubMode !== 'myfeed');
         if (readingSubMode === 'myfeed') renderReadingFeed();
@@ -7188,23 +7383,36 @@
       }
 
       function renderReadingNav() {
-        const nav = document.getElementById('readingNavRow');
-        if (!nav) return;
+        const sel = document.getElementById('readingPassageSelect');
         const all = getAllReadingPassages();
         if (currentPassageIdx >= all.length) currentPassageIdx = 0;
         const readSet = new Set((appState.readingStats && appState.readingStats.readIds) || []);
-        nav.innerHTML = '<span class="ctrl-label">微短文</span>' + all.map((p, idx) => {
-          const isRead = readSet.has(p.id);
-          const isCur = idx === currentPassageIdx;
-          const isAi = Boolean(p.isAi);
-          return '<button type="button" class="chip-btn' + (isCur ? ' active' : '') + (isAi ? ' is-ai' : '') + '" data-rpidx="' + idx + '">' +
-            (isRead ? '✓ ' : '') + (isAi ? '✨ ' : (String(idx + 1).padStart(2, '0') + ' ')) + esc(p.topic) +
-          '</button>';
-        }).join('');
+        if (sel) {
+          sel.innerHTML = all.map((p, idx) => {
+            const isRead = readSet.has(p.id);
+            const prefix = (isRead ? '✓ ' : '') + (p.isAi ? '✨ ' : (String(idx + 1).padStart(2, '0') + ' · '));
+            return '<option value="' + idx + '">' + esc(prefix + p.topic + ' — ' + p.title) + '</option>';
+          }).join('');
+          sel.value = String(currentPassageIdx);
+        }
         const progEl = document.getElementById('readingProgressInfo');
         if (progEl) progEl.textContent = '已读 ' + readSet.size + ' / ' + all.length + ' 篇';
         const subBtn = document.querySelector('#readingSubBar [data-rsub="passages"]');
-        if (subBtn) subBtn.textContent = '📖 精编 + AI 微短文（' + all.length + '篇）';
+        if (subBtn) subBtn.textContent = '📖 微短文 (' + all.length + ')';
+      }
+
+      function switchToPassage(idx) {
+        const all = getAllReadingPassages();
+        if (!all.length) return;
+        currentPassageIdx = ((idx % all.length) + all.length) % all.length;
+        clozeAnswers = {};
+        clozeChecked = false;
+        selectedBankWord = null;
+        activeBlankIdx = null;
+        readingQuestionAnswers = {};
+        document.getElementById('readingPeekCard').classList.add('hidden');
+        renderReadingNav();
+        renderReadingPassage();
       }
 
       function getClozeSlotsForPassage(p) {
@@ -7223,44 +7431,120 @@
         return slots;
       }
 
-      function renderReadingPassage() {
-        const p = getCurrentPassage();
-        if (!p) return;
-        const readSet = new Set((appState.readingStats && appState.readingStats.readIds) || []);
-        const isRead = readSet.has(p.id);
+      function splitBodyIntoSentenceSpans(bodyStr) {
+        const s = String(bodyStr || '');
+        const abbrevRx = /\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|e\.g|i\.e|etc|vs|U\.S|U\.K)\.$/i;
+        const spans = [];
+        let start = 0;
+        let inBracket = false;
+        for (let i = 0; i < s.length; i++) {
+          if (s[i] === '[' && s[i + 1] === '[') { inBracket = true; continue; }
+          if (s[i] === ']' && s[i + 1] === ']') { inBracket = false; i++; continue; }
+          if (inBracket) continue;
+          const ch = s[i];
+          if (ch === '.' || ch === '!' || ch === '?') {
+            if (ch === '.' && i > 0 && /\d/.test(s[i - 1]) && /\d/.test(s[i + 1] || '')) continue;
+            let end = i + 1;
+            while (end < s.length && /["'”’)\]]/.test(s[end])) end++;
+            const chunk = s.slice(start, end);
+            const plainChunk = chunk.replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, '$2');
+            if (ch === '.' && abbrevRx.test(plainChunk.trim())) continue;
+            if (end === s.length || /\s/.test(s[end])) {
+              const leadTrim = chunk.length - chunk.trimStart().length;
+              const segStart = start + leadTrim;
+              const segText = s.slice(segStart, end).trimEnd();
+              if (segText) {
+                spans.push({
+                  text: segText,
+                  startOffset: segStart,
+                  plainText: segText.replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, '$2')
+                });
+              }
+              while (end < s.length && /\s/.test(s[end])) end++;
+              start = end;
+              i = end - 1;
+            }
+          }
+        }
+        if (start < s.length) {
+          const tail = s.slice(start).trim();
+          if (tail) {
+            const leadTrim = s.slice(start).length - s.slice(start).trimStart().length;
+            spans.push({
+              text: tail,
+              startOffset: start + leadTrim,
+              plainText: tail.replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, '$2')
+            });
+          }
+        }
+        return spans;
+      }
 
-        document.getElementById('readingBadge').textContent = p.badge || (p.isAi ? '✨ AI 实时生成' : '微短文');
-        document.getElementById('readingTopicTag').textContent = p.topic + ' · ' + (p.targetWords ? p.targetWords.length : 0) + ' 个复现词';
-        document.getElementById('readingTitle').textContent = p.title;
+      function splitZhSentences(zhStr) {
+        const s = String(zhStr || '').trim();
+        if (!s) return [];
+        const parts = s.match(/[^。！？]+[。！？]+(?:[”’」』）)]*)?/g);
+        if (!parts) return [s];
+        const joinedLen = parts.join('').length;
+        const rest = s.slice(joinedLen).trim();
+        if (rest) parts.push(rest);
+        return parts.map(x => x.trim()).filter(Boolean);
+      }
 
-        const delBtn = document.getElementById('btnReadDeleteAi');
-        if (delBtn) delBtn.classList.toggle('hidden', !p.isAi);
+      function alignZhToEnSentences(passage, enCount) {
+        if (!enCount) return [];
+        if (Array.isArray(passage.zhSentences) && passage.zhSentences.length === enCount) {
+          return passage.zhSentences.map(x => String(x || '').trim());
+        }
+        const zhList = splitZhSentences(passage.zh || '');
+        if (!zhList.length) return new Array(enCount).fill('');
+        if (zhList.length === enCount) return zhList;
+        if (zhList.length > enCount) {
+          const out = [];
+          for (let i = 0; i < enCount; i++) {
+            const from = Math.floor(i * zhList.length / enCount);
+            const to = Math.floor((i + 1) * zhList.length / enCount);
+            out.push(zhList.slice(from, to).join(''));
+          }
+          return out;
+        }
+        const out = new Array(enCount).fill('');
+        for (let i = 0; i < zhList.length; i++) {
+          const targetIdx = Math.min(enCount - 1, Math.floor(i * enCount / zhList.length));
+          out[targetIdx] = out[targetIdx] ? (out[targetIdx] + zhList[i]) : zhList[i];
+        }
+        return out;
+      }
 
-        const doneBtn = document.getElementById('btnReadMarkDone');
-        doneBtn.textContent = isRead ? '✅ 本篇已读' : '✅ 标为已读';
-        doneBtn.className = isRead ? 'btn btn-sm' : 'btn btn-success btn-sm';
+      function wrapPlainTextWords(textSlice, sentIdx, canonHint) {
+        const wordRx = /([A-Za-z]+(?:['’-][A-Za-z]+)*)/g;
+        let last = 0;
+        let html = '';
+        let wm;
+        while ((wm = wordRx.exec(textSlice)) !== null) {
+          if (wm.index > last) html += esc(textSlice.slice(last, wm.index));
+          const raw = wm[1];
+          const canonAttr = canonHint ? (' data-canon="' + esc(canonHint) + '"') : '';
+          html += '<span class="rd-word" data-word="' + esc(raw.toLowerCase()) + '" data-raw="' + esc(raw) + '" data-sent="' + sentIdx + '"' + canonAttr + '>' + esc(raw) + '</span>';
+          last = wm.index + wm[0].length;
+        }
+        if (last < textSlice.length) html += esc(textSlice.slice(last));
+        return html;
+      }
 
-        document.getElementById('btnReadModePeek').classList.toggle('active', readingMode === 'peek');
-        document.getElementById('btnReadModeCloze').classList.toggle('active', readingMode === 'cloze');
-        document.getElementById('readingWordBankWrap').classList.toggle('hidden', readingMode !== 'cloze');
-
-        const zhBox = document.getElementById('readingZhBox');
-        zhBox.textContent = p.zh;
-        zhBox.classList.toggle('hidden', !readingShowZh);
-        document.getElementById('btnReadToggleZh').textContent = readingShowZh ? '🙈 隐藏译文' : '🈶 显示译文';
-
-        // Build passage body HTML
-        const slots = getClozeSlotsForPassage(p);
-        const slotStartMap = new Map(slots.map((s, idx) => [s.start, { ...s, idx }]));
+      function renderSentenceBodyHtml(span, sentIdx, slotStartMap) {
         const rx = /\[\[([^|\]]+)\|([^\]]+)\]\]/g;
         let lastIdx = 0;
-        let outHtml = '';
+        let out = '';
         let m;
-        while ((m = rx.exec(p.body)) !== null) {
-          outHtml += esc(p.body.slice(lastIdx, m.index));
+        while ((m = rx.exec(span.text)) !== null) {
+          if (m.index > lastIdx) {
+            out += wrapPlainTextWords(span.text.slice(lastIdx, m.index), sentIdx, '');
+          }
           const canon = m[1].toLowerCase();
           const disp = m[2];
-          const slotMeta = slotStartMap.get(m.index);
+          const absStart = span.startOffset + m.index;
+          const slotMeta = slotStartMap.get(absStart);
           if (readingMode === 'cloze' && slotMeta) {
             const sIdx = slotMeta.idx;
             const userWord = clozeAnswers[sIdx] || '';
@@ -7271,17 +7555,64 @@
               cls += (userWord.toLowerCase() === slotMeta.canon) ? ' is-ok' : ' is-err';
             }
             const label = userWord ? userWord : ('(' + (sIdx + 1) + ')');
-            outHtml += '<button type="button" class="' + cls + '" data-blankidx="' + sIdx + '">' + esc(label) + '</button>';
+            out += '<button type="button" class="' + cls + '" data-blankidx="' + sIdx + '">' + esc(label) + '</button>';
           } else {
-            const wObj = wordByLower.get(canon);
-            const st = wObj ? getWordStatus(wObj) : 'new';
-            const isWeak = st === 'starred' || st === 'forgotten' || (wObj && isInNotebook(wObj.id));
-            outHtml += '<button type="button" class="rd-token' + (isWeak ? ' is-weak' : '') + '" data-peekword="' + esc(canon) + '">' + esc(disp) + '</button>';
+            out += wrapPlainTextWords(disp, sentIdx, canon);
           }
           lastIdx = m.index + m[0].length;
         }
-        outHtml += esc(p.body.slice(lastIdx));
-        document.getElementById('readingBody').innerHTML = outHtml;
+        if (lastIdx < span.text.length) {
+          out += wrapPlainTextWords(span.text.slice(lastIdx), sentIdx, '');
+        }
+        return out;
+      }
+
+      function renderReadingPassage() {
+        const p = getCurrentPassage();
+        if (!p) return;
+        const readSet = new Set((appState.readingStats && appState.readingStats.readIds) || []);
+        const isRead = readSet.has(p.id);
+
+        document.getElementById('readingBadge').textContent = (p.isAi ? '✨ AI · ' : '') + p.topic;
+        document.getElementById('readingTitle').textContent = p.title;
+
+        const delBtn = document.getElementById('btnReadDeleteAi');
+        if (delBtn) delBtn.classList.toggle('hidden', !p.isAi);
+
+        const doneBtn = document.getElementById('btnReadMarkDone');
+        doneBtn.textContent = isRead ? '✓ 已读' : '标为已读';
+        doneBtn.classList.toggle('is-done', isRead);
+
+        document.getElementById('btnReadModePeek').classList.toggle('active', readingMode === 'peek');
+        document.getElementById('btnReadModeCloze').classList.toggle('active', readingMode === 'cloze');
+        document.getElementById('readingWordBankWrap').classList.toggle('hidden', readingMode !== 'cloze');
+        const hintEl = document.getElementById('readingHintLine');
+        if (hintEl) hintEl.classList.toggle('hidden', readingMode === 'cloze');
+
+        const zhBtn = document.getElementById('btnReadToggleZh');
+        zhBtn.textContent = readingShowZh ? '🙈 译文' : '🈶 译文';
+        zhBtn.classList.toggle('is-on', readingShowZh);
+
+        const slots = getClozeSlotsForPassage(p);
+        const slotStartMap = new Map(slots.map((s, idx) => [s.start, { ...s, idx }]));
+        const sentSpans = splitBodyIntoSentenceSpans(p.body);
+        currentRenderedSentencePlainTexts = sentSpans.map(sp => sp.plainText);
+
+        if (readingShowZh) {
+          const zhLines = alignZhToEnSentences(p, sentSpans.length);
+          document.getElementById('readingBody').innerHTML = sentSpans.map((sp, sIdx) => {
+            const enHtml = renderSentenceBodyHtml(sp, sIdx, slotStartMap);
+            const zhText = zhLines[sIdx] || '';
+            return '<div class="rd-sent-block">' +
+              '<div class="rd-sent-en">' + enHtml + '</div>' +
+              (zhText ? '<div class="rd-sent-zh">' + esc(zhText) + '</div>' : '') +
+            '</div>';
+          }).join('');
+        } else {
+          document.getElementById('readingBody').innerHTML = sentSpans
+            .map((sp, sIdx) => renderSentenceBodyHtml(sp, sIdx, slotStartMap))
+            .join(' ');
+        }
 
         if (readingMode === 'cloze') {
           const usedSet = new Set(Object.values(clozeAnswers).map(x => String(x).toLowerCase()));
@@ -7293,7 +7624,6 @@
           }).join('');
         }
 
-        // Render questions
         const qBox = document.getElementById('readingQuestionsBox');
         qBox.innerHTML = (p.questions || []).map((q, qIdx) => {
           const chosen = readingQuestionAnswers[qIdx];
@@ -7315,58 +7645,229 @@
         }).join('');
       }
 
-      function showReadingPeekCard(canonWord) {
-        const w = wordByLower.get(canonWord.toLowerCase());
+      function closeReadingPeekCard() {
         const card = document.getElementById('readingPeekCard');
-        if (!w || !card) return;
-        const st = getWordStatus(w);
-        const nbOn = isInNotebook(w.id);
+        if (card) card.classList.add('hidden');
+        document.querySelectorAll('#readingBody .rd-word').forEach(x => x.classList.remove('is-active'));
+      }
+
+      function renderExternalPeekCard(displayWord, info) {
+        const card = document.getElementById('readingPeekCard');
+        if (!card) return;
+        const lemmaNote = (info.lemma && info.lemma.toLowerCase() !== displayWord.toLowerCase())
+          ? ('<span style="font-size:12px;color:var(--muted);">（原形：' + esc(info.lemma) + '）</span>')
+          : '';
+        const dictUrl = 'https://dictionary.cambridge.org/dictionary/english-chinese-simplified/' + encodeURIComponent((info.lemma || displayWord).toLowerCase());
         card.innerHTML =
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
             '<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">' +
-              '<strong style="font-family:var(--font-serif);font-size:19px;color:var(--ink);">' + esc(w.word) + '</strong>' +
-              '<span style="font-family:var(--font-mono);font-size:12.5px;color:var(--muted);">' + esc(w.ipa) + '</span>' +
-              '<span class="prompt-pos" style="margin:0;">' + esc(w.pos) + '</span>' +
-              '<button type="button" class="audio-btn btn-sm" data-speak="' + esc(w.speechText) + '" style="min-height:28px;padding:2px 8px;font-size:12px;">🔊</button>' +
+              '<strong style="font-family:var(--font-serif);font-size:19px;color:var(--ink);">' + esc(displayWord) + '</strong>' +
+              lemmaNote +
+              (info.ipa ? '<span style="font-family:var(--font-mono);font-size:12.5px;color:var(--muted);">' + esc(info.ipa) + '</span>' : '') +
+              (info.pos ? '<span class="prompt-pos" style="margin:0;">' + esc(info.pos) + '</span>' : '') +
+              '<button type="button" class="audio-btn btn-sm" data-speak="' + esc(displayWord) + '" style="min-height:28px;padding:2px 8px;font-size:12px;">🔊</button>' +
             '</div>' +
-            '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
-              '<button type="button" class="qs-btn' + (nbOn ? ' active-nb' : '') + '" id="btnPeekNb">' + (nbOn ? '📌 已在生词本' : '📌 加生词本') + '</button>' +
-              '<button type="button" class="qs-btn' + (st === 'forgotten' || st === 'starred' ? ' active-forg' : '') + '" id="btnPeekWeak">🔴 仍不熟标红</button>' +
+            '<div style="display:flex;gap:6px;align-items:center;">' +
+              '<span style="font-size:11.5px;color:var(--muted);font-weight:700;">' + esc(info.source || '全文点词即查') + '</span>' +
+              '<button type="button" class="rd-act-btn" id="btnPeekClose" title="关闭词卡">×</button>' +
             '</div>' +
           '</div>' +
-          '<div style="font-size:15px;font-weight:800;color:var(--ink);margin-bottom:4px;">' + esc(w.meaning) + '</div>' +
-          (w.collocation ? '<div style="font-size:13px;color:var(--cobalt);font-weight:700;">🔗 迷你词伙：' + esc(w.collocation) + (w.collocationTrans ? '（' + esc(w.collocationTrans) + '）' : '') + '</div>' : '') +
-          (w.mnemonic ? '<div style="font-size:12.5px;color:var(--ink-2);margin-top:3px;">💡 记忆法：' + esc(w.mnemonic) + '</div>' : '');
+          (info.loading
+            ? '<div style="font-size:14px;color:var(--muted);">⏳ 正在查询释义与音标...</div>'
+            : (
+              '<div style="font-size:15px;font-weight:800;color:var(--ink);margin-bottom:4px;">' + esc(info.meaning || '（暂无中文释义）') + '</div>' +
+              (info.enDef ? '<div style="font-size:12.5px;color:var(--ink-2);margin-bottom:3px;">📖 ' + esc(info.enDef) + '</div>' : '') +
+              (info.collocation ? '<div style="font-size:13px;color:var(--cobalt);font-weight:700;">🔗 常见搭配：' + esc(info.collocation) + '</div>' : '') +
+              '<div style="margin-top:5px;"><a href="' + dictUrl + '" target="_blank" rel="noopener" style="font-size:12px;color:var(--cobalt);font-weight:700;text-decoration:none;">🔗 在剑桥词典查看详情 ↗</a></div>'
+            )
+          );
         card.classList.remove('hidden');
-        speak(w.speechText);
-
-        document.getElementById('btnPeekNb').addEventListener('click', () => {
-          const added = toggleNotebookWord(w.id);
-          showReadingPeekCard(w.word);
-          renderReadingPassage();
-          showToast(added ? '📌 已加入生词本' : '已移出生词本');
-        });
-        document.getElementById('btnPeekWeak').addEventListener('click', () => {
-          setWordStatus(w, 'forgotten', { resetStat: true });
-          addWordToNotebook(w.id);
-          showReadingPeekCard(w.word);
-          renderReadingPassage();
-          showToast('🔴 已标红并加入生词本');
-        });
+        const closeBtn = document.getElementById('btnPeekClose');
+        if (closeBtn) closeBtn.addEventListener('click', closeReadingPeekCard);
       }
 
-      document.getElementById('readingNavRow').addEventListener('click', e => {
-        const btn = e.target.closest('[data-rpidx]');
-        if (!btn) return;
-        currentPassageIdx = Number(btn.getAttribute('data-rpidx')) || 0;
-        clozeAnswers = {};
-        clozeChecked = false;
-        selectedBankWord = null;
-        activeBlankIdx = null;
-        readingQuestionAnswers = {};
-        document.getElementById('readingPeekCard').classList.add('hidden');
-        renderReadingNav();
-        renderReadingPassage();
+      async function lookupExternalWordOnline(word, sentenceText) {
+        const cleanWord = String(word || '').trim();
+        const low = cleanWord.toLowerCase();
+        const cfg = loadAiCfg();
+
+        if (cfg && cfg.apiKey) {
+          const controller = new AbortController();
+          const tid = setTimeout(() => controller.abort(), 10000);
+          try {
+            const res = await fetch(cfg.baseUrl.replace(/\/+$/, '') + '/chat/completions', {
+              method: 'POST',
+              signal: controller.signal,
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: 'Bearer ' + cfg.apiKey
+              },
+              body: JSON.stringify({
+                model: cfg.model,
+                temperature: 0.2,
+                max_tokens: 180,
+                messages: [
+                  {
+                    role: 'system',
+                    content: 'Return ONLY valid JSON: {"lemma":"base_form","ipa":"/uk_ipa/","pos":"n./v./adj./adv./prep./conj.","meaning":"简明中文释义（结合该句语境）","collocation":"1个常见英文搭配（中文）"}.'
+                  },
+                  {
+                    role: 'user',
+                    content: 'Word: "' + cleanWord + '"\nSentence context: "' + (sentenceText || '') + '"'
+                  }
+                ]
+              })
+            });
+            clearTimeout(tid);
+            if (res.ok) {
+              const data = await res.json();
+              const raw = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+              if (raw) {
+                const parsed = extractJsonObject(raw);
+                if (parsed && parsed.meaning) {
+                  return {
+                    lemma: String(parsed.lemma || cleanWord).trim(),
+                    ipa: String(parsed.ipa || '').trim(),
+                    pos: String(parsed.pos || '').trim(),
+                    meaning: String(parsed.meaning || '').trim(),
+                    collocation: String(parsed.collocation || '').trim(),
+                    source: '✨ AI 语境释义'
+                  };
+                }
+              }
+            }
+          } catch (e) {
+            clearTimeout(tid);
+          }
+        }
+
+        const [dictRes, transRes] = await Promise.allSettled([
+          fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(low)).then(r => r.ok ? r.json() : null),
+          fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(low) + '&langpair=en|zh-CN').then(r => r.ok ? r.json() : null)
+        ]);
+
+        let ipa = '';
+        let pos = '';
+        let enDef = '';
+        let zhMeaning = '';
+
+        if (dictRes.status === 'fulfilled' && Array.isArray(dictRes.value) && dictRes.value[0]) {
+          const d0 = dictRes.value[0];
+          const ph = (d0.phonetics || []).find(x => x && x.text);
+          ipa = d0.phonetic || (ph && ph.text) || '';
+          const m0 = Array.isArray(d0.meanings) && d0.meanings[0];
+          if (m0) {
+            pos = m0.partOfSpeech || '';
+            const def0 = Array.isArray(m0.definitions) && m0.definitions[0];
+            if (def0 && def0.definition) enDef = def0.definition;
+          }
+        }
+        if (transRes.status === 'fulfilled' && transRes.value && transRes.value.responseData) {
+          const t = String(transRes.value.responseData.translatedText || '').trim();
+          if (t && t.toLowerCase() !== low) zhMeaning = t;
+        }
+
+        if (!zhMeaning && !enDef) {
+          return {
+            meaning: '当前离线或词典接口暂不可达，可点击下方剑桥词典链接查阅',
+            source: '离线提示'
+          };
+        }
+
+        return {
+          lemma: cleanWord,
+          ipa,
+          pos,
+          meaning: zhMeaning || enDef,
+          enDef: zhMeaning ? enDef : '',
+          collocation: '',
+          source: '🌐 在线词典'
+        };
+      }
+
+      async function showReadingPeekCard(rawWord, canonHint, sentenceText) {
+        const mySeq = ++peekReqSeq;
+        const w = resolveVocabWord(rawWord, canonHint);
+        const card = document.getElementById('readingPeekCard');
+        if (!card) return;
+
+        if (w) {
+          const st = getWordStatus(w);
+          const nbOn = isInNotebook(w.id);
+          card.innerHTML =
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
+              '<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">' +
+                '<strong style="font-family:var(--font-serif);font-size:19px;color:var(--ink);">' + esc(w.word) + '</strong>' +
+                '<span style="font-family:var(--font-mono);font-size:12.5px;color:var(--muted);">' + esc(w.ipa) + '</span>' +
+                '<span class="prompt-pos" style="margin:0;">' + esc(w.pos) + '</span>' +
+                '<button type="button" class="audio-btn btn-sm" data-speak="' + esc(w.speechText) + '" style="min-height:28px;padding:2px 8px;font-size:12px;">🔊</button>' +
+              '</div>' +
+              '<div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">' +
+                '<button type="button" class="qs-btn' + (nbOn ? ' active-nb' : '') + '" id="btnPeekNb">' + (nbOn ? '📌 已在生词本' : '📌 加生词本') + '</button>' +
+                '<button type="button" class="qs-btn' + (st === 'forgotten' || st === 'starred' ? ' active-forg' : '') + '" id="btnPeekWeak">🔴 仍不熟标红</button>' +
+                '<button type="button" class="rd-act-btn" id="btnPeekClose" title="关闭词卡">×</button>' +
+              '</div>' +
+            '</div>' +
+            '<div style="font-size:15px;font-weight:800;color:var(--ink);margin-bottom:4px;">' + esc(w.meaning) + '</div>' +
+            (w.collocation ? '<div style="font-size:13px;color:var(--cobalt);font-weight:700;">🔗 迷你词伙：' + esc(w.collocation) + (w.collocationTrans ? '（' + esc(w.collocationTrans) + '）' : '') + '</div>' : '') +
+            (w.mnemonic ? '<div style="font-size:12.5px;color:var(--ink-2);margin-top:3px;">💡 记忆法：' + esc(w.mnemonic) + '</div>' : '');
+          card.classList.remove('hidden');
+          speak(w.speechText);
+
+          document.getElementById('btnPeekNb').addEventListener('click', () => {
+            const added = toggleNotebookWord(w.id);
+            showReadingPeekCard(w.word, w.word.toLowerCase(), sentenceText);
+            showToast(added ? '📌 已加入生词本' : '已移出生词本');
+          });
+          document.getElementById('btnPeekWeak').addEventListener('click', () => {
+            setWordStatus(w, 'forgotten', { resetStat: true });
+            addWordToNotebook(w.id);
+            showReadingPeekCard(w.word, w.word.toLowerCase(), sentenceText);
+            showToast('🔴 已标红并加入生词本');
+          });
+          document.getElementById('btnPeekClose').addEventListener('click', closeReadingPeekCard);
+          return;
+        }
+
+        const cleanWord = String(rawWord || '').trim();
+        if (!cleanWord) return;
+        const low = cleanWord.toLowerCase();
+        speak(cleanWord);
+
+        const extHint = EXTERNAL_SYNONYM_HINTS[low];
+        if (extHint) {
+          renderExternalPeekCard(cleanWord, {
+            pos: extHint.pos || '',
+            meaning: extHint.meaning || '',
+            collocation: extHint.collocation || '',
+            source: '核心同替词库'
+          });
+          return;
+        }
+
+        if (extDictCache[low] && extDictCache[low].meaning) {
+          renderExternalPeekCard(cleanWord, extDictCache[low]);
+          return;
+        }
+
+        renderExternalPeekCard(cleanWord, { loading: true });
+        const result = await lookupExternalWordOnline(cleanWord, sentenceText);
+        if (mySeq !== peekReqSeq) return;
+        if (result && result.meaning && result.source !== '离线提示') {
+          extDictCache[low] = result;
+          saveExtDictCache();
+        }
+        renderExternalPeekCard(cleanWord, result);
+      }
+
+      document.getElementById('readingPassageSelect').addEventListener('change', e => {
+        switchToPassage(Number(e.target.value) || 0);
+      });
+      document.getElementById('btnReadPrev').addEventListener('click', () => {
+        switchToPassage(currentPassageIdx - 1);
+      });
+      document.getElementById('btnReadNext').addEventListener('click', () => {
+        switchToPassage(currentPassageIdx + 1);
       });
 
       document.getElementById('btnReadRandom').addEventListener('click', () => {
@@ -7382,16 +7883,8 @@
         }
         const pickFrom = unreadIdxs.length ? unreadIdxs : otherIdxs;
         if (pickFrom.length) {
-          currentPassageIdx = pickFrom[Math.floor(Math.random() * pickFrom.length)];
+          switchToPassage(pickFrom[Math.floor(Math.random() * pickFrom.length)]);
         }
-        clozeAnswers = {};
-        clozeChecked = false;
-        selectedBankWord = null;
-        activeBlankIdx = null;
-        readingQuestionAnswers = {};
-        document.getElementById('readingPeekCard').classList.add('hidden');
-        renderReadingNav();
-        renderReadingPassage();
         showToast(unreadIdxs.length ? '🎲 已随机抽取一篇未读微短文' : '🎲 已全部读完，随机抽一篇重温');
       });
 
@@ -7423,7 +7916,7 @@
         clozeChecked = false;
         selectedBankWord = null;
         activeBlankIdx = 0;
-        document.getElementById('readingPeekCard').classList.add('hidden');
+        closeReadingPeekCard();
         renderReadingPassage();
       });
       document.getElementById('btnReadToggleZh').addEventListener('click', () => {
@@ -7450,11 +7943,13 @@
       });
 
       document.getElementById('readingBody').addEventListener('click', e => {
-        const tok = e.target.closest('[data-peekword]');
+        const tok = e.target.closest('.rd-word');
         if (tok) {
-          document.querySelectorAll('#readingBody .rd-token').forEach(x => x.classList.remove('is-active'));
+          document.querySelectorAll('#readingBody .rd-word').forEach(x => x.classList.remove('is-active'));
           tok.classList.add('is-active');
-          showReadingPeekCard(tok.getAttribute('data-peekword'));
+          const sIdx = Number(tok.getAttribute('data-sent'));
+          const sentText = Number.isFinite(sIdx) ? (currentRenderedSentencePlainTexts[sIdx] || '') : '';
+          showReadingPeekCard(tok.getAttribute('data-raw') || tok.getAttribute('data-word'), tok.getAttribute('data-canon') || '', sentText);
           return;
         }
         const blk = e.target.closest('[data-blankidx]');
@@ -7825,13 +8320,13 @@
         const sysPrompt =
           'You are an expert IELTS Academic Reading writer. Write a cohesive 110-145 word Band 7.5 IELTS-style passage naturally weaving ALL given target words with accurate parts of speech. ' +
           'Mark each occurrence of any target word using [[canonical_lowercase|displayed_word]] syntax (for example [[generate|generated]] or [[project|project]]). ' +
-          'Return ONLY valid JSON with exact keys: {"title":"...","topic":"...","body":"...","zh":"...","questions":[{"q":"...","options":["TRUE","FALSE","NOT GIVEN"],"answer":0,"explain":"..."},{"q":"...","options":["...","...","..."],"answer":1,"explain":"..."}]}.';
+          'Return ONLY valid JSON with exact keys: {"title":"...","topic":"...","body":"...","zh":"...","zhSentences":["第1句中文译文","第2句中文译文"],"questions":[{"q":"...","options":["TRUE","FALSE","NOT GIVEN"],"answer":0,"explain":"..."},{"q":"...","options":["...","...","..."],"answer":1,"explain":"..."}]}.';
         const userPrompt =
           'Topic preference: ' + topic + '.\n' +
           'Target words to include (use EVERY word naturally with accurate POS):\n' + wordSpec + '\n\n' +
           'Requirements:\n' +
           '1. body must be natural Band 7.5 English, 110-145 words, wrapping target words as [[canonical|displayed]].\n' +
-          '2. zh must be a smooth Chinese translation of the full passage.\n' +
+          '2. zhSentences must be an array of Chinese translations matching each English sentence in body 1-to-1 in exact order; zh is the joined full Chinese translation.\n' +
           '3. questions must have 2 IELTS reading questions (1 TRUE/FALSE/NOT GIVEN + 1 multiple-choice), answer is 0-based index, explain is concise Chinese.';
 
         const controller = new AbortController();
@@ -7871,6 +8366,9 @@
               }))
             : [];
 
+          const cleanZhSents = Array.isArray(parsed.zhSentences)
+            ? parsed.zhSentences.map(x => String(x || '').trim()).filter(Boolean)
+            : [];
           const newPassage = {
             id: 'ai-' + Date.now(),
             isAi: true,
@@ -7880,7 +8378,8 @@
             targetWords: annotated.foundCanons.length ? annotated.foundCanons : sampled.map(w => w.word.toLowerCase()),
             clozeWords: clozeList,
             body: annotated.body,
-            zh: String(parsed.zh || '（暂无译文）'),
+            zh: String(parsed.zh || (cleanZhSents.length ? cleanZhSents.join('') : '（暂无译文）')),
+            zhSentences: cleanZhSents.length ? cleanZhSents : undefined,
             questions: cleanQs
           };
 
@@ -7896,12 +8395,14 @@
           clozeAnswers = {};
           clozeChecked = false;
           readingQuestionAnswers = {};
-          document.getElementById('readingPeekCard').classList.add('hidden');
+          closeReadingPeekCard();
+          document.getElementById('aiGenPanel').classList.add('hidden');
+          document.getElementById('btnToggleAiGen').setAttribute('aria-expanded', 'false');
           markDirtyAndSync();
           renderReadingNav();
           renderReadingPassage();
           setAiStatus('✅ 已生成并保存！命中 ' + annotated.foundCanons.length + '/' + sampled.length + ' 个抽取词（已随云端同步）', 'ok');
-          showToast('✨ 新短文已生成并保存！');
+          showToast('✨ 新短文已生成并保存（命中 ' + annotated.foundCanons.length + '/' + sampled.length + ' 词）');
         } catch (err) {
           clearTimeout(timerId);
           const msg = err.name === 'AbortError' ? '请求超时（38s），请重试或更换更快的模型' : err.message;
