@@ -1629,67 +1629,6 @@
       color: var(--amber);
       border-color: var(--amber-bd);
     }
-    .cold-stage {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 24px 16px 18px;
-      text-align: center;
-      margin-bottom: 14px;
-    }
-    .cold-word {
-      font-family: var(--font-serif);
-      font-size: clamp(30px, 6vw, 44px);
-      font-weight: 800;
-      color: var(--ink);
-      letter-spacing: -0.01em;
-      margin-bottom: 12px;
-      word-break: break-word;
-    }
-    .cold-timer-wrap {
-      max-width: 340px;
-      margin: 0 auto 8px;
-    }
-    .cold-timer-track {
-      height: 8px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .cold-timer-bar {
-      height: 100%;
-      width: 100%;
-      background: var(--cobalt);
-      transition: width 0.08s linear, background-color 0.2s ease;
-    }
-    .cold-timer-bar.is-warn { background: var(--amber); }
-    .cold-timer-bar.is-over { background: var(--crimson); }
-    .cold-timer-text {
-      margin-top: 5px;
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--muted);
-    }
-    .cold-timer-text.is-over { color: var(--crimson); }
-    .cold-chunk-box {
-      background: var(--paper);
-      border: 1.5px solid var(--cobalt-bd);
-      border-left: 4px solid var(--cobalt);
-      border-radius: 11px;
-      padding: 12px 14px;
-      margin-top: 12px;
-      text-align: left;
-    }
-    .cold-chunk-en {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--cobalt);
-    }
-    .cold-chunk-zh {
-      font-size: 13.5px;
-      color: var(--ink-2);
-      margin-top: 2px;
-    }
 
     /* Contextual Micro-Reading Lab */
     .rd-top-bar {
@@ -2383,7 +2322,6 @@
       <div class="submode-bar" id="vocabSubBar">
         <button type="button" class="submode-btn active" data-vsub="group">🎯 20词分组学新词</button>
         <button type="button" class="submode-btn" data-vsub="drill">🔄 已掌握随机刷词</button>
-        <button type="button" class="submode-btn" data-vsub="cold">🧊 裸词 3 秒冷测</button>
       </div>
 
       <div class="gs-bar" id="vocabGroupBar"></div>
@@ -2490,48 +2428,6 @@
       </article>
       </div>
 
-      <div id="vocabColdPane" class="hidden">
-        <div class="panel">
-          <div class="ctrl-group">
-            <div class="ctrl-row" id="coldScopeRow">
-              <span class="ctrl-label">冷测词池</span>
-              <button type="button" class="chip-btn active" data-coldscope="learned">🟢 已掌握词库 (<span id="coldLearnedCount">0</span>)</button>
-              <button type="button" class="chip-btn" data-coldscope="notebook">📌 我的生词本</button>
-              <button type="button" class="chip-btn" data-coldscope="weak">🔴 重灾+遗忘</button>
-              <button type="button" class="chip-btn" data-coldscope="new">⬜ 未学新词</button>
-              <button type="button" class="chip-btn" data-coldscope="all">🎲 全库裸词</button>
-              <button type="button" class="btn btn-sm" id="btnColdRestart" style="margin-left:auto;">🔄 换一批 / 重抽</button>
-            </div>
-          </div>
-        </div>
-
-        <article class="train-card" id="coldCard">
-          <div class="card-meta-top">
-            <div class="meta-badges">
-              <span class="qtype-badge qt-en2zh">🧊 裸词 3 秒冷测（零拐杖）</span>
-              <span class="status-badge st-new" id="coldStatusBadge">🟡 新词</span>
-              <span class="cooling-badge hidden" id="coldCoolingBadge"></span>
-            </div>
-            <span class="queue-info" id="coldQueueInfo">第 1 词 · 本批余 0 词</span>
-          </div>
-
-          <div class="cold-stage" id="coldStage">
-            <div class="cold-word" id="coldWordDisplay">Ready</div>
-            <div class="cold-timer-wrap" id="coldTimerWrap">
-              <div class="cold-timer-track"><div class="cold-timer-bar" id="coldTimerBar"></div></div>
-              <div class="cold-timer-text" id="coldTimerText">⏱️ 3.0s 内直出中文反应</div>
-            </div>
-          </div>
-
-          <div class="btn-row" id="coldPreRow" style="justify-content:center;">
-            <button type="button" class="btn btn-success" id="btnColdKnow">✅ 3秒内想出来了（核对词伙）</button>
-            <button type="button" class="btn btn-danger" id="btnColdMiss">❌ 没想起来（看词伙+标红）</button>
-          </div>
-
-          <div class="result-box hidden" id="coldRevealBox"></div>
-        </article>
-      </div>
-
       <details class="drawer" id="notebookDrawer">
         <summary>
           <span>📌 我的生词本 · 迷你词伙速览（共 <span id="notebookCount">0</span> 词 · 云端同步）</span>
@@ -2539,7 +2435,7 @@
         </summary>
         <div style="margin-top:10px;">
           <div class="btn-row" style="margin-bottom:8px;">
-            <button type="button" class="btn btn-primary btn-sm" id="btnColdTestNotebook">🧊 裸词冷测生词本</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btnDrillNotebook">🧠 刷词听写生词本</button>
             <button type="button" class="btn btn-violet btn-sm" id="btnReadNotebook">📖 用生词连句阅读</button>
             <button type="button" class="btn btn-danger btn-sm" id="btnStarAllNotebook">🚨 全部标为 ☆重灾区</button>
             <button type="button" class="btn btn-sm" id="btnCopyNotebook">📋 复制词伙清单</button>
@@ -3715,8 +3611,6 @@
         if (nbDrawerEl) nbDrawerEl.textContent = nbCnt + customCnt;
         const lrEl = document.getElementById('learnedGroupScopeCount');
         if (lrEl) lrEl.textContent = learnedCnt;
-        const coldLrEl = document.getElementById('coldLearnedCount');
-        if (coldLrEl) coldLrEl.textContent = learnedCnt;
         const aiMastEl = document.getElementById('aiMasteredPoolCount');
         if (aiMastEl) aiMastEl.textContent = masteredCnt;
       }
@@ -6720,16 +6614,9 @@
       });
 
       // ================================================================
-      // SUBMODE: 20-WORD GROUP SPRINT (PLAN B 3-STAGE) + BARE-WORD COLD TEST
+      // SUBMODE: 20-WORD GROUP SPRINT (PLAN B 3-STAGE) + RANDOM DRILL
       // ================================================================
-      let vocabSubMode = 'group'; // 'group' | 'drill' | 'cold'
-      let coldScope = 'learned';
-      let coldQueue = [];
-      let coldTotal = 0;
-      let coldDone = 0;
-      let coldCurrent = null;
-      let coldTimerId = null;
-      let coldStartTs = 0;
+      let vocabSubMode = 'group'; // 'group' | 'drill'
       let recogRevealed = false;
 
       function isGroupQuizActive() {
@@ -7293,32 +7180,18 @@
         }
       }
 
-      function stopColdTimer() {
-        if (coldTimerId) {
-          clearInterval(coldTimerId);
-          coldTimerId = null;
-        }
-      }
-
       function setVocabSubMode(mode) {
-        vocabSubMode = (mode === 'cold' || mode === 'drill') ? mode : 'group';
+        vocabSubMode = (mode === 'drill') ? 'drill' : 'group';
         stopEnglishAudio();
-        stopColdTimer();
         document.querySelectorAll('#vocabSubBar [data-vsub]').forEach(b => {
           b.classList.toggle('active', b.getAttribute('data-vsub') === vocabSubMode);
         });
-        document.getElementById('vocabColdPane').classList.toggle('hidden', vocabSubMode !== 'cold');
         if (vocabSubMode === 'group') {
           renderGroupSprintUi();
         } else {
           renderGroupSprintUi();
-          document.getElementById('vocabDrillPane').classList.toggle('hidden', vocabSubMode !== 'drill');
-          if (vocabSubMode === 'drill') {
-            pickNextVocabCard(false);
-          } else if (vocabSubMode === 'cold') {
-            buildColdQueue();
-            pickNextColdCard();
-          }
+          document.getElementById('vocabDrillPane').classList.toggle('hidden', false);
+          pickNextVocabCard(false);
         }
       }
 
@@ -7327,366 +7200,6 @@
         if (!btn) return;
         setVocabSubMode(btn.getAttribute('data-vsub'));
       });
-
-      function makeCustomColdWord(cw) {
-        const wStr = String((cw && cw.word) || '').trim();
-        return {
-          id: 'custom:' + wStr.toLowerCase(),
-          isCustom: true,
-          word: wStr,
-          ipa: String((cw && cw.ipa) || ''),
-          pos: String((cw && cw.pos) || '阅读摘录'),
-          meaning: String((cw && cw.meaning) || ''),
-          collocation: String((cw && cw.collocation) || ''),
-          collocationTrans: '',
-          mnemonic: '',
-          example_en: String((cw && cw.example_en) || ''),
-          example_zh: String((cw && cw.example_zh) || ''),
-          speechText: wStr,
-          defaultStatus: 'forgotten'
-        };
-      }
-
-      function resolveColdWordById(id) {
-        const sid = String(id || '');
-        if (sid.startsWith('custom:')) {
-          const targetLow = sid.slice(7);
-          const cw = (appState.customNotebook || []).find(x => String(x.word || '').toLowerCase() === targetLow);
-          return cw ? makeCustomColdWord(cw) : null;
-        }
-        return wordById.get(sid) || null;
-      }
-
-      function getColdSourceWords() {
-        if (coldScope === 'learned') {
-          return VOCAB_DATA.filter(w => getWordStatus(w) !== 'new');
-        }
-        if (coldScope === 'notebook') {
-          const nbSet = new Set(appState.notebookIds || []);
-          const coreList = VOCAB_DATA.filter(w => nbSet.has(w.id));
-          const customList = (appState.customNotebook || []).map(makeCustomColdWord);
-          return [...customList, ...coreList];
-        }
-        if (coldScope === 'weak') {
-          return VOCAB_DATA.filter(w => {
-            const st = getWordStatus(w);
-            return st === 'starred' || st === 'forgotten';
-          });
-        }
-        if (coldScope === 'new') {
-          return VOCAB_DATA.filter(w => getWordStatus(w) === 'new');
-        }
-        return VOCAB_DATA;
-      }
-
-      function buildColdQueue() {
-        const pool = shuffleArrayCopy(getColdSourceWords()).slice(0, 20);
-        coldQueue = pool.map(w => w.id);
-        coldTotal = coldQueue.length;
-        coldDone = 0;
-      }
-
-      function pickNextColdCard() {
-        stopColdTimer();
-        const revealBox = document.getElementById('coldRevealBox');
-        const preRow = document.getElementById('coldPreRow');
-        const timerWrap = document.getElementById('coldTimerWrap');
-        if (revealBox) {
-          revealBox.classList.add('hidden');
-          revealBox.innerHTML = '';
-        }
-        if (preRow) preRow.classList.remove('hidden');
-        if (timerWrap) timerWrap.classList.remove('hidden');
-
-        if (!coldQueue.length) {
-          coldCurrent = null;
-          if (timerWrap) timerWrap.classList.add('hidden');
-          if (preRow) preRow.classList.add('hidden');
-          if (coldTotal === 0) {
-            document.getElementById('coldWordDisplay').textContent = '📭 暂无可冷测词';
-            document.getElementById('coldQueueInfo').textContent = '0 / 0';
-            if (revealBox) {
-              revealBox.innerHTML =
-                '<div class="verdict-banner verdict-info"><span>当前选中的冷测词池为空。' + (coldScope === 'learned' ? '请先在「🎯 20词分组学新词」完成 1 组，再回来冷测复习！' : '可切换上方其他词池再测。') + '</span></div>' +
-                (coldScope === 'learned'
-                  ? '<div class="btn-row"><button type="button" class="btn btn-primary btn-sm" id="btnColdGoGroup">🎯 去 20 词分组学新词</button></div>'
-                  : '');
-              revealBox.classList.remove('hidden');
-              const gb = document.getElementById('btnColdGoGroup');
-              if (gb) gb.addEventListener('click', () => setVocabSubMode('group'));
-            }
-            return;
-          }
-          document.getElementById('coldWordDisplay').textContent = '🎉 本批冷测已完成';
-          document.getElementById('coldQueueInfo').textContent = '本批 ' + coldTotal + ' / ' + coldTotal;
-          if (revealBox) {
-            revealBox.innerHTML =
-              '<div class="verdict-banner verdict-ok"><span>✅ 已完成本批裸词 3 秒冷测（共 ' + coldTotal + ' 词）</span></div>' +
-              '<div class="btn-row"><button type="button" class="btn btn-primary btn-sm" id="btnColdMoreBatch">🔄 再抽下一批</button></div>';
-            revealBox.classList.remove('hidden');
-            const mb = document.getElementById('btnColdMoreBatch');
-            if (mb) mb.addEventListener('click', () => { buildColdQueue(); pickNextColdCard(); });
-          }
-          return;
-        }
-
-        const nextId = coldQueue.shift();
-        const w = resolveColdWordById(nextId);
-        if (!w) { pickNextColdCard(); return; }
-        coldCurrent = w;
-        coldDone++;
-
-        const st = w.isCustom ? 'new' : getWordStatus(w);
-        const stEl = document.getElementById('coldStatusBadge');
-        stEl.textContent = w.isCustom ? '📖 阅读摘录' : STATUS_LABELS[st];
-        stEl.className = 'status-badge st-' + st;
-
-        const coolEl = document.getElementById('coldCoolingBadge');
-        if (coolEl) coolEl.className = 'cooling-badge hidden';
-
-        document.getElementById('coldQueueInfo').textContent = '第 ' + coldDone + ' / ' + coldTotal + ' 词 · 余 ' + coldQueue.length + ' 词';
-        document.getElementById('coldWordDisplay').textContent = w.word;
-
-        const bar = document.getElementById('coldTimerBar');
-        const txt = document.getElementById('coldTimerText');
-        bar.style.width = '100%';
-        bar.classList.remove('is-warn', 'is-over');
-        txt.classList.remove('is-over');
-        txt.textContent = '⏱️ 3.0s 内直出中文反应…';
-        coldStartTs = Date.now();
-        coldTimerId = setInterval(() => {
-          const elapsed = Date.now() - coldStartTs;
-          const remain = Math.max(0, 3000 - elapsed);
-          const pct = Math.round((remain / 3000) * 100);
-          bar.style.width = pct + '%';
-          if (remain <= 0) {
-            bar.classList.add('is-over');
-            txt.classList.add('is-over');
-            txt.textContent = '⌛ 超过 3 秒！若卡壳超过 3 秒，建议按“没想起来”回炉';
-            stopColdTimer();
-          } else {
-            if (remain < 1200) bar.classList.add('is-warn');
-            txt.textContent = '⏱️ 剩余 ' + (remain / 1000).toFixed(1) + 's（不许看词性/例句）';
-          }
-        }, 80);
-      }
-
-      function applyColdMissOutcome(w) {
-        const stat = getWordStat(w);
-        const prevSt = getWordStatus(w);
-        stat.streak = 0;
-        stat.spellStreak = 0;
-        stat.en2zhPassed = 0;
-        stat.spellPassed = 0;
-        stat.coolingUntil = 0;
-        stat.wrongStreak += 1;
-        stat.totalWrong += 1;
-        saveWordStat(w, stat);
-
-        let warned = false;
-        let demoted = false;
-        if (prevSt === 'mastered') {
-          if (stat.wrongStreak < 2) {
-            warned = true;
-            markDirtyAndSync();
-            updateKPIs();
-            updateScopeCounts();
-          } else {
-            demoted = true;
-            setWordStatus(w, 'forgotten');
-            addWordToNotebook(w.id);
-            renderNotebookDrawer();
-          }
-        } else {
-          if (prevSt === 'new') {
-            demoted = true;
-            setWordStatus(w, 'forgotten');
-          } else if (prevSt === 'forgotten' && (stat.wrongStreak >= 2 || stat.totalWrong >= 3)) {
-            setWordStatus(w, 'starred');
-          } else {
-            markDirtyAndSync();
-            updateKPIs();
-            updateScopeCounts();
-          }
-          addWordToNotebook(w.id);
-          renderNotebookDrawer();
-        }
-        if (!coldQueue.includes(w.id)) coldQueue.push(w.id);
-        return { prevSt, warned, demoted, wrongStreak: stat.wrongStreak };
-      }
-
-      function revealColdCard(claimedKnown) {
-        if (!coldCurrent) return;
-        const w = coldCurrent;
-        const elapsedMs = Date.now() - coldStartTs;
-        stopColdTimer();
-        document.getElementById('coldPreRow').classList.add('hidden');
-        const box = document.getElementById('coldRevealBox');
-
-        let coldMissOutcome = null;
-        if (!claimedKnown) {
-          recordAttempt(false);
-          if (w.isCustom) {
-            if (!coldQueue.includes(w.id)) coldQueue.push(w.id);
-          } else {
-            coldMissOutcome = applyColdMissOutcome(w);
-          }
-        }
-
-        const chunkHtml = w.collocation
-          ? '<div class="cold-chunk-box">' +
-              '<div style="font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:3px;">🔗 绑定迷你词伙（别再孤立背单词）</div>' +
-              '<div class="cold-chunk-en">' + esc(w.collocation) + '</div>' +
-              (w.collocationTrans ? '<div class="cold-chunk-zh">' + esc(w.collocationTrans) + '</div>' : '') +
-            '</div>'
-          : '';
-
-        const bannerHtml = claimedKnown
-          ? '<div class="verdict-banner verdict-info"><span>⏱️ 反应耗时 ' + (elapsedMs / 1000).toFixed(1) + 's · 请对照下方核实是否真的想对</span></div>'
-          : (coldMissOutcome && coldMissOutcome.warned
-              ? '<div class="verdict-banner verdict-info"><span>🛡️ 首次卡壳缓冲：暂保留 🟢 已掌握（本批末尾复核，连错 2 次才入遗忘）</span></div>'
-              : '<div class="verdict-banner verdict-err"><span>❌ 裸词反应未通过 · ' + (w.isCustom ? '已放回本批末尾重测' : '已加入生词本并插回本批末尾重测') + '</span></div>');
-
-        const missConfirmLabel = (!w.isCustom && getWordStatus(w) === 'mastered' && getWordStat(w).wrongStreak === 0)
-          ? '😅 记偏了（先末尾复核）'
-          : '😅 记偏了，标红并加生词本';
-
-        const actionBtnsHtml = claimedKnown
-          ? (w.isCustom
-              ? '<button type="button" class="btn btn-success btn-sm" id="btnColdConfirmOk">👍 确实想对了（通过）</button>' +
-                '<button type="button" class="btn btn-primary btn-sm" id="btnColdCustomGraduate">✓ 已吃透，移出生词本</button>' +
-                '<button type="button" class="btn btn-danger btn-sm" id="btnColdConfirmMiss">😅 记偏了，末尾重测</button>'
-              : '<button type="button" class="btn btn-success btn-sm" id="btnColdConfirmOk">👍 确实想对了（通过）</button>' +
-                '<button type="button" class="btn btn-danger btn-sm" id="btnColdConfirmMiss">' + missConfirmLabel + '</button>')
-          : (coldMissOutcome && coldMissOutcome.warned
-              ? '<button type="button" class="btn btn-danger btn-sm" id="btnColdDemoteNow">🔴 确实忘了，直接入遗忘</button>' +
-                '<button type="button" class="btn btn-primary btn-sm" id="btnColdNext">保留已掌握，下一词 →</button>'
-              : '<button type="button" class="btn btn-primary btn-sm" id="btnColdNext">下一词 →</button>');
-
-        box.innerHTML =
-          bannerHtml +
-          '<div class="word-detail-card">' +
-            '<div class="word-detail-top">' +
-              '<div class="detail-header">' +
-                '<span class="detail-word">' + esc(w.word) + '</span>' +
-                '<span class="detail-ipa">' + esc(w.ipa) + '</span>' +
-                '<span class="prompt-pos" style="margin:0;">' + esc(w.pos) + '</span>' +
-                '<button type="button" class="audio-btn btn-sm" data-speak="' + esc(w.speechText) + '">🔊 朗读</button>' +
-              '</div>' +
-              '<div class="detail-meaning">' + esc(w.meaning) + '</div>' +
-            '</div>' +
-            (w.mnemonic || w.example_en
-              ? '<div class="word-detail-divider"></div><div class="word-detail-body">' +
-                  (w.mnemonic ? '<div class="det-line"><span class="det-tag tag-mem">💡 记忆法</span><span>' + esc(w.mnemonic) + '</span></div>' : '') +
-                  (w.example_en ? '<div class="det-line"><span class="det-tag tag-ex">📝 例句</span><div><div>' + highlightExampleTarget(w.example_en, w.word) + '</div><div style="color:var(--muted);font-size:13px;">' + esc(w.example_zh) + '</div></div></div>' : '') +
-                '</div>'
-              : '') +
-          '</div>' +
-          chunkHtml +
-          '<div class="btn-row" style="margin-top:6px;">' + actionBtnsHtml + '</div>';
-
-        box.classList.remove('hidden');
-        speak(w.speechText);
-
-        const okBtn = document.getElementById('btnColdConfirmOk');
-        const gradBtn = document.getElementById('btnColdCustomGraduate');
-        const missBtn = document.getElementById('btnColdConfirmMiss');
-        const demoteNowBtn = document.getElementById('btnColdDemoteNow');
-        const nextBtn = document.getElementById('btnColdNext');
-        if (okBtn) {
-          okBtn.addEventListener('click', () => {
-            recordAttempt(true);
-            if (w.isCustom) {
-              pickNextColdCard();
-              return;
-            }
-            const stNow = getWordStatus(w);
-            const stat = getWordStat(w);
-            const wasMasteredWarn = stNow === 'mastered' && stat.wrongStreak > 0;
-            stat.en2zhPassed += 1;
-            stat.wrongStreak = 0;
-            stat.coolingUntil = 0;
-            if (stNow === 'starred') {
-              stat.streak = 0;
-              stat.retryStep = 0;
-              saveWordStat(w, stat);
-              setWordStatus(w, 'forgotten');
-              showToast('🎉 裸词冷测通过！移出重灾区 → 🔴 高频遗忘');
-            } else if (stNow === 'forgotten') {
-              stat.streak = 0;
-              stat.retryStep = 0;
-              stat.totalWrong = 0;
-              saveWordStat(w, stat);
-              setWordStatus(w, 'mastered');
-              showToast('🏆 裸词冷测通过，回到 🟢 已掌握！');
-            } else {
-              if (wasMasteredWarn) {
-                stat.retryStep = 0;
-                if (stat.totalWrong <= 1) stat.totalWrong = 0;
-              }
-              saveWordStat(w, stat);
-              markDirtyAndSync();
-              updateKPIs();
-              updateScopeCounts();
-              if (wasMasteredWarn) {
-                showToast('✅ 裸词复核通过！已解除预警，稳固保留 🟢 已掌握');
-              }
-            }
-            pickNextColdCard();
-          });
-        }
-        if (gradBtn && w.isCustom) {
-          gradBtn.addEventListener('click', () => {
-            recordAttempt(true);
-            toggleCustomNotebookWord({ word: w.word });
-            showToast('🏆 已吃透，已移出阅读生词本');
-            pickNextColdCard();
-          });
-        }
-        if (missBtn) {
-          missBtn.addEventListener('click', () => {
-            recordAttempt(false);
-            if (w.isCustom) {
-              if (!coldQueue.includes(w.id)) coldQueue.push(w.id);
-              showToast('已放回本批末尾继续冷测');
-              pickNextColdCard();
-              return;
-            }
-            const out = applyColdMissOutcome(w);
-            showToast(out.warned ? '🛡️ 已记录首次卡壳（暂保留 🟢 已掌握，本批末尾复核）' : '已标红并加入生词本，本批末尾继续冷测');
-            pickNextColdCard();
-          });
-        }
-        if (demoteNowBtn) {
-          demoteNowBtn.addEventListener('click', () => {
-            setWordStatus(w, 'forgotten', { resetStat: true });
-            addWordToNotebook(w.id);
-            renderNotebookDrawer();
-            showToast('🔴 已直接移入高频遗忘并加入生词本');
-            pickNextColdCard();
-          });
-        }
-        if (nextBtn) {
-          nextBtn.addEventListener('click', () => pickNextColdCard());
-        }
-      }
-
-      document.getElementById('coldScopeRow').addEventListener('click', e => {
-        const btn = e.target.closest('[data-coldscope]');
-        if (!btn) return;
-        coldScope = btn.getAttribute('data-coldscope');
-        document.querySelectorAll('#coldScopeRow [data-coldscope]').forEach(b => {
-          b.classList.toggle('active', b === btn);
-        });
-        buildColdQueue();
-        pickNextColdCard();
-      });
-      document.getElementById('btnColdRestart').addEventListener('click', () => {
-        buildColdQueue();
-        pickNextColdCard();
-      });
-      document.getElementById('btnColdKnow').addEventListener('click', () => revealColdCard(true));
-      document.getElementById('btnColdMiss').addEventListener('click', () => revealColdCard(false));
 
       // Notebook Drawer (Mini-Chunks + Reading Custom Words & Quick Actions)
       function renderNotebookDrawer() {
@@ -7699,7 +7212,7 @@
         if (!listEl) return;
         const words = ids.map(id => wordById.get(id)).filter(Boolean);
         if (!words.length && !customWords.length) {
-          listEl.innerHTML = '<div style="padding:10px;color:var(--muted);font-size:13px;">生词本暂无词条；刷词、冷测或阅读点词遇到卡壳词时，点击「📌 加生词本」即可归集在此。</div>';
+          listEl.innerHTML = '<div style="padding:10px;color:var(--muted);font-size:13px;">生词本暂无词条；刷词或阅读点词遇到卡壳词时，点击「📌 加生词本」即可归集在此。</div>';
           return;
         }
         const customHtml = customWords.map(cw => {
@@ -7771,12 +7284,20 @@
           showToast('已从生词本移出');
         }
       });
-      document.getElementById('btnColdTestNotebook').addEventListener('click', () => {
-        coldScope = 'notebook';
-        document.querySelectorAll('#coldScopeRow [data-coldscope]').forEach(b => {
-          b.classList.toggle('active', b.getAttribute('data-coldscope') === 'notebook');
+      document.getElementById('btnDrillNotebook').addEventListener('click', () => {
+        appState.scope = 'notebook';
+        if (appState.dateFilter) {
+          appState.dateFilter.mode = 'all';
+          appState.dateFilter.onlyUnmastered = false;
+        }
+        dateRound.active = false;
+        dateRound.completed = false;
+        saveState();
+        updateDateFilterUI();
+        document.querySelectorAll('#scopeRow [data-scope]').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-scope') === 'notebook');
         });
-        setVocabSubMode('cold');
+        setVocabSubMode('drill');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
       document.getElementById('btnReadNotebook').addEventListener('click', () => {
@@ -8605,7 +8126,6 @@
       document.querySelectorAll('.mode-tab').forEach(tab => {
         tab.addEventListener('click', () => {
           stopEnglishAudio();
-          stopColdTimer();
           activeTab = tab.getAttribute('data-tab');
           document.querySelectorAll('.mode-tab').forEach(t => {
             const on = t === tab;
@@ -11729,14 +11249,6 @@
           }
           const lookupDrawer = document.getElementById('vocabLookupDrawer');
           if (lookupDrawer && lookupDrawer.open) renderLookupList();
-          if (vocabSubMode === 'cold' && coldCurrent && !coldCurrent.isCustom) {
-            const stNow = getWordStatus(coldCurrent);
-            const stEl = document.getElementById('coldStatusBadge');
-            if (stEl) {
-              stEl.textContent = STATUS_LABELS[stNow];
-              stEl.className = 'status-badge st-' + stNow;
-            }
-          }
           if (!getActiveSyncKey()) {
             setCloudStatusUI('local', '🔒 仅本地保存');
           }
