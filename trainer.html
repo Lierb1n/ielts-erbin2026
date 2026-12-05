@@ -7589,7 +7589,7 @@
         closeReadingPeekCard();
       }
 
-      const EXT_DICT_CACHE_KEY = 'ielts_ext_dict_cache_v1';
+      const EXT_DICT_CACHE_KEY = 'ielts_ext_dict_cache_v2';
       let extDictCache = {};
       try {
         const rawDict = localStorage.getItem(EXT_DICT_CACHE_KEY);
@@ -8038,6 +8038,74 @@
         }
       }
 
+      async function callAiChatCompletions(cfg, payload, opts = {}) {
+        const useStream = opts.stream !== false;
+        const timeoutMs = Number(opts.timeoutMs) || 60000;
+        const controller = new AbortController();
+        const tid = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          const res = await fetch(cfg.baseUrl.replace(/\/+$/, '') + '/chat/completions', {
+            method: 'POST',
+            signal: controller.signal,
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: 'Bearer ' + cfg.apiKey
+            },
+            body: JSON.stringify({ ...payload, stream: useStream })
+          });
+          if (!res.ok) {
+            const errData = await res.json().catch(() => ({}));
+            throw new Error((errData.error && errData.error.message) || ('HTTP ' + res.status));
+          }
+          const ctype = String(res.headers.get('content-type') || '').toLowerCase();
+          if (!useStream || !ctype.includes('text/event-stream') || !res.body || !res.body.getReader) {
+            const data = await res.json().catch(() => ({}));
+            if (data.error && data.error.message) throw new Error(data.error.message);
+            return String((data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '');
+          }
+          const reader = res.body.getReader();
+          const decoder = new TextDecoder('utf-8');
+          let buf = '';
+          let full = '';
+          let reasoningLen = 0;
+          const consumeLine = rawLine => {
+            const line = String(rawLine || '').trim();
+            if (!line || line.startsWith(':')) return;
+            if (!line.startsWith('data:')) return;
+            const jsonStr = line.slice(5).trim();
+            if (!jsonStr || jsonStr === '[DONE]') return;
+            let parsed = null;
+            try { parsed = JSON.parse(jsonStr); } catch (e) { return; }
+            if (parsed && parsed.error && parsed.error.message) {
+              throw new Error(parsed.error.message);
+            }
+            const choice = parsed && parsed.choices && parsed.choices[0];
+            if (!choice) return;
+            const delta = choice.delta || choice.message || {};
+            if (typeof delta.content === 'string' && delta.content) {
+              full += delta.content;
+              if (opts.onProgress) opts.onProgress(full.length, reasoningLen);
+            }
+            if (typeof delta.reasoning_content === 'string' && delta.reasoning_content) {
+              reasoningLen += delta.reasoning_content.length;
+              if (opts.onProgress) opts.onProgress(full.length, reasoningLen);
+            }
+          };
+          while (true) {
+            const step = await reader.read();
+            buf += decoder.decode(step.value || new Uint8Array(), { stream: !step.done });
+            const lines = buf.split('\n');
+            buf = step.done ? '' : (lines.pop() || '');
+            for (const ln of lines) consumeLine(ln);
+            if (step.done) break;
+          }
+          if (buf.trim()) consumeLine(buf);
+          return full;
+        } finally {
+          clearTimeout(tid);
+        }
+      }
+
       async function gradeBackTransWithAi(sentIdx, zhText, refEn, userEn) {
         if (!userEn || userEn.length < 3) {
           showToast('请先输入你的英文试译句子');
@@ -8059,20 +8127,13 @@
         btRevealed.add(sentIdx);
         renderBackTransBox();
 
-        const controller = new AbortController();
-        const tid = setTimeout(() => controller.abort(), 25000);
         try {
-          const res = await fetch(cfg.baseUrl.replace(/\/+$/, '') + '/chat/completions', {
-            method: 'POST',
-            signal: controller.signal,
-            headers: {
-              'Content-Type': 'application/json',
-              Authorization: 'Bearer ' + cfg.apiKey
-            },
-            body: JSON.stringify({
+          const raw = await callAiChatCompletions(
+            cfg,
+            {
               model: cfg.model,
               temperature: 0.3,
-              max_tokens: 360,
+              max_tokens: 600,
               messages: [
                 {
                   role: 'system',
@@ -8083,12 +8144,9 @@
                   content: 'Chinese prompt: "' + zhText + '"\nPassage original sentence: "' + refEn + '"\nStudent translation: "' + userEn + '"'
                 }
               ]
-            })
-          });
-          clearTimeout(tid);
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok) throw new Error((data.error && data.error.message) || ('HTTP ' + res.status));
-          const raw = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+            },
+            { stream: true, timeoutMs: 45000 }
+          );
           const parsed = extractJsonObject(raw);
           btAiReviews[sentIdx] = {
             score: String(parsed.score || '已批改'),
@@ -8103,10 +8161,9 @@
           persistPassageBtState(getCurrentPassage());
           showToast('✅ AI 批改完成并已存入 7.5+ 升级句库');
         } catch (err) {
-          clearTimeout(tid);
           btAiReviews[sentIdx] = {
             score: '⚠️ 批改请求失败',
-            verdict: err.name === 'AbortError' ? '请求超时，可先参考上方原文对照' : err.message,
+            verdict: err.name === 'AbortError' ? '请求超时（45s），可先参考上方原文对照或重试' : err.message,
             fixes: '',
             upgraded: ''
           };
@@ -8234,12 +8291,15 @@
         const card = document.getElementById('readingPeekCard');
         if (!card) return;
         const saveWord = String((info && info.lemma) || displayWord || '').trim();
-        const canBookmark = Boolean(!info.loading && info.meaning && info.source !== '离线提示' && saveWord);
+        const canBookmark = Boolean(!info.loading && !info.isError && info.meaning && saveWord);
         const nbOn = canBookmark && (isInCustomNotebook(saveWord) || isInCustomNotebook(displayWord));
         const lemmaNote = (info.lemma && info.lemma.toLowerCase() !== displayWord.toLowerCase())
           ? ('<span style="font-size:12px;color:var(--muted);">（原形：' + esc(info.lemma) + '）</span>')
           : '';
-        const dictUrl = 'https://dictionary.cambridge.org/dictionary/english-chinese-simplified/' + encodeURIComponent(saveWord.toLowerCase());
+        const qWord = encodeURIComponent(saveWord.toLowerCase());
+        const youdaoUrl = 'https://dict.youdao.com/result?word=' + qWord + '&lang=en';
+        const eudicUrl = 'https://dict.eudic.net/dicts/en/' + qWord;
+        const bingUrl = 'https://cn.bing.com/dict/search?q=' + qWord;
         card.innerHTML =
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
             '<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">' +
@@ -8251,6 +8311,7 @@
             '</div>' +
             '<div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">' +
               '<span style="font-size:11.5px;color:var(--muted);font-weight:700;">' + esc(info.source || '全文点词即查') + '</span>' +
+              (!info.loading ? '<button type="button" class="rd-act-btn" id="btnExtPeekRetry" title="清除缓存并重新用 AI 精查该词">🔄 重查</button>' : '') +
               (canBookmark ? '<button type="button" class="qs-btn' + (nbOn ? ' active-nb' : '') + '" id="btnExtPeekNb">' + (nbOn ? '📌 已在生词本' : '📌 加生词本') + '</button>' : '') +
               '<button type="button" class="rd-act-btn" id="btnPeekClose" title="关闭词卡">×</button>' +
             '</div>' +
@@ -8258,13 +8319,27 @@
           (info.loading
             ? '<div style="font-size:14px;color:var(--muted);">⏳ 正在结合本句语境查词（自动缓存，下次秒开）...</div>'
             : (
-              '<div style="font-size:15px;font-weight:800;color:var(--ink);margin-bottom:4px;">' + esc(info.meaning || '（暂无中文释义）') + '</div>' +
-              (info.enDef ? '<div style="font-size:12.5px;color:var(--ink-2);margin-bottom:3px;">📖 ' + esc(info.enDef) + '</div>' : '') +
-              (info.collocation ? '<div style="font-size:13px;color:var(--cobalt);font-weight:700;">🔗 常见搭配：' + esc(info.collocation) + '</div>' : '') +
-              '<div style="margin-top:5px;"><a href="' + dictUrl + '" target="_blank" rel="noopener" style="font-size:12px;color:var(--cobalt);font-weight:700;text-decoration:none;">🔗 在剑桥词典查看详情 ↗</a></div>'
+              '<div style="font-size:15.5px;font-weight:800;color:' + (info.isError ? 'var(--crimson)' : 'var(--ink)') + ';margin-bottom:5px;">' + esc(info.meaning || '（暂无中文释义）') + '</div>' +
+              (info.commonMeanings ? '<div style="font-size:13px;color:var(--ink-2);margin-bottom:4px;">📚 <strong>其他常见义项：</strong>' + esc(info.commonMeanings) + '</div>' : '') +
+              (info.collocation ? '<div style="font-size:13px;color:var(--cobalt);font-weight:700;margin-bottom:4px;">🔗 <strong>雅思搭配：</strong>' + esc(info.collocation) + '</div>' : '') +
+              (info.memoryTip ? '<div style="font-size:12.5px;color:var(--ink-2);margin-bottom:5px;">💡 ' + esc(info.memoryTip) + '</div>' : '') +
+              '<div style="margin-top:6px;display:flex;gap:12px;flex-wrap:wrap;font-size:12px;font-weight:700;">' +
+                '<a href="' + youdaoUrl + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">有道词典 ↗</a>' +
+                '<a href="' + eudicUrl + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">欧路词典 ↗</a>' +
+                '<a href="' + bingUrl + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">必应词典 ↗</a>' +
+              '</div>'
             )
           );
         card.classList.remove('hidden');
+        const retryBtn = document.getElementById('btnExtPeekRetry');
+        if (retryBtn) {
+          retryBtn.addEventListener('click', () => {
+            const sentEn = Number.isFinite(sentIdx) ? (currentRenderedSentencePlainTexts[sentIdx] || '') : '';
+            delete extDictCache[displayWord.toLowerCase()];
+            saveExtDictCache();
+            showReadingPeekCard(displayWord, '', sentEn, sentIdx, { forceRefresh: true });
+          });
+        }
         const nbBtn = document.getElementById('btnExtPeekNb');
         if (nbBtn) {
           nbBtn.addEventListener('click', () => {
@@ -8289,106 +8364,64 @@
 
       async function lookupExternalWordOnline(word, sentenceText) {
         const cleanWord = String(word || '').trim();
-        const low = cleanWord.toLowerCase();
         const cfg = loadAiCfg();
 
-        if (cfg && cfg.apiKey) {
-          const controller = new AbortController();
-          const tid = setTimeout(() => controller.abort(), 10000);
-          try {
-            const res = await fetch(cfg.baseUrl.replace(/\/+$/, '') + '/chat/completions', {
-              method: 'POST',
-              signal: controller.signal,
-              headers: {
-                'Content-Type': 'application/json',
-                Authorization: 'Bearer ' + cfg.apiKey
-              },
-              body: JSON.stringify({
-                model: cfg.model,
-                temperature: 0.2,
-                max_tokens: 180,
-                messages: [
-                  {
-                    role: 'system',
-                    content: 'Return ONLY valid JSON: {"lemma":"base_form","ipa":"/uk_ipa/","pos":"n./v./adj./adv./prep./conj.","meaning":"简明中文释义（结合该句语境）","collocation":"1个常见英文搭配（中文）"}.'
-                  },
-                  {
-                    role: 'user',
-                    content: 'Word: "' + cleanWord + '"\nSentence context: "' + (sentenceText || '') + '"'
-                  }
-                ]
-              })
-            });
-            clearTimeout(tid);
-            if (res.ok) {
-              const data = await res.json();
-              const raw = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
-              if (raw) {
-                const parsed = extractJsonObject(raw);
-                if (parsed && parsed.meaning) {
-                  return {
-                    lemma: String(parsed.lemma || cleanWord).trim(),
-                    ipa: String(parsed.ipa || '').trim(),
-                    pos: String(parsed.pos || '').trim(),
-                    meaning: String(parsed.meaning || '').trim(),
-                    collocation: String(parsed.collocation || '').trim(),
-                    source: '✨ AI 语境释义'
-                  };
-                }
-              }
-            }
-          } catch (e) {
-            clearTimeout(tid);
-          }
-        }
-
-        const [dictRes, transRes] = await Promise.allSettled([
-          fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(low)).then(r => r.ok ? r.json() : null),
-          fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(low) + '&langpair=en|zh-CN').then(r => r.ok ? r.json() : null)
-        ]);
-
-        let ipa = '';
-        let pos = '';
-        let enDef = '';
-        let zhMeaning = '';
-
-        if (dictRes.status === 'fulfilled' && Array.isArray(dictRes.value) && dictRes.value[0]) {
-          const d0 = dictRes.value[0];
-          const ph = (d0.phonetics || []).find(x => x && x.text);
-          ipa = d0.phonetic || (ph && ph.text) || '';
-          const m0 = Array.isArray(d0.meanings) && d0.meanings[0];
-          if (m0) {
-            pos = m0.partOfSpeech || '';
-            const def0 = Array.isArray(m0.definitions) && m0.definitions[0];
-            if (def0 && def0.definition) enDef = def0.definition;
-          }
-        }
-        if (transRes.status === 'fulfilled' && transRes.value && transRes.value.responseData) {
-          const t = String(transRes.value.responseData.translatedText || '').trim();
-          if (t && t.toLowerCase() !== low) zhMeaning = t;
-        }
-
-        if (!zhMeaning && !enDef) {
+        if (!cfg || !cfg.apiKey) {
           return {
-            meaning: '当前离线或词典接口暂不可达，可点击下方剑桥词典链接查阅',
-            source: '离线提示'
+            isError: true,
+            lemma: cleanWord,
+            meaning: '尚未填写云影 API Key，点上方「✨ AI 生成 → ⚙️ 接口设置」保存后即可显示丰富语境精解（也可点下方有道/欧路词典直查）',
+            source: '未配置 AI'
           };
         }
 
-        return {
-          lemma: cleanWord,
-          ipa,
-          pos,
-          meaning: zhMeaning || enDef,
-          enDef: zhMeaning ? enDef : '',
-          collocation: '',
-          source: '🌐 在线词典'
-        };
+        try {
+          const raw = await callAiChatCompletions(
+            cfg,
+            {
+              model: cfg.model,
+              temperature: 0.2,
+              max_tokens: 600,
+              messages: [
+                {
+                  role: 'system',
+                  content: 'You are an expert IELTS English-Chinese dictionary. Return ONLY valid JSON with these keys: {"lemma":"dictionary base form","ipa":"/uk_ipa/","pos":"n./v./adj./adv./prep./conj.","meaning":"该词在当前句中的准确中文释义","commonMeanings":"该词其他2-3个高频词义（附词性，如：n. 日程表；v. 安排）","collocation":"2个雅思高频实用搭配（含中文）","memoryTip":"1句简洁词根/用法/同义提示"}.'
+                },
+                {
+                  role: 'user',
+                  content: 'Word: "' + cleanWord + '"\nSentence context: "' + (sentenceText || '') + '"'
+                }
+              ]
+            },
+            { stream: true, timeoutMs: 25000 }
+          );
+          const parsed = extractJsonObject(raw);
+          if (!parsed || !parsed.meaning) throw new Error('模型未返回释义字段');
+          return {
+            lemma: String(parsed.lemma || cleanWord).trim(),
+            ipa: String(parsed.ipa || '').trim(),
+            pos: String(parsed.pos || '').trim(),
+            meaning: String(parsed.meaning || '').trim(),
+            commonMeanings: String(parsed.commonMeanings || '').trim(),
+            collocation: String(parsed.collocation || '').trim(),
+            memoryTip: String(parsed.memoryTip || '').trim(),
+            source: '✨ AI 语境精解'
+          };
+        } catch (err) {
+          const msg = err.name === 'AbortError' ? '请求超时（25s）' : (err.message || '网络异常');
+          return {
+            isError: true,
+            lemma: cleanWord,
+            meaning: 'AI 查词失败（' + msg + '），可点右上方「🔄 重查」或下方有道/欧路词典',
+            source: '查询失败'
+          };
+        }
       }
 
-      async function showReadingPeekCard(rawWord, canonHint, sentenceText, sentIdx) {
+      async function showReadingPeekCard(rawWord, canonHint, sentenceText, sentIdx, opts = {}) {
         const mySeq = ++peekReqSeq;
-        const w = resolveVocabWord(rawWord, canonHint);
+        const forceRefresh = Boolean(opts && opts.forceRefresh);
+        const w = forceRefresh ? null : resolveVocabWord(rawWord, canonHint);
         const card = document.getElementById('readingPeekCard');
         if (!card) return;
 
@@ -8435,39 +8468,41 @@
         const low = cleanWord.toLowerCase();
         speak(cleanWord);
 
-        const customHit = (appState.customNotebook || []).find(x => String(x.word || '').toLowerCase() === low);
-        if (customHit) {
-          renderExternalPeekCard(cleanWord, {
-            lemma: customHit.word,
-            ipa: customHit.ipa,
-            pos: customHit.pos,
-            meaning: customHit.meaning,
-            collocation: customHit.collocation,
-            source: '📌 我的生词本'
-          }, sentIdx);
-          return;
-        }
+        if (!forceRefresh) {
+          const customHit = (appState.customNotebook || []).find(x => String(x.word || '').toLowerCase() === low);
+          if (customHit) {
+            renderExternalPeekCard(cleanWord, {
+              lemma: customHit.word,
+              ipa: customHit.ipa,
+              pos: customHit.pos,
+              meaning: customHit.meaning,
+              collocation: customHit.collocation,
+              source: '📌 我的生词本'
+            }, sentIdx);
+            return;
+          }
 
-        const extHint = EXTERNAL_SYNONYM_HINTS[low];
-        if (extHint) {
-          renderExternalPeekCard(cleanWord, {
-            pos: extHint.pos || '',
-            meaning: extHint.meaning || '',
-            collocation: extHint.collocation || '',
-            source: '核心同替词库'
-          }, sentIdx);
-          return;
-        }
+          const extHint = EXTERNAL_SYNONYM_HINTS[low];
+          if (extHint) {
+            renderExternalPeekCard(cleanWord, {
+              pos: extHint.pos || '',
+              meaning: extHint.meaning || '',
+              collocation: extHint.collocation || '',
+              source: '核心同替词库'
+            }, sentIdx);
+            return;
+          }
 
-        if (extDictCache[low] && extDictCache[low].meaning) {
-          renderExternalPeekCard(cleanWord, extDictCache[low], sentIdx);
-          return;
+          if (extDictCache[low] && extDictCache[low].meaning && !extDictCache[low].isError) {
+            renderExternalPeekCard(cleanWord, extDictCache[low], sentIdx);
+            return;
+          }
         }
 
         renderExternalPeekCard(cleanWord, { loading: true }, sentIdx);
         const result = await lookupExternalWordOnline(cleanWord, sentenceText);
         if (mySeq !== peekReqSeq) return;
-        if (result && result.meaning && result.source !== '离线提示') {
+        if (result && result.meaning && !result.isError) {
           extDictCache[low] = result;
           saveExtDictCache();
         }
@@ -8941,44 +8976,52 @@
         const genBtn = document.getElementById('btnAiGenerate');
         genBtn.disabled = true;
         const prevBtnTxt = genBtn.textContent;
-        genBtn.textContent = '⏳ 正在抽词并生成短文...';
+        const startedAt = Date.now();
+        let recvChars = 0;
+        let thinkingChars = 0;
+        const updateGenProgress = () => {
+          const sec = Math.max(1, Math.floor((Date.now() - startedAt) / 1000));
+          const tail = recvChars > 0
+            ? ('已收 ' + recvChars + ' 字')
+            : (thinkingChars > 0 ? '模型推理中' : '等待首字');
+          genBtn.textContent = '⏳ 生成中 ' + sec + 's（' + tail + '）';
+          setAiStatus('🎲 已抽取 ' + sampled.length + ' 词 · ' + cfg.model + ' 已耗时 ' + sec + 's（' + tail + '）...', '');
+        };
+        genBtn.textContent = '⏳ 正在抽词并连接模型...';
         setAiStatus('🎲 已抽取 ' + sampled.length + ' 词，正在请求 ' + cfg.model + ' 编写雅思短文...', '');
+        const progTimer = setInterval(updateGenProgress, 1000);
 
         const sysPrompt =
-          'You are an expert IELTS Academic Reading writer. Write a cohesive 110-145 word Band 7.5 IELTS-style passage naturally weaving ALL given target words with accurate parts of speech. ' +
-          'Mark each occurrence of any target word using [[canonical_lowercase|displayed_word]] syntax (for example [[generate|generated]] or [[project|project]]). ' +
-          'Return ONLY valid JSON with exact keys: {"title":"...","topic":"...","body":"...","zh":"...","zhSentences":["第1句中文译文","第2句中文译文"],"questions":[{"q":"...","options":["TRUE","FALSE","NOT GIVEN"],"answer":0,"explain":"..."},{"q":"...","options":["...","...","..."],"answer":1,"explain":"..."}]}.';
+          'You are an expert IELTS Academic Reading writer. Write a cohesive 110-140 word Band 7.5 IELTS-style passage naturally weaving ALL given target words with accurate parts of speech. ' +
+          'Return ONLY valid JSON with exact keys: {"title":"...","topic":"...","body":"plain English passage without special brackets","zhSentences":["第1句中文译文","第2句中文译文"],"questions":[{"q":"...","options":["TRUE","FALSE","NOT GIVEN"],"answer":0,"explain":"..."},{"q":"...","options":["...","...","..."],"answer":1,"explain":"..."}]}.';
         const userPrompt =
           'Topic preference: ' + topic + '.\n' +
           'Target words to include (use EVERY word naturally with accurate POS):\n' + wordSpec + '\n\n' +
           'Requirements:\n' +
-          '1. body must be natural Band 7.5 English, 110-145 words, wrapping target words as [[canonical|displayed]].\n' +
-          '2. zhSentences must be an array of Chinese translations matching each English sentence in body 1-to-1 in exact order; zh is the joined full Chinese translation.\n' +
+          '1. body must be plain, natural Band 7.5 English (110-140 words).\n' +
+          '2. zhSentences must be an array of concise Chinese translations matching each English sentence in body 1-to-1 in exact order.\n' +
           '3. questions must have 2 IELTS reading questions (1 TRUE/FALSE/NOT GIVEN + 1 multiple-choice), answer is 0-based index, explain is concise Chinese.';
 
-        const controller = new AbortController();
-        const timerId = setTimeout(() => controller.abort(), 38000);
         try {
-          const res = await fetch(cfg.baseUrl.replace(/\/+$/, '') + '/chat/completions', {
-            method: 'POST',
-            signal: controller.signal,
-            headers: {
-              'Content-Type': 'application/json',
-              Authorization: 'Bearer ' + cfg.apiKey
-            },
-            body: JSON.stringify({
+          const rawContent = await callAiChatCompletions(
+            cfg,
+            {
               model: cfg.model,
               temperature: 0.7,
               messages: [
                 { role: 'system', content: sysPrompt },
                 { role: 'user', content: userPrompt }
               ]
-            })
-          });
-          clearTimeout(timerId);
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok) throw new Error((data.error && data.error.message) || ('HTTP ' + res.status));
-          const rawContent = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+            },
+            {
+              stream: true,
+              timeoutMs: 90000,
+              onProgress: (cLen, rLen) => {
+                recvChars = cLen;
+                thinkingChars = rLen;
+              }
+            }
+          );
           const parsed = extractJsonObject(rawContent);
           if (!parsed.body || !parsed.title) throw new Error('返回 JSON 缺少 title 或 body');
 
@@ -9010,7 +9053,7 @@
             questions: cleanQs
           };
 
-          if (!appState.readingStats) appState.readingStats = { readIds: [], savedPassages: [] };
+          if (!appState.readingStats) appState.readingStats = { readIds: [], savedPassages: [], backTransRecords: {} };
           if (!Array.isArray(appState.readingStats.savedPassages)) appState.readingStats.savedPassages = [];
           appState.readingStats.savedPassages.unshift(newPassage);
           if (appState.readingStats.savedPassages.length > 30) {
@@ -9027,11 +9070,11 @@
           setAiStatus('✅ 已生成并保存！命中 ' + annotated.foundCanons.length + '/' + sampled.length + ' 个抽取词（已随云端同步）', 'ok');
           showToast('✨ 新短文已生成并保存（命中 ' + annotated.foundCanons.length + '/' + sampled.length + ' 词）');
         } catch (err) {
-          clearTimeout(timerId);
-          const msg = err.name === 'AbortError' ? '请求超时（38s），请重试或更换更快的模型' : err.message;
+          const msg = err.name === 'AbortError' ? '请求超时（90s），建议切换 deepseek-v4.1-flash 或重试' : err.message;
           setAiStatus('❌ 生成失败：' + msg, 'err');
           showToast('❌ 生成失败，请检查接口/模型设置');
         } finally {
+          clearInterval(progTimer);
           genBtn.disabled = false;
           genBtn.textContent = prevBtnTxt;
         }
