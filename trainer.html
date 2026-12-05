@@ -1972,6 +1972,144 @@
       margin: 8px 0 4px;
       box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
     }
+
+    /* 20-Word Group Sprint & Mini-Theater Styles */
+    .gs-bar {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 13px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .gs-bar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .gs-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .gs-steps {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .gs-step {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .gs-step.is-active {
+      background: var(--cobalt-soft);
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+    }
+    .gs-step.is-done {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-bd);
+      color: var(--emerald);
+    }
+    .gs-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .gs-progress-track {
+      flex: 1;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .gs-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cobalt), var(--violet));
+      transition: width 0.25s ease;
+    }
+    .gs-progress-fill.is-done {
+      background: var(--emerald);
+    }
+    .gs-progress-text {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+    .gs-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+    .gs-preview-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .gs-preview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .gs-word-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 8px 0;
+    }
+    .gs-wchip {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink-2);
+    }
+    .gs-wchip.is-peeked {
+      background: var(--amber-soft);
+      border-color: var(--amber-bd);
+      color: var(--amber);
+    }
+    .gs-gate-box {
+      background: var(--emerald-soft);
+      border: 1.5px solid var(--emerald-bd);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .gs-gate-box.has-peeked {
+      background: var(--amber-soft);
+      border-color: var(--amber-bd);
+    }
     .rd-q-box {
       display: flex;
       flex-direction: column;
@@ -2114,6 +2252,8 @@
       .kpi-pill span { font-size: 9px; }
       .mode-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
       .mode-tab { min-height: 35px; padding: 3px 2px; font-size: 11.5px; gap: 2px; border-radius: 8px; }
+      .gs-preview-grid { grid-template-columns: 1fr; }
+      .submode-btn { font-size: 12px; padding: 6px 4px; }
       .reading-passage-body { font-size: 16px; padding: 14px 14px; line-height: 1.85; }
       .rd-top-bar { padding: 7px 9px; gap: 6px; }
       .rd-nav-group { flex: 1 1 100%; }
@@ -2198,13 +2338,19 @@
     <!-- MODULE 1: MIXED VOCABULARY TRAINER -->
     <section id="tabVocab">
       <div class="submode-bar" id="vocabSubBar">
-        <button type="button" class="submode-btn active" data-vsub="drill">🧠 混合刷词听写（防假掌握）</button>
-        <button type="button" class="submode-btn" data-vsub="cold">🧊 裸词 3 秒冷测（防拐杖）</button>
+        <button type="button" class="submode-btn active" data-vsub="group">🎯 20词分组记忆</button>
+        <button type="button" class="submode-btn" data-vsub="drill">🔄 随机刷词复习</button>
+        <button type="button" class="submode-btn" data-vsub="cold">🧊 裸词 3 秒冷测</button>
       </div>
 
-      <div id="vocabDrillPane">
+      <div class="gs-bar" id="vocabGroupBar"></div>
+      <div id="vocabGroupPreviewPane"></div>
+      <div id="vocabGroupStoryPane" class="hidden"></div>
+
+      <div id="vocabDrillPane" class="hidden">
+      <div id="vocabFilterWrap">
       <div class="filter-summary-bar" id="vocabFilterBar">
-        <span class="filter-summary-text" id="vocabFilterSummary">🎛️ 筛选与排课：全部日期 · 智能混合排课 · 待测 483 词</span>
+        <span class="filter-summary-text" id="vocabFilterSummary">🎛️ 筛选与排课：全部日期 · 已学分组复习 · 待测 0 词</span>
         <button type="button" class="filter-toggle-btn" id="btnToggleVocabFilter" aria-expanded="false" aria-controls="vocabFilterPanel">展开设置 ▾</button>
       </div>
       <div class="panel hidden" id="vocabFilterPanel">
@@ -2237,7 +2383,8 @@
 
           <div class="ctrl-row" id="scopeRow">
             <span class="ctrl-label">排课范围</span>
-            <button type="button" class="chip-btn active" data-scope="smart">智能混合排课（推荐）</button>
+            <button type="button" class="chip-btn violet active" data-scope="learned" id="btnScopeLearned">🎓 已学分组复习 (<span id="learnedGroupScopeCount">0</span>)</button>
+            <button type="button" class="chip-btn" data-scope="smart">智能混合排课</button>
             <button type="button" class="chip-btn" data-scope="weak">只刷遗忘与重灾区</button>
             <button type="button" class="chip-btn" data-scope="new">只刷待背新词</button>
             <button type="button" class="chip-btn" data-scope="colddue" id="btnScopeColdDue">🧊 待冷测验收 (<span id="coldDueScopeCount">0</span>)</button>
@@ -2254,6 +2401,7 @@
             <button type="button" class="accent-toggle" id="btnAccent">🇬🇧 英音 en-GB</button>
           </div>
         </div>
+      </div>
       </div>
 
       <article class="train-card" id="vocabCard">
@@ -2304,6 +2452,7 @@
             <div class="ctrl-row" id="coldScopeRow">
               <span class="ctrl-label">冷测词池</span>
               <button type="button" class="chip-btn active" data-coldscope="notebook">📌 我的生词本</button>
+              <button type="button" class="chip-btn" data-coldscope="learned">🎓 已学分组 (<span id="coldLearnedCount">0</span>)</button>
               <button type="button" class="chip-btn" data-coldscope="colddue">🧊 到期/冷静期</button>
               <button type="button" class="chip-btn" data-coldscope="weak">🔴 重灾+遗忘</button>
               <button type="button" class="chip-btn" data-coldscope="new">🟡 待背新词</button>
@@ -3063,12 +3212,103 @@
         }
       }
 
+      const defaultGroupSprint = () => ({
+        groupNum: 1,
+        cycle: 1,
+        stage: 'preview',
+        wordIds: [],
+        passCounts: {},
+        lastQType: {},
+        missedIds: [],
+        queue: [],
+        story: null,
+        storyPeekedIds: [],
+        completedWordIds: [],
+        learnedWordIds: [],
+        completedGroupCount: 0
+      });
+
+      function drawFreshGroupWords(excludeIds, count = 20) {
+        const excludeSet = new Set(Array.isArray(excludeIds) ? excludeIds : []);
+        const shuffleLocal = arr => {
+          const copy = [...arr];
+          for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+          }
+          return copy;
+        };
+        const remaining = shuffleLocal(VOCAB_DATA.filter(w => !excludeSet.has(w.id)).map(w => w.id));
+        if (remaining.length >= count) {
+          return { wordIds: remaining.slice(0, count), wrappedCycle: false };
+        }
+        const pickedSet = new Set(remaining);
+        const refill = shuffleLocal(VOCAB_DATA.filter(w => !pickedSet.has(w.id)).map(w => w.id));
+        return {
+          wordIds: [...remaining, ...refill].slice(0, Math.min(count, VOCAB_DATA.length)),
+          wrappedCycle: true
+        };
+      }
+
+      function normalizeGroupSprint(st) {
+        const base = defaultGroupSprint();
+        const cur = st && st.groupSprint && typeof st.groupSprint === 'object' ? st.groupSprint : {};
+        const gs = {
+          ...base,
+          ...cur,
+          groupNum: Math.max(1, Number(cur.groupNum) || 1),
+          cycle: Math.max(1, Number(cur.cycle) || 1),
+          stage: ['preview', 'drill', 'story'].includes(cur.stage) ? cur.stage : 'preview',
+          completedGroupCount: Math.max(0, Number(cur.completedGroupCount) || 0)
+        };
+        gs.wordIds = Array.isArray(gs.wordIds) ? [...new Set(gs.wordIds.filter(id => wordById.has(id)))] : [];
+        gs.completedWordIds = Array.isArray(gs.completedWordIds) ? [...new Set(gs.completedWordIds.filter(id => wordById.has(id)))] : [];
+        gs.learnedWordIds = Array.isArray(gs.learnedWordIds) ? [...new Set(gs.learnedWordIds.filter(id => wordById.has(id)))] : [];
+        gs.missedIds = Array.isArray(gs.missedIds) ? [...new Set(gs.missedIds.filter(id => gs.wordIds.includes(id)))] : [];
+        gs.storyPeekedIds = Array.isArray(gs.storyPeekedIds) ? [...new Set(gs.storyPeekedIds.filter(id => gs.wordIds.includes(id)))] : [];
+
+        const rawPasses = (cur.passCounts && typeof cur.passCounts === 'object') ? cur.passCounts : {};
+        const cleanPasses = {};
+        for (const wid of gs.wordIds) {
+          cleanPasses[wid] = Math.max(0, Math.min(2, Number(rawPasses[wid] || 0)));
+        }
+        gs.passCounts = cleanPasses;
+        gs.lastQType = (cur.lastQType && typeof cur.lastQType === 'object') ? { ...cur.lastQType } : {};
+        gs.queue = Array.isArray(cur.queue) ? cur.queue.filter(id => gs.wordIds.includes(id) && (gs.passCounts[id] || 0) < 2) : [];
+        if (!gs.wordIds.length) {
+          const drawn = drawFreshGroupWords(gs.completedWordIds, 20);
+          gs.wordIds = drawn.wordIds;
+          gs.wordIds.forEach(id => { gs.passCounts[id] = 0; });
+          gs.stage = 'preview';
+        }
+        if (gs.stage === 'drill' && gs.queue.length === 0) {
+          const rebuilt = [];
+          for (let round = 0; round < 2; round++) {
+            const need = gs.wordIds.filter(id => (gs.passCounts[id] || 0) <= round);
+            for (let i = need.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [need[i], need[j]] = [need[j], need[i]];
+            }
+            rebuilt.push(...need);
+          }
+          if (!rebuilt.length) gs.stage = 'story';
+          else gs.queue = rebuilt;
+        }
+        if (gs.story && typeof gs.story === 'object' && gs.story.body && gs.story.title) {
+          gs.story = { ...gs.story };
+        } else {
+          gs.story = null;
+        }
+        if (st && typeof st === 'object') st.groupSprint = gs;
+        return gs;
+      }
+
       const defaultState = () => ({
         version: 1,
         syncKey: '',
         updatedAt: 0,
         accent: 'en-GB',
-        scope: 'smart',
+        scope: 'learned',
         dateFilter: defaultDateFilter(),
         enabledTypes: { en2zh: true, zh2en: true, listen: true },
         retypeOnMiss: true,
@@ -3080,6 +3320,7 @@
         notebookIds: [],
         customNotebook: [],
         notebookSeeded_20261204: false,
+        groupSprint: defaultGroupSprint(),
         readingStats: { readIds: [], savedPassages: [], backTransRecords: {} },
         aiConfig: { ...DEFAULT_AI_CFG },
         listeningStats: { done: 0, right: 0, masteredIds: [] },
@@ -3140,6 +3381,7 @@
             return true;
           })
           .slice(0, 300);
+        normalizeGroupSprint(st);
         normalizeAiConfig(st);
       }
 
@@ -3349,12 +3591,19 @@
         const dueCnt = VOCAB_DATA.filter(w => isDueColdReview(w) || isCooling(w)).length;
         const nbCnt = Array.isArray(appState.notebookIds) ? appState.notebookIds.length : 0;
         const customCnt = Array.isArray(appState.customNotebook) ? appState.customNotebook.length : 0;
+        const learnedCnt = (appState.groupSprint && Array.isArray(appState.groupSprint.learnedWordIds))
+          ? appState.groupSprint.learnedWordIds.length
+          : 0;
         const dueEl = document.getElementById('coldDueScopeCount');
         if (dueEl) dueEl.textContent = dueCnt;
         const nbScopeEl = document.getElementById('notebookScopeCount');
         if (nbScopeEl) nbScopeEl.textContent = nbCnt;
         const nbDrawerEl = document.getElementById('notebookCount');
         if (nbDrawerEl) nbDrawerEl.textContent = nbCnt + customCnt;
+        const lrEl = document.getElementById('learnedGroupScopeCount');
+        if (lrEl) lrEl.textContent = learnedCnt;
+        const coldLrEl = document.getElementById('coldLearnedCount');
+        if (coldLrEl) coldLrEl.textContent = learnedCnt;
       }
 
       function resetWordStat(w) {
@@ -4985,6 +5234,7 @@
       }
 
       const SCOPE_LABELS = {
+        learned: '已学分组复习',
         smart: '智能混合排课',
         weak: '遗忘与重灾区',
         new: '待背新词',
@@ -5058,7 +5308,9 @@
         } else {
           startDateRound(getDateFilteredPool());
         }
-        pickNextVocabCard(autoSpeakAllowed);
+        if (vocabSubMode === 'drill' || isGroupDrillActive()) {
+          pickNextVocabCard(autoSpeakAllowed);
+        }
       }
 
       function requeueCurrentRoundWord(wordId) {
@@ -5087,6 +5339,29 @@
         document.getElementById('vocabResultBox').innerHTML = '';
         document.getElementById('retryBadge').classList.add('hidden');
         document.getElementById('streakBadge').classList.add('hidden');
+        if (appState.scope === 'learned' && appState.dateFilter.mode === 'all') {
+          document.getElementById('wordDateBadge').textContent = '🎓 已学分组复习池';
+          document.getElementById('queueInfo').textContent = '已学 0 词';
+          document.getElementById('promptStage').innerHTML =
+            '<div class="round-complete-box" style="background:var(--surface);border-color:var(--border);">' +
+              '<div class="round-complete-title" style="color:var(--ink);">🎓 还没有已通关的 20 词分组</div>' +
+              '<div style="font-size:13.5px;color:var(--ink-2);">先在「🎯 20词分组记忆」完成第 1 组 20 词 + 小剧场验收后，这批词会自动进入随机复习池；或暂时切换范围先练其他词。</div>' +
+              '<div class="btn-row">' +
+                '<button type="button" class="btn btn-primary btn-sm" id="btnGoGroupSprint">🎯 回到 20 词分组记忆</button>' +
+                '<button type="button" class="btn btn-sm" id="btnSwitchSmartScope">🔄 暂用全库随机抽查</button>' +
+              '</div>' +
+            '</div>';
+          const goBtn = document.getElementById('btnGoGroupSprint');
+          if (goBtn) goBtn.addEventListener('click', () => setVocabSubMode('group'));
+          const swBtn = document.getElementById('btnSwitchSmartScope');
+          if (swBtn) swBtn.addEventListener('click', () => {
+            appState.scope = 'all';
+            saveState();
+            applyHydratedUi();
+            pickNextVocabCard(true);
+          });
+          return;
+        }
         document.getElementById('wordDateBadge').textContent = '📅 ' + (dateRound.label || getDateFilterLabel());
         document.getElementById('queueInfo').textContent = '当前筛选 0 词';
         const stage = document.getElementById('promptStage');
@@ -5183,7 +5458,10 @@
       function getPoolForScope() {
         const sc = appState.scope;
         let base;
-        if (sc === 'weak') {
+        if (sc === 'learned') {
+          const lrSet = new Set((appState.groupSprint && appState.groupSprint.learnedWordIds) || []);
+          base = VOCAB_DATA.filter(w => lrSet.has(w.id));
+        } else if (sc === 'weak') {
           const pool = VOCAB_DATA.filter(w => {
             const st = getWordStatus(w);
             return st === 'starred' || st === 'forgotten';
@@ -5240,6 +5518,39 @@
         cardSubmitted = false;
         hintLevel = 0;
         currentIsRetry = false;
+
+        if (isGroupDrillActive()) {
+          const gs = appState.groupSprint;
+          if (!gs.queue.length) {
+            const allDone = gs.wordIds.every(id => (gs.passCounts[id] || 0) >= 2);
+            if (allDone) {
+              gs.stage = 'story';
+              markDirtyAndSync();
+              renderGroupSprintUi();
+              return;
+            }
+            const rebuilt = [];
+            for (let r = 0; r < 2; r++) {
+              const need = shuffleArrayCopy(gs.wordIds.filter(id => (gs.passCounts[id] || 0) <= r));
+              rebuilt.push(...need);
+            }
+            gs.queue = rebuilt;
+          }
+          const nextId = gs.queue.shift();
+          const w = wordById.get(nextId);
+          if (!w) {
+            pickNextVocabCard(autoSpeakAllowed);
+            return;
+          }
+          currentCard = w;
+          currentIsRetry = (gs.missedIds || []).includes(nextId) || (gs.passCounts[nextId] || 0) >= 1;
+          document.getElementById('vocabForm').classList.remove('hidden');
+          currentQType = pickGroupQuestionType(nextId);
+          gs.lastQType[nextId] = currentQType;
+          markDirtyAndSync();
+          renderVocabCard(autoSpeakAllowed);
+          return;
+        }
 
         if (dateRound.active) {
           if (dateRound.sourceIds.length === 0) {
@@ -5392,11 +5703,26 @@
         refreshCardHeaderBadges(w);
 
         const retryBadgeEl = document.getElementById('retryBadge');
-        retryBadgeEl.textContent = (dateRound.active && currentIsRetry) ? '🔄 本轮错词回炉' : ('🔄 阶梯重测（+' + retryOffset + '题）');
-        retryBadgeEl.classList.toggle('hidden', !currentIsRetry);
-        document.getElementById('queueInfo').textContent = dateRound.active
-          ? ('📅 ' + dateRound.label + ' · 已过 ' + dateRound.passedIds.size + '/' + dateRound.sourceIds.length + ' 词 · 队列余 ' + (dateRound.queue.length + 1) + ' 词')
-          : ('第 ' + cardStep + ' 题 · 错题插队 ' + retryQueue.length);
+        if (isGroupDrillActive()) {
+          const gs = appState.groupSprint;
+          const pCnt = (gs.passCounts && gs.passCounts[w.id]) || 0;
+          const gStats = getGroupStats();
+          if ((gs.missedIds || []).includes(w.id) && pCnt === 0) {
+            retryBadgeEl.textContent = '🔄 本组错词回炉';
+            retryBadgeEl.classList.remove('hidden');
+          } else {
+            retryBadgeEl.textContent = '🎯 本组第 ' + Math.min(2, pCnt + 1) + ' / 2 遍';
+            retryBadgeEl.classList.remove('hidden');
+          }
+          document.getElementById('queueInfo').textContent =
+            '🎯 第 ' + gs.groupNum + ' 组 · 已过2遍 ' + gStats.clearedWords + '/' + gStats.total + ' 词 · 进度 ' + gStats.totalPasses + '/' + gStats.targetPasses;
+        } else {
+          retryBadgeEl.textContent = (dateRound.active && currentIsRetry) ? '🔄 本轮错词回炉' : ('🔄 阶梯重测（+' + retryOffset + '题）');
+          retryBadgeEl.classList.toggle('hidden', !currentIsRetry);
+          document.getElementById('queueInfo').textContent = dateRound.active
+            ? ('📅 ' + dateRound.label + ' · 已过 ' + dateRound.passedIds.size + '/' + dateRound.sourceIds.length + ' 词 · 队列余 ' + (dateRound.queue.length + 1) + ' 词')
+            : ('第 ' + cardStep + ' 题 · 错题插队 ' + retryQueue.length);
+        }
 
         const stage = document.getElementById('promptStage');
         if (currentQType === 'en2zh') {
@@ -5699,9 +6025,9 @@
             '</div>' +
             '<div class="btn-row" id="postActionBtns">' +
               (showSelfEval
-                ? '<button type="button" class="btn btn-success btn-sm" id="btnMarkRight">✅ 我记住了</button><button type="button" class="btn btn-danger btn-sm" id="btnMarkWrong">' + (dateRound.active ? '❌ 没记住（插回本轮末尾）' : '❌ 没记住（阶梯重测）') + '</button>'
+                ? '<button type="button" class="btn btn-success btn-sm" id="btnMarkRight">✅ 我记住了</button><button type="button" class="btn btn-danger btn-sm" id="btnMarkWrong">' + ((vocabSubMode === 'group' || dateRound.active) ? '❌ 没记住（本组稍后重测）' : '❌ 没记住（阶梯重测）') + '</button>'
                 : (isCorrect
-                    ? '<button type="button" class="btn btn-danger btn-sm" id="btnMarkWrong">' + (dateRound.active ? '不熟，插回本轮末尾' : '不熟，阶梯重测') + '</button><button type="button" class="btn btn-primary btn-sm" id="btnNextCard">下一题 (Enter) →</button>'
+                    ? '<button type="button" class="btn btn-danger btn-sm" id="btnMarkWrong">' + ((vocabSubMode === 'group' || dateRound.active) ? '不熟，本组再测' : '不熟，阶梯重测') + '</button><button type="button" class="btn btn-primary btn-sm" id="btnNextCard">' + ((vocabSubMode === 'group' && appState.groupSprint && appState.groupSprint.stage === 'story') ? '🎬 20词全过2遍！进入小剧场 →' : '下一题 (Enter) →') + '</button>'
                     : '<button type="button" class="btn btn-success btn-sm" id="btnOverrideRight">' + esc(overrideLabel) + '</button><button type="button" class="btn btn-primary btn-sm" id="btnNextCard">下一题 (Enter) →</button>')) +
             '</div>' +
           '</div>';
@@ -5782,6 +6108,16 @@
           btnRight.addEventListener('click', () => {
             recordAttempt(true);
             const outcome = applyMasteryOutcome(w, { isCorrect: true, isSpelling: false, usedHint: false });
+            if (isGroupDrillActive()) {
+              const gRes = recordGroupDrillOutcome(w.id, true);
+              if (gRes.groupFinished) {
+                showToast('🎉 本组 20 词已全部过 2 遍！开始小剧场验收');
+                renderGroupSprintUi();
+                return;
+              }
+              pickNextVocabCard(true);
+              return;
+            }
             if (dateRound.active) markCurrentRoundWordPassed(w.id);
             updateDateFilterUI();
             if (outcome.transitionMsg) showToast(outcome.transitionMsg);
@@ -5799,6 +6135,12 @@
               saveWordStat(w, lastAttemptRollback.prevStat);
             }
             const outcome = applyMasteryOutcome(w, { isCorrect: false, isSpelling: currentQType !== 'en2zh', usedHint: hintLevel > 0 });
+            if (vocabSubMode === 'group') {
+              recordGroupDrillOutcome(w.id, false, { rollbackPass: !showSelfEval });
+              showToast('🔄 已插回本组队列，稍后重测');
+              pickNextVocabCard(true);
+              return;
+            }
             if (dateRound.active) requeueCurrentRoundWord(w.id);
             updateDateFilterUI();
             showToast(outcome.transitionMsg || (dateRound.active ? '已插回本轮末尾，稍后重测' : '已记录遗忘，3 题后重测'));
@@ -5814,6 +6156,16 @@
             }
             appState.todayRight++;
             const outcome = applyMasteryOutcome(w, { isCorrect: true, isSpelling: currentQType !== 'en2zh', usedHint: hintLevel > 0 });
+            if (vocabSubMode === 'group') {
+              const gRes = recordGroupDrillOutcome(w.id, true, { clearMissed: true });
+              if (gRes.groupFinished) {
+                showToast('🎉 本组 20 词已全部过 2 遍！开始小剧场验收');
+                renderGroupSprintUi();
+                return;
+              }
+              pickNextVocabCard(true);
+              return;
+            }
             if (dateRound.active) markCurrentRoundWordPassed(w.id, true);
             updateDateFilterUI();
             showToast(outcome.transitionMsg || '已豁免本题并恢复连对记录');
@@ -5821,12 +6173,24 @@
           });
         }
         if (btnNext) {
-          btnNext.addEventListener('click', () => pickNextVocabCard(true));
+          btnNext.addEventListener('click', () => {
+            if (vocabSubMode === 'group' && appState.groupSprint && appState.groupSprint.stage === 'story') {
+              renderGroupSprintUi();
+              return;
+            }
+            pickNextVocabCard(true);
+          });
         }
       }
 
       function handleVocabSubmit(forceReveal = false) {
-        if (dateRound.active && (dateRound.completed || !currentCard)) return;
+        if (vocabSubMode !== 'group' && dateRound.active && (dateRound.completed || !currentCard)) return;
+        if (vocabSubMode === 'group' && (!isGroupDrillActive() || !currentCard)) {
+          if (cardSubmitted && appState.groupSprint && appState.groupSprint.stage === 'story') {
+            renderGroupSprintUi();
+          }
+          return;
+        }
         if (cardSubmitted) {
           pickNextVocabCard(true);
           return;
@@ -5835,7 +6199,7 @@
         const inp = document.getElementById('vocabInput');
         const synBar = document.getElementById('synonymHintBar');
         const userVal = inp ? inp.value : '';
-        const retryLabel = dateRound.active ? '本轮末尾重测' : '3题后重测';
+        const retryLabel = (isGroupDrillActive() || dateRound.active) ? '本组稍后重测' : '3题后重测';
 
         if (currentQType === 'en2zh') {
           if (synBar) { synBar.textContent = ''; synBar.classList.add('hidden'); }
@@ -5852,7 +6216,9 @@
           }
           recordAttempt(evalRes.hit);
           const outcome = applyMasteryOutcome(w, { isCorrect: evalRes.hit, isSpelling: false, usedHint: false });
-          if (dateRound.active) {
+          if (isGroupDrillActive()) {
+            recordGroupDrillOutcome(w.id, evalRes.hit);
+          } else if (dateRound.active) {
             if (evalRes.hit) markCurrentRoundWordPassed(w.id);
             else requeueCurrentRoundWord(w.id);
           }
@@ -5899,7 +6265,8 @@
           cardSubmitted = true;
           recordAttempt(false);
           const outcome = applyMasteryOutcome(w, { isCorrect: false, isSpelling: true, usedHint: hintLevel > 0 });
-          if (dateRound.active) requeueCurrentRoundWord(w.id);
+          if (isGroupDrillActive()) recordGroupDrillOutcome(w.id, false);
+          else if (dateRound.active) requeueCurrentRoundWord(w.id);
           updateDateFilterUI();
           renderVocabReveal({
             topFeedbackHtml: buildMistakeCompareCard({
@@ -5952,14 +6319,16 @@
           usedHint: usedHintThisTurn,
           softMiss: false
         });
-        if (dateRound.active) {
+        if (isGroupDrillActive()) {
+          recordGroupDrillOutcome(w.id, Boolean(isExact && !usedHintThisTurn));
+        } else if (dateRound.active) {
           if (isExact && !usedHintThisTurn) markCurrentRoundWordPassed(w.id);
           else requeueCurrentRoundWord(w.id);
         }
         updateDateFilterUI();
 
         let topFeedbackHtml = '';
-        if (isExact && usedHintThisTurn && dateRound.active) {
+        if (isExact && usedHintThisTurn && (isGroupDrillActive() || dateRound.active)) {
           topFeedbackHtml = buildCompactStatusBanner({
             tone: 'info',
             lead: '💡 拼写正确（用了提示）',
@@ -6155,10 +6524,15 @@
 
       // Keyboard shortcuts (desktop)
       document.addEventListener('keydown', e => {
-        if (activeTab !== 'vocab' || vocabSubMode !== 'drill') return;
+        if (activeTab !== 'vocab' || (vocabSubMode !== 'drill' && !isGroupDrillActive())) return;
         const tag = document.activeElement ? document.activeElement.tagName : '';
         if (e.key === 'Enter' && cardSubmitted && tag !== 'BUTTON' && tag !== 'INPUT' && tag !== 'TEXTAREA') {
-          if (dateRound.active && (dateRound.completed || dateRound.sourceIds.length === 0 || !currentCard)) return;
+          if (vocabSubMode === 'group' && appState.groupSprint && appState.groupSprint.stage === 'story') {
+            e.preventDefault();
+            renderGroupSprintUi();
+            return;
+          }
+          if (vocabSubMode === 'drill' && dateRound.active && (dateRound.completed || dateRound.sourceIds.length === 0 || !currentCard)) return;
           e.preventDefault();
           pickNextVocabCard(true);
         } else if (e.altKey && e.key.toLowerCase() === 'r' && currentCard) {
@@ -6171,9 +6545,9 @@
       });
 
       // ================================================================
-      // SUBMODE: BARE-WORD 3-SECOND COLD TEST & NOTEBOOK CHUNK DRAWER
+      // SUBMODE: 20-WORD GROUP SPRINT + MINI-THEATER + BARE-WORD COLD TEST
       // ================================================================
-      let vocabSubMode = 'drill'; // 'drill' | 'cold'
+      let vocabSubMode = 'group'; // 'group' | 'drill' | 'cold'
       let coldScope = 'notebook';
       let coldQueue = [];
       let coldTotal = 0;
@@ -6181,6 +6555,767 @@
       let coldCurrent = null;
       let coldTimerId = null;
       let coldStartTs = 0;
+
+      // Group Mini-Theater UI State
+      let gsStoryShowZh = false;
+      let gsExpandedSentZh = new Set();
+      let gsRenderedEnSents = [];
+      let gsRenderedZhSents = [];
+      let gsActivePeekSentIdx = -1;
+      let gsPeekSeq = 0;
+      let gsGeneratingStory = false;
+      let gsGenStatusMsg = '';
+
+      const GS_STORY_STYLES = [
+        { name: '职场趣事小剧场', prompt: 'Write a lively, humorous short story set in a modern office with relatable colleagues and a clever twist.' },
+        { name: '校园与生活微剧场', prompt: 'Write an engaging slice-of-life micro-story about university students, roommates, or neighbors solving a real-life problem.' },
+        { name: '旅途奇遇小故事', prompt: 'Write an atmospheric travel short story about an unexpected detour or cultural encounter in another city.' },
+        { name: '科技与未来微故事', prompt: 'Write a witty near-future sci-fi micro-story about everyday people interacting with smart gadgets or AI.' },
+        { name: '雅思社会观察短文', prompt: 'Write an engaging Band 7.5 IELTS-style feature narrative about modern lifestyle, design, or human habits.' }
+      ];
+
+      function isGroupDrillActive() {
+        return vocabSubMode === 'group' && Boolean(appState.groupSprint && appState.groupSprint.stage === 'drill');
+      }
+
+      function getGroupStats() {
+        const gs = appState.groupSprint || defaultGroupSprint();
+        const ids = gs.wordIds || [];
+        let clearedWords = 0;
+        let totalPasses = 0;
+        for (const id of ids) {
+          const pc = Math.min(2, Number((gs.passCounts && gs.passCounts[id]) || 0));
+          totalPasses += pc;
+          if (pc >= 2) clearedWords++;
+        }
+        return {
+          total: ids.length,
+          clearedWords,
+          totalPasses,
+          targetPasses: ids.length * 2
+        };
+      }
+
+      function initGroupDrillQueue(gs) {
+        const r1 = shuffleArrayCopy(gs.wordIds);
+        const r2 = shuffleArrayCopy(gs.wordIds);
+        if (r1.length > 1 && r2.length > 1 && r1[r1.length - 1] === r2[0]) {
+          [r2[0], r2[1]] = [r2[1], r2[0]];
+        }
+        gs.passCounts = {};
+        gs.wordIds.forEach(id => { gs.passCounts[id] = 0; });
+        gs.lastQType = {};
+        gs.missedIds = [];
+        gs.queue = [...r1, ...r2];
+      }
+
+      function pickGroupQuestionType(wordId) {
+        const gs = appState.groupSprint || defaultGroupSprint();
+        const active = Object.keys(appState.enabledTypes || {}).filter(k => appState.enabledTypes[k]);
+        const list = active.length ? active : ['en2zh'];
+        const pc = (gs.passCounts && gs.passCounts[wordId]) || 0;
+        if (pc === 0 && list.includes('en2zh') && list.length > 1) return 'en2zh';
+        const prev = gs.lastQType && gs.lastQType[wordId];
+        const diff = list.filter(t => t !== prev);
+        const pool = diff.length ? diff : list;
+        return pool[Math.floor(Math.random() * pool.length)];
+      }
+
+      function recordGroupDrillOutcome(wordId, isCorrect, opts = {}) {
+        const gs = appState.groupSprint || normalizeGroupSprint(appState);
+        if (!gs.wordIds.includes(wordId)) return { groupFinished: false };
+        if (isCorrect) {
+          const nextCnt = Math.min(2, Number(gs.passCounts[wordId] || 0) + 1);
+          gs.passCounts[wordId] = nextCnt;
+          if (opts.clearMissed) {
+            gs.missedIds = (gs.missedIds || []).filter(id => id !== wordId);
+          }
+          if (nextCnt >= 2) {
+            gs.queue = gs.queue.filter(id => id !== wordId);
+          } else if (!gs.queue.includes(wordId)) {
+            const insertAt = Math.min(gs.queue.length, 4 + Math.floor(Math.random() * 4));
+            gs.queue.splice(insertAt, 0, wordId);
+          }
+          const finished = gs.wordIds.every(id => Number(gs.passCounts[id] || 0) >= 2);
+          if (finished) {
+            gs.queue = [];
+            gs.stage = 'story';
+          }
+          markDirtyAndSync();
+          renderGroupHeaderBar();
+          return { groupFinished: finished };
+        }
+        if (opts.rollbackPass && Number(gs.passCounts[wordId] || 0) > 0) {
+          gs.passCounts[wordId] = Number(gs.passCounts[wordId]) - 1;
+          if (gs.stage === 'story') gs.stage = 'drill';
+        }
+        if (!gs.missedIds.includes(wordId)) gs.missedIds.push(wordId);
+        const needLeft = Math.max(1, 2 - Number(gs.passCounts[wordId] || 0));
+        const curInQueue = gs.queue.filter(id => id === wordId).length;
+        if (curInQueue < needLeft) {
+          const insertAt = Math.min(gs.queue.length, 3 + Math.floor(Math.random() * 3));
+          gs.queue.splice(insertAt, 0, wordId);
+        }
+        markDirtyAndSync();
+        renderGroupHeaderBar();
+        return { groupFinished: false };
+      }
+
+      function parkGroupPeekCard() {
+        const card = document.getElementById('groupStoryPeekCard');
+        const home = document.getElementById('groupStoryPeekHome');
+        if (card) card.classList.remove('is-inline');
+        if (card && home && card.parentNode !== home) home.appendChild(card);
+      }
+
+      function mountGroupPeekCardAtSentence(sentIdx) {
+        const card = document.getElementById('groupStoryPeekCard');
+        const block = Number.isFinite(sentIdx)
+          ? document.querySelector('#groupStoryBody [data-gssent="' + sentIdx + '"]')
+          : null;
+        if (card && block) {
+          card.classList.add('is-inline');
+          block.appendChild(card);
+          gsActivePeekSentIdx = sentIdx;
+        } else {
+          parkGroupPeekCard();
+          gsActivePeekSentIdx = -1;
+        }
+      }
+
+      function closeGroupPeekCard() {
+        const card = document.getElementById('groupStoryPeekCard');
+        if (card) card.classList.add('hidden');
+        document.querySelectorAll('#groupStoryBody .rd-word').forEach(x => x.classList.remove('is-active'));
+        gsActivePeekSentIdx = -1;
+        parkGroupPeekCard();
+      }
+
+      function renderGroupHeaderBar() {
+        const bar = document.getElementById('vocabGroupBar');
+        if (!bar) return;
+        const gs = appState.groupSprint || normalizeGroupSprint(appState);
+        const st = getGroupStats();
+        const learnedCnt = (gs.learnedWordIds || []).length;
+        const pct = st.targetPasses ? Math.round((st.totalPasses / st.targetPasses) * 100) : 0;
+        bar.innerHTML =
+          '<div class="gs-bar-top">' +
+            '<div class="gs-title">' +
+              '<span>🎯 第 ' + gs.groupNum + ' 组（' + st.total + '词 · 每词过2遍）</span>' +
+              '<span class="date-badge">已学库 ' + learnedCnt + '/' + VOCAB_DATA.length + ' 词</span>' +
+            '</div>' +
+            '<div class="gs-steps">' +
+              '<button type="button" class="gs-step' + (gs.stage === 'preview' ? ' is-active' : ' is-done') + '" data-gstep="preview">① 20词速览</button>' +
+              '<button type="button" class="gs-step' + (gs.stage === 'drill' ? ' is-active' : (st.clearedWords >= st.total ? ' is-done' : '')) + '" data-gstep="drill">② 闯关 ' + st.clearedWords + '/' + st.total + '</button>' +
+              '<button type="button" class="gs-step' + (gs.stage === 'story' ? ' is-active' : '') + '" data-gstep="story">③ 小剧场验收</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="gs-progress-wrap">' +
+            '<div class="gs-progress-track"><div class="gs-progress-fill' + (pct >= 100 ? ' is-done' : '') + '" style="width:' + pct + '%;"></div></div>' +
+            '<span class="gs-progress-text">' + st.totalPasses + ' / ' + st.targetPasses + ' 遍（' + pct + '%）</span>' +
+          '</div>';
+      }
+
+      function renderGroupPreviewPane() {
+        const pane = document.getElementById('vocabGroupPreviewPane');
+        if (!pane) return;
+        const gs = appState.groupSprint || normalizeGroupSprint(appState);
+        const words = gs.wordIds.map(id => wordById.get(id)).filter(Boolean);
+        const st = getGroupStats();
+        const hasProgress = st.totalPasses > 0;
+        pane.innerHTML =
+          '<div class="train-card">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
+              '<div>' +
+                '<div style="font-size:16px;font-weight:900;color:var(--ink);">📖 第 ' + gs.groupNum + ' 组 · 20 词入脑速览</div>' +
+                '<div style="font-size:12.5px;color:var(--muted);">从全库 ' + VOCAB_DATA.length + ' 词中随机抽取（含以往已掌握词防遗忘），先快速眼熟 1 分钟再闯关。</div>' +
+              '</div>' +
+              '<div class="btn-row">' +
+                '<button type="button" class="btn btn-sm" id="btnGsReroll">🔀 换一批 20 词</button>' +
+                '<button type="button" class="btn btn-primary btn-sm" id="btnGsStartDrill">' + (hasProgress ? ('▶ 继续闯关（已过 ' + st.totalPasses + '/' + st.targetPasses + ' 遍）') : '▶ 开始 20 词闯关（每词过 2 遍）') + '</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="gs-preview-grid">' +
+              words.map((w, idx) => {
+                const pc = (gs.passCounts && gs.passCounts[w.id]) || 0;
+                return '<div class="gs-preview-item">' +
+                  '<div class="gs-preview-head">' +
+                    '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                      '<span style="font-size:11.5px;font-weight:800;color:var(--muted);">' + String(idx + 1).padStart(2, '0') + '</span>' +
+                      '<strong style="font-family:var(--font-serif);font-size:17px;color:var(--ink);">' + esc(w.word) + '</strong>' +
+                      '<span style="font-family:var(--font-mono);font-size:11.5px;color:var(--muted);">' + esc(w.ipa) + '</span>' +
+                      '<span class="prompt-pos" style="margin:0;">' + esc(w.pos) + '</span>' +
+                    '</div>' +
+                    '<div style="display:flex;align-items:center;gap:5px;">' +
+                      (pc > 0 ? '<span class="date-badge" style="font-size:11px;">' + pc + '/2</span>' : '') +
+                      '<button type="button" class="audio-btn btn-sm" data-speak="' + esc(w.speechText) + '" style="min-height:26px;padding:1px 7px;font-size:11.5px;">🔊</button>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div style="font-size:13.5px;font-weight:800;color:var(--ink);">' + esc(w.meaning) + '</div>' +
+                  (w.collocation ? '<div style="font-size:12px;color:var(--cobalt);font-weight:700;">🔗 ' + esc(w.collocation) + (w.collocationTrans ? '（' + esc(w.collocationTrans) + '）' : '') + '</div>' : '') +
+                  (w.mnemonic ? '<div style="font-size:11.5px;color:var(--muted);">💡 ' + esc(w.mnemonic) + '</div>' : '') +
+                '</div>';
+              }).join('') +
+            '</div>' +
+            '<div class="btn-row" style="justify-content:center;">' +
+              '<button type="button" class="btn btn-primary" id="btnGsStartDrillBottom">' + (hasProgress ? ('▶ 继续第 ' + gs.groupNum + ' 组闯关 →') : '▶ 看完了，开始闯关（每词过 2 遍）→') + '</button>' +
+            '</div>' +
+          '</div>';
+
+        const startFn = () => {
+          if (!gs.queue.length || gs.wordIds.every(id => (gs.passCounts[id] || 0) >= 2)) {
+            if (!hasProgress) initGroupDrillQueue(gs);
+          }
+          gs.stage = 'drill';
+          markDirtyAndSync();
+          renderGroupSprintUi();
+        };
+        document.getElementById('btnGsStartDrill').addEventListener('click', startFn);
+        document.getElementById('btnGsStartDrillBottom').addEventListener('click', startFn);
+        document.getElementById('btnGsReroll').addEventListener('click', () => {
+          const drawn = drawFreshGroupWords(gs.completedWordIds, 20);
+          if (drawn.wrappedCycle) gs.completedWordIds = [];
+          gs.wordIds = drawn.wordIds;
+          gs.passCounts = {};
+          gs.wordIds.forEach(id => { gs.passCounts[id] = 0; });
+          gs.lastQType = {};
+          gs.missedIds = [];
+          gs.queue = [];
+          gs.story = null;
+          gs.storyPeekedIds = [];
+          gs.stage = 'preview';
+          markDirtyAndSync();
+          renderGroupSprintUi();
+          showToast('🔀 已重新随机抽取 20 词');
+        });
+      }
+
+      function updateGroupStoryGateBox() {
+        const box = document.getElementById('gsGateBox');
+        if (!box) return;
+        const gs = appState.groupSprint || normalizeGroupSprint(appState);
+        const peekedSet = new Set(gs.storyPeekedIds || []);
+        const peekedWords = gs.wordIds.map(id => wordById.get(id)).filter(w => w && peekedSet.has(w.id));
+        box.className = 'gs-gate-box' + (peekedWords.length ? ' has-peeked' : '');
+        box.innerHTML =
+          '<div style="font-size:14px;font-weight:900;color:' + (peekedWords.length ? 'var(--amber)' : 'var(--emerald)') + ';">' +
+            (peekedWords.length
+              ? ('🧐 你在小剧场中点查了 ' + peekedWords.length + ' 个本组词（说明放进文章里还有点生疏）')
+              : '🎉 零点查通关！本组 20 个词放到小剧场语境里已全部认识') +
+          '</div>' +
+          '<div class="gs-word-chips">' +
+            gs.wordIds.map(id => {
+              const w = wordById.get(id);
+              if (!w) return '';
+              const p = peekedSet.has(id);
+              return '<span class="gs-wchip' + (p ? ' is-peeked' : '') + '">' + (p ? '👀 ' : '✓ ') + esc(w.word) + '</span>';
+            }).join('') +
+          '</div>' +
+          '<div class="btn-row">' +
+            (peekedWords.length
+              ? '<button type="button" class="btn btn-violet btn-sm" id="btnGsRetryPeeked">🔁 只回炉这 ' + peekedWords.length + ' 个卡壳词</button>'
+              : '') +
+            '<button type="button" class="btn btn-success" id="btnGsCompleteNext">' +
+              (peekedWords.length
+                ? ('✅ 我已记住，开启第 ' + (gs.groupNum + 1) + ' 组 →')
+                : ('🎉 全部认识！进入第 ' + (gs.groupNum + 1) + ' 组 20 词 →')) +
+            '</button>' +
+          '</div>';
+
+        const retryBtn = document.getElementById('btnGsRetryPeeked');
+        if (retryBtn) {
+          retryBtn.addEventListener('click', () => {
+            requeueGroupPeekedWords();
+          });
+        }
+        const nextBtn = document.getElementById('btnGsCompleteNext');
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            completeGroupSprintAndNext();
+          });
+        }
+      }
+
+      function requeueGroupPeekedWords() {
+        const gs = appState.groupSprint || normalizeGroupSprint(appState);
+        const peekIds = [...(gs.storyPeekedIds || [])].filter(id => gs.wordIds.includes(id));
+        if (!peekIds.length) return;
+        for (const id of peekIds) {
+          gs.passCounts[id] = 1;
+          if (!gs.missedIds.includes(id)) gs.missedIds.push(id);
+        }
+        gs.queue = shuffleArrayCopy(peekIds);
+        gs.storyPeekedIds = [];
+        gs.stage = 'drill';
+        markDirtyAndSync();
+        renderGroupSprintUi();
+        showToast('🔁 已锁定 ' + peekIds.length + ' 个卡壳词快速回炉');
+      }
+
+      function completeGroupSprintAndNext() {
+        const gs = appState.groupSprint || normalizeGroupSprint(appState);
+        const learnedSet = new Set(gs.learnedWordIds || []);
+        const compSet = new Set(gs.completedWordIds || []);
+        for (const id of gs.wordIds) {
+          learnedSet.add(id);
+          compSet.add(id);
+        }
+        gs.learnedWordIds = [...learnedSet];
+        gs.completedWordIds = [...compSet];
+        gs.completedGroupCount = (gs.completedGroupCount || 0) + 1;
+        gs.groupNum = (gs.groupNum || 1) + 1;
+
+        const drawn = drawFreshGroupWords(gs.completedWordIds, 20);
+        if (drawn.wrappedCycle) {
+          gs.cycle = (gs.cycle || 1) + 1;
+          gs.completedWordIds = [];
+        }
+        gs.wordIds = drawn.wordIds;
+        gs.passCounts = {};
+        gs.wordIds.forEach(id => { gs.passCounts[id] = 0; });
+        gs.lastQType = {};
+        gs.missedIds = [];
+        gs.queue = [];
+        gs.story = null;
+        gs.storyPeekedIds = [];
+        gs.stage = 'preview';
+        gsStoryShowZh = false;
+        gsExpandedSentZh = new Set();
+        gsGenStatusMsg = '';
+
+        markDirtyAndSync();
+        updateScopeCounts();
+        renderGroupSprintUi();
+        showToast('🎉 通关！已加入复习池（累计 ' + gs.learnedWordIds.length + ' 词），欢迎开启第 ' + gs.groupNum + ' 组');
+      }
+
+      async function generateGroupMiniStory() {
+        if (gsGeneratingStory) return;
+        const cfg = loadAiCfg();
+        if (!cfg || !cfg.apiKey) {
+          showToast('⚠️ 请先在「📖 语境阅读 → ✨ AI 生成 → ⚙️ 接口设置」填好云影 API Key');
+          gsGenStatusMsg = '⚠️ 尚未填写云影 API Key，请先去「📖 语境阅读 → ✨ AI 生成」配置（只需填一次，三端同步）';
+          renderGroupStoryPane();
+          return;
+        }
+        const gs = appState.groupSprint || normalizeGroupSprint(appState);
+        const words = gs.wordIds.map(id => wordById.get(id)).filter(Boolean);
+        if (!words.length) return;
+        const pickedStyle = GS_STORY_STYLES[Math.floor(Math.random() * GS_STORY_STYLES.length)];
+        const wordSpec = words.map(w => w.word + ' (' + w.pos + ' ' + w.meaning + ')').join('；');
+
+        gsGeneratingStory = true;
+        const startedAt = Date.now();
+        let recvChars = 0;
+        let thinkingChars = 0;
+        gsGenStatusMsg = '🎲 风格「' + pickedStyle.name + '」· 正在连接 ' + cfg.model + ' 编写 20 词小剧场...';
+        renderGroupStoryPane();
+
+        const progTimer = setInterval(() => {
+          const sec = Math.max(1, Math.floor((Date.now() - startedAt) / 1000));
+          const tail = recvChars > 0
+            ? ('已收 ' + recvChars + ' 字')
+            : (thinkingChars > 0 ? '模型推理中' : '等待首字');
+          gsGenStatusMsg = '⏳ 「' + pickedStyle.name + '」生成中 ' + sec + 's（' + tail + '）...';
+          const statusEl = document.getElementById('gsGenStatusLine');
+          const genBtn = document.getElementById('btnGsGenStory');
+          if (statusEl) statusEl.textContent = gsGenStatusMsg;
+          if (genBtn) genBtn.textContent = '⏳ 生成中 ' + sec + 's...';
+        }, 1000);
+
+        const sysPrompt =
+          'You are a vivid English storyteller and IELTS coach. ' + pickedStyle.prompt + ' ' +
+          'Write a cohesive 180-220 word story divided into 2 clear paragraphs (separated by \\n\\n) that naturally weaves ALL 20 given target words with accurate parts of speech. ' +
+          'Return ONLY valid JSON: {"title":"...","topic":"...","body":"paragraph1\\n\\nparagraph2","zhSentences":["第1句中文","第2句中文",...]}.';
+        const userPrompt =
+          'Weave ALL 20 words naturally into one coherent 2-paragraph story (~195 words total):\n' + wordSpec + '\n\n' +
+          'Requirements:\n' +
+          '1. body must be plain English without special brackets, split into 2 paragraphs by \\n\\n.\n' +
+          '2. zhSentences must match every English sentence in body 1-to-1 in exact order.\n' +
+          '3. topic should be a short Chinese label (<= 10 chars).';
+
+        try {
+          const rawContent = await callAiChatCompletions(
+            cfg,
+            {
+              model: cfg.model,
+              temperature: 0.78,
+              messages: [
+                { role: 'system', content: sysPrompt },
+                { role: 'user', content: userPrompt }
+              ]
+            },
+            {
+              stream: true,
+              timeoutMs: 90000,
+              onProgress: (cLen, rLen) => {
+                recvChars = cLen;
+                thinkingChars = rLen;
+              }
+            }
+          );
+          const parsed = extractJsonObject(rawContent);
+          if (!parsed.body || !parsed.title) throw new Error('返回 JSON 缺少 title 或 body');
+
+          const annotated = autoAnnotateTargetWords(parsed.body, words);
+          const cleanZhSents = Array.isArray(parsed.zhSentences)
+            ? parsed.zhSentences.map(x => String(x || '').trim()).filter(Boolean)
+            : [];
+          const storyObj = {
+            id: 'gs-' + gs.groupNum + '-' + Date.now(),
+            isAi: true,
+            badge: '🎬 第 ' + gs.groupNum + ' 组小剧场 · ' + pickedStyle.name,
+            styleName: pickedStyle.name,
+            topic: String(parsed.topic || pickedStyle.name).slice(0, 12),
+            title: String(parsed.title),
+            targetWords: annotated.foundCanons.length ? annotated.foundCanons : words.map(w => w.word.toLowerCase()),
+            body: annotated.body,
+            zh: String(parsed.zh || (cleanZhSents.length ? cleanZhSents.join('') : '（暂无译文）')),
+            zhSentences: cleanZhSents.length ? cleanZhSents : undefined,
+            questions: []
+          };
+
+          gs.story = storyObj;
+          gs.storyPeekedIds = [];
+          gsStoryShowZh = false;
+          gsExpandedSentZh = new Set();
+          if (!appState.readingStats) appState.readingStats = { readIds: [], savedPassages: [], backTransRecords: {} };
+          if (!Array.isArray(appState.readingStats.savedPassages)) appState.readingStats.savedPassages = [];
+          appState.readingStats.savedPassages = [storyObj, ...appState.readingStats.savedPassages.filter(p => p.id !== storyObj.id)].slice(0, 30);
+
+          markDirtyAndSync();
+          gsGenStatusMsg = '✅ 小剧场已生成！融入 ' + annotated.foundCanons.length + ' / ' + words.length + ' 个本组词（已同步归档至语境阅读）';
+          showToast('🎬 20 词小剧场生成成功！');
+        } catch (err) {
+          const msg = err.name === 'AbortError' ? '请求超时（90s），建议更换 deepseek-v4.1-flash 后重试' : err.message;
+          gsGenStatusMsg = '❌ 生成失败：' + msg;
+          showToast('❌ 小剧场生成失败');
+        } finally {
+          clearInterval(progTimer);
+          gsGeneratingStory = false;
+          renderGroupStoryPane();
+        }
+      }
+
+      async function showGroupStoryPeekCard(rawWord, canonHint, sentenceText, sentIdx, opts = {}) {
+        const mySeq = ++gsPeekSeq;
+        const forceRefresh = Boolean(opts && opts.forceRefresh);
+        const w = forceRefresh ? null : resolveVocabWord(rawWord, canonHint);
+        const card = document.getElementById('groupStoryPeekCard');
+        if (!card) return;
+        const gs = appState.groupSprint || normalizeGroupSprint(appState);
+
+        if (w) {
+          if (gs.wordIds.includes(w.id) && !gs.storyPeekedIds.includes(w.id)) {
+            gs.storyPeekedIds.push(w.id);
+            markDirtyAndSync();
+            updateGroupStoryGateBox();
+          }
+          const st = getWordStatus(w);
+          const nbOn = isInNotebook(w.id);
+          card.innerHTML =
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
+              '<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">' +
+                '<strong style="font-family:var(--font-serif);font-size:19px;color:var(--ink);">' + esc(w.word) + '</strong>' +
+                '<span style="font-family:var(--font-mono);font-size:12.5px;color:var(--muted);">' + esc(w.ipa) + '</span>' +
+                '<span class="prompt-pos" style="margin:0;">' + esc(w.pos) + '</span>' +
+                '<button type="button" class="audio-btn btn-sm" data-speak="' + esc(w.speechText) + '" style="min-height:28px;padding:2px 8px;font-size:12px;">🔊</button>' +
+              '</div>' +
+              '<div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">' +
+                '<button type="button" class="qs-btn' + (nbOn ? ' active-nb' : '') + '" id="btnGsPeekNb">' + (nbOn ? '📌 已在生词本' : '📌 加生词本') + '</button>' +
+                '<button type="button" class="qs-btn' + (st === 'forgotten' || st === 'starred' ? ' active-forg' : '') + '" id="btnGsPeekWeak">🔴 仍不熟标红</button>' +
+                '<button type="button" class="rd-act-btn" id="btnGsPeekClose" title="关闭词卡">×</button>' +
+              '</div>' +
+            '</div>' +
+            '<div style="font-size:15px;font-weight:800;color:var(--ink);margin-bottom:4px;">' + esc(w.meaning) + '</div>' +
+            (w.collocation ? '<div style="font-size:13px;color:var(--cobalt);font-weight:700;">🔗 迷你词伙：' + esc(w.collocation) + (w.collocationTrans ? '（' + esc(w.collocationTrans) + '）' : '') + '</div>' : '') +
+            (w.mnemonic ? '<div style="font-size:12.5px;color:var(--ink-2);margin-top:3px;">💡 记忆法：' + esc(w.mnemonic) + '</div>' : '');
+          card.classList.remove('hidden');
+          speak(w.speechText);
+
+          document.getElementById('btnGsPeekNb').addEventListener('click', () => {
+            const added = toggleNotebookWord(w.id);
+            showGroupStoryPeekCard(w.word, w.word.toLowerCase(), sentenceText, sentIdx);
+            showToast(added ? '📌 已加入生词本' : '已移出生词本');
+          });
+          document.getElementById('btnGsPeekWeak').addEventListener('click', () => {
+            setWordStatus(w, 'forgotten', { resetStat: true });
+            addWordToNotebook(w.id);
+            showGroupStoryPeekCard(w.word, w.word.toLowerCase(), sentenceText, sentIdx);
+            showToast('🔴 已标红并加入生词本');
+          });
+          document.getElementById('btnGsPeekClose').addEventListener('click', closeGroupPeekCard);
+          return;
+        }
+
+        const cleanWord = String(rawWord || '').trim();
+        if (!cleanWord) return;
+        const low = cleanWord.toLowerCase();
+        speak(cleanWord);
+
+        const renderExt = info => {
+          const saveWord = String((info && info.lemma) || cleanWord || '').trim();
+          const canBm = Boolean(!info.loading && !info.isError && info.meaning && saveWord);
+          const nbOn = canBm && (isInCustomNotebook(saveWord) || isInCustomNotebook(cleanWord));
+          const qWord = encodeURIComponent(saveWord.toLowerCase());
+          card.innerHTML =
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
+              '<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">' +
+                '<strong style="font-family:var(--font-serif);font-size:19px;color:var(--ink);">' + esc(cleanWord) + '</strong>' +
+                (info.ipa ? '<span style="font-family:var(--font-mono);font-size:12.5px;color:var(--muted);">' + esc(info.ipa) + '</span>' : '') +
+                (info.pos ? '<span class="prompt-pos" style="margin:0;">' + esc(info.pos) + '</span>' : '') +
+                '<button type="button" class="audio-btn btn-sm" data-speak="' + esc(cleanWord) + '" style="min-height:28px;padding:2px 8px;font-size:12px;">🔊</button>' +
+              '</div>' +
+              '<div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">' +
+                '<span style="font-size:11.5px;color:var(--muted);font-weight:700;">' + esc(info.source || 'AI 语境精解') + '</span>' +
+                (!info.loading ? '<button type="button" class="rd-act-btn" id="btnGsExtRetry">🔄 重查</button>' : '') +
+                (canBm ? '<button type="button" class="qs-btn' + (nbOn ? ' active-nb' : '') + '" id="btnGsExtNb">' + (nbOn ? '📌 已在生词本' : '📌 加生词本') + '</button>' : '') +
+                '<button type="button" class="rd-act-btn" id="btnGsPeekClose">×</button>' +
+              '</div>' +
+            '</div>' +
+            (info.loading
+              ? '<div style="font-size:14px;color:var(--muted);">⏳ 正在结合本句语境查词...</div>'
+              : ('<div style="font-size:15.5px;font-weight:800;color:' + (info.isError ? 'var(--crimson)' : 'var(--ink)') + ';margin-bottom:5px;">' + esc(info.meaning || '') + '</div>' +
+                 (info.commonMeanings ? '<div style="font-size:13px;color:var(--ink-2);margin-bottom:4px;">📚 <strong>其他常见义项：</strong>' + esc(info.commonMeanings) + '</div>' : '') +
+                 (info.collocation ? '<div style="font-size:13px;color:var(--cobalt);font-weight:700;margin-bottom:4px;">🔗 <strong>雅思搭配：</strong>' + esc(info.collocation) + '</div>' : '') +
+                 (info.memoryTip ? '<div style="font-size:12.5px;color:var(--ink-2);margin-bottom:5px;">💡 ' + esc(info.memoryTip) + '</div>' : '') +
+                 '<div style="margin-top:6px;display:flex;gap:12px;flex-wrap:wrap;font-size:12px;font-weight:700;">' +
+                   '<a href="https://dict.youdao.com/result?word=' + qWord + '&lang=en" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">有道词典 ↗</a>' +
+                   '<a href="https://dict.eudic.net/dicts/en/' + qWord + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">欧路词典 ↗</a>' +
+                   '<a href="https://cn.bing.com/dict/search?q=' + qWord + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">必应词典 ↗</a>' +
+                 '</div>'));
+          card.classList.remove('hidden');
+          const rBtn = document.getElementById('btnGsExtRetry');
+          if (rBtn) rBtn.addEventListener('click', () => {
+            delete extDictCache[low];
+            saveExtDictCache();
+            showGroupStoryPeekCard(cleanWord, '', sentenceText, sentIdx, { forceRefresh: true });
+          });
+          const nbBtn = document.getElementById('btnGsExtNb');
+          if (nbBtn) nbBtn.addEventListener('click', () => {
+            const added = toggleCustomNotebookWord({
+              word: saveWord,
+              ipa: info.ipa || '',
+              pos: info.pos || '',
+              meaning: info.meaning || '',
+              collocation: info.collocation || '',
+              example_en: Number.isFinite(sentIdx) ? (gsRenderedEnSents[sentIdx] || '') : '',
+              example_zh: Number.isFinite(sentIdx) ? (gsRenderedZhSents[sentIdx] || '') : ''
+            });
+            renderExt(info);
+            showToast(added ? '📌 已收藏进生词本' : '已移出生词本');
+          });
+          const cBtn = document.getElementById('btnGsPeekClose');
+          if (cBtn) cBtn.addEventListener('click', closeGroupPeekCard);
+        };
+
+        if (!forceRefresh) {
+          const cHit = (appState.customNotebook || []).find(x => String(x.word || '').toLowerCase() === low);
+          if (cHit) { renderExt({ lemma: cHit.word, ipa: cHit.ipa, pos: cHit.pos, meaning: cHit.meaning, collocation: cHit.collocation, source: '📌 我的生词本' }); return; }
+          if (EXTERNAL_SYNONYM_HINTS[low]) { renderExt({ pos: EXTERNAL_SYNONYM_HINTS[low].pos || '', meaning: EXTERNAL_SYNONYM_HINTS[low].meaning || '', collocation: EXTERNAL_SYNONYM_HINTS[low].collocation || '', source: '核心同替词库' }); return; }
+          if (extDictCache[low] && extDictCache[low].meaning && !extDictCache[low].isError) { renderExt(extDictCache[low]); return; }
+        }
+        renderExt({ loading: true });
+        const result = await lookupExternalWordOnline(cleanWord, sentenceText);
+        if (mySeq !== gsPeekSeq) return;
+        if (result && result.meaning && !result.isError) {
+          extDictCache[low] = result;
+          saveExtDictCache();
+        }
+        renderExt(result);
+      }
+
+      function renderGroupStoryPane() {
+        const pane = document.getElementById('vocabGroupStoryPane');
+        if (!pane) return;
+        const gs = appState.groupSprint || normalizeGroupSprint(appState);
+        const words = gs.wordIds.map(id => wordById.get(id)).filter(Boolean);
+        const story = gs.story;
+
+        parkGroupPeekCard();
+
+        if (!story) {
+          pane.innerHTML =
+            '<div class="train-card">' +
+              '<div style="font-size:17px;font-weight:900;color:var(--ink);margin-bottom:6px;">🎬 第 ' + gs.groupNum + ' 组 · 20 词小剧场最终验收</div>' +
+              '<div style="font-size:13.5px;color:var(--ink-2);line-height:1.6;margin-bottom:10px;">这 20 个词已经全部在答题里过完 2 遍！现在随机生成一篇带剧情的双段小短文（约 200 词），放进完整语境里检验一遍是否真的全部认识：</div>' +
+              '<div class="gs-word-chips">' + words.map(w => '<span class="gs-wchip">' + esc(w.word) + '</span>').join('') + '</div>' +
+              (gsGenStatusMsg ? '<div id="gsGenStatusLine" class="ai-status-line" style="margin:6px 0;">' + esc(gsGenStatusMsg) + '</div>' : '<div id="gsGenStatusLine" class="ai-status-line" style="margin:6px 0;">每次随机切换职场/校园/旅途/科技/社会五种小剧场风格</div>') +
+              '<div class="btn-row" style="margin-top:8px;">' +
+                '<button type="button" class="btn btn-violet" id="btnGsGenStory"' + (gsGeneratingStory ? ' disabled' : '') + '>' + (gsGeneratingStory ? '⏳ 正在生成小剧场...' : '✨ 生成本组 20 词小剧场短文') + '</button>' +
+                '<button type="button" class="btn btn-sm" id="btnGsSkipStoryNext">跳过小剧场，直接通关进入第 ' + (gs.groupNum + 1) + ' 组 →</button>' +
+              '</div>' +
+            '</div>' +
+            '<div id="groupStoryPeekHome"><div class="rd-peek-card hidden" id="groupStoryPeekCard"></div></div>';
+          document.getElementById('btnGsGenStory').addEventListener('click', generateGroupMiniStory);
+          document.getElementById('btnGsSkipStoryNext').addEventListener('click', completeGroupSprintAndNext);
+          return;
+        }
+
+        const paraTexts = String(story.body || '').split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
+        const allSpans = [];
+        const paraBoundaries = [];
+        for (const pt of paraTexts) {
+          const spList = splitBodyIntoSentenceSpans(pt);
+          paraBoundaries.push({ start: allSpans.length, end: allSpans.length + spList.length });
+          allSpans.push(...spList);
+        }
+        const zhLines = alignZhToEnSentences(story, allSpans.length);
+        gsRenderedEnSents = allSpans.map(sp => sp.plainText);
+        gsRenderedZhSents = zhLines;
+
+        const targetSet = new Set((story.targetWords || []).map(x => String(x).toLowerCase()));
+        const missingWords = words.filter(w => !targetSet.has(w.word.toLowerCase()));
+
+        let storyHtml = '';
+        for (let pi = 0; pi < paraBoundaries.length; pi++) {
+          const b = paraBoundaries[pi];
+          let pHtml = '';
+          for (let sIdx = b.start; sIdx < b.end; sIdx++) {
+            const enHtml = renderSentenceBodyHtml(allSpans[sIdx], sIdx);
+            const zhText = zhLines[sIdx] || '';
+            const zhOpen = gsStoryShowZh || gsExpandedSentZh.has(sIdx);
+            const tailBtn = zhText
+              ? '<button type="button" class="rd-sent-zh-btn' + (zhOpen ? ' is-open' : '') + '" data-gssz="' + sIdx + '" title="展开/收起本句译文">译</button>'
+              : '';
+            pHtml += '<div class="rd-sent-block" data-gssent="' + sIdx + '">' +
+              '<div class="rd-sent-en">' + glueSentenceTailWithBtn(enHtml, tailBtn) + '</div>' +
+              (zhOpen && zhText ? '<div class="rd-sent-zh">' + esc(zhText) + '</div>' : '') +
+            '</div>';
+          }
+          storyHtml += '<div style="' + (pi < paraBoundaries.length - 1 ? 'margin-bottom:14px;' : '') + '">' + pHtml + '</div>';
+        }
+
+        pane.innerHTML =
+          '<article class="train-card">' +
+            '<div class="rd-card-head">' +
+              '<div class="rd-meta-line">' +
+                '<span>' + esc(story.badge || ('🎬 第 ' + gs.groupNum + ' 组小剧场')) + '</span>' +
+              '</div>' +
+              '<div class="rd-card-actions">' +
+                '<button type="button" class="rd-act-btn" id="btnGsStorySpeak">🔊 朗读</button>' +
+                '<button type="button" class="rd-act-btn' + (gsStoryShowZh ? ' is-on' : '') + '" id="btnGsStoryZh">' + (gsStoryShowZh ? '🙈 收起译文' : '🈶 逐句译文') + '</button>' +
+                '<button type="button" class="rd-act-btn" id="btnGsRegenStory"' + (gsGeneratingStory ? ' disabled' : '') + '>🎲 换个剧情重写</button>' +
+              '</div>' +
+            '</div>' +
+            '<h2 class="grammar-rule-title" style="margin-bottom:6px;">' + esc(story.title) + '</h2>' +
+            '<div class="rd-hint-line">纯净语境验收：通读全篇，遇到拿不准的词直接点击就地查词（再点隐藏），系统会自动记录你的卡壳词</div>' +
+            (gsGenStatusMsg ? '<div id="gsGenStatusLine" class="ai-status-line" style="margin-bottom:8px;">' + esc(gsGenStatusMsg) + '</div>' : '') +
+            '<div class="reading-passage-body" id="groupStoryBody">' + storyHtml + '</div>' +
+            '<div id="groupStoryPeekHome"><div class="rd-peek-card hidden" id="groupStoryPeekCard"></div></div>' +
+            (missingWords.length
+              ? '<div style="font-size:12.5px;color:var(--ink-2);background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 11px;margin-top:8px;">' +
+                  '<strong>📌 顺手补漏（本次短文未嵌入的 ' + missingWords.length + ' 词）：</strong>' +
+                  missingWords.map(mw => esc(mw.word) + '（' + esc(mw.meaning) + '）').join('；') +
+                '</div>'
+              : '') +
+            '<div class="gs-gate-box" id="gsGateBox"></div>' +
+          '</article>';
+
+        if (gsActivePeekSentIdx >= 0) {
+          mountGroupPeekCardAtSentence(gsActivePeekSentIdx);
+        }
+        updateGroupStoryGateBox();
+
+        document.getElementById('btnGsStorySpeak').addEventListener('click', e => {
+          const clean = String(story.body || '').replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, '$2');
+          playEnglishAudio(clean, { btn: e.currentTarget, repeat: 1 });
+        });
+        document.getElementById('btnGsStoryZh').addEventListener('click', () => {
+          gsStoryShowZh = !gsStoryShowZh;
+          if (!gsStoryShowZh) gsExpandedSentZh.clear();
+          renderGroupStoryPane();
+        });
+        document.getElementById('btnGsRegenStory').addEventListener('click', generateGroupMiniStory);
+        document.getElementById('groupStoryBody').addEventListener('click', e => {
+          if (e.target.closest('#groupStoryPeekCard')) return;
+          const szBtn = e.target.closest('[data-gssz]');
+          if (szBtn) {
+            const sIdx = Number(szBtn.getAttribute('data-gssz'));
+            if (gsStoryShowZh) {
+              gsStoryShowZh = false;
+              gsExpandedSentZh = new Set(gsRenderedEnSents.map((_, i) => i).filter(i => i !== sIdx));
+            } else if (gsExpandedSentZh.has(sIdx)) {
+              gsExpandedSentZh.delete(sIdx);
+            } else {
+              gsExpandedSentZh.add(sIdx);
+            }
+            renderGroupStoryPane();
+            return;
+          }
+          const tok = e.target.closest('.rd-word');
+          if (tok) {
+            const peekEl = document.getElementById('groupStoryPeekCard');
+            const already = tok.classList.contains('is-active') && peekEl && !peekEl.classList.contains('hidden');
+            if (already) { closeGroupPeekCard(); return; }
+            document.querySelectorAll('#groupStoryBody .rd-word').forEach(x => x.classList.remove('is-active'));
+            tok.classList.add('is-active');
+            const sIdx = Number(tok.getAttribute('data-sent'));
+            mountGroupPeekCardAtSentence(sIdx);
+            const sentText = Number.isFinite(sIdx) ? (gsRenderedEnSents[sIdx] || '') : '';
+            showGroupStoryPeekCard(tok.getAttribute('data-raw') || tok.getAttribute('data-word'), tok.getAttribute('data-canon') || '', sentText, sIdx);
+            return;
+          }
+          closeGroupPeekCard();
+        });
+      }
+
+      document.getElementById('vocabGroupBar').addEventListener('click', e => {
+        const btn = e.target.closest('[data-gstep]');
+        if (!btn) return;
+        const nextStage = btn.getAttribute('data-gstep');
+        const gs = appState.groupSprint || normalizeGroupSprint(appState);
+        const st = getGroupStats();
+        if (nextStage === 'story' && st.clearedWords < st.total && !gs.story) {
+          showToast('请先把本组 20 词刷满 2 遍再进小剧场');
+          return;
+        }
+        if (nextStage === 'drill' && st.clearedWords >= st.total) {
+          initGroupDrillQueue(gs);
+        } else if (nextStage === 'drill' && !gs.queue.length) {
+          initGroupDrillQueue(gs);
+        }
+        gs.stage = nextStage;
+        markDirtyAndSync();
+        renderGroupSprintUi();
+      });
+
+      function renderGroupSprintUi() {
+        const gs = appState.groupSprint || normalizeGroupSprint(appState);
+        const barEl = document.getElementById('vocabGroupBar');
+        const prevEl = document.getElementById('vocabGroupPreviewPane');
+        const storyEl = document.getElementById('vocabGroupStoryPane');
+        const drillPane = document.getElementById('vocabDrillPane');
+        const filterWrap = document.getElementById('vocabFilterWrap');
+
+        if (vocabSubMode !== 'group') {
+          if (barEl) barEl.classList.add('hidden');
+          if (prevEl) prevEl.classList.add('hidden');
+          if (storyEl) storyEl.classList.add('hidden');
+          if (filterWrap) filterWrap.classList.remove('hidden');
+          return;
+        }
+        if (barEl) barEl.classList.remove('hidden');
+        renderGroupHeaderBar();
+        if (filterWrap) filterWrap.classList.add('hidden');
+
+        if (gs.stage === 'preview') {
+          if (prevEl) prevEl.classList.remove('hidden');
+          if (storyEl) storyEl.classList.add('hidden');
+          if (drillPane) drillPane.classList.add('hidden');
+          renderGroupPreviewPane();
+        } else if (gs.stage === 'drill') {
+          if (prevEl) prevEl.classList.add('hidden');
+          if (storyEl) storyEl.classList.add('hidden');
+          if (drillPane) drillPane.classList.remove('hidden');
+          pickNextVocabCard(false);
+        } else {
+          if (prevEl) prevEl.classList.add('hidden');
+          if (storyEl) storyEl.classList.remove('hidden');
+          if (drillPane) drillPane.classList.add('hidden');
+          renderGroupStoryPane();
+        }
+      }
 
       function stopColdTimer() {
         if (coldTimerId) {
@@ -6190,17 +7325,24 @@
       }
 
       function setVocabSubMode(mode) {
-        vocabSubMode = mode === 'cold' ? 'cold' : 'drill';
+        vocabSubMode = (mode === 'cold' || mode === 'drill') ? mode : 'group';
         stopEnglishAudio();
         stopColdTimer();
         document.querySelectorAll('#vocabSubBar [data-vsub]').forEach(b => {
           b.classList.toggle('active', b.getAttribute('data-vsub') === vocabSubMode);
         });
-        document.getElementById('vocabDrillPane').classList.toggle('hidden', vocabSubMode !== 'drill');
         document.getElementById('vocabColdPane').classList.toggle('hidden', vocabSubMode !== 'cold');
-        if (vocabSubMode === 'cold') {
-          buildColdQueue();
-          pickNextColdCard();
+        if (vocabSubMode === 'group') {
+          renderGroupSprintUi();
+        } else {
+          renderGroupSprintUi();
+          document.getElementById('vocabDrillPane').classList.toggle('hidden', vocabSubMode !== 'drill');
+          if (vocabSubMode === 'drill') {
+            pickNextVocabCard(false);
+          } else if (vocabSubMode === 'cold') {
+            buildColdQueue();
+            pickNextColdCard();
+          }
         }
       }
 
@@ -6240,6 +7382,11 @@
       }
 
       function getColdSourceWords() {
+        if (coldScope === 'learned') {
+          const lrIds = new Set((appState.groupSprint && appState.groupSprint.learnedWordIds) || []);
+          const list = VOCAB_DATA.filter(w => lrIds.has(w.id));
+          return list.length ? list : VOCAB_DATA;
+        }
         if (coldScope === 'notebook') {
           const nbSet = new Set(appState.notebookIds || []);
           const coreList = VOCAB_DATA.filter(w => nbSet.has(w.id));
@@ -7365,7 +8512,8 @@
             updateKPIs();
             refreshAccentBtn();
             renderSentenceHistory();
-            if (currentCard) renderVocabCard(false);
+            if (currentCard && (vocabSubMode === 'drill' || isGroupDrillActive())) renderVocabCard(false);
+        renderGroupSprintUi();
             showToast('✔ 成功恢复全部跨端进度并同步至云端！');
           } catch (err) {
             alert('导入失败：请选择有效的 ielts_progress.json 文件');
@@ -10227,7 +11375,8 @@
         if (appState.aiConfig && appState.aiConfig.apiKey) {
           setAiStatus('☁️ 已同步 API 配置（模型：' + appState.aiConfig.model + '），可直接随机抽词生成', 'ok');
         }
-        if (currentCard) renderVocabCard(false);
+        if (currentCard && (vocabSubMode === 'drill' || isGroupDrillActive())) renderVocabCard(false);
+        renderGroupSprintUi();
         loadPassageBtRecord((getCurrentPassage() || {}).id);
         if (activeTab === 'reading') {
           renderReadingNav();
@@ -10497,6 +11646,7 @@
       loadPassageBtRecord((getCurrentPassage() || {}).id);
       applyHydratedUi();
       syncDateRoundWithFilter(false);
+      setVocabSubMode(vocabSubMode);
       renderReadingNav();
       renderGrammarTask(false);
       renderParagraphTask(false);
