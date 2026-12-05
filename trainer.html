@@ -2331,6 +2331,7 @@
     <a href="./index.html" style="display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:3px 10px;border-radius:999px;background:#ffffff;border:1px solid #dbe2ea;color:#1d4ed8;font-size:12px;font-weight:800;text-decoration:none;box-shadow:0 2px 6px rgba(30,58,138,0.06);touch-action:manipulation;-webkit-tap-highlight-color:transparent;">← 返回总控制台首页</a>
   </div>
 
+
   <noscript>
     <div style="max-width:640px;margin:20px auto;padding:16px 18px;background:#fffbeb;border:2px solid #f59e0b;border-radius:12px;color:#92400e;font-family:-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.6;">
       <strong>⚠️ 当前预览环境未启用 JavaScript（例如 iPhone 自带「文件」App）</strong><br/>
@@ -3445,9 +3446,7 @@
         };
         st.scope = 'learned';
         st.cleanSlateV2 = true;
-        if (hadProgress) {
-          st.updatedAt = Math.max(Number(st.updatedAt || 0) + 1, Date.now());
-        }
+        st.updatedAt = Number(st.updatedAt || 0);
         return true;
       }
 
@@ -3520,6 +3519,7 @@
       }
 
       let appState = defaultState();
+      let localWasAutoMigratedV2 = false;
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
@@ -3535,6 +3535,7 @@
             appState.todayDone = 0;
             appState.todayRight = 0;
           }
+          if (migrateToCleanSlateV2(appState)) localWasAutoMigratedV2 = true;
         }
       } catch (e) {}
       normalizeNotebookAndReading(appState);
@@ -5713,9 +5714,15 @@
             const confusedMap = appState.scope === 'confused' ? getConfusedWordWeightMap() : null;
             let totalW = 0;
             const weights = candidates.map(w => {
-              const wt = (confusedMap && confusedMap.size > 0)
-                ? (confusedMap.get(w.id) || 1)
-                : (STATUS_WEIGHTS[getWordStatus(w)] || 1);
+              const stNow = getWordStatus(w);
+              let wt;
+              if (confusedMap && confusedMap.size > 0) {
+                wt = confusedMap.get(w.id) || 1;
+              } else if (stNow === 'mastered' && getWordStat(w).wrongStreak > 0) {
+                wt = 6;
+              } else {
+                wt = STATUS_WEIGHTS[stNow] || 1;
+              }
               totalW += wt;
               return wt;
             });
@@ -5758,6 +5765,10 @@
         streakBadge.classList.remove('is-warn');
         if (isGroupQuizActive()) {
           streakBadge.classList.add('hidden');
+        } else if (st === 'mastered' && stat.wrongStreak > 0) {
+          streakBadge.textContent = '🛡️ 待复核 (' + stat.wrongStreak + '/2) · 答对即稳固';
+          streakBadge.classList.add('is-warn');
+          streakBadge.classList.remove('hidden');
         } else if (st !== 'mastered' && stat.streak > 0) {
           const targetRounds = st === 'new' ? 1 : 2;
           streakBadge.textContent = '🔥 恢复连对 ' + stat.streak + '/' + targetRounds;
@@ -5872,7 +5883,7 @@
         return offset;
       }
 
-      function applyMasteryOutcome(w, { isCorrect, isSpelling, usedHint = false, softMiss = false }) {
+      function applyMasteryOutcome(w, { isCorrect, isSpelling, usedHint = false, softMiss = false, minorSlip = false }) {
         const prevStatus = getWordStatus(w);
         const prevStat = getWordStat(w);
         lastAttemptRollback = { wordId: w.id, prevStatus, prevStat: { ...prevStat } };
@@ -5884,6 +5895,7 @@
         let retryOffset = 3;
 
         if (isCorrect) {
+          const wasMasteredWarn = prevStatus === 'mastered' && prevStat.wrongStreak > 0;
           stat.streak += 1;
           stat.wrongStreak = 0;
           stat.coolingUntil = 0;
@@ -5923,11 +5935,20 @@
             stat.totalWrong = 0;
             transitionType = 'promote';
             transitionMsg = '✅ 已掌握该词 → 🟢 已掌握';
+          } else if (wasMasteredWarn) {
+            stat.retryStep = 0;
+            if (stat.totalWrong <= 1) stat.totalWrong = 0;
+            transitionType = 'recover';
+            transitionMsg = '✅ 复核通过！已解除预警，稳固保留 🟢 已掌握';
           }
         } else if (softMiss) {
           retryOffset = enqueueRetry(w, 3);
           transitionType = 'soft';
           transitionMsg = '🛡️ 近义表达已保护：未计入重灾区惩罚，3 题后巩固目标词「' + w.word + '」';
+        } else if (prevStatus === 'mastered' && minorSlip) {
+          retryOffset = enqueueRetry(w, 3);
+          transitionType = 'minor_protect';
+          transitionMsg = '🛡️ 轻微手误保护：保留 🟢 已掌握（不计入遗忘，+' + retryOffset + '题后顺手巩固）';
         } else {
           stat.streak = 0;
           stat.spellStreak = 0;
@@ -5937,20 +5958,29 @@
           stat.retryStep += 1;
           stat.wrongStreak += 1;
           stat.totalWrong += 1;
-          retryOffset = enqueueRetry(w, getRetryOffset(stat.retryStep));
 
           if (prevStatus === 'mastered') {
-            nextStatus = 'forgotten';
-            transitionType = 'demote';
-            transitionMsg = '⬇️ 已掌握词遗忘，已退回 🔴 高频遗忘（+' + retryOffset + '题后阶梯重测）';
-          } else if (prevStatus === 'new') {
-            nextStatus = 'forgotten';
-            transitionType = 'demote';
-            transitionMsg = '⬇️ 未学词未答对，已记入 🔴 高频遗忘（+' + retryOffset + '题后阶梯重测）';
-          } else if (prevStatus === 'forgotten' && (stat.wrongStreak >= 2 || stat.totalWrong >= 3)) {
-            nextStatus = 'starred';
-            transitionType = 'escalate';
-            transitionMsg = '🚨 多次遗忘（累计错 ' + stat.totalWrong + ' 次），已升级至 🔴 ☆重灾区！';
+            if (stat.wrongStreak < 2) {
+              retryOffset = enqueueRetry(w, 3);
+              transitionType = 'mastered_warn';
+              transitionMsg = '🛡️ 首次失误缓冲：暂保留 🟢 已掌握（+' + retryOffset + '题后复核，连错 2 次才退回遗忘）';
+            } else {
+              nextStatus = 'forgotten';
+              retryOffset = enqueueRetry(w, getRetryOffset(stat.retryStep));
+              transitionType = 'demote';
+              transitionMsg = '⬇️ 已掌握词连续失误 ' + stat.wrongStreak + ' 次，已退回 🔴 高频遗忘（+' + retryOffset + '题后阶梯重测）';
+            }
+          } else {
+            retryOffset = enqueueRetry(w, getRetryOffset(stat.retryStep));
+            if (prevStatus === 'new') {
+              nextStatus = 'forgotten';
+              transitionType = 'demote';
+              transitionMsg = '⬇️ 未学词未答对，已记入 🔴 高频遗忘（+' + retryOffset + '题后阶梯重测）';
+            } else if (prevStatus === 'forgotten' && (stat.wrongStreak >= 2 || stat.totalWrong >= 3)) {
+              nextStatus = 'starred';
+              transitionType = 'escalate';
+              transitionMsg = '🚨 多次遗忘（累计错 ' + stat.totalWrong + ' 次），已升级至 🔴 ☆重灾区！';
+            }
           }
         }
 
@@ -5969,6 +5999,12 @@
         let statusChange = '';
         if (outcome && outcome.transitionType === 'demote') {
           statusChange = '降级为 🔴 高频遗忘';
+        } else if (outcome && outcome.transitionType === 'mastered_warn') {
+          statusChange = '🛡️ 首次失误缓冲（暂保留 🟢 已掌握，连错2次才入遗忘）';
+        } else if (outcome && outcome.transitionType === 'minor_protect') {
+          statusChange = '🛡️ 轻微手误保护（保留 🟢 已掌握，不计入遗忘）';
+        } else if (outcome && outcome.transitionType === 'recover') {
+          statusChange = '✅ 复核通过 · 稳固保留 🟢 已掌握';
         } else if (outcome && outcome.transitionType === 'escalate') {
           statusChange = '升级至 🔴 ☆重灾区';
         } else if (outcome && outcome.transitionType === 'promote') {
@@ -6090,7 +6126,7 @@
             '<div class="status-btns" id="quickStatusBtns">' +
               '<button type="button" class="qs-btn' + (isInNotebook(w.id) ? ' active-nb' : '') + '" id="btnToggleNotebook">' + (isInNotebook(w.id) ? '📌 已在生词本' : '📌 加生词本') + '</button>' +
               '<button type="button" class="qs-btn' + (st === 'starred' ? ' active-star' : '') + '" data-setst="starred">☆ 重灾区</button>' +
-              '<button type="button" class="qs-btn' + (st === 'forgotten' ? ' active-forg' : '') + '" data-setst="forgotten">🔴 遗忘</button>' +
+              '<button type="button" class="qs-btn' + (st === 'forgotten' ? ' active-forg' : '') + '" data-setst="forgotten">' + (!isCorrect && st === 'mastered' ? '🔴 直接移入遗忘' : '🔴 遗忘') + '</button>' +
               '<button type="button" class="qs-btn' + (st === 'mastered' ? ' active-mast' : '') + '" data-setst="mastered">🟢 已掌握</button>' +
             '</div>' +
             '<div class="btn-row" id="postActionBtns">' +
@@ -6420,11 +6456,18 @@
             showToast('🏆 第 ' + appState.groupSprint.groupNum + ' 组通关！已全部转入 🟢 已掌握');
           }
         } else {
+          const bestTargetLower = String((diag.diffRes && diag.diffRes.bestTarget) || w.word || '').toLowerCase();
+          const editDist = levenshtein(diag.cleanUser || '', bestTargetLower);
+          const isMinorMasteredSlip =
+            !isExact &&
+            getWordStatus(w) === 'mastered' &&
+            (diag.kind === 'pos_family' || (diag.kind === 'typo' && editDist <= 1 && bestTargetLower.length >= 4));
           outcome = applyMasteryOutcome(w, {
             isCorrect: isExact,
             isSpelling: true,
             usedHint: usedHintThisTurn,
-            softMiss: false
+            softMiss: false,
+            minorSlip: isMinorMasteredSlip
           });
           if (dateRound.active) {
             if (isExact && !usedHintThisTurn) markCurrentRoundWordPassed(w.id);
@@ -7428,6 +7471,50 @@
         }, 80);
       }
 
+      function applyColdMissOutcome(w) {
+        const stat = getWordStat(w);
+        const prevSt = getWordStatus(w);
+        stat.streak = 0;
+        stat.spellStreak = 0;
+        stat.en2zhPassed = 0;
+        stat.spellPassed = 0;
+        stat.coolingUntil = 0;
+        stat.wrongStreak += 1;
+        stat.totalWrong += 1;
+        saveWordStat(w, stat);
+
+        let warned = false;
+        let demoted = false;
+        if (prevSt === 'mastered') {
+          if (stat.wrongStreak < 2) {
+            warned = true;
+            markDirtyAndSync();
+            updateKPIs();
+            updateScopeCounts();
+          } else {
+            demoted = true;
+            setWordStatus(w, 'forgotten');
+            addWordToNotebook(w.id);
+            renderNotebookDrawer();
+          }
+        } else {
+          if (prevSt === 'new') {
+            demoted = true;
+            setWordStatus(w, 'forgotten');
+          } else if (prevSt === 'forgotten' && (stat.wrongStreak >= 2 || stat.totalWrong >= 3)) {
+            setWordStatus(w, 'starred');
+          } else {
+            markDirtyAndSync();
+            updateKPIs();
+            updateScopeCounts();
+          }
+          addWordToNotebook(w.id);
+          renderNotebookDrawer();
+        }
+        if (!coldQueue.includes(w.id)) coldQueue.push(w.id);
+        return { prevSt, warned, demoted, wrongStreak: stat.wrongStreak };
+      }
+
       function revealColdCard(claimedKnown) {
         if (!coldCurrent) return;
         const w = coldCurrent;
@@ -7436,33 +7523,13 @@
         document.getElementById('coldPreRow').classList.add('hidden');
         const box = document.getElementById('coldRevealBox');
 
+        let coldMissOutcome = null;
         if (!claimedKnown) {
           recordAttempt(false);
           if (w.isCustom) {
             if (!coldQueue.includes(w.id)) coldQueue.push(w.id);
           } else {
-            const stat = getWordStat(w);
-            const prevSt = getWordStatus(w);
-            stat.streak = 0;
-            stat.spellStreak = 0;
-            stat.en2zhPassed = 0;
-            stat.spellPassed = 0;
-            stat.coolingUntil = 0;
-            stat.wrongStreak += 1;
-            stat.totalWrong += 1;
-            saveWordStat(w, stat);
-            if (prevSt === 'mastered' || prevSt === 'new') {
-              setWordStatus(w, 'forgotten');
-            } else if (prevSt === 'forgotten' && (stat.wrongStreak >= 2 || stat.totalWrong >= 3)) {
-              setWordStatus(w, 'starred');
-            } else {
-              markDirtyAndSync();
-              updateKPIs();
-              updateScopeCounts();
-            }
-            addWordToNotebook(w.id);
-            renderNotebookDrawer();
-            if (!coldQueue.includes(w.id)) coldQueue.push(w.id);
+            coldMissOutcome = applyColdMissOutcome(w);
           }
         }
 
@@ -7476,7 +7543,13 @@
 
         const bannerHtml = claimedKnown
           ? '<div class="verdict-banner verdict-info"><span>⏱️ 反应耗时 ' + (elapsedMs / 1000).toFixed(1) + 's · 请对照下方核实是否真的想对</span></div>'
-          : ('<div class="verdict-banner verdict-err"><span>❌ 裸词反应未通过 · ' + (w.isCustom ? '已放回本批末尾重测' : '已加入生词本并插回本批末尾重测') + '</span></div>');
+          : (coldMissOutcome && coldMissOutcome.warned
+              ? '<div class="verdict-banner verdict-info"><span>🛡️ 首次卡壳缓冲：暂保留 🟢 已掌握（本批末尾复核，连错 2 次才入遗忘）</span></div>'
+              : '<div class="verdict-banner verdict-err"><span>❌ 裸词反应未通过 · ' + (w.isCustom ? '已放回本批末尾重测' : '已加入生词本并插回本批末尾重测') + '</span></div>');
+
+        const missConfirmLabel = (!w.isCustom && getWordStatus(w) === 'mastered' && getWordStat(w).wrongStreak === 0)
+          ? '😅 记偏了（先末尾复核）'
+          : '😅 记偏了，标红并加生词本';
 
         const actionBtnsHtml = claimedKnown
           ? (w.isCustom
@@ -7484,8 +7557,11 @@
                 '<button type="button" class="btn btn-primary btn-sm" id="btnColdCustomGraduate">✓ 已吃透，移出生词本</button>' +
                 '<button type="button" class="btn btn-danger btn-sm" id="btnColdConfirmMiss">😅 记偏了，末尾重测</button>'
               : '<button type="button" class="btn btn-success btn-sm" id="btnColdConfirmOk">👍 确实想对了（通过）</button>' +
-                '<button type="button" class="btn btn-danger btn-sm" id="btnColdConfirmMiss">😅 记偏了，标红并加生词本</button>')
-          : '<button type="button" class="btn btn-primary btn-sm" id="btnColdNext">下一词 →</button>';
+                '<button type="button" class="btn btn-danger btn-sm" id="btnColdConfirmMiss">' + missConfirmLabel + '</button>')
+          : (coldMissOutcome && coldMissOutcome.warned
+              ? '<button type="button" class="btn btn-danger btn-sm" id="btnColdDemoteNow">🔴 确实忘了，直接入遗忘</button>' +
+                '<button type="button" class="btn btn-primary btn-sm" id="btnColdNext">保留已掌握，下一词 →</button>'
+              : '<button type="button" class="btn btn-primary btn-sm" id="btnColdNext">下一词 →</button>');
 
         box.innerHTML =
           bannerHtml +
@@ -7515,6 +7591,7 @@
         const okBtn = document.getElementById('btnColdConfirmOk');
         const gradBtn = document.getElementById('btnColdCustomGraduate');
         const missBtn = document.getElementById('btnColdConfirmMiss');
+        const demoteNowBtn = document.getElementById('btnColdDemoteNow');
         const nextBtn = document.getElementById('btnColdNext');
         if (okBtn) {
           okBtn.addEventListener('click', () => {
@@ -7525,6 +7602,7 @@
             }
             const stNow = getWordStatus(w);
             const stat = getWordStat(w);
+            const wasMasteredWarn = stNow === 'mastered' && stat.wrongStreak > 0;
             stat.en2zhPassed += 1;
             stat.wrongStreak = 0;
             stat.coolingUntil = 0;
@@ -7542,10 +7620,17 @@
               setWordStatus(w, 'mastered');
               showToast('🏆 裸词冷测通过，回到 🟢 已掌握！');
             } else {
+              if (wasMasteredWarn) {
+                stat.retryStep = 0;
+                if (stat.totalWrong <= 1) stat.totalWrong = 0;
+              }
               saveWordStat(w, stat);
               markDirtyAndSync();
               updateKPIs();
               updateScopeCounts();
+              if (wasMasteredWarn) {
+                showToast('✅ 裸词复核通过！已解除预警，稳固保留 🟢 已掌握');
+              }
             }
             pickNextColdCard();
           });
@@ -7567,23 +7652,17 @@
               pickNextColdCard();
               return;
             }
-            const stat = getWordStat(w);
-            const prevSt = getWordStatus(w);
-            stat.streak = 0;
-            stat.spellStreak = 0;
-            stat.en2zhPassed = 0;
-            stat.spellPassed = 0;
-            stat.coolingUntil = 0;
-            stat.wrongStreak += 1;
-            stat.totalWrong += 1;
-            saveWordStat(w, stat);
-            if (prevSt === 'mastered' || prevSt === 'new') setWordStatus(w, 'forgotten');
-            else if (prevSt === 'forgotten' && (stat.wrongStreak >= 2 || stat.totalWrong >= 3)) setWordStatus(w, 'starred');
-            else { markDirtyAndSync(); updateKPIs(); updateScopeCounts(); }
+            const out = applyColdMissOutcome(w);
+            showToast(out.warned ? '🛡️ 已记录首次卡壳（暂保留 🟢 已掌握，本批末尾复核）' : '已标红并加入生词本，本批末尾继续冷测');
+            pickNextColdCard();
+          });
+        }
+        if (demoteNowBtn) {
+          demoteNowBtn.addEventListener('click', () => {
+            setWordStatus(w, 'forgotten', { resetStat: true });
             addWordToNotebook(w.id);
             renderNotebookDrawer();
-            if (!coldQueue.includes(w.id)) coldQueue.push(w.id);
-            showToast('已标红并加入生词本，本批末尾继续冷测');
+            showToast('🔴 已直接移入高频遗忘并加入生词本');
             pickNextColdCard();
           });
         }
@@ -8429,12 +8508,41 @@
         reader.onload = () => {
           try {
             const parsed = JSON.parse(String(reader.result || ''));
+            if (parsed && parsed.words && typeof parsed.words === 'object' && parsed.app !== 'ielts_trainer_v1') {
+              const nextStatuses = {};
+              let restored = 0;
+              for (const [wordKey, rec] of Object.entries(parsed.words)) {
+                const wObj = wordByLower.get(String(wordKey || '').toLowerCase().trim());
+                if (!wObj || !rec || typeof rec !== 'object') continue;
+                let tr = rec.trStatus;
+                if (!['starred', 'forgotten', 'new', 'mastered'].includes(tr)) {
+                  if (rec.starred && (rec.status === 'forgotten' || rec.status === 'starred' || !rec.status)) tr = 'starred';
+                  else if (['starred', 'forgotten', 'new', 'mastered'].includes(rec.status)) tr = rec.status;
+                }
+                if (['starred', 'forgotten', 'new', 'mastered'].includes(tr)) {
+                  if (tr !== wObj.defaultStatus) nextStatuses[wObj.id] = tr;
+                  restored++;
+                }
+              }
+              if (!restored) throw new Error('Invalid format');
+              appState.statuses = nextStatuses;
+              appState.wordStats = {};
+              appState.cleanSlateV2 = true;
+              localWasAutoMigratedV2 = false;
+              normalizeNotebookAndReading(appState);
+              markDirtyAndSync();
+              applyHydratedUi();
+              showToast('✔ 已导入词汇本进度（' + restored + ' 词）并同步！');
+              e.target.value = '';
+              return;
+            }
             const incoming = parsed.state || parsed;
             if (!incoming || typeof incoming.statuses !== 'object') {
               throw new Error('Invalid format');
             }
             appState = { ...defaultState(), ...incoming };
             appState.cleanSlateV2 = Boolean(incoming.cleanSlateV2);
+            localWasAutoMigratedV2 = false;
             normalizeNotebookAndReading(appState);
             markDirtyAndSync();
             applyHydratedUi();
@@ -11393,7 +11501,12 @@
             );
             const localTs = Number(appState.updatedAt || 0);
             const remoteWasPreV2 = !remote.cleanSlateV2;
-            if (force || remoteTs > localTs) {
+            const shouldAdoptRemoteFromAutoMigrated = Boolean(
+              localWasAutoMigratedV2 &&
+              remote.cleanSlateV2 === true &&
+              Object.keys(appState.statuses || {}).length === 0
+            );
+            if (force || shouldAdoptRemoteFromAutoMigrated || remoteTs > localTs) {
               const prevDfJson = JSON.stringify(appState.dateFilter);
               const merged = { ...defaultState(), ...remote, syncKey, updatedAt: remoteTs };
               merged.cleanSlateV2 = Boolean(remote.cleanSlateV2);
@@ -11410,6 +11523,7 @@
                 merged.todayRight = 0;
               }
               appState = merged;
+              localWasAutoMigratedV2 = false;
               ensureValidDateFilterDefaults();
               saveState();
               if (JSON.stringify(appState.dateFilter) !== prevDfJson) {
@@ -11428,7 +11542,8 @@
               }
               showToast('☁️ 已同步最新进度');
               return;
-            } else if (localTs > remoteTs) {
+            } else if (localTs > remoteTs && !shouldAdoptRemoteFromAutoMigrated) {
+              localWasAutoMigratedV2 = false;
               await pushCloudProgress(false);
               return;
             }
@@ -11572,6 +11687,79 @@
         updateCloudMetaDisplay();
       });
 
+      function syncFromLocalStorageIfNewer() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return;
+          const incomingTs = Number(parsed.updatedAt || 0);
+          if (incomingTs <= Number(appState.updatedAt || 0)) return;
+
+          if (parsed.statuses && typeof parsed.statuses === 'object') {
+            appState.statuses = parsed.statuses;
+          }
+          if (parsed.wordStats && typeof parsed.wordStats === 'object') {
+            appState.wordStats = parsed.wordStats;
+          }
+          if (typeof parsed.syncKey === 'string') {
+            appState.syncKey = parsed.syncKey.trim();
+          }
+          appState.cleanSlateV2 = true;
+          localWasAutoMigratedV2 = false;
+          appState.updatedAt = incomingTs;
+
+          updateKPIs();
+          updateScopeCounts();
+          updateDateFilterUI();
+          renderNotebookDrawer();
+          if (currentCard) {
+            refreshCardHeaderBadges(currentCard);
+            const qBtns = document.getElementById('quickStatusBtns');
+            const resBox = document.getElementById('vocabResultBox');
+            if (qBtns && resBox && !resBox.classList.contains('hidden')) {
+              const curSt = getWordStatus(currentCard);
+              qBtns.querySelectorAll('[data-setst]').forEach(b => {
+                const target = b.getAttribute('data-setst');
+                b.classList.toggle('active-star', target === 'starred' && curSt === 'starred');
+                b.classList.toggle('active-forg', target === 'forgotten' && curSt === 'forgotten');
+                b.classList.toggle('active-mast', target === 'mastered' && curSt === 'mastered');
+              });
+            }
+          }
+          const lookupDrawer = document.getElementById('vocabLookupDrawer');
+          if (lookupDrawer && lookupDrawer.open) renderLookupList();
+          if (vocabSubMode === 'cold' && coldCurrent && !coldCurrent.isCustom) {
+            const stNow = getWordStatus(coldCurrent);
+            const stEl = document.getElementById('coldStatusBadge');
+            if (stEl) {
+              stEl.textContent = STATUS_LABELS[stNow];
+              stEl.className = 'status-badge st-' + stNow;
+            }
+          }
+          if (!getActiveSyncKey()) {
+            setCloudStatusUI('local', '🔒 仅本地保存');
+          }
+        } catch (e) {}
+      }
+
+      window.addEventListener('storage', e => {
+        if (e.key === STORAGE_KEY) syncFromLocalStorageIfNewer();
+      });
+      window.addEventListener('pageshow', () => {
+        syncFromLocalStorageIfNewer();
+        if (getActiveSyncKey() && Date.now() - lastCloudSyncAt > 15000) {
+          pullCloudProgress({ silent: true });
+        }
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          syncFromLocalStorageIfNewer();
+          if (getActiveSyncKey() && Date.now() - lastCloudSyncAt > 15000) {
+            pullCloudProgress({ silent: true });
+          }
+        }
+      });
       window.addEventListener('online', () => {
         if (getActiveSyncKey()) pullCloudProgress({ silent: true });
       });
