@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "雅思 7.0 冲刺训练台",
-  "short_name": "雅思7分",
+  "name": "IELTS 冲刺训练台",
+  "short_name": "IELTS",
   "description": "雅思 6.5→7.0 听说读写综合实战训练台、动态词汇本与语法体系手册（三端实时同步）",
   "start_url": "./trainer.html",
   "scope": "./",

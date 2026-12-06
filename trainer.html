@@ -2290,7 +2290,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="雅思7分" />
+  <meta name="apple-mobile-web-app-title" content="IELTS" />
   <meta name="theme-color" content="#f5f5f7" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -2367,19 +2367,19 @@
       border-top-width: 3px;
     }
 
-    /* Multi-Layer Liquid Glass Floating Dock */
+    /* Multi-Layer Liquid Glass Floating Directory Sidebar (Desktop) & Bottom Dock (Mobile) */
     #appleAppDock {
       position: fixed;
       z-index: 70;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.74) 0%, rgba(255, 255, 255, 0.52) 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.76) 0%, rgba(255, 255, 255, 0.56) 100%);
       -webkit-backdrop-filter: blur(26px) saturate(210%) brightness(1.06);
       backdrop-filter: blur(26px) saturate(210%) brightness(1.06);
-      border: 1px solid rgba(255, 255, 255, 0.80);
+      border: 1px solid rgba(255, 255, 255, 0.82);
       box-shadow:
         inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
         inset 0 -1px 0 rgba(255, 255, 255, 0.36),
-        0 12px 34px rgba(15, 23, 42, 0.11),
-        0 2px 8px rgba(0, 113, 227, 0.06);
+        0 12px 34px rgba(15, 23, 42, 0.10),
+        0 2px 8px rgba(0, 113, 227, 0.05);
       user-select: none;
       -webkit-user-select: none;
     }
@@ -2391,7 +2391,7 @@
       text-decoration: none;
       color: #424245;
       font-weight: 600;
-      border-radius: 999px;
+      border-radius: 13px;
       transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
       -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
@@ -2399,7 +2399,7 @@
 
     #appleAppDock .alg-tab:hover {
       color: #1d1d1f;
-      background: rgba(255, 255, 255, 0.48);
+      background: rgba(255, 255, 255, 0.52);
     }
 
     #appleAppDock .alg-tab:active {
@@ -2407,12 +2407,12 @@
     }
 
     #appleAppDock .alg-tab.active {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(238, 246, 255, 0.88) 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(238, 246, 255, 0.90) 100%);
       color: #0071e3;
       font-weight: 700;
       box-shadow:
         inset 0 1px 0 #ffffff,
-        0 3px 12px rgba(0, 113, 227, 0.16),
+        0 3px 12px rgba(0, 113, 227, 0.15),
         0 1px 2px rgba(0, 0, 0, 0.06);
     }
 
@@ -2431,34 +2431,34 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 28px;
       height: 28px;
+      padding: 0 9px;
       border-radius: 9px;
       background: linear-gradient(145deg, #0a84ff 0%, #0071e3 65%, #004ec2 100%);
       color: #ffffff;
       font-size: 11px;
       font-weight: 800;
-      letter-spacing: -0.03em;
+      letter-spacing: 0.04em;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 2px 6px rgba(0, 113, 227, 0.28);
-      margin: 0 2px 0 3px;
       flex-shrink: 0;
     }
 
     #appleAppDock .alg-install-btn {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      height: 34px;
-      padding: 0 13px;
-      margin-left: 4px;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      height: 36px;
+      padding: 0 12px;
       border: 1px solid rgba(255, 255, 255, 0.52);
-      border-radius: 999px;
+      border-radius: 12px;
       background: linear-gradient(180deg, rgba(10, 132, 255, 0.94) 0%, rgba(0, 113, 227, 0.96) 100%);
       color: #ffffff;
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 12px rgba(0, 113, 227, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 12px rgba(0, 113, 227, 0.26);
       transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.16s ease;
     }
 
@@ -2470,52 +2470,212 @@
       transform: scale(0.95);
     }
 
+    #appleAppDock .alg-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      width: 100%;
+      height: 30px;
+      padding: 0 8px;
+      border: 1px solid rgba(0, 0, 0, 0.07);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.58);
+      color: #6e6e73;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, transform 0.2s ease;
+    }
+
+    #appleAppDock .alg-toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.88);
+      color: #1d1d1f;
+    }
+
     #appleAppDock .alg-install-btn[hidden],
     #installCard[hidden],
     #hubInstallWrap[hidden] {
       display: none !important;
     }
 
-    /* Desktop Top Floating Liquid Glass Pill */
+    /* Desktop Left Floating Liquid Glass Directory Sidebar */
     @media (min-width: 769px) {
-      body {
-        padding-top: 72px !important;
+      #appleAppDock .alg-head {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 2px 4px 10px;
+        margin-bottom: 2px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
       }
 
-      #appleAppDock {
-        top: 12px;
-        left: 50%;
-        transform: translateX(-50%);
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-        padding: 5px 6px;
-        border-radius: 999px;
-        max-width: calc(100vw - 24px);
+      #appleAppDock .alg-brand-sub {
+        font-size: 12px;
+        font-weight: 700;
+        color: #424245;
+        letter-spacing: -0.01em;
         white-space: nowrap;
       }
 
-      #appleAppDock .alg-tab {
+      #appleAppDock .alg-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      #appleAppDock .alg-foot {
+        margin-top: 4px;
+        padding-top: 8px;
+        border-top: 1px solid rgba(0, 0, 0, 0.06);
+        display: flex;
+        flex-direction: column;
         gap: 6px;
-        height: 36px;
-        padding: 0 14px;
-        font-size: 13.5px;
       }
 
       .toolbar, .sticky-nav {
-        top: 72px !important;
-        background: rgba(255, 255, 255, 0.76) !important;
+        top: 10px !important;
+        background: rgba(255, 255, 255, 0.80) !important;
         -webkit-backdrop-filter: blur(22px) saturate(190%) !important;
         backdrop-filter: blur(22px) saturate(190%) !important;
-        border: 1px solid rgba(255, 255, 255, 0.80) !important;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.90), 0 8px 24px rgba(15, 23, 42, 0.07) !important;
+        border: 1px solid rgba(255, 255, 255, 0.82) !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 8px 24px rgba(15, 23, 42, 0.07) !important;
         border-radius: 18px !important;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      body {
+        padding-top: 0 !important;
+        padding-left: 184px !important;
+        transition: padding-left 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      #appleAppDock {
+        left: 16px;
+        top: 18px;
+        width: 156px;
+        padding: 12px 10px;
+        border-radius: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1), padding 0.22s ease;
+      }
+
+      #appleAppDock .alg-tab {
+        justify-content: flex-start;
+        gap: 10px;
+        height: 40px;
+        padding: 0 12px;
+        font-size: 13.5px;
+      }
+
+      html.alg-dock-collapsed body {
+        padding-left: 88px !important;
+      }
+
+      html.alg-dock-collapsed #appleAppDock {
+        left: 12px;
+        top: 16px;
+        width: 66px;
+        padding: 10px 7px;
+        border-radius: 22px;
+      }
+
+      html.alg-dock-collapsed #appleAppDock .alg-brand-sub {
+        display: none !important;
+      }
+
+      html.alg-dock-collapsed #appleAppDock .alg-head {
+        justify-content: center;
+        padding: 2px 0 8px;
+      }
+
+      html.alg-dock-collapsed #appleAppDock .alg-brand {
+        padding: 0 6px;
+        font-size: 9.5px;
+        height: 24px;
+      }
+
+      html.alg-dock-collapsed #appleAppDock .alg-tab {
+        flex-direction: column;
+        justify-content: center;
+        gap: 2px;
+        height: 48px;
+        padding: 4px 2px;
+        font-size: 10.5px;
+        line-height: 1.1;
+      }
+
+      html.alg-dock-collapsed #appleAppDock .alg-install-btn {
+        padding: 0;
+      }
+
+      html.alg-dock-collapsed #appleAppDock .alg-install-btn span {
+        display: none;
+      }
+    }
+
+    @media (min-width: 769px) and (max-width: 1199px) {
+      body {
+        padding-top: 0 !important;
+        padding-left: 88px !important;
+      }
+
+      #appleAppDock {
+        left: 12px;
+        top: 16px;
+        width: 66px;
+        padding: 10px 7px;
+        border-radius: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      #appleAppDock .alg-brand-sub {
+        display: none !important;
+      }
+
+      #appleAppDock .alg-head {
+        justify-content: center;
+        padding: 2px 0 8px;
+      }
+
+      #appleAppDock .alg-brand {
+        padding: 0 6px;
+        font-size: 9.5px;
+        height: 24px;
+      }
+
+      #appleAppDock .alg-tab {
+        flex-direction: column;
+        justify-content: center;
+        gap: 2px;
+        height: 48px;
+        padding: 4px 2px;
+        font-size: 10.5px;
+        line-height: 1.1;
+      }
+
+      #appleAppDock .alg-install-btn {
+        padding: 0;
+      }
+
+      #appleAppDock .alg-install-btn span {
+        display: none;
+      }
+
+      #appleAppDock .alg-toggle-btn {
+        display: none !important;
       }
     }
 
     /* Mobile / iPhone Bottom Floating iOS 26 Liquid Glass Capsule Dock */
     @media (max-width: 768px) {
       body {
+        padding-left: 0 !important;
         padding-top: env(safe-area-inset-top) !important;
         padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important;
       }
@@ -2534,9 +2694,13 @@
         align-items: center;
       }
 
-      #appleAppDock .alg-brand,
-      #appleAppDock .alg-install-btn {
+      #appleAppDock .alg-head,
+      #appleAppDock .alg-foot {
         display: none !important;
+      }
+
+      #appleAppDock .alg-nav {
+        display: contents;
       }
 
       #appleAppDock .alg-tab {
@@ -2546,6 +2710,7 @@
         min-width: 44px;
         min-height: 44px;
         padding: 4px 2px;
+        border-radius: 999px;
         font-size: 11px;
         line-height: 1.1;
       }
@@ -2582,22 +2747,38 @@
         display: none !important;
       }
       body {
+        padding-left: 0 !important;
         padding-top: 0 !important;
         padding-bottom: 0 !important;
         background: #ffffff !important;
       }
     }
   </style>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('ielts_dock_collapsed_v1') === '1') {
+          document.documentElement.classList.add('alg-dock-collapsed');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
 
   <nav id="appleAppDock" aria-label="主导航">
-    <span class="alg-brand" aria-hidden="true">7.0</span>
-    <a class="alg-tab active" href="./trainer.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.75l2.25 5.5 5.5 2.25-5.5 2.25L12 18.25l-2.25-5.5-5.5-2.25 5.5-2.25L12 2.75z"/><path d="M19 16.5l1 2.25 2.25 1-2.25 1L19 23l-1-2.25-2.25-1 2.25-1L19 16.5z"/></svg><span>训练台</span></a><a class="alg-tab" href="./vocab.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22V5.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 2.5V5.5z"/></svg><span>词汇本</span></a><a class="alg-tab" href="./grammar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="#ffffff"/><circle cx="15" cy="12" r="2" fill="#ffffff"/><circle cx="10" cy="18" r="2" fill="#ffffff"/></svg><span>语法</span></a><a class="alg-tab" href="./index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span>总览</span></a>
-    <button type="button" id="appleInstallBtn" class="alg-install-btn" hidden>
-      <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;"><path d="M12 3v12"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg>
-      <span>安装 App</span>
-    </button>
+    <div class="alg-head">
+      <span class="alg-brand" aria-hidden="true">IELTS</span>
+      <span class="alg-brand-sub">目录导航</span>
+    </div>
+    <div class="alg-nav"><a class="alg-tab active" href="./trainer.html" title="训练台" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.75l2.25 5.5 5.5 2.25-5.5 2.25L12 18.25l-2.25-5.5-5.5-2.25 5.5-2.25L12 2.75z"/><path d="M19 16.5l1 2.25 2.25 1-2.25 1L19 23l-1-2.25-2.25-1 2.25-1L19 16.5z"/></svg><span>训练台</span></a><a class="alg-tab" href="./vocab.html" title="词汇本"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22V5.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 2.5V5.5z"/></svg><span>词汇本</span></a><a class="alg-tab" href="./grammar.html" title="语法"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="#ffffff"/><circle cx="15" cy="12" r="2" fill="#ffffff"/><circle cx="10" cy="18" r="2" fill="#ffffff"/></svg><span>语法</span></a><a class="alg-tab" href="./index.html" title="总览"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span>总览</span></a></div>
+    <div class="alg-foot">
+      <button type="button" id="appleInstallBtn" class="alg-install-btn" title="安装到本机桌面" hidden>
+        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;"><path d="M12 3v12"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg>
+        <span>安装 App</span>
+      </button>
+      <button type="button" id="appleDockToggle" class="alg-toggle-btn" title="收起或展开左侧目录">◀ 收起</button>
+    </div>
   </nav>
 
 
@@ -8674,7 +8855,7 @@
         closeReadingPeekCard();
       }
 
-      const EXT_DICT_CACHE_KEY = 'ielts_ext_dict_cache_v2';
+      const EXT_DICT_CACHE_KEY = 'ielts_ext_dict_cache_v3';
       let extDictCache = {};
       try {
         const rawDict = localStorage.getItem(EXT_DICT_CACHE_KEY);
@@ -8683,6 +8864,18 @@
           if (parsedDict && typeof parsedDict === 'object') extDictCache = parsedDict;
         }
       } catch (e) {}
+
+      function makeExtDictCacheKey(word, sentenceText) {
+        const normWord = String(word || '').trim().toLowerCase();
+        const normSent = String(sentenceText || '').trim().replace(/\s+/g, ' ').toLowerCase();
+        if (!normSent) return normWord;
+        let h = 2166136261;
+        for (let i = 0; i < normSent.length; i++) {
+          h ^= normSent.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return normWord + '::' + (h >>> 0).toString(36);
+      }
 
       function saveExtDictCache() {
         try {
@@ -9405,6 +9598,7 @@
             ? '<div style="font-size:14px;color:var(--muted);">⏳ 正在结合本句语境查词（自动缓存，下次秒开）...</div>'
             : (
               '<div style="font-size:15.5px;font-weight:800;color:' + (info.isError ? 'var(--crimson)' : 'var(--ink)') + ';margin-bottom:5px;">' + esc(info.meaning || '（暂无中文释义）') + '</div>' +
+              (info.contextExplain ? '<div style="font-size:13px;line-height:1.55;color:#1d1d1f;background:var(--cobalt-soft);border:1px solid var(--cobalt-bd);border-radius:10px;padding:7px 10px;margin:6px 0 7px;"><strong style="color:var(--cobalt);">📍 在本句中：</strong>' + esc(info.contextExplain) + '</div>' : '') +
               (info.commonMeanings ? '<div style="font-size:13px;color:var(--ink-2);margin-bottom:4px;">📚 <strong>其他常见义项：</strong>' + esc(info.commonMeanings) + '</div>' : '') +
               (info.collocation ? '<div style="font-size:13px;color:var(--cobalt);font-weight:700;margin-bottom:4px;">🔗 <strong>雅思搭配：</strong>' + esc(info.collocation) + '</div>' : '') +
               (info.memoryTip ? '<div style="font-size:12.5px;color:var(--ink-2);margin-bottom:5px;">💡 ' + esc(info.memoryTip) + '</div>' : '') +
@@ -9420,7 +9614,7 @@
         if (retryBtn) {
           retryBtn.addEventListener('click', () => {
             const sentEn = Number.isFinite(sentIdx) ? (currentRenderedSentencePlainTexts[sentIdx] || '') : '';
-            delete extDictCache[displayWord.toLowerCase()];
+            delete extDictCache[makeExtDictCacheKey(displayWord, sentEn)];
             saveExtDictCache();
             showReadingPeekCard(displayWord, '', sentEn, sentIdx, { forceRefresh: true });
           });
@@ -9461,20 +9655,22 @@
         }
 
         try {
+          const pObj = getCurrentPassage();
+          const pTitle = (pObj && pObj.title) ? String(pObj.title).trim() : '';
           const raw = await callAiChatCompletions(
             cfg,
             {
               model: cfg.model,
               temperature: 0.2,
-              max_tokens: 600,
+              max_tokens: 650,
               messages: [
                 {
                   role: 'system',
-                  content: 'You are an expert IELTS English-Chinese dictionary. Return ONLY valid JSON with these keys: {"lemma":"dictionary base form","ipa":"/uk_ipa/","pos":"n./v./adj./adv./prep./conj.","meaning":"该词在当前句中的准确中文释义","commonMeanings":"该词其他2-3个高频词义（附词性，如：n. 日程表；v. 安排）","collocation":"2个雅思高频实用搭配（含中文）","memoryTip":"1句简洁词根/用法/同义提示"}.'
+                  content: 'You are an expert IELTS English-Chinese dictionary and reading tutor. Return ONLY valid JSON with these keys: {"lemma":"dictionary base form","ipa":"/uk_ipa/","pos":"part of speech in this sentence (e.g. n./v./adj./adv./prep./conj.)","meaning":"该词本身在当前词性下的精准简明中文释义（只译这个词本身，严禁把相邻的形容词或名词吞进来一起翻译，例如在 environmental footprint 中 footprint 应译为“足迹；影响范围”，而不是“环境足迹”）","contextExplain":"用1句自然地道的中文解释该词在这篇短文当前句子中的具体含义、语法形式（如所有格/过去分词/固定搭配的一部分）及所指对象（例如：此处“industry\'s”作所有格，指时尚产业的环境足迹）","commonMeanings":"该词其他2-3个高频词义（附词性，如：n. 脚印；n. 占地范围）","collocation":"2个雅思高频实用搭配（含中文）","memoryTip":"1句简洁词根/用法/同义提示"}.'
                 },
                 {
                   role: 'user',
-                  content: 'Word: "' + cleanWord + '"\nSentence context: "' + (sentenceText || '') + '"'
+                  content: (pTitle ? 'Passage title: "' + pTitle + '"\n' : '') + 'Word: "' + cleanWord + '"\nSentence context: "' + (sentenceText || '') + '"'
                 }
               ]
             },
@@ -9487,6 +9683,7 @@
             ipa: String(parsed.ipa || '').trim(),
             pos: String(parsed.pos || '').trim(),
             meaning: String(parsed.meaning || '').trim(),
+            contextExplain: String(parsed.contextExplain || '').trim(),
             commonMeanings: String(parsed.commonMeanings || '').trim(),
             collocation: String(parsed.collocation || '').trim(),
             memoryTip: String(parsed.memoryTip || '').trim(),
@@ -9509,10 +9706,14 @@
         const w = forceRefresh ? null : resolveVocabWord(rawWord, canonHint);
         const card = document.getElementById('readingPeekCard');
         if (!card) return;
+        const cleanWord = String(rawWord || '').trim();
+        const cacheKey = makeExtDictCacheKey(cleanWord || (w && w.word) || '', sentenceText);
 
         if (w) {
           const st = getWordStatus(w);
           const nbOn = isInNotebook(w.id);
+          const cachedCtx = extDictCache[cacheKey];
+          const cachedCtxText = cachedCtx && (cachedCtx.contextExplain || cachedCtx.meaning) ? (cachedCtx.contextExplain || cachedCtx.meaning) : '';
           card.innerHTML =
             '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
               '<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">' +
@@ -9522,17 +9723,44 @@
                 '<button type="button" class="audio-btn btn-sm" data-speak="' + esc(w.speechText) + '" style="min-height:28px;padding:2px 8px;font-size:12px;">🔊</button>' +
               '</div>' +
               '<div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">' +
+                '<button type="button" class="rd-act-btn" id="btnPeekAiCtx" title="用 AI 解析该词在当前句子中的语境含义">✨ 本句语境精解</button>' +
                 '<button type="button" class="qs-btn' + (nbOn ? ' active-nb' : '') + '" id="btnPeekNb">' + (nbOn ? '📌 已在生词本' : '📌 加生词本') + '</button>' +
                 '<button type="button" class="qs-btn' + (st === 'forgotten' || st === 'starred' ? ' active-forg' : '') + '" id="btnPeekWeak">🔴 仍不熟标红</button>' +
                 '<button type="button" class="rd-act-btn" id="btnPeekClose" title="关闭词卡">×</button>' +
               '</div>' +
             '</div>' +
             '<div style="font-size:15px;font-weight:800;color:var(--ink);margin-bottom:4px;">' + formatMeaningHtml(esc(w.meaning)) + '</div>' +
+            '<div id="peekLocalAiCtx">' +
+              (cachedCtxText
+                ? '<div style="font-size:13px;line-height:1.55;color:#1d1d1f;background:var(--cobalt-soft);border:1px solid var(--cobalt-bd);border-radius:10px;padding:7px 10px;margin:6px 0 7px;"><strong style="color:var(--cobalt);">📍 在本句中：</strong>' + esc(cachedCtxText) + '</div>'
+                : '') +
+            '</div>' +
             (w.collocation ? '<div style="font-size:13px;color:var(--cobalt);font-weight:700;">🔗 迷你词伙：' + esc(w.collocation) + (w.collocationTrans ? '（' + esc(w.collocationTrans) + '）' : '') + '</div>' : '') +
             (w.mnemonic ? '<div style="font-size:12.5px;color:var(--ink-2);margin-top:3px;">💡 记忆法：' + esc(w.mnemonic) + '</div>' : '');
           card.classList.remove('hidden');
           speak(w.speechText);
 
+          const aiCtxBtn = document.getElementById('btnPeekAiCtx');
+          if (aiCtxBtn) {
+            aiCtxBtn.addEventListener('click', async () => {
+              const box = document.getElementById('peekLocalAiCtx');
+              if (box) {
+                box.innerHTML = '<div style="font-size:12.5px;color:var(--muted);margin:5px 0;">⏳ 正在结合本句生成语境精解...</div>';
+              }
+              const res = await lookupExternalWordOnline(cleanWord || w.word, sentenceText);
+              if (mySeq !== peekReqSeq) return;
+              const liveBox = document.getElementById('peekLocalAiCtx');
+              if (!liveBox) return;
+              if (res && !res.isError && (res.contextExplain || res.meaning)) {
+                extDictCache[cacheKey] = res;
+                saveExtDictCache();
+                const txt = res.contextExplain || res.meaning;
+                liveBox.innerHTML = '<div style="font-size:13px;line-height:1.55;color:#1d1d1f;background:var(--cobalt-soft);border:1px solid var(--cobalt-bd);border-radius:10px;padding:7px 10px;margin:6px 0 7px;"><strong style="color:var(--cobalt);">📍 在本句中：</strong>' + esc(txt) + '</div>';
+              } else {
+                liveBox.innerHTML = '<div style="font-size:12.5px;color:var(--crimson);margin:5px 0;">' + esc((res && res.meaning) || '语境精解获取失败') + '</div>';
+              }
+            });
+          }
           document.getElementById('btnPeekNb').addEventListener('click', () => {
             const added = toggleNotebookWord(w.id);
             showReadingPeekCard(w.word, w.word.toLowerCase(), sentenceText, sentIdx);
@@ -9548,39 +9776,43 @@
           return;
         }
 
-        const cleanWord = String(rawWord || '').trim();
         if (!cleanWord) return;
         const low = cleanWord.toLowerCase();
         speak(cleanWord);
 
+        const aiCfg = loadAiCfg();
+        const hasAi = Boolean(aiCfg && aiCfg.apiKey);
+
         if (!forceRefresh) {
-          const customHit = (appState.customNotebook || []).find(x => String(x.word || '').toLowerCase() === low);
-          if (customHit) {
-            renderExternalPeekCard(cleanWord, {
-              lemma: customHit.word,
-              ipa: customHit.ipa,
-              pos: customHit.pos,
-              meaning: customHit.meaning,
-              collocation: customHit.collocation,
-              source: '📌 我的生词本'
-            }, sentIdx);
+          if (extDictCache[cacheKey] && extDictCache[cacheKey].meaning && !extDictCache[cacheKey].isError) {
+            renderExternalPeekCard(cleanWord, extDictCache[cacheKey], sentIdx);
             return;
           }
 
-          const extHint = EXTERNAL_SYNONYM_HINTS[low];
-          if (extHint) {
-            renderExternalPeekCard(cleanWord, {
-              pos: extHint.pos || '',
-              meaning: extHint.meaning || '',
-              collocation: extHint.collocation || '',
-              source: '核心同替词库'
-            }, sentIdx);
-            return;
-          }
+          if (!hasAi) {
+            const customHit = (appState.customNotebook || []).find(x => String(x.word || '').toLowerCase() === low);
+            if (customHit) {
+              renderExternalPeekCard(cleanWord, {
+                lemma: customHit.word,
+                ipa: customHit.ipa,
+                pos: customHit.pos,
+                meaning: customHit.meaning,
+                collocation: customHit.collocation,
+                source: '📌 我的生词本'
+              }, sentIdx);
+              return;
+            }
 
-          if (extDictCache[low] && extDictCache[low].meaning && !extDictCache[low].isError) {
-            renderExternalPeekCard(cleanWord, extDictCache[low], sentIdx);
-            return;
+            const extHint = EXTERNAL_SYNONYM_HINTS[low];
+            if (extHint) {
+              renderExternalPeekCard(cleanWord, {
+                pos: extHint.pos || '',
+                meaning: extHint.meaning || '',
+                collocation: extHint.collocation || '',
+                source: '核心同替词库'
+              }, sentIdx);
+              return;
+            }
           }
         }
 
@@ -9588,7 +9820,7 @@
         const result = await lookupExternalWordOnline(cleanWord, sentenceText);
         if (mySeq !== peekReqSeq) return;
         if (result && result.meaning && !result.isError) {
-          extDictCache[low] = result;
+          extDictCache[cacheKey] = result;
           saveExtDictCache();
         }
         renderExternalPeekCard(cleanWord, result, sentIdx);
@@ -11682,7 +11914,25 @@
       var dockInstallBtn = document.getElementById('appleInstallBtn');
       var hubInstallWrap = document.getElementById('hubInstallWrap');
       var hubInstallBtn = document.getElementById('hubInstallBtn');
+      var dockToggleBtn = document.getElementById('appleDockToggle');
       var deferredPrompt = null;
+
+      function syncDockToggleText() {
+        if (!dockToggleBtn) return;
+        var collapsed = document.documentElement.classList.contains('alg-dock-collapsed');
+        dockToggleBtn.textContent = collapsed ? '▶' : '◀ 收起';
+        dockToggleBtn.title = collapsed ? '展开左侧目录' : '收起左侧目录';
+      }
+      syncDockToggleText();
+      if (dockToggleBtn) {
+        dockToggleBtn.addEventListener('click', function () {
+          var collapsed = document.documentElement.classList.toggle('alg-dock-collapsed');
+          try {
+            localStorage.setItem('ielts_dock_collapsed_v1', collapsed ? '1' : '0');
+          } catch (e) {}
+          syncDockToggleText();
+        });
+      }
 
       if (isStandalone && installCard) {
         installCard.hidden = true;
