@@ -1414,6 +1414,50 @@
       transition: opacity 0.2s ease;
     }
     .toast.show { opacity: 1; }
+    .toast.has-action.show {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .toast-action-btn {
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.18);
+      color: inherit;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .toast-action-btn:hover { background: rgba(255, 255, 255, 0.30); }
+    @media (max-width: 768px) {
+      .toast-action-btn {
+        border-color: rgba(0, 113, 227, 0.32);
+        background: rgba(0, 113, 227, 0.10);
+        color: #0071e3;
+      }
+    }
+
+    .qs-slash-subtle {
+      color: var(--muted) !important;
+      border: 1px dashed var(--border) !important;
+      background: transparent !important;
+      font-weight: 700 !important;
+    }
+    .qs-slash-subtle:hover {
+      color: var(--amber) !important;
+      border-color: var(--amber-bd) !important;
+      background: var(--amber-soft) !important;
+    }
+    .qs-slash-subtle.is-confirm-armed,
+    .is-confirm-armed {
+      color: var(--amber) !important;
+      border: 1.5px solid var(--amber) !important;
+      background: var(--amber-soft) !important;
+      font-weight: 800 !important;
+    }
 
     .hidden { display: none !important; }
 
@@ -2062,6 +2106,29 @@
       flex-direction: column;
       gap: 3px;
       transition: opacity 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .gs-preview-item.is-family {
+      border-left: 3.5px solid var(--violet);
+    }
+    .gs-family-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--violet);
+      background: var(--violet-soft);
+      border: 1px solid var(--violet-bd);
+      border-radius: 999px;
+      padding: 1px 7px;
+      white-space: nowrap;
+    }
+    .recog-util-row {
+      display: flex;
+      justify-content: center;
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
     }
     .gs-preview-item.is-slashed {
       background: var(--emerald-soft);
@@ -3191,7 +3258,7 @@
             <button type="submit" class="btn btn-primary" id="btnSubmitVocab">提交核对 (Enter)</button>
             <button type="button" class="btn btn-violet hidden" id="btnHint">💡 提示首字母与词长</button>
             <button type="button" class="btn" id="btnSkipVocab">跳过 / 不会（看答案）</button>
-            <button type="button" class="btn hidden" id="btnGroupSlashCard" title="已经很熟了，直接移入已掌握并跳过本组">⚡ 太熟了/跳过本组</button>
+            <button type="button" class="btn btn-sm qs-slash-subtle hidden" id="btnGroupSlashCard" style="margin-left:auto;" title="连点两次：移入已掌握并跳过本组">⚡ 太熟斩词</button>
           </div>
         </form>
 
@@ -3957,18 +4024,165 @@
         completedGroupCount: 0
       });
 
+      const familyGroupOfId = new Map();
+      (() => {
+        const adj = new Map(VOCAB_DATA.map(w => [w.id, new Set()]));
+        const confusablePairs = new Set();
+        const pairKey = (a, b) => a < b ? (a + '::' + b) : (b + '::' + a);
+
+        for (const w of VOCAB_DATA) {
+          for (const cw of ((w.relations && w.relations.confusables) || [])) {
+            const target = wordByLower.get(String(cw || '').toLowerCase());
+            if (target && target.id !== w.id) confusablePairs.add(pairKey(w.id, target.id));
+          }
+        }
+        for (const w of VOCAB_DATA) {
+          for (const fw of ((w.relations && w.relations.family) || [])) {
+            const target = wordByLower.get(String(fw || '').toLowerCase());
+            if (target && target.id !== w.id && !confusablePairs.has(pairKey(w.id, target.id))) {
+              adj.get(w.id).add(target.id);
+              adj.get(target.id).add(w.id);
+            }
+          }
+        }
+
+        const morphSuffixes = [
+          'ation', 'ition', 'sion', 'tion', 'ment', 'ness', 'ity', 'ance', 'ence',
+          'able', 'ible', 'ical', 'ous', 'ive', 'al', 'ly', 'er', 'or', 's'
+        ];
+        const stemBuckets = new Map();
+        const getMorphStems = (low) => {
+          if (!low || low.includes(' ')) return [];
+          const out = new Set([low]);
+          for (const suf of morphSuffixes) {
+            if (low.length > suf.length + 3 && low.endsWith(suf)) {
+              const stem = low.slice(0, -suf.length);
+              if (stem.length >= 4) out.add(stem);
+              if (stem.length >= 5 && (stem.endsWith('t') || stem.endsWith('d') || stem.endsWith('s'))) {
+                out.add(stem.slice(0, -1));
+              }
+              if (stem.length >= 6 && stem.endsWith('at')) {
+                out.add(stem.slice(0, -2));
+              }
+            }
+          }
+          return [...out];
+        };
+        for (const w of VOCAB_DATA) {
+          const low = w.word.toLowerCase();
+          if (low.includes(' ')) continue;
+          for (const st of getMorphStems(low)) {
+            if (!stemBuckets.has(st)) stemBuckets.set(st, new Set());
+            stemBuckets.get(st).add(w.id);
+          }
+        }
+        for (const bucket of stemBuckets.values()) {
+          if (bucket.size < 2 || bucket.size > 4) continue;
+          const ids = [...bucket];
+          for (let i = 0; i < ids.length; i++) {
+            for (let j = i + 1; j < ids.length; j++) {
+              if (!confusablePairs.has(pairKey(ids[i], ids[j]))) {
+                adj.get(ids[i]).add(ids[j]);
+                adj.get(ids[j]).add(ids[i]);
+              }
+            }
+          }
+        }
+
+        const visited = new Set();
+        for (const w of VOCAB_DATA) {
+          if (visited.has(w.id)) continue;
+          const q = [w.id];
+          const comp = [];
+          visited.add(w.id);
+          while (q.length) {
+            const cur = q.shift();
+            comp.push(cur);
+            for (const nxt of (adj.get(cur) || [])) {
+              if (!visited.has(nxt)) {
+                visited.add(nxt);
+                q.push(nxt);
+              }
+            }
+          }
+          if (comp.length > 1) {
+            const key = comp.slice().sort()[0];
+            for (const id of comp) familyGroupOfId.set(id, key);
+          }
+        }
+      })();
+
       function drawFreshGroupWords(count = 20, statusSource = null) {
         const unlearned = VOCAB_DATA
           .filter(w => (((statusSource && statusSource[w.id]) || w.defaultStatus) === 'new'))
           .map(w => w.id);
-        for (let i = unlearned.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [unlearned[i], unlearned[j]] = [unlearned[j], unlearned[i]];
+
+        const clusterMap = new Map();
+        for (const id of unlearned) {
+          const key = familyGroupOfId.get(id) || id;
+          if (!clusterMap.has(key)) clusterMap.set(key, []);
+          clusterMap.get(key).push(id);
         }
+        const clusters = [...clusterMap.values()].map(arr => {
+          if (arr.length <= 1) return arr;
+          return arr.slice().sort((a, b) => {
+            const wa = (wordById.get(a)?.word || '').toLowerCase();
+            const wb = (wordById.get(b)?.word || '').toLowerCase();
+            return wa.length - wb.length || wa.localeCompare(wb);
+          });
+        });
+        for (let i = clusters.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [clusters[i], clusters[j]] = [clusters[j], clusters[i]];
+        }
+
+        const picked = [];
+        const skipped = [];
+        for (const cl of clusters) {
+          if (picked.length >= count) break;
+          if (picked.length + cl.length <= count) {
+            picked.push(...cl);
+          } else {
+            skipped.push(cl);
+          }
+        }
+        if (picked.length < count) {
+          for (const cl of skipped) {
+            for (const id of cl) {
+              if (picked.length >= count) break;
+              picked.push(id);
+            }
+            if (picked.length >= count) break;
+          }
+        }
+
         return {
-          wordIds: unlearned.slice(0, count),
+          wordIds: picked,
           remainingCount: unlearned.length
         };
+      }
+
+      function shuffleWithFamilySpacing(ids) {
+        const pool = (ids || []).slice();
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        const result = [];
+        while (pool.length) {
+          const prev1 = result.length >= 1 ? (familyGroupOfId.get(result[result.length - 1]) || result[result.length - 1]) : null;
+          const prev2 = result.length >= 2 ? (familyGroupOfId.get(result[result.length - 2]) || result[result.length - 2]) : null;
+          let idx = pool.findIndex(id => {
+            const k = familyGroupOfId.get(id) || id;
+            return k !== prev1 && k !== prev2;
+          });
+          if (idx === -1) {
+            idx = pool.findIndex(id => (familyGroupOfId.get(id) || id) !== prev1);
+          }
+          if (idx === -1) idx = 0;
+          result.push(pool.splice(idx, 1)[0]);
+        }
+        return result;
       }
 
       function getActiveGroupWordIds(gs) {
@@ -4441,11 +4655,28 @@
       // Elements
       const toastEl = document.getElementById('toast');
       let toastTimer = null;
-      function showToast(msg) {
+      function showToast(msg, opts = {}) {
+        clearTimeout(toastTimer);
+        toastEl.classList.remove('has-action');
+        if (opts && opts.actionLabel && typeof opts.onAction === 'function') {
+          toastEl.innerHTML = '<span>' + esc(msg) + '</span><button type="button" class="toast-action-btn" id="toastActionBtn">' + esc(opts.actionLabel) + '</button>';
+          toastEl.classList.add('has-action', 'show');
+          const actBtn = document.getElementById('toastActionBtn');
+          if (actBtn) {
+            actBtn.addEventListener('click', () => {
+              clearTimeout(toastTimer);
+              toastEl.classList.remove('show', 'has-action');
+              opts.onAction();
+            });
+          }
+          toastTimer = setTimeout(() => {
+            toastEl.classList.remove('show', 'has-action');
+          }, opts.duration || 5000);
+          return;
+        }
         toastEl.textContent = msg;
         toastEl.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), opts.duration || 2200);
       }
 
       function esc(str = '') {
@@ -6380,7 +6611,7 @@
               renderGroupSprintUi();
               return;
             }
-            gs.quizQueue = shuffleArrayCopy(unpassed);
+            gs.quizQueue = shuffleWithFamilySpacing(unpassed);
           }
           const nextId = gs.quizQueue.shift();
           const w = wordById.get(nextId);
@@ -6597,7 +6828,10 @@
         document.getElementById('vocabForm').classList.remove('hidden');
         document.getElementById('btnHint').classList.toggle('hidden', currentQType === 'en2zh');
         const groupSlashBtn = document.getElementById('btnGroupSlashCard');
-        if (groupSlashBtn) groupSlashBtn.classList.toggle('hidden', !isGroupQuizActive());
+        if (groupSlashBtn) {
+          disarmSlashButton(groupSlashBtn, '⚡ 太熟斩词');
+          groupSlashBtn.classList.toggle('hidden', !isGroupQuizActive());
+        }
         document.getElementById('preSubmitRow').classList.remove('hidden');
         document.getElementById('vocabResultBox').classList.add('hidden');
         document.getElementById('vocabResultBox').innerHTML = '';
@@ -6867,13 +7101,14 @@
               '<button type="button" class="qs-btn' + (st === 'starred' ? ' active-star' : '') + '" data-setst="starred">☆ 重灾区</button>' +
               '<button type="button" class="qs-btn' + (st === 'forgotten' ? ' active-forg' : '') + '" data-setst="forgotten">' + (!isCorrect && st === 'mastered' ? '🔴 直接移入遗忘' : '🔴 遗忘') + '</button>' +
               '<button type="button" class="qs-btn' + (st === 'mastered' ? ' active-mast' : '') + '" data-setst="mastered">🟢 已掌握</button>' +
+              (isGroupQuizActive() && (showSelfEval || !isCorrect) ? '<button type="button" class="qs-btn qs-slash-subtle" id="btnRevealSlashWord" title="连点两次：移入已掌握并跳过本组">⚡ 太熟斩词</button>' : '') +
             '</div>' +
             '<div class="btn-row" id="postActionBtns">' +
               (showSelfEval
-                ? '<button type="button" class="btn btn-success btn-sm" id="btnMarkRight">✅ 我记住了</button><button type="button" class="btn btn-danger btn-sm" id="btnMarkWrong">' + ((vocabSubMode === 'group' || dateRound.active) ? '❌ 没记住（本组稍后重测）' : '❌ 没记住（阶梯重测）') + '</button>' + (isGroupQuizActive() ? '<button type="button" class="btn btn-sm" id="btnRevealSlashWord">⚡ 太熟跳过</button>' : '')
+                ? '<button type="button" class="btn btn-success btn-sm" id="btnMarkRight">✅ 我记住了</button><button type="button" class="btn btn-danger btn-sm" id="btnMarkWrong">' + ((vocabSubMode === 'group' || dateRound.active) ? '❌ 没记住（本组稍后重测）' : '❌ 没记住（阶梯重测）') + '</button>'
                 : (isCorrect
                     ? '<button type="button" class="btn btn-danger btn-sm" id="btnMarkWrong">' + ((vocabSubMode === 'group' || dateRound.active) ? '不熟，本组再测' : '不熟，阶梯重测') + '</button><button type="button" class="btn btn-primary btn-sm" id="btnNextCard">' + ((vocabSubMode === 'group' && appState.groupSprint && appState.groupSprint.stage === 'done') ? '🏆 本组通关！查看结算 →' : '下一题 (Enter) →') + '</button>'
-                    : '<button type="button" class="btn btn-success btn-sm" id="btnOverrideRight">' + esc(overrideLabel) + '</button>' + (isGroupQuizActive() ? '<button type="button" class="btn btn-sm" id="btnRevealSlashWord">⚡ 太熟跳过</button>' : '') + '<button type="button" class="btn btn-primary btn-sm" id="btnNextCard">下一题 (Enter) →</button>')) +
+                    : '<button type="button" class="btn btn-success btn-sm" id="btnOverrideRight">' + esc(overrideLabel) + '</button><button type="button" class="btn btn-primary btn-sm" id="btnNextCard">下一题 (Enter) →</button>')) +
             '</div>' +
           '</div>';
 
@@ -7021,17 +7256,10 @@
           });
         }
         if (btnRevealSlash) {
-          btnRevealSlash.addEventListener('click', () => {
+          bindTwoStepSlashButton(btnRevealSlash, () => {
             if (!isGroupQuizActive()) return;
-            slashGroupWord(w);
-            showToast('⚡ 已斩「' + w.word + '」→ 🟢 已掌握');
-            if (checkGroupQuizFinished(appState.groupSprint)) {
-              finalizeCurrentGroupMastery(appState.groupSprint);
-              renderGroupSprintUi();
-            } else {
-              pickNextVocabCard(true);
-            }
-          });
+            executeSlashWithUndo(w, { sourceStage: 'quiz' });
+          }, '⚡ 太熟斩词');
         }
         if (btnNext) {
           btnNext.addEventListener('click', () => {
@@ -7301,18 +7529,10 @@
       document.getElementById('btnSkipVocab').addEventListener('click', () => handleVocabSubmit(true));
       const groupSlashCardBtn = document.getElementById('btnGroupSlashCard');
       if (groupSlashCardBtn) {
-        groupSlashCardBtn.addEventListener('click', () => {
+        bindTwoStepSlashButton(groupSlashCardBtn, () => {
           if (!isGroupQuizActive() || !currentCard) return;
-          const w = currentCard;
-          slashGroupWord(w);
-          showToast('⚡ 已斩「' + w.word + '」→ 🟢 已掌握');
-          if (checkGroupQuizFinished(appState.groupSprint)) {
-            finalizeCurrentGroupMastery(appState.groupSprint);
-            renderGroupSprintUi();
-          } else {
-            pickNextVocabCard(true);
-          }
-        });
+          executeSlashWithUndo(currentCard, { sourceStage: 'quiz' });
+        }, '⚡ 太熟斩词');
       }
       document.getElementById('btnHint').addEventListener('click', () => {
         hintLevel = Math.min(2, hintLevel + 1);
@@ -7501,7 +7721,7 @@
         gs.quizQTypes = qTypes;
         gs.quizPassedIds = [];
         gs.quizMissedIds = [];
-        gs.quizQueue = shuffleArrayCopy(activeIds);
+        gs.quizQueue = shuffleWithFamilySpacing(activeIds);
       }
 
       function slashGroupWord(w) {
@@ -7522,6 +7742,95 @@
         const gs = appState.groupSprint || normalizeGroupSprint(appState);
         gs.slashedIds = (gs.slashedIds || []).filter(id => id !== w.id);
         setWordStatus(w, 'new', { resetStat: true });
+      }
+
+      function disarmSlashButton(btn, baseLabel = '⚡ 太熟斩词') {
+        if (!btn) return;
+        if (btn._confirmTimer) {
+          clearTimeout(btn._confirmTimer);
+          btn._confirmTimer = null;
+        }
+        btn.dataset.confirmArmed = '';
+        btn.classList.remove('is-confirm-armed');
+        btn.textContent = baseLabel;
+      }
+
+      function bindTwoStepSlashButton(btn, onConfirm, baseLabel = '⚡ 太熟斩词') {
+        if (!btn) return;
+        disarmSlashButton(btn, baseLabel);
+        btn.addEventListener('click', () => {
+          if (btn.dataset.confirmArmed === '1') {
+            disarmSlashButton(btn, baseLabel);
+            onConfirm();
+            return;
+          }
+          btn.dataset.confirmArmed = '1';
+          btn.classList.add('is-confirm-armed');
+          btn.textContent = '确认斩词？';
+          clearTimeout(btn._confirmTimer);
+          btn._confirmTimer = setTimeout(() => {
+            disarmSlashButton(btn, baseLabel);
+          }, 3000);
+        });
+      }
+
+      function executeSlashWithUndo(w, { sourceStage }) {
+        if (!w) return;
+        const gs = appState.groupSprint || normalizeGroupSprint(appState);
+        const prevStage = gs.stage;
+        const prevCompletedCount = gs.completedGroupCount || 0;
+        const wasMissed = (gs.quizMissedIds || []).includes(w.id);
+
+        slashGroupWord(w);
+
+        if (sourceStage === 'recognize') {
+          recogRevealed = false;
+          renderGroupSprintUi();
+        } else {
+          if (checkGroupQuizFinished(gs)) {
+            finalizeCurrentGroupMastery(gs);
+            renderGroupSprintUi();
+          } else {
+            renderGroupHeaderBar();
+            pickNextVocabCard(true);
+          }
+        }
+
+        showToast('⚡ 已斩「' + w.word + '」→ 🟢 已掌握', {
+          duration: 5000,
+          actionLabel: '↩ 撤销',
+          onAction: () => {
+            unslashGroupWord(w);
+            if (gs.stage === 'done' && prevStage !== 'done') {
+              gs.stage = prevStage;
+              gs.completedGroupCount = prevCompletedCount;
+            }
+            if (sourceStage === 'recognize') {
+              gs.stage = 'recognize';
+              gs.recogQueue = (gs.recogQueue || []).filter(id => id !== w.id);
+              gs.recogQueue.unshift(w.id);
+              recogRevealed = false;
+              markDirtyAndSync();
+              renderGroupSprintUi();
+            } else {
+              gs.stage = 'quiz';
+              if (currentCard && currentCard.id !== w.id) {
+                const curPassed = (gs.quizPassedIds || []).includes(currentCard.id);
+                if (!curPassed && !(gs.quizQueue || []).includes(currentCard.id) && !(gs.slashedIds || []).includes(currentCard.id)) {
+                  gs.quizQueue.unshift(currentCard.id);
+                }
+              }
+              if (wasMissed && !(gs.quizMissedIds || []).includes(w.id)) {
+                gs.quizMissedIds.push(w.id);
+              }
+              gs.quizQueue = (gs.quizQueue || []).filter(id => id !== w.id);
+              gs.quizQueue.unshift(w.id);
+              markDirtyAndSync();
+              renderGroupSprintUi();
+            }
+            showToast('↩ 已撤销，恢复「' + w.word + '」到本组队列');
+          }
+        });
       }
 
       function finalizeCurrentGroupMastery(gs) {
@@ -7675,12 +7984,18 @@
           return;
         }
 
+        const previewFamCounts = new Map();
+        for (const w of words) {
+          const fk = familyGroupOfId.get(w.id);
+          if (fk) previewFamCounts.set(fk, (previewFamCounts.get(fk) || 0) + 1);
+        }
+
         pane.innerHTML =
           '<div class="train-card">' +
             '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
               '<div>' +
                 '<div style="font-size:16px;font-weight:900;color:var(--ink);">📖 第 ' + gs.groupNum + ' 组 · ① 速览筛词（仅从未学池抽取）</div>' +
-                '<div style="font-size:12.5px;color:var(--muted);">扫一眼本组 ' + words.length + ' 词：本来就很熟的直接点「⚡ 已熟跳过」划掉，直接减少本组测验题数（剩 <strong>' + activeIds.length + '</strong> 词进入认读与验收）。</div>' +
+                '<div style="font-size:12.5px;color:var(--muted);">扫一眼本组 ' + words.length + ' 词：同根词已自动打包相邻排布；本来就很熟的直接点「⚡ 已熟跳过」划掉（剩 <strong>' + activeIds.length + '</strong> 词进入认读与验收）。</div>' +
               '</div>' +
               '<div class="btn-row">' +
                 '<button type="button" class="btn btn-sm" id="btnGsReroll">🔀 换一批未学词</button>' +
@@ -7690,13 +8005,16 @@
             '<div class="gs-preview-grid">' +
               words.map((w, idx) => {
                 const isSlashed = slashedSet.has(w.id);
-                return '<div class="gs-preview-item' + (isSlashed ? ' is-slashed' : '') + '">' +
+                const fk = familyGroupOfId.get(w.id);
+                const isFamily = Boolean(fk && (previewFamCounts.get(fk) || 0) > 1);
+                return '<div class="gs-preview-item' + (isFamily ? ' is-family' : '') + (isSlashed ? ' is-slashed' : '') + '">' +
                   '<div class="gs-preview-head">' +
                     '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
                       '<span style="font-size:11.5px;font-weight:800;color:var(--muted);">' + String(idx + 1).padStart(2, '0') + '</span>' +
                       '<strong class="gs-preview-word" style="font-family:var(--font-serif);font-size:17px;color:var(--ink);">' + esc(w.word) + '</strong>' +
                       '<span style="font-family:var(--font-mono);font-size:11.5px;color:var(--muted);">' + esc(w.ipa) + '</span>' +
                       '<span class="prompt-pos" style="margin:0;">' + esc(w.pos) + '</span>' +
+                      (isFamily ? '<span class="gs-family-badge">🔗 同根连记</span>' : '') +
                     '</div>' +
                     '<div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">' +
                       '<button type="button" class="gs-slash-btn' + (isSlashed ? ' is-slashed' : '') + '" data-gsslash="' + w.id + '">' + (isSlashed ? '✓ 已斩(撤回)' : '⚡ 已熟跳过') + '</button>' +
@@ -7737,7 +8055,7 @@
             return;
           }
           if (!gs.recogQueue.length || gs.recogDoneIds.length >= curActive.length) {
-            gs.recogQueue = shuffleArrayCopy(curActive);
+            gs.recogQueue = shuffleWithFamilySpacing(curActive);
             gs.recogDoneIds = [];
             gs.recogUnknownIds = [];
           }
@@ -7826,8 +8144,8 @@
               ? '<div class="btn-row" style="justify-content:center;margin-top:4px;">' +
                   '<button type="button" class="btn btn-success" id="btnRecogKnown">✅ 认识（下一词）</button>' +
                   '<button type="button" class="btn btn-primary" id="btnRecogUnknown">👀 不熟（看释义）</button>' +
-                  '<button type="button" class="btn btn-sm" id="btnRecogSlash">⚡ 已熟跳过验收</button>' +
-                '</div>'
+                '</div>' +
+                '<div class="recog-util-row"><button type="button" class="qs-btn qs-slash-subtle" id="btnRecogSlash" title="连点两次：移入已掌握并跳过本组">⚡ 太熟斩词</button></div>'
               : '<div class="result-box" style="margin-top:8px;">' +
                   '<div class="word-detail-card">' +
                     '<div class="word-detail-top">' +
@@ -7843,8 +8161,8 @@
                   '</div>' +
                   '<div class="btn-row" style="justify-content:center;margin-top:8px;">' +
                     '<button type="button" class="btn btn-primary" id="btnRecogNext">记一下，下一词 (Enter) →</button>' +
-                    '<button type="button" class="btn btn-sm" id="btnRecogSlash">⚡ 其实很熟，直接斩掉</button>' +
                   '</div>' +
+                  '<div class="recog-util-row"><button type="button" class="qs-btn qs-slash-subtle" id="btnRecogSlash" title="连点两次：移入已掌握并跳过本组">⚡ 太熟斩词</button></div>' +
                 '</div>') +
           '</article>';
 
@@ -7877,12 +8195,9 @@
 
         const slashBtn = document.getElementById('btnRecogSlash');
         if (slashBtn) {
-          slashBtn.addEventListener('click', () => {
-            slashGroupWord(w);
-            recogRevealed = false;
-            showToast('⚡ 已斩「' + w.word + '」→ 🟢 已掌握');
-            renderGroupSprintUi();
-          });
+          bindTwoStepSlashButton(slashBtn, () => {
+            executeSlashWithUndo(w, { sourceStage: 'recognize' });
+          }, '⚡ 太熟斩词');
         }
       }
 
