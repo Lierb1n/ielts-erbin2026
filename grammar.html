@@ -1246,7 +1246,8 @@
         padding: 0;
       }
 
-      html.alg-dock-collapsed #appleAppDock .alg-install-btn span {
+      html.alg-dock-collapsed #appleAppDock .alg-install-btn span,
+      html.alg-dock-collapsed #appleAppDock .alg-upd-txt {
         display: none;
       }
     }
@@ -1325,12 +1326,16 @@
         padding: 0;
       }
 
-      #appleAppDock .alg-install-btn span {
+      #appleAppDock .alg-install-btn span,
+      #appleAppDock .alg-upd-txt {
         display: none;
       }
 
       #appleAppDock .alg-toggle-btn {
         display: none !important;
+      }
+      #appleAppDock .alg-update-btn {
+        display: inline-flex !important;
       }
     }
 
@@ -1455,6 +1460,9 @@
       <button type="button" id="appleInstallBtn" class="alg-install-btn" title="安装到本机桌面" hidden>
         <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;"><path d="M12 3v12"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg>
         <span>安装 App</span>
+      </button>
+      <button type="button" id="appleCheckUpdateBtn" class="alg-toggle-btn alg-update-btn" title="检查应用是否有新版本">
+        <span class="alg-upd-ico" aria-hidden="true">🔄</span><span class="alg-upd-txt">检查更新</span>
       </button>
       <button type="button" id="appleDockToggle" class="alg-toggle-btn" title="收起或展开左侧目录">◀ 收起</button>
     </div>
@@ -3826,14 +3834,28 @@
         if (installCard) installCard.hidden = true;
       });
 
-      if (!('serviceWorker' in navigator)) return;
-      if (location.protocol !== 'https:' && location.hostname !== 'localhost') return;
-      var hadController = Boolean(navigator.serviceWorker.controller);
-      window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
-      });
-      navigator.serviceWorker.addEventListener('controllerchange', function () {
-        if (!hadController || document.getElementById('pwaUpdateBanner')) return;
+      var dockCheckBtn = document.getElementById('appleCheckUpdateBtn');
+      var hubCheckBtn = document.getElementById('hubCheckUpdateBtn');
+      var swReg = null;
+      var lastCheckAt = 0;
+      var updateBannerShown = false;
+      var foundUpdateThisCheck = false;
+      var isOnlineOrigin = ('serviceWorker' in navigator) && (location.protocol === 'https:' || location.hostname === 'localhost');
+      var hadController = isOnlineOrigin ? Boolean(navigator.serviceWorker.controller) : false;
+
+      function setUpdateBtnsLabel(shortText, fullText) {
+        if (dockCheckBtn) {
+          var txtEl = dockCheckBtn.querySelector('.alg-upd-txt');
+          var icoEl = dockCheckBtn.querySelector('.alg-upd-ico');
+          if (txtEl) txtEl.textContent = shortText;
+          if (icoEl) icoEl.textContent = shortText.indexOf('✓') === 0 ? '✅' : (shortText.indexOf('发现') >= 0 ? '✨' : '🔄');
+        }
+        if (hubCheckBtn) hubCheckBtn.textContent = fullText;
+      }
+
+      function showUpdateBanner() {
+        updateBannerShown = true;
+        if (document.getElementById('pwaUpdateBanner')) return;
         var bar = document.createElement('div');
         bar.id = 'pwaUpdateBanner';
         bar.style.cssText = 'position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:linear-gradient(180deg,rgba(10,132,255,0.90) 0%,rgba(0,113,227,0.94) 100%);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,0.48);color:#ffffff;font-size:12.5px;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,0.5),0 10px 28px rgba(0,113,227,0.30);cursor:pointer;white-space:nowrap;';
@@ -3843,7 +3865,80 @@
           location.reload();
         });
         document.body.appendChild(bar);
+      }
+
+      function checkForSwUpdate(manual) {
+        if (!isOnlineOrigin || !swReg) {
+          if (manual) {
+            setUpdateBtnsLabel('仅在线版', '⚠️ 仅在线网址支持');
+            setTimeout(function () { setUpdateBtnsLabel('检查更新', '🔄 检查更新'); }, 2200);
+          }
+          return;
+        }
+        var now = Date.now();
+        if (!manual && now - lastCheckAt < 20000) return;
+        lastCheckAt = now;
+        if (manual) {
+          foundUpdateThisCheck = false;
+          setUpdateBtnsLabel('检查中...', '⏳ 检查中...');
+        }
+        swReg.update().then(function () {
+          if (!manual) return;
+          setTimeout(function () {
+            if (foundUpdateThisCheck || (swReg && (swReg.installing || swReg.waiting)) || updateBannerShown) {
+              setUpdateBtnsLabel('发现新版', '✨ 发现新版，请点底部加载');
+              if (swReg && swReg.waiting) showUpdateBanner();
+            } else {
+              setUpdateBtnsLabel('已是最新', '✅ 已是最新版本');
+            }
+            setTimeout(function () { setUpdateBtnsLabel('检查更新', '🔄 检查更新'); }, 2500);
+          }, 600);
+        }).catch(function () {
+          if (manual) {
+            setUpdateBtnsLabel('检查失败', '⚠️ 检查失败，请重试');
+            setTimeout(function () { setUpdateBtnsLabel('检查更新', '🔄 检查更新'); }, 2200);
+          }
+        });
+      }
+
+      if (dockCheckBtn) dockCheckBtn.addEventListener('click', function () { checkForSwUpdate(true); });
+      if (hubCheckBtn) hubCheckBtn.addEventListener('click', function () { checkForSwUpdate(true); });
+
+      if (!isOnlineOrigin) return;
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' }).then(function (reg) {
+          swReg = reg;
+          if (reg.waiting && hadController) showUpdateBanner();
+          reg.addEventListener('updatefound', function () {
+            foundUpdateThisCheck = true;
+            var nw = reg.installing;
+            if (nw) {
+              nw.addEventListener('statechange', function () {
+                if (nw.state === 'installed' && hadController) {
+                  showUpdateBanner();
+                }
+              });
+            }
+          });
+          setTimeout(function () { checkForSwUpdate(false); }, 1500);
+        }).catch(function () {});
       });
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (!hadController) return;
+        showUpdateBanner();
+      });
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) checkForSwUpdate(false);
+      });
+      window.addEventListener('focus', function () {
+        checkForSwUpdate(false);
+      });
+      window.addEventListener('online', function () {
+        checkForSwUpdate(false);
+      });
+      setInterval(function () {
+        if (!document.hidden) checkForSwUpdate(false);
+      }, 90000);
     })();
   </script>
 </body>
