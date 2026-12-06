@@ -1545,9 +1545,17 @@
     }
     .submode-bar {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
       margin-bottom: 12px;
+    }
+    @media (max-width: 640px) {
+      .submode-bar {
+        grid-template-columns: 1fr 1fr;
+      }
+      .submode-bar .submode-btn[data-vsub="checkpoint"] {
+        grid-column: 1 / -1;
+      }
     }
     .submode-btn {
       min-height: 42px;
@@ -1557,11 +1565,56 @@
       color: var(--ink-2);
       font-size: 13.5px;
       font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 10px;
     }
     .submode-btn.active {
       background: var(--violet);
       border-color: var(--violet);
       color: #ffffff;
+    }
+    .cp-sub-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .submode-btn.active .cp-sub-badge {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.36);
+    }
+    .cp-sub-badge.is-due {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: var(--amber-bd);
+    }
+    .submode-btn.active .cp-sub-badge.is-due {
+      background: #ffd60a;
+      color: #1d1d1f;
+      border-color: transparent;
+    }
+    .cp-banner {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-bd);
+      color: var(--amber);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .cp-banner.is-due {
+      background: var(--crimson-soft);
+      border-color: var(--crimson-bd);
+      color: var(--crimson);
     }
     .scaffold-list {
       margin: 0 0 12px;
@@ -3161,6 +3214,7 @@
     <section id="tabVocab">
       <div class="submode-bar" id="vocabSubBar">
         <button type="button" class="submode-btn active" data-vsub="group">🎯 20词分组学新词</button>
+        <button type="button" class="submode-btn" data-vsub="checkpoint">🔥 5组回炉再测 <span class="cp-sub-badge" id="checkpointSubBadge">0/5 · 0词</span></button>
         <button type="button" class="submode-btn" data-vsub="drill">🔄 已掌握随机刷词</button>
       </div>
 
@@ -3168,6 +3222,9 @@
       <div id="vocabGroupPreviewPane"></div>
       <div id="vocabGroupRecognizePane" class="hidden"></div>
       <div id="vocabGroupDonePane" class="hidden"></div>
+      <div class="gs-bar hidden" id="vocabCheckpointBar"></div>
+      <div id="vocabCheckpointOverviewPane" class="hidden"></div>
+      <div id="vocabCheckpointDonePane" class="hidden"></div>
 
       <div id="vocabDrillPane" class="hidden">
       <div id="vocabFilterWrap">
@@ -3209,7 +3266,7 @@
             <button type="button" class="chip-btn" data-scope="smart">智能混合排课</button>
             <button type="button" class="chip-btn" data-scope="weak">只刷遗忘与重灾区</button>
             <button type="button" class="chip-btn" data-scope="new">⬜ 只刷未学词</button>
-            <button type="button" class="chip-btn" data-scope="notebook" id="btnScopeNotebook">📌 我的生词本 (<span id="notebookScopeCount">0</span>)</button>
+            <button type="button" class="chip-btn" data-scope="notebook" id="btnScopeNotebook">📌 阅读生词本 (<span id="notebookScopeCount">0</span>)</button>
             <button type="button" class="chip-btn violet" data-scope="confused" id="btnScopeConfused">🧩 专练易混词对 (<span id="confusedScopeCount">0</span>)</button>
             <button type="button" class="chip-btn" data-scope="all">全库随机抽查</button>
           </div>
@@ -3271,7 +3328,7 @@
       <div id="vocabDrawersHome">
       <details class="drawer" id="notebookDrawer">
         <summary>
-          <span>📌 我的生词本 · 迷你词伙速览（共 <span id="notebookCount">0</span> 词 · 云端同步）</span>
+          <span>📌 阅读生词本 · 短文生词速览（共 <span id="notebookCount">0</span> 词 · 云端同步）</span>
           <span>点击展开 ▾</span>
         </summary>
         <div style="margin-top:10px;">
@@ -3855,7 +3912,7 @@
   <aside id="appleRightRail" aria-label="学习辅助副栏">
     <div class="rr-head">
       <div class="rr-tabs" id="appleRightRailTabs">
-        <button type="button" class="rr-tab-btn active" data-rr="notebookDrawer">📌 生词本</button>
+        <button type="button" class="rr-tab-btn active" data-rr="notebookDrawer">📌 阅读生词</button>
         <button type="button" class="rr-tab-btn" data-rr="vocabLookupDrawer">🔍 速查</button>
         <button type="button" class="rr-tab-btn" data-rr="confusedPairsDrawer">🧩 易混</button>
       </div>
@@ -4021,7 +4078,15 @@
         quizPassedIds: [],
         quizMissedIds: [],
         quizQTypes: {},
-        completedGroupCount: 0
+        completedGroupCount: 0,
+        checkpointPoolIds: [],
+        groupsSinceCheckpoint: 0,
+        checkpointStage: 'idle', // 'idle' | 'testing' | 'done'
+        checkpointQueue: [],
+        checkpointPassedIds: [],
+        checkpointDemotedIds: [],
+        checkpointQTypes: {},
+        checkpointMigratedV1: false
       });
 
       const familyGroupOfId = new Map();
@@ -4225,6 +4290,44 @@
             if (qt === 'en2zh' || qt === 'zh2en') gs.quizQTypes[id] = qt;
           }
         }
+        gs.checkpointPoolIds = Array.isArray(cur.checkpointPoolIds)
+          ? [...new Set(cur.checkpointPoolIds.filter(id => wordById.has(id)))]
+          : [];
+        gs.groupsSinceCheckpoint = Math.max(0, Number(cur.groupsSinceCheckpoint) || 0);
+        gs.checkpointStage = ['idle', 'testing', 'done'].includes(cur.checkpointStage) ? cur.checkpointStage : 'idle';
+        gs.checkpointQueue = Array.isArray(cur.checkpointQueue)
+          ? [...new Set(cur.checkpointQueue.filter(id => wordById.has(id)))]
+          : [];
+        gs.checkpointPassedIds = Array.isArray(cur.checkpointPassedIds)
+          ? [...new Set(cur.checkpointPassedIds.filter(id => wordById.has(id)))]
+          : [];
+        gs.checkpointDemotedIds = Array.isArray(cur.checkpointDemotedIds)
+          ? [...new Set(cur.checkpointDemotedIds.filter(id => wordById.has(id)))]
+          : [];
+        gs.checkpointQTypes = {};
+        if (cur.checkpointQTypes && typeof cur.checkpointQTypes === 'object') {
+          for (const [id, qt] of Object.entries(cur.checkpointQTypes)) {
+            if (wordById.has(id) && (qt === 'en2zh' || qt === 'zh2en')) gs.checkpointQTypes[id] = qt;
+          }
+        }
+        gs.checkpointMigratedV1 = Boolean(cur.checkpointMigratedV1);
+        if (!gs.checkpointMigratedV1) {
+          if (gs.stage === 'done' && Array.isArray(gs.quizMissedIds)) {
+            for (const mid of gs.quizMissedIds) {
+              if (wordById.has(mid) && !gs.checkpointPoolIds.includes(mid)) {
+                gs.checkpointPoolIds.push(mid);
+              }
+            }
+          }
+          if (gs.groupsSinceCheckpoint === 0 && gs.completedGroupCount > 0) {
+            const rem = gs.completedGroupCount % 5;
+            gs.groupsSinceCheckpoint = rem === 0 ? 5 : rem;
+          }
+          gs.checkpointMigratedV1 = true;
+        }
+        if (gs.checkpointStage === 'testing' && gs.checkpointQueue.length === 0) {
+          gs.checkpointStage = (gs.checkpointPassedIds.length || gs.checkpointDemotedIds.length) ? 'done' : 'idle';
+        }
 
         if (!gs.wordIds.length) {
           const drawn = drawFreshGroupWords(20, statusSource);
@@ -4356,11 +4459,6 @@
         if (!Array.isArray(st.notebookIds)) st.notebookIds = [];
         st.notebookIds = [...new Set(st.notebookIds.filter(id => wordById.has(id)))];
         if (!st.notebookSeeded_20261204) {
-          for (const sid of SEED_NOTEBOOK_IDS) {
-            if (wordById.has(sid) && !st.notebookIds.includes(sid)) {
-              st.notebookIds.push(sid);
-            }
-          }
           st.notebookSeeded_20261204 = true;
         }
         if (!st.readingStats || typeof st.readingStats !== 'object') {
@@ -6393,7 +6491,7 @@
         } else {
           startDateRound(getDateFilteredPool());
         }
-        if (vocabSubMode === 'drill' || isGroupQuizActive()) {
+        if (vocabSubMode === 'drill' || isGroupQuizActive() || isCheckpointTestActive()) {
           pickNextVocabCard(autoSpeakAllowed);
         }
       }
@@ -6632,6 +6730,35 @@
           return;
         }
 
+        if (isCheckpointTestActive()) {
+          const gs = appState.groupSprint || normalizeGroupSprint(appState);
+          gs.checkpointQueue = (gs.checkpointQueue || []).filter(id => wordById.has(id));
+          if (!gs.checkpointQueue.length) {
+            gs.checkpointStage = 'done';
+            if (!(gs.checkpointPoolIds || []).length) gs.groupsSinceCheckpoint = 0;
+            markDirtyAndSync();
+            renderCheckpointUi();
+            return;
+          }
+          const nextId = gs.checkpointQueue.shift();
+          const w = wordById.get(nextId);
+          if (!w) {
+            pickNextVocabCard(autoSpeakAllowed);
+            return;
+          }
+          currentCard = w;
+          currentIsRetry = false;
+          document.getElementById('vocabForm').classList.remove('hidden');
+          const assignedType = gs.checkpointQTypes && gs.checkpointQTypes[nextId];
+          currentQType = (assignedType === 'en2zh' || assignedType === 'zh2en')
+            ? assignedType
+            : (Math.random() < 0.5 ? 'en2zh' : 'zh2en');
+          gs.checkpointQTypes[nextId] = currentQType;
+          markDirtyAndSync();
+          renderVocabCard(autoSpeakAllowed);
+          return;
+        }
+
         if (dateRound.active) {
           if (dateRound.sourceIds.length === 0) {
             renderDateRoundEmpty();
@@ -6733,7 +6860,7 @@
         const streakBadge = document.getElementById('streakBadge');
         if (!streakBadge) return;
         streakBadge.classList.remove('is-warn');
-        if (isGroupQuizActive()) {
+        if (isGroupQuizActive() || isCheckpointTestActive()) {
           streakBadge.classList.add('hidden');
         } else if (st === 'mastered' && stat.wrongStreak > 0) {
           streakBadge.textContent = '🛡️ 待复核 (' + stat.wrongStreak + '/2) · 答对即稳固';
@@ -6779,6 +6906,16 @@
           retryBadgeEl.classList.remove('hidden');
           document.getElementById('queueInfo').textContent =
             '🎯 第 ' + gs.groupNum + ' 组 · 已过 ' + passedCnt + '/' + activeIds.length + ' 词 · 队列余 ' + ((gs.quizQueue || []).length + 1) + ' 词';
+        } else if (isCheckpointTestActive()) {
+          const gs = appState.groupSprint;
+          const passedCnt = (gs.checkpointPassedIds || []).length;
+          const demotedCnt = (gs.checkpointDemotedIds || []).length;
+          const remCnt = (gs.checkpointQueue || []).length;
+          const totalBatch = passedCnt + demotedCnt + remCnt + 1;
+          retryBadgeEl.textContent = '🔥 5组回炉再测（一击定级）';
+          retryBadgeEl.classList.remove('hidden');
+          document.getElementById('queueInfo').textContent =
+            '🔥 回炉再测 · 已测 ' + (passedCnt + demotedCnt) + '/' + totalBatch + ' · 队列余 ' + (remCnt + 1) + ' 词';
         } else {
           retryBadgeEl.textContent = (dateRound.active && currentIsRetry) ? '🔄 本轮错词回炉' : ('🔄 阶梯重测（+' + retryOffset + '题）');
           retryBadgeEl.classList.toggle('hidden', !currentIsRetry);
@@ -7097,7 +7234,6 @@
           explainHtml +
           '<div class="quick-status-bar">' +
             '<div class="status-btns" id="quickStatusBtns">' +
-              '<button type="button" class="qs-btn' + (isInNotebook(w.id) ? ' active-nb' : '') + '" id="btnToggleNotebook">' + (isInNotebook(w.id) ? '📌 已在生词本' : '📌 加生词本') + '</button>' +
               '<button type="button" class="qs-btn' + (st === 'starred' ? ' active-star' : '') + '" data-setst="starred">☆ 重灾区</button>' +
               '<button type="button" class="qs-btn' + (st === 'forgotten' ? ' active-forg' : '') + '" data-setst="forgotten">' + (!isCorrect && st === 'mastered' ? '🔴 直接移入遗忘' : '🔴 遗忘') + '</button>' +
               '<button type="button" class="qs-btn' + (st === 'mastered' ? ' active-mast' : '') + '" data-setst="mastered">🟢 已掌握</button>' +
@@ -7105,10 +7241,10 @@
             '</div>' +
             '<div class="btn-row" id="postActionBtns">' +
               (showSelfEval
-                ? '<button type="button" class="btn btn-success btn-sm" id="btnMarkRight">✅ 我记住了</button><button type="button" class="btn btn-danger btn-sm" id="btnMarkWrong">' + ((vocabSubMode === 'group' || dateRound.active) ? '❌ 没记住（本组稍后重测）' : '❌ 没记住（阶梯重测）') + '</button>'
+                ? '<button type="button" class="btn btn-success btn-sm" id="btnMarkRight">' + (vocabSubMode === 'checkpoint' ? '✅ 我记住了（通过）' : '✅ 我记住了') + '</button><button type="button" class="btn btn-danger btn-sm" id="btnMarkWrong">' + (vocabSubMode === 'checkpoint' ? '❌ 没记住（退回未学）' : ((vocabSubMode === 'group' || dateRound.active) ? '❌ 没记住（本组稍后重测）' : '❌ 没记住（阶梯重测）')) + '</button>'
                 : (isCorrect
-                    ? '<button type="button" class="btn btn-danger btn-sm" id="btnMarkWrong">' + ((vocabSubMode === 'group' || dateRound.active) ? '不熟，本组再测' : '不熟，阶梯重测') + '</button><button type="button" class="btn btn-primary btn-sm" id="btnNextCard">' + ((vocabSubMode === 'group' && appState.groupSprint && appState.groupSprint.stage === 'done') ? '🏆 本组通关！查看结算 →' : '下一题 (Enter) →') + '</button>'
-                    : '<button type="button" class="btn btn-success btn-sm" id="btnOverrideRight">' + esc(overrideLabel) + '</button><button type="button" class="btn btn-primary btn-sm" id="btnNextCard">下一题 (Enter) →</button>')) +
+                    ? '<button type="button" class="btn btn-danger btn-sm" id="btnMarkWrong">' + (vocabSubMode === 'checkpoint' ? '不熟，退回未学' : ((vocabSubMode === 'group' || dateRound.active) ? '不熟，本组再测' : '不熟，阶梯重测')) + '</button><button type="button" class="btn btn-primary btn-sm" id="btnNextCard">' + ((vocabSubMode === 'group' && appState.groupSprint && appState.groupSprint.stage === 'done') ? '🏆 本组通关！查看结算 →' : ((vocabSubMode === 'checkpoint' && appState.groupSprint && appState.groupSprint.checkpointStage === 'done') ? '🏁 查看复盘战报 →' : '下一题 (Enter) →')) + '</button>'
+                    : '<button type="button" class="btn btn-success btn-sm" id="btnOverrideRight">' + esc(overrideLabel) + '</button><button type="button" class="btn btn-primary btn-sm" id="btnNextCard">' + ((vocabSubMode === 'checkpoint' && appState.groupSprint && appState.groupSprint.checkpointStage === 'done') ? '🏁 查看复盘战报 →' : '下一题 (Enter) →') + '</button>')) +
             '</div>' +
           '</div>';
 
@@ -7157,16 +7293,6 @@
           }
         }
 
-        const btnNb = document.getElementById('btnToggleNotebook');
-        if (btnNb) {
-          btnNb.addEventListener('click', () => {
-            const added = toggleNotebookWord(w.id);
-            btnNb.classList.toggle('active-nb', added);
-            btnNb.textContent = added ? '📌 已在生词本' : '📌 加生词本';
-            showToast(added ? '📌 已加入生词本（词伙速览可查）' : '已从生词本移出');
-          });
-        }
-
         box.querySelectorAll('[data-setst]').forEach(btn => {
           btn.addEventListener('click', () => {
             const nextSt = btn.getAttribute('data-setst');
@@ -7198,6 +7324,16 @@
               pickNextVocabCard(true);
               return;
             }
+            if (vocabSubMode === 'checkpoint') {
+              const cRes = recordCheckpointOutcome(w.id, true);
+              showToast('✅ 回炉通过 · 稳固保留 🟢 已掌握');
+              if (cRes.finished) {
+                renderCheckpointUi();
+                return;
+              }
+              pickNextVocabCard(true);
+              return;
+            }
             const outcome = applyMasteryOutcome(w, { isCorrect: true, isSpelling: false, usedHint: false });
             if (dateRound.active) markCurrentRoundWordPassed(w.id);
             updateDateFilterUI();
@@ -7212,7 +7348,7 @@
             } else if (lastAttemptRollback && lastAttemptRollback.wordId === w.id) {
               // User had been marked right on auto-check, roll back the right count/stat first
               if (appState.todayRight > 0) appState.todayRight--;
-              if (!isGroupQuizActive()) {
+              if (!isGroupQuizActive() && vocabSubMode !== 'checkpoint') {
                 setWordStatus(w, lastAttemptRollback.prevStatus);
                 saveWordStat(w, lastAttemptRollback.prevStat);
               }
@@ -7220,6 +7356,16 @@
             if (isGroupQuizActive()) {
               recordGroupQuizOutcome(w.id, false, { rollbackPass: !showSelfEval });
               showToast('🔄 已插回本组队列，稍后重测');
+              pickNextVocabCard(true);
+              return;
+            }
+            if (vocabSubMode === 'checkpoint') {
+              const cRes = recordCheckpointOutcome(w.id, false, { rollbackPass: !showSelfEval });
+              showToast('↩ 已退回 ⬜ 未学（后续新词组重学）');
+              if (cRes.finished) {
+                renderCheckpointUi();
+                return;
+              }
               pickNextVocabCard(true);
               return;
             }
@@ -7233,7 +7379,7 @@
         if (btnOverride) {
           btnOverride.addEventListener('click', () => {
             retryQueue = retryQueue.filter(r => r.id !== w.id);
-            if (lastAttemptRollback && lastAttemptRollback.wordId === w.id && !isGroupQuizActive()) {
+            if (lastAttemptRollback && lastAttemptRollback.wordId === w.id && !isGroupQuizActive() && vocabSubMode !== 'checkpoint') {
               setWordStatus(w, lastAttemptRollback.prevStatus);
               saveWordStat(w, lastAttemptRollback.prevStat);
             }
@@ -7243,6 +7389,16 @@
               if (gRes.groupFinished) {
                 showToast('🏆 第 ' + appState.groupSprint.groupNum + ' 组通关！已全部转入 🟢 已掌握');
                 renderGroupSprintUi();
+                return;
+              }
+              pickNextVocabCard(true);
+              return;
+            }
+            if (vocabSubMode === 'checkpoint') {
+              const cRes = recordCheckpointOutcome(w.id, true, { clearDemoted: true });
+              showToast('✅ 已改判通过 · 保留 🟢 已掌握');
+              if (cRes.finished) {
+                renderCheckpointUi();
                 return;
               }
               pickNextVocabCard(true);
@@ -7267,16 +7423,26 @@
               renderGroupSprintUi();
               return;
             }
+            if (vocabSubMode === 'checkpoint' && appState.groupSprint && appState.groupSprint.checkpointStage === 'done') {
+              renderCheckpointUi();
+              return;
+            }
             pickNextVocabCard(true);
           });
         }
       }
 
       function handleVocabSubmit(forceReveal = false) {
-        if (vocabSubMode !== 'group' && dateRound.active && (dateRound.completed || !currentCard)) return;
+        if (vocabSubMode === 'drill' && dateRound.active && (dateRound.completed || !currentCard)) return;
         if (vocabSubMode === 'group' && (!isGroupQuizActive() || !currentCard)) {
           if (cardSubmitted && appState.groupSprint && appState.groupSprint.stage === 'done') {
             renderGroupSprintUi();
+          }
+          return;
+        }
+        if (vocabSubMode === 'checkpoint' && (!isCheckpointTestActive() || !currentCard)) {
+          if (cardSubmitted && appState.groupSprint && appState.groupSprint.checkpointStage === 'done') {
+            renderCheckpointUi();
           }
           return;
         }
@@ -7289,7 +7455,10 @@
         const synBar = document.getElementById('synonymHintBar');
         const userVal = inp ? inp.value : '';
         const inGroupQuiz = isGroupQuizActive();
-        const retryLabel = (inGroupQuiz || dateRound.active) ? '本组稍后重测' : '3题后重测';
+        const inCheckpoint = isCheckpointTestActive();
+        const retryLabel = inCheckpoint
+          ? '已退回 ⬜ 未学（后续新词组重学）'
+          : ((inGroupQuiz || dateRound.active) ? '本组稍后重测' : '3题后重测');
 
         if (currentQType === 'en2zh') {
           if (synBar) { synBar.textContent = ''; synBar.classList.add('hidden'); }
@@ -7312,6 +7481,12 @@
             if (gRes.groupFinished) {
               showToast('🏆 第 ' + appState.groupSprint.groupNum + ' 组通关！已全部转入 🟢 已掌握');
             }
+          } else if (inCheckpoint) {
+            lastAttemptRollback = { wordId: w.id, prevStatus: getWordStatus(w), prevStat: { ...getWordStat(w) } };
+            const cRes = recordCheckpointOutcome(w.id, evalRes.hit);
+            if (cRes.finished) {
+              showToast('🏁 5组回炉再测已完成，点击下方查看战报');
+            }
           } else {
             outcome = applyMasteryOutcome(w, { isCorrect: evalRes.hit, isSpelling: false, usedHint: false });
             if (dateRound.active) {
@@ -7323,13 +7498,13 @@
           const vHtml = evalRes.hit
             ? buildCompactStatusBanner({
                 tone: 'ok',
-                lead: evalRes.synonymHit ? '✅ 同义语义命中' : '✅ 命中核心语义',
+                lead: inCheckpoint ? '✅ 回炉通过 · 稳固保留 🟢 已掌握' : (evalRes.synonymHit ? '✅ 同义语义命中' : '✅ 命中核心语义'),
                 rightText: '你的回答：' + userVal.trim(),
                 outcome
               })
             : buildMistakeCompareCard({
                 statusText: formatStatusSummary({
-                  lead: '❌ 未命中核心释义',
+                  lead: inCheckpoint ? '↩ 回炉再次失误' : '❌ 未命中核心释义',
                   outcome,
                   retryLabel,
                   showRetry: true
@@ -7365,6 +7540,9 @@
           if (inGroupQuiz) {
             lastAttemptRollback = null;
             recordGroupQuizOutcome(w.id, false);
+          } else if (inCheckpoint) {
+            lastAttemptRollback = null;
+            recordCheckpointOutcome(w.id, false);
           } else {
             outcome = applyMasteryOutcome(w, { isCorrect: false, isSpelling: true, usedHint: hintLevel > 0 });
             if (dateRound.active) requeueCurrentRoundWord(w.id);
@@ -7422,6 +7600,12 @@
           if (gRes.groupFinished) {
             showToast('🏆 第 ' + appState.groupSprint.groupNum + ' 组通关！已全部转入 🟢 已掌握');
           }
+        } else if (inCheckpoint) {
+          lastAttemptRollback = { wordId: w.id, prevStatus: getWordStatus(w), prevStat: { ...getWordStat(w) } };
+          const cRes = recordCheckpointOutcome(w.id, Boolean(isExact && !usedHintThisTurn));
+          if (cRes.finished) {
+            showToast('🏁 5组回炉再测已完成，点击下方查看战报');
+          }
         } else {
           const bestTargetLower = String((diag.diffRes && diag.diffRes.bestTarget) || w.word || '').toLowerCase();
           const editDist = levenshtein(diag.cleanUser || '', bestTargetLower);
@@ -7444,7 +7628,7 @@
         updateDateFilterUI();
 
         let topFeedbackHtml = '';
-        if (isExact && usedHintThisTurn && (inGroupQuiz || dateRound.active)) {
+        if (isExact && usedHintThisTurn && (inGroupQuiz || inCheckpoint || dateRound.active)) {
           topFeedbackHtml = buildCompactStatusBanner({
             tone: 'info',
             lead: '💡 拼写正确（用了提示）',
@@ -7454,7 +7638,7 @@
         } else if (isExact) {
           topFeedbackHtml = buildCompactStatusBanner({
             tone: 'ok',
-            lead: '✅ 拼写完全正确',
+            lead: inCheckpoint ? '✅ 回炉通过 · 稳固保留 🟢 已掌握' : '✅ 拼写完全正确',
             outcome
           });
         } else {
@@ -7659,11 +7843,16 @@
           }
           return;
         }
-        if (vocabSubMode !== 'drill' && !isGroupQuizActive()) return;
+        if (vocabSubMode !== 'drill' && !isGroupQuizActive() && !isCheckpointTestActive() && !(vocabSubMode === 'checkpoint' && appState.groupSprint && appState.groupSprint.checkpointStage === 'done')) return;
         if (e.key === 'Enter' && cardSubmitted && tag !== 'BUTTON' && tag !== 'INPUT' && tag !== 'TEXTAREA') {
           if (vocabSubMode === 'group' && appState.groupSprint && appState.groupSprint.stage === 'done') {
             e.preventDefault();
             renderGroupSprintUi();
+            return;
+          }
+          if (vocabSubMode === 'checkpoint' && appState.groupSprint && appState.groupSprint.checkpointStage === 'done') {
+            e.preventDefault();
+            renderCheckpointUi();
             return;
           }
           if (vocabSubMode === 'drill' && dateRound.active && (dateRound.completed || dateRound.sourceIds.length === 0 || !currentCard)) return;
@@ -7686,6 +7875,20 @@
 
       function isGroupQuizActive() {
         return vocabSubMode === 'group' && Boolean(appState.groupSprint && appState.groupSprint.stage === 'quiz');
+      }
+
+      function isCheckpointTestActive() {
+        return vocabSubMode === 'checkpoint' && Boolean(appState.groupSprint && appState.groupSprint.checkpointStage === 'testing');
+      }
+
+      function renderCheckpointSubBadge() {
+        const badge = document.getElementById('checkpointSubBadge');
+        if (!badge) return;
+        const gs = appState.groupSprint || defaultGroupSprint();
+        const cnt = Math.max(0, Number(gs.groupsSinceCheckpoint) || 0);
+        const poolLen = Array.isArray(gs.checkpointPoolIds) ? gs.checkpointPoolIds.length : 0;
+        badge.textContent = cnt + '/5 · ' + poolLen + '词';
+        badge.classList.toggle('is-due', cnt >= 5 && poolLen > 0);
       }
 
       function getGroupProgressStats() {
@@ -7843,12 +8046,21 @@
         }
         if (gs.stage !== 'done') {
           gs.completedGroupCount = (gs.completedGroupCount || 0) + 1;
+          gs.groupsSinceCheckpoint = (gs.groupsSinceCheckpoint || 0) + 1;
+          if (!Array.isArray(gs.checkpointPoolIds)) gs.checkpointPoolIds = [];
+          for (const mid of (gs.quizMissedIds || [])) {
+            if (wordById.has(mid) && !gs.checkpointPoolIds.includes(mid)) {
+              gs.checkpointPoolIds.push(mid);
+            }
+          }
+          gs.checkpointMigratedV1 = true;
         }
         gs.stage = 'done';
         gs.quizQueue = [];
         markDirtyAndSync();
         updateKPIs();
         updateScopeCounts();
+        renderCheckpointSubBadge();
       }
 
       function startNextGroupSprint(alreadyMasteredAll = false) {
@@ -8211,6 +8423,9 @@
         const activeCount = Math.max(0, allWords.length - slashedSet.size);
         const missedWords = allWords.filter(w => missedSet.has(w.id));
         const firstPass = Math.max(0, activeCount - missedWords.length);
+        const cpCount = Math.max(0, Number(gs.groupsSinceCheckpoint) || 0);
+        const cpPoolLen = Array.isArray(gs.checkpointPoolIds) ? gs.checkpointPoolIds.length : 0;
+        const cpDue = cpCount >= 5 && cpPoolLen > 0;
 
         pane.innerHTML =
           '<div class="train-card">' +
@@ -8220,6 +8435,13 @@
                 '⚡ 速览/中途斩熟词：<strong>' + slashedSet.size + '</strong> 词 · ' +
                 '✅ 验收一次通过：<strong>' + firstPass + '</strong> 词 · ' +
                 '🔄 错词回炉攻克：<strong>' + missedWords.length + '</strong> 词' +
+              '</div>' +
+              '<div class="cp-banner' + (cpDue ? ' is-due' : '') + '">' +
+                (cpDue
+                  ? ('🔥 已完成 ' + cpCount + '/5 组！回炉池已累积 ' + cpPoolLen + ' 个卡壳词，建议立刻进行一次「5组回炉再测」（再错退回未学，没错才算过）')
+                  : (missedWords.length
+                      ? ('🔥 本组 ' + missedWords.length + ' 个卡壳词已自动收入「5组回炉池」（累计 ' + cpPoolLen + ' 词 · 当前进度 ' + cpCount + '/5 组）')
+                      : ('✨ 本组无卡壳词！5组回炉进度：' + cpCount + '/5 组（回炉池累计 ' + cpPoolLen + ' 词）'))) +
               '</div>' +
               '<div class="gs-word-chips">' +
                 allWords.map(w => {
@@ -8231,10 +8453,9 @@
                 }).join('') +
               '</div>' +
               '<div class="btn-row" style="margin-top:4px;">' +
-                '<button type="button" class="btn btn-success" id="btnGsNextGroup">🚀 开启第 ' + (gs.groupNum + 1) + ' 组未学新词 →</button>' +
-                (missedWords.length
-                  ? '<button type="button" class="btn btn-sm" id="btnGsAddMissedNb">📌 把本组 ' + missedWords.length + ' 个卡壳词加生词本</button>'
-                  : '') +
+                (cpDue
+                  ? '<button type="button" class="btn btn-danger" id="btnGsStartCheckpoint">🔥 满 5 组！立即开启回炉再测（' + cpPoolLen + ' 词）→</button><button type="button" class="btn btn-success btn-sm" id="btnGsNextGroup">🚀 暂缓，开启第 ' + (gs.groupNum + 1) + ' 组 →</button>'
+                  : '<button type="button" class="btn btn-success" id="btnGsNextGroup">🚀 开启第 ' + (gs.groupNum + 1) + ' 组未学新词 →</button>') +
                 '<button type="button" class="btn btn-sm" id="btnGsGoReview">🔄 去随机刷词复习旧词</button>' +
                 '<button type="button" class="btn btn-violet btn-sm" id="btnGsGoAiRead">📖 去 AI 语境生文</button>' +
               '</div>' +
@@ -8242,14 +8463,8 @@
           '</div>';
 
         document.getElementById('btnGsNextGroup').addEventListener('click', () => startNextGroupSprint(false));
-        const addNbBtn = document.getElementById('btnGsAddMissedNb');
-        if (addNbBtn) {
-          addNbBtn.addEventListener('click', () => {
-            for (const mw of missedWords) addWordToNotebook(mw.id);
-            renderNotebookDrawer();
-            showToast('📌 已将 ' + missedWords.length + ' 个本组卡壳词加入生词本');
-          });
-        }
+        const cpBtn = document.getElementById('btnGsStartCheckpoint');
+        if (cpBtn) cpBtn.addEventListener('click', () => startCheckpointTest());
         document.getElementById('btnGsGoReview').addEventListener('click', () => {
           appState.scope = 'learned';
           saveState();
@@ -8340,16 +8555,244 @@
         }
       }
 
+      function startCheckpointTest() {
+        const gs = appState.groupSprint || normalizeGroupSprint(appState);
+        const pool = Array.isArray(gs.checkpointPoolIds) ? gs.checkpointPoolIds.filter(id => wordById.has(id)) : [];
+        if (!pool.length) {
+          showToast('当前回炉池暂无待测词');
+          return;
+        }
+        gs.checkpointQueue = shuffleWithFamilySpacing(pool);
+        const qTypes = {};
+        const mixed = shuffleArrayCopy(pool);
+        const enCount = Math.random() < 0.5 ? Math.floor(mixed.length / 2) : Math.ceil(mixed.length / 2);
+        mixed.forEach((id, idx) => {
+          qTypes[id] = idx < enCount ? 'en2zh' : 'zh2en';
+        });
+        gs.checkpointQTypes = qTypes;
+        gs.checkpointPassedIds = [];
+        gs.checkpointDemotedIds = [];
+        gs.checkpointStage = 'testing';
+        markDirtyAndSync();
+        vocabSubMode = 'checkpoint';
+        document.querySelectorAll('#vocabSubBar [data-vsub]').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-vsub') === 'checkpoint');
+        });
+        renderGroupSprintUi();
+        renderCheckpointUi();
+      }
+
+      function recordCheckpointOutcome(wordId, isCorrect, opts = {}) {
+        const gs = appState.groupSprint || normalizeGroupSprint(appState);
+        const w = wordById.get(wordId);
+        if (!w) return { finished: false };
+        gs.checkpointQueue = (gs.checkpointQueue || []).filter(id => id !== wordId);
+        gs.checkpointPoolIds = (gs.checkpointPoolIds || []).filter(id => id !== wordId);
+        if (isCorrect) {
+          if (opts.clearDemoted) {
+            gs.checkpointDemotedIds = (gs.checkpointDemotedIds || []).filter(id => id !== wordId);
+          }
+          if (!Array.isArray(gs.checkpointPassedIds)) gs.checkpointPassedIds = [];
+          if (!gs.checkpointPassedIds.includes(wordId)) gs.checkpointPassedIds.push(wordId);
+          setWordStatus(w, 'mastered', { resetStat: true });
+        } else {
+          if (opts.rollbackPass) {
+            gs.checkpointPassedIds = (gs.checkpointPassedIds || []).filter(id => id !== wordId);
+          }
+          if (!Array.isArray(gs.checkpointDemotedIds)) gs.checkpointDemotedIds = [];
+          if (!gs.checkpointDemotedIds.includes(wordId)) gs.checkpointDemotedIds.push(wordId);
+          setWordStatus(w, 'new', { resetStat: true });
+        }
+        const finished = gs.checkpointQueue.length === 0;
+        if (finished) {
+          gs.checkpointStage = 'done';
+          if (!(gs.checkpointPoolIds || []).length) {
+            gs.groupsSinceCheckpoint = 0;
+          }
+        }
+        markDirtyAndSync();
+        updateKPIs();
+        updateScopeCounts();
+        renderCheckpointSubBadge();
+        renderCheckpointHeaderBar();
+        return { finished };
+      }
+
+      function renderCheckpointHeaderBar() {
+        const bar = document.getElementById('vocabCheckpointBar');
+        if (!bar) return;
+        const gs = appState.groupSprint || normalizeGroupSprint(appState);
+        const passedCnt = (gs.checkpointPassedIds || []).length;
+        const demotedCnt = (gs.checkpointDemotedIds || []).length;
+        const remCnt = (gs.checkpointQueue || []).length;
+        const doneCnt = passedCnt + demotedCnt;
+        const total = doneCnt + remCnt;
+        const pct = total ? Math.round((doneCnt / total) * 100) : 0;
+        bar.innerHTML =
+          '<div class="gs-bar-top">' +
+            '<div class="gs-title">' +
+              '<span>🔥 5组回炉再测（每词一击定级：没错通过，再错退回 ⬜ 未学）</span>' +
+              '<span class="date-badge">✅ 通过 ' + passedCnt + ' · ↩ 退回未学 ' + demotedCnt + '</span>' +
+            '</div>' +
+            '<div class="gs-steps">' +
+              '<button type="button" class="btn btn-sm" id="btnCpBackOverview">← 退回池概览</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="gs-progress-wrap">' +
+            '<div class="gs-progress-track"><div class="gs-progress-fill' + (pct >= 100 ? ' is-done' : '') + '" style="width:' + pct + '%;"></div></div>' +
+            '<span class="gs-progress-text">已测 ' + doneCnt + ' / ' + total + '（' + pct + '%）</span>' +
+          '</div>';
+        const backBtn = document.getElementById('btnCpBackOverview');
+        if (backBtn) {
+          backBtn.addEventListener('click', () => {
+            gs.checkpointStage = 'idle';
+            markDirtyAndSync();
+            renderCheckpointUi();
+          });
+        }
+      }
+
+      function renderCheckpointOverviewPane() {
+        const pane = document.getElementById('vocabCheckpointOverviewPane');
+        if (!pane) return;
+        const gs = appState.groupSprint || normalizeGroupSprint(appState);
+        const poolWords = (gs.checkpointPoolIds || []).map(id => wordById.get(id)).filter(Boolean);
+        const cpCount = Math.max(0, Number(gs.groupsSinceCheckpoint) || 0);
+        const pct = Math.min(100, Math.round((cpCount / 5) * 100));
+        const isDue = cpCount >= 5 && poolWords.length > 0;
+
+        pane.innerHTML =
+          '<div class="train-card">' +
+            '<div class="gs-bar-top" style="margin-bottom:8px;">' +
+              '<div class="gs-title">' +
+                '<span>🔥 5组回炉复盘池（累积各组卡壳词，五组一再测）</span>' +
+                '<span class="date-badge">' + (isDue ? '🚨 已满5组待测' : ('进度 ' + cpCount + '/5 组')) + ' · 共 ' + poolWords.length + ' 词</span>' +
+              '</div>' +
+              '<div class="btn-row">' +
+                (poolWords.length
+                  ? '<button type="button" class="btn ' + (isDue ? 'btn-danger' : 'btn-primary') + ' btn-sm" id="btnCpStartTest">🔥 立即开始回炉再测（' + poolWords.length + ' 词）→</button>'
+                  : '') +
+                '<button type="button" class="btn btn-sm" id="btnCpGoGroup">🎯 回到 20 词学新词</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="gs-progress-wrap" style="margin-bottom:10px;">' +
+              '<div class="gs-progress-track"><div class="gs-progress-fill' + (isDue ? ' is-done' : '') + '" style="width:' + pct + '%;"></div></div>' +
+              '<span class="gs-progress-text">' + cpCount + ' / 5 组</span>' +
+            '</div>' +
+            '<div style="font-size:13px;color:var(--ink-2);line-height:1.6;margin-bottom:10px;">' +
+              '规则：每组 20 词通关后，该组曾卡壳回炉的词会自动进入这里。回炉再测采用<strong>随机混合（看英写中 / 看中写英）</strong>，<strong>没错即通过（稳固在 🟢 已掌握）</strong>，<strong>再错直接退回 ⬜ 未学池</strong>并在后续新词组重新学习。' +
+            '</div>' +
+            (poolWords.length
+              ? '<div class="gs-word-chips" style="justify-content:flex-start;">' +
+                  poolWords.map(w =>
+                    '<button type="button" class="gs-wchip is-peeked" data-speak="' + esc(w.speechText) + '" title="' + esc(w.meaning) + '" style="cursor:pointer;">🔊 ' + esc(w.word) + ' <span style="opacity:0.75;font-weight:600;">(' + esc(w.pos) + ')</span></button>'
+                  ).join('') +
+                '</div>'
+              : '<div class="round-complete-box" style="background:var(--surface);border-color:var(--border);">' +
+                  '<div style="font-size:15px;font-weight:800;color:var(--ink);">✨ 回炉池暂空</div>' +
+                  '<div style="font-size:13px;color:var(--muted);">继续在「🎯 20词分组学新词」通关新组，若组内出现卡壳词会自动收集到这里。</div>' +
+                '</div>') +
+          '</div>';
+
+        const startBtn = document.getElementById('btnCpStartTest');
+        if (startBtn) startBtn.addEventListener('click', startCheckpointTest);
+        const goGrp = document.getElementById('btnCpGoGroup');
+        if (goGrp) goGrp.addEventListener('click', () => setVocabSubMode('group'));
+      }
+
+      function renderCheckpointDonePane() {
+        const pane = document.getElementById('vocabCheckpointDonePane');
+        if (!pane) return;
+        const gs = appState.groupSprint || normalizeGroupSprint(appState);
+        const passedWords = (gs.checkpointPassedIds || []).map(id => wordById.get(id)).filter(Boolean);
+        const demotedWords = (gs.checkpointDemotedIds || []).map(id => wordById.get(id)).filter(Boolean);
+
+        pane.innerHTML =
+          '<div class="train-card">' +
+            '<div class="round-complete-box">' +
+              '<div class="round-complete-title">🏁 阶段回炉再测完成！</div>' +
+              '<div style="font-size:13.8px;color:var(--ink-2);line-height:1.6;">' +
+                '✅ 彻底通过（留存 🟢 已掌握）：<strong>' + passedWords.length + '</strong> 词 · ' +
+                '↩ 再错退回（重返 ⬜ 未学池）：<strong>' + demotedWords.length + '</strong> 词' +
+              '</div>' +
+              '<div class="gs-word-chips">' +
+                passedWords.map(w => '<span class="gs-wchip">✓ ' + esc(w.word) + '</span>').join('') +
+                demotedWords.map(w => '<span class="gs-wchip is-peeked">↩ ' + esc(w.word) + '</span>').join('') +
+              '</div>' +
+              '<div class="btn-row" style="margin-top:4px;">' +
+                '<button type="button" class="btn btn-success" id="btnCpDoneToGroup">🚀 回到 20 词分组学新词 →</button>' +
+                '<button type="button" class="btn btn-sm" id="btnCpDoneOverview">📋 查看回炉池</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+
+        document.getElementById('btnCpDoneToGroup').addEventListener('click', () => {
+          gs.checkpointStage = 'idle';
+          markDirtyAndSync();
+          setVocabSubMode('group');
+        });
+        document.getElementById('btnCpDoneOverview').addEventListener('click', () => {
+          gs.checkpointStage = 'idle';
+          markDirtyAndSync();
+          renderCheckpointUi();
+        });
+      }
+
+      function renderCheckpointUi() {
+        const gs = appState.groupSprint || normalizeGroupSprint(appState);
+        const cpBar = document.getElementById('vocabCheckpointBar');
+        const cpOver = document.getElementById('vocabCheckpointOverviewPane');
+        const cpDone = document.getElementById('vocabCheckpointDonePane');
+        const drillPane = document.getElementById('vocabDrillPane');
+        const filterWrap = document.getElementById('vocabFilterWrap');
+        renderCheckpointSubBadge();
+
+        if (vocabSubMode !== 'checkpoint') {
+          if (cpBar) cpBar.classList.add('hidden');
+          if (cpOver) cpOver.classList.add('hidden');
+          if (cpDone) cpDone.classList.add('hidden');
+          return;
+        }
+
+        if (gs.checkpointStage === 'testing') {
+          if (cpBar) cpBar.classList.remove('hidden');
+          if (cpOver) cpOver.classList.add('hidden');
+          if (cpDone) cpDone.classList.add('hidden');
+          if (filterWrap) filterWrap.classList.add('hidden');
+          if (drillPane) drillPane.classList.remove('hidden');
+          renderCheckpointHeaderBar();
+          pickNextVocabCard(false);
+        } else if (gs.checkpointStage === 'done') {
+          if (cpBar) cpBar.classList.add('hidden');
+          if (cpOver) cpOver.classList.add('hidden');
+          if (cpDone) cpDone.classList.remove('hidden');
+          if (drillPane) drillPane.classList.add('hidden');
+          renderCheckpointDonePane();
+        } else {
+          if (cpBar) cpBar.classList.add('hidden');
+          if (cpOver) cpOver.classList.remove('hidden');
+          if (cpDone) cpDone.classList.add('hidden');
+          if (drillPane) drillPane.classList.add('hidden');
+          renderCheckpointOverviewPane();
+        }
+      }
+
       function setVocabSubMode(mode) {
-        vocabSubMode = (mode === 'drill') ? 'drill' : 'group';
+        vocabSubMode = ['group', 'checkpoint', 'drill'].includes(mode) ? mode : 'group';
         stopEnglishAudio();
         document.querySelectorAll('#vocabSubBar [data-vsub]').forEach(b => {
           b.classList.toggle('active', b.getAttribute('data-vsub') === vocabSubMode);
         });
+        renderCheckpointSubBadge();
         if (vocabSubMode === 'group') {
+          renderCheckpointUi();
           renderGroupSprintUi();
+        } else if (vocabSubMode === 'checkpoint') {
+          renderGroupSprintUi();
+          renderCheckpointUi();
         } else {
           renderGroupSprintUi();
+          renderCheckpointUi();
           document.getElementById('vocabDrillPane').classList.toggle('hidden', false);
           pickNextVocabCard(false);
         }
@@ -12182,7 +12625,9 @@
         if (appState.aiConfig && appState.aiConfig.apiKey) {
           setAiStatus('☁️ 已同步 API 配置（模型：' + appState.aiConfig.model + '），可直接随机抽词生成', 'ok');
         }
-        if (currentCard && (vocabSubMode === 'drill' || isGroupQuizActive())) renderVocabCard(false);
+        if (currentCard && (vocabSubMode === 'drill' || isGroupQuizActive() || isCheckpointTestActive())) renderVocabCard(false);
+        renderCheckpointSubBadge();
+        if (vocabSubMode === 'checkpoint') renderCheckpointUi();
         renderGroupSprintUi();
         loadPassageBtRecord((getCurrentPassage() || {}).id);
         if (activeTab === 'reading') {
@@ -12285,6 +12730,7 @@
               if (!merged.confusedPairs || typeof merged.confusedPairs !== 'object') merged.confusedPairs = {};
               merged.dateFilter = normalizeClientDateFilter(merged.dateFilter);
               normalizeNotebookAndReading(merged);
+              normalizeGroupSprint(merged);
               if ((!merged.aiConfig || !merged.aiConfig.apiKey) && appState.aiConfig && appState.aiConfig.apiKey) {
                 merged.aiConfig = { ...appState.aiConfig };
               }
@@ -12483,6 +12929,7 @@
           updateKPIs();
           updateScopeCounts();
           updateDateFilterUI();
+          renderCheckpointSubBadge();
           renderNotebookDrawer();
           if (currentCard) {
             refreshCardHeaderBadges(currentCard);
