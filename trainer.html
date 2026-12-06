@@ -36,7 +36,7 @@
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body { margin: 0; padding: 0; max-width: 100%; overflow-x: hidden; background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    html, body { margin: 0; padding: 0; max-width: 100%; overflow-x: clip; background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
     button, input, textarea, select { font-family: inherit; }
     button, a, [role="button"], select, label {
       touch-action: manipulation;
@@ -2285,6 +2285,108 @@
       .btn { min-height: 38px; padding: 6px 11px; font-size: 13.5px; }
       .accent-toggle { margin-left: 0; }
     }
+
+    /* Wide-screen Reading Side-by-Side Split (>=1280px) */
+    .rd-split-grid { display: block; }
+    @media (min-width: 1280px) {
+      .rd-split-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.18fr) minmax(300px, 0.82fr);
+        gap: 18px;
+        align-items: start;
+      }
+      .rd-split-right {
+        position: sticky;
+        top: 16px;
+        max-height: calc(100vh - 36px);
+        overflow-y: auto;
+        padding-right: 2px;
+      }
+      .rd-split-left .reading-passage-body {
+        margin-bottom: 0;
+      }
+    }
+
+    /* Right Collapsible Companion Rail Inner UI */
+    .rr-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .rr-tabs {
+      flex: 1 1 auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      padding: 3px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.045);
+    }
+    .rr-tab-btn {
+      height: 32px;
+      border: none;
+      border-radius: 11px;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 4px;
+      white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .rr-tab-btn.active {
+      background: #ffffff;
+      color: var(--cobalt);
+      box-shadow: 0 2px 8px rgba(0, 113, 227, 0.14);
+    }
+    .rr-toggle-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 11px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .rr-toggle-btn:hover {
+      background: #ffffff;
+      color: var(--ink);
+    }
+    html.alg-right-collapsed #appleRightRail .rr-head {
+      justify-content: center;
+    }
+    .rr-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    #appleRightRail details.drawer {
+      display: none;
+      border: none;
+      background: transparent;
+      box-shadow: none;
+      padding: 0;
+      margin: 0;
+    }
+    #appleRightRail details.drawer.rr-active-drawer {
+      display: block !important;
+    }
+    #appleRightRail details.drawer > summary {
+      display: none;
+    }
+    #appleRightRail .mini-list {
+      max-height: none;
+      overflow-y: visible;
+    }
   </style>
 
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -2495,8 +2597,96 @@
 
     #appleAppDock .alg-install-btn[hidden],
     #installCard[hidden],
-    #hubInstallWrap[hidden] {
+    #hubInstallWrap[hidden],
+    #hubInstallStatus[hidden] {
       display: none !important;
+    }
+
+    .alg-goal-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(238, 246, 255, 0.72) 100%);
+      border: 1px solid rgba(198, 224, 255, 0.85);
+      border-radius: 14px;
+      padding: 9px 10px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: #424245;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .alg-goal-title {
+      font-weight: 800;
+      color: #0071e3;
+      margin-bottom: 2px;
+      white-space: nowrap;
+    }
+
+    .alg-goal-sub {
+      font-size: 11px;
+      color: #6e6e73;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Right Collapsible Liquid Glass Companion Panel (Trainer >=1720px) */
+    #appleRightRail {
+      display: none;
+    }
+
+    @media (min-width: 1720px) {
+      body.has-right-rail {
+        padding-right: 360px !important;
+      }
+
+      #appleRightRail {
+        position: fixed;
+        right: 16px;
+        top: 16px;
+        bottom: 16px;
+        width: 328px;
+        z-index: 68;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        border-radius: 24px;
+        padding: 12px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.58) 100%);
+        -webkit-backdrop-filter: blur(26px) saturate(210%) brightness(1.06);
+        backdrop-filter: blur(26px) saturate(210%) brightness(1.06);
+        border: 1px solid rgba(255, 255, 255, 0.82);
+        box-shadow:
+          inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+          inset 0 -1px 0 rgba(255, 255, 255, 0.36),
+          0 12px 34px rgba(15, 23, 42, 0.10);
+        overflow: hidden;
+        transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1), padding 0.22s ease;
+      }
+
+      html.alg-right-collapsed body.has-right-rail {
+        padding-right: 60px !important;
+      }
+
+      html.alg-right-collapsed #appleRightRail {
+        width: 44px;
+        top: 16px;
+        bottom: auto;
+        padding: 8px 6px;
+        border-radius: 16px;
+        gap: 0;
+      }
+
+      html.alg-right-collapsed #appleRightRail .rr-tabs,
+      html.alg-right-collapsed #appleRightRail .rr-body {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 1719px) {
+      #appleRightRail {
+        display: none !important;
+      }
+      body.has-right-rail {
+        padding-right: 0 !important;
+      }
     }
 
     /* Desktop Left Floating Liquid Glass Directory Sidebar */
@@ -2547,20 +2737,30 @@
     @media (min-width: 1200px) {
       body {
         padding-top: 0 !important;
-        padding-left: 184px !important;
-        transition: padding-left 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        padding-left: 204px !important;
+        transition: padding-left 0.22s cubic-bezier(0.22, 1, 0.36, 1), padding-right 0.22s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       #appleAppDock {
         left: 16px;
-        top: 18px;
-        width: 156px;
-        padding: 12px 10px;
+        top: 16px;
+        bottom: 16px;
+        width: 172px;
+        padding: 14px 11px;
         border-radius: 24px;
         display: flex;
         flex-direction: column;
         gap: 6px;
         transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1), padding 0.22s ease;
+      }
+
+      #appleAppDock .alg-foot {
+        margin-top: auto;
+        padding-top: 10px;
+        border-top: 1px solid rgba(0, 0, 0, 0.06);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
       }
 
       #appleAppDock .alg-tab {
@@ -2572,18 +2772,20 @@
       }
 
       html.alg-dock-collapsed body {
-        padding-left: 88px !important;
+        padding-left: 90px !important;
       }
 
       html.alg-dock-collapsed #appleAppDock {
         left: 12px;
         top: 16px;
+        bottom: 16px;
         width: 66px;
-        padding: 10px 7px;
+        padding: 12px 7px;
         border-radius: 22px;
       }
 
-      html.alg-dock-collapsed #appleAppDock .alg-brand-sub {
+      html.alg-dock-collapsed #appleAppDock .alg-brand-sub,
+      html.alg-dock-collapsed #appleAppDock .alg-goal-card {
         display: none !important;
       }
 
@@ -2617,24 +2819,52 @@
       }
     }
 
+    @media (min-width: 1280px) {
+      .app-shell {
+        max-width: 1360px !important;
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .shell {
+        max-width: 1360px !important;
+      }
+
+      body.alg-hub-page .shell {
+        max-width: 1080px !important;
+      }
+    }
+
+    @media (min-width: 1400px) {
+      .gs-preview-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      }
+    }
+
     @media (min-width: 769px) and (max-width: 1199px) {
       body {
         padding-top: 0 !important;
-        padding-left: 88px !important;
+        padding-left: 90px !important;
       }
 
       #appleAppDock {
         left: 12px;
         top: 16px;
+        bottom: 16px;
         width: 66px;
-        padding: 10px 7px;
+        padding: 12px 7px;
         border-radius: 22px;
         display: flex;
         flex-direction: column;
         gap: 6px;
       }
 
-      #appleAppDock .alg-brand-sub {
+      #appleAppDock .alg-foot {
+        margin-top: auto;
+      }
+
+      #appleAppDock .alg-brand-sub,
+      #appleAppDock .alg-goal-card {
         display: none !important;
       }
 
@@ -2676,15 +2906,16 @@
     @media (max-width: 768px) {
       body {
         padding-left: 0 !important;
+        padding-right: 0 !important;
         padding-top: env(safe-area-inset-top) !important;
-        padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important;
+        padding-bottom: calc(98px + env(safe-area-inset-bottom)) !important;
       }
 
       #appleAppDock {
         bottom: calc(12px + env(safe-area-inset-bottom));
         left: 50%;
         transform: translateX(-50%);
-        width: min(calc(100% - 24px), 392px);
+        width: min(calc(100% - 28px), 404px);
         height: 62px;
         padding: 5px;
         border-radius: 999px;
@@ -2743,11 +2974,12 @@
     }
 
     @media print {
-      #appleAppDock, #pwaUpdateBanner {
+      #appleAppDock, #appleRightRail, #pwaUpdateBanner {
         display: none !important;
       }
-      body {
+      body, body.has-right-rail {
         padding-left: 0 !important;
+        padding-right: 0 !important;
         padding-top: 0 !important;
         padding-bottom: 0 !important;
         background: #ffffff !important;
@@ -2760,6 +2992,9 @@
         if (localStorage.getItem('ielts_dock_collapsed_v1') === '1') {
           document.documentElement.classList.add('alg-dock-collapsed');
         }
+        if (localStorage.getItem('ielts_right_rail_collapsed_v1') === '1') {
+          document.documentElement.classList.add('alg-right-collapsed');
+        }
       } catch (e) {}
     })();
   </script>
@@ -2769,10 +3004,14 @@
   <nav id="appleAppDock" aria-label="主导航">
     <div class="alg-head">
       <span class="alg-brand" aria-hidden="true">IELTS</span>
-      <span class="alg-brand-sub">目录导航</span>
+      <span class="alg-brand-sub">冲刺工作台</span>
     </div>
     <div class="alg-nav"><a class="alg-tab active" href="./trainer.html" title="训练台" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.75l2.25 5.5 5.5 2.25-5.5 2.25L12 18.25l-2.25-5.5-5.5-2.25 5.5-2.25L12 2.75z"/><path d="M19 16.5l1 2.25 2.25 1-2.25 1L19 23l-1-2.25-2.25-1 2.25-1L19 16.5z"/></svg><span>训练台</span></a><a class="alg-tab" href="./vocab.html" title="词汇本"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22V5.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 2.5V5.5z"/></svg><span>词汇本</span></a><a class="alg-tab" href="./grammar.html" title="语法"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="#ffffff"/><circle cx="15" cy="12" r="2" fill="#ffffff"/><circle cx="10" cy="18" r="2" fill="#ffffff"/></svg><span>语法</span></a><a class="alg-tab" href="./index.html" title="总览"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span>总览</span></a></div>
     <div class="alg-foot">
+      <div class="alg-goal-card">
+        <div class="alg-goal-title">🎯 Band 6.5 → 7.0</div>
+        <div class="alg-goal-sub">三端云同步就绪</div>
+      </div>
       <button type="button" id="appleInstallBtn" class="alg-install-btn" title="安装到本机桌面" hidden>
         <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;"><path d="M12 3v12"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg>
         <span>安装 App</span>
@@ -2939,6 +3178,7 @@
       </article>
       </div>
 
+      <div id="vocabDrawersHome">
       <details class="drawer" id="notebookDrawer">
         <summary>
           <span>📌 我的生词本 · 迷你词伙速览（共 <span id="notebookCount">0</span> 词 · 云端同步）</span>
@@ -2980,6 +3220,7 @@
           <div class="mini-list" id="vocabSearchList"></div>
         </div>
       </details>
+      </div>
     </section>
 
     <!-- MODULE 1C: CONTEXTUAL MICRO-READING LAB -->
@@ -3083,17 +3324,20 @@
           <h2 class="grammar-rule-title" id="readingTitle" style="margin-bottom:6px;"></h2>
           <div class="rd-hint-line" id="readingHintLine">点击文中任意单词就地查词与发音（再点一次隐藏），可收藏入生词本；点句末「译」可单句展开译文</div>
 
-          <div class="reading-passage-body" id="readingBody"></div>
-
-          <div id="readingPeekHome"><div class="rd-peek-card hidden" id="readingPeekCard"></div></div>
-
-          <div class="rd-q-box" id="readingQuestionsBox"></div>
-
-          <div class="rd-card-footer">
-            <button type="button" class="btn btn-violet btn-sm" id="btnToggleBackTrans" aria-expanded="false">✍️ 读后汉译英（精选 3 句）</button>
-            <button type="button" class="btn btn-success btn-sm" id="btnReadMarkDone">✅ 标为已读</button>
+          <div class="rd-split-grid">
+            <div class="rd-split-left">
+              <div class="reading-passage-body" id="readingBody"></div>
+              <div id="readingPeekHome"><div class="rd-peek-card hidden" id="readingPeekCard"></div></div>
+            </div>
+            <div class="rd-split-right">
+              <div class="rd-q-box" id="readingQuestionsBox"></div>
+              <div class="rd-card-footer">
+                <button type="button" class="btn btn-violet btn-sm" id="btnToggleBackTrans" aria-expanded="false">✍️ 读后汉译英（精选 3 句）</button>
+                <button type="button" class="btn btn-success btn-sm" id="btnReadMarkDone">✅ 标为已读</button>
+              </div>
+              <div class="rd-bt-box hidden" id="readingBackTransBox"></div>
+            </div>
           </div>
-          <div class="rd-bt-box hidden" id="readingBackTransBox"></div>
         </article>
 
         <details class="drawer" id="btUpgradeDrawer" style="margin-top:10px;">
@@ -3517,6 +3761,18 @@
       </div>
     </div>
   </div>
+
+  <aside id="appleRightRail" aria-label="学习辅助副栏">
+    <div class="rr-head">
+      <div class="rr-tabs" id="appleRightRailTabs">
+        <button type="button" class="rr-tab-btn active" data-rr="notebookDrawer">📌 生词本</button>
+        <button type="button" class="rr-tab-btn" data-rr="vocabLookupDrawer">🔍 速查</button>
+        <button type="button" class="rr-tab-btn" data-rr="confusedPairsDrawer">🧩 易混</button>
+      </div>
+      <button type="button" class="rr-toggle-btn" id="btnRightRailToggle" title="收起右侧副栏">▶</button>
+    </div>
+    <div class="rr-body" id="appleRightRailBody"></div>
+  </aside>
 
   <div class="toast" id="toast"></div>
 
@@ -11893,6 +12149,80 @@
         if (getActiveSyncKey()) pullCloudProgress({ silent: true });
       });
 
+      function initDesktopRightRail() {
+        const rail = document.getElementById('appleRightRail');
+        const railBody = document.getElementById('appleRightRailBody');
+        const drawersHome = document.getElementById('vocabDrawersHome');
+        const toggleBtn = document.getElementById('btnRightRailToggle');
+        const tabBtns = Array.from(document.querySelectorAll('#appleRightRailTabs .rr-tab-btn'));
+        const drawerOrder = ['notebookDrawer', 'confusedPairsDrawer', 'vocabLookupDrawer'];
+        const drawers = drawerOrder.map(id => document.getElementById(id)).filter(Boolean);
+        if (!rail || !railBody || !drawersHome || !drawers.length) return;
+
+        document.body.classList.add('has-right-rail');
+        let activeTab = 'notebookDrawer';
+        try {
+          const saved = localStorage.getItem('ielts_right_rail_tab_v1');
+          if (saved && drawerOrder.includes(saved)) activeTab = saved;
+        } catch (e) {}
+
+        function syncToggleUi() {
+          if (!toggleBtn) return;
+          const collapsed = document.documentElement.classList.contains('alg-right-collapsed');
+          toggleBtn.textContent = collapsed ? '◀' : '▶';
+          toggleBtn.title = collapsed ? '展开学习副栏' : '收起学习副栏';
+        }
+
+        const mq = window.matchMedia('(min-width: 1720px)');
+        function syncRailDocking() {
+          if (mq.matches) {
+            drawers.forEach(d => {
+              if (d.parentNode !== railBody) railBody.appendChild(d);
+              const isActive = d.id === activeTab;
+              d.classList.toggle('rr-active-drawer', isActive);
+              if (isActive) d.open = true;
+            });
+            tabBtns.forEach(btn => {
+              btn.classList.toggle('active', btn.getAttribute('data-rr') === activeTab);
+            });
+            if (activeTab === 'vocabLookupDrawer') renderLookupList();
+            else if (activeTab === 'notebookDrawer') renderNotebookDrawer();
+            else if (activeTab === 'confusedPairsDrawer') renderConfusedPairsDrawer();
+          } else {
+            drawers.forEach(d => {
+              d.classList.remove('rr-active-drawer');
+              d.open = false;
+              if (d.parentNode !== drawersHome) drawersHome.appendChild(d);
+            });
+          }
+        }
+
+        tabBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = btn.getAttribute('data-rr');
+            if (!target) return;
+            activeTab = target;
+            try { localStorage.setItem('ielts_right_rail_tab_v1', activeTab); } catch (e) {}
+            syncRailDocking();
+          });
+        });
+
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', () => {
+            const collapsed = document.documentElement.classList.toggle('alg-right-collapsed');
+            try {
+              localStorage.setItem('ielts_right_rail_collapsed_v1', collapsed ? '1' : '0');
+            } catch (e) {}
+            syncToggleUi();
+          });
+        }
+
+        syncToggleUi();
+        syncRailDocking();
+        if (typeof mq.addEventListener === 'function') mq.addEventListener('change', syncRailDocking);
+        else if (typeof mq.addListener === 'function') mq.addListener(syncRailDocking);
+      }
+
       // Hydrate persisted control states & boot
       loadPassageBtRecord((getCurrentPassage() || {}).id);
       applyHydratedUi();
@@ -11902,6 +12232,7 @@
       renderGrammarTask(false);
       renderParagraphTask(false);
       renderSpeakingCard();
+      initDesktopRightRail();
       pullCloudProgress(hashSyncedFromUrl ? { silent: false, force: true } : { silent: true });
     })();
 
@@ -11913,6 +12244,7 @@
       var installCard = document.getElementById('installCard');
       var dockInstallBtn = document.getElementById('appleInstallBtn');
       var hubInstallWrap = document.getElementById('hubInstallWrap');
+      var hubInstallStatus = document.getElementById('hubInstallStatus');
       var hubInstallBtn = document.getElementById('hubInstallBtn');
       var dockToggleBtn = document.getElementById('appleDockToggle');
       var deferredPrompt = null;
@@ -11942,7 +12274,9 @@
         var show = Boolean(visible) && !isStandalone;
         if (dockInstallBtn) dockInstallBtn.hidden = !show;
         if (hubInstallWrap) hubInstallWrap.hidden = !show;
+        if (hubInstallStatus) hubInstallStatus.hidden = show || isStandalone;
       }
+      syncInstallButtons(false);
 
       function triggerInstall() {
         if (!deferredPrompt) return;
