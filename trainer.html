@@ -1803,14 +1803,35 @@
       color: var(--cobalt);
       box-shadow: inset 0 -2px 0 var(--cobalt);
     }
-    .rd-sent-block {
-      margin-bottom: 11px;
+    .rd-para {
+      margin-bottom: 16px;
     }
-    .rd-sent-block:last-child {
+    .rd-para:last-child {
       margin-bottom: 0;
     }
+    .rd-para-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-right: 7px;
+      border-radius: 6px;
+      background: var(--cobalt-soft);
+      border: 1px solid var(--cobalt-bd);
+      color: var(--cobalt);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 800;
+      vertical-align: 1px;
+    }
+    .rd-sent-block {
+      display: inline;
+      margin: 0;
+    }
     .rd-sent-en {
-      line-height: 1.82;
+      display: inline;
+      line-height: 1.88;
     }
     .rd-sent-tail {
       white-space: nowrap;
@@ -1838,11 +1859,12 @@
       color: var(--cobalt);
     }
     .rd-sent-zh {
+      display: block;
       font-family: var(--font-sans);
       font-size: 13.5px;
       line-height: 1.65;
       color: var(--ink-2);
-      margin-top: 4px;
+      margin: 6px 0 10px;
       padding: 2px 0 2px 10px;
       border-left: 2.5px solid var(--cobalt-bd);
     }
@@ -1938,7 +1960,8 @@
       margin-bottom: 12px;
     }
     .rd-peek-card.is-inline {
-      margin: 8px 0 4px;
+      display: block;
+      margin: 8px 0 10px;
       box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
     }
 
@@ -3248,9 +3271,9 @@
               <button type="button" class="chip-btn violet" data-aipool="weak">🔴 遗忘+生词本优先</button>
               <button type="button" class="chip-btn violet" data-aipool="all">🎲 全库随机抽词</button>
               <select id="aiWordCountSelect" class="date-select" aria-label="抽词数量" style="min-height:32px;padding:3px 8px;font-size:12.5px;">
-                <option value="10">抽 10 词</option>
-                <option value="12" selected>抽 12 词（推荐）</option>
-                <option value="15">抽 15 词</option>
+                <option value="10">抽 10 词（~230词 · 2段）</option>
+                <option value="12" selected>抽 12 词（~280词 · 3段 推荐）</option>
+                <option value="15">抽 15 词（~330词 · 3段）</option>
               </select>
               <select id="aiTopicSelect" class="date-select" aria-label="短文话题" style="min-height:32px;padding:3px 8px;font-size:12.5px;">
                 <option value="随机雅思高频话题">话题：随机雅思话题</option>
@@ -9269,6 +9292,7 @@
         const abbrevRx = /\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|e\.g|i\.e|etc|vs|U\.S|U\.K)\.$/i;
         const spans = [];
         let start = 0;
+        let paraIdx = 0;
         let inBracket = false;
         for (let i = 0; i < s.length; i++) {
           if (s[i] === '[' && s[i + 1] === '[') { inBracket = true; continue; }
@@ -9290,10 +9314,13 @@
                 spans.push({
                   text: segText,
                   startOffset: segStart,
-                  plainText: segText.replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, '$2')
+                  plainText: segText.replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, '$2'),
+                  paraIdx
                 });
               }
+              const wsStart = end;
               while (end < s.length && /\s/.test(s[end])) end++;
+              if (s.slice(wsStart, end).includes('\n')) paraIdx++;
               start = end;
               i = end - 1;
             }
@@ -9306,7 +9333,8 @@
             spans.push({
               text: tail,
               startOffset: start + leadTrim,
-              plainText: tail.replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, '$2')
+              plainText: tail.replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, '$2'),
+              paraIdx
             });
           }
         }
@@ -9746,19 +9774,38 @@
         currentRenderedSentencePlainTexts = sentSpans.map(sp => sp.plainText);
         currentRenderedSentenceZhTexts = zhLines;
 
-        document.getElementById('readingBody').innerHTML = sentSpans.map((sp, sIdx) => {
-          const enHtml = renderSentenceBodyHtml(sp, sIdx);
-          const zhText = zhLines[sIdx] || '';
-          const zhOpen = readingShowZh || expandedSentZh.has(sIdx);
-          const tailBtn = zhText
-            ? '<button type="button" class="rd-sent-zh-btn' + (zhOpen ? ' is-open' : '') + '" data-sztoggle="' + sIdx + '" title="展开/收起本句译文">译</button>'
+        const paraGroups = [];
+        sentSpans.forEach((sp, sIdx) => {
+          const pKey = Number.isFinite(sp.paraIdx) ? sp.paraIdx : 0;
+          let grp = paraGroups.length && paraGroups[paraGroups.length - 1].pKey === pKey
+            ? paraGroups[paraGroups.length - 1]
+            : null;
+          if (!grp) {
+            grp = { pKey, items: [] };
+            paraGroups.push(grp);
+          }
+          grp.items.push({ sp, sIdx });
+        });
+
+        document.getElementById('readingBody').innerHTML = paraGroups.map((grp, gIdx) => {
+          const tagHtml = paraGroups.length > 1
+            ? '<span class="rd-para-tag" aria-hidden="true">' + String.fromCharCode(65 + gIdx) + '</span>'
             : '';
-          return '<div class="rd-sent-block" data-sent-block="' + sIdx + '">' +
-            '<div class="rd-sent-en">' +
-              glueSentenceTailWithBtn(enHtml, tailBtn) +
-            '</div>' +
-            (zhOpen && zhText ? '<div class="rd-sent-zh">' + esc(zhText) + '</div>' : '') +
-          '</div>';
+          const sentHtml = grp.items.map(({ sp, sIdx }) => {
+            const enHtml = renderSentenceBodyHtml(sp, sIdx);
+            const zhText = zhLines[sIdx] || '';
+            const zhOpen = readingShowZh || expandedSentZh.has(sIdx);
+            const tailBtn = zhText
+              ? '<button type="button" class="rd-sent-zh-btn' + (zhOpen ? ' is-open' : '') + '" data-sztoggle="' + sIdx + '" title="展开/收起本句译文">译</button>'
+              : '';
+            return '<span class="rd-sent-block" data-sent-block="' + sIdx + '">' +
+              '<span class="rd-sent-en">' +
+                glueSentenceTailWithBtn(enHtml, tailBtn) +
+              '</span>' +
+              (zhOpen && zhText ? '<span class="rd-sent-zh">' + esc(zhText) + '</span>' : '') +
+            '</span>';
+          }).join(' ');
+          return '<div class="rd-para">' + tagHtml + sentHtml + '</div>';
         }).join('');
 
         if (peekWasOpen) {
@@ -10572,23 +10619,35 @@
         setAiStatus('🎲 已抽取 ' + sampled.length + ' 词，正在请求 ' + cfg.model + ' 编写雅思短文...', '');
         const progTimer = setInterval(updateGenProgress, 1000);
 
+        const actualCount = sampled.length;
+        const minWords = Math.max(180, Math.round(actualCount * 20));
+        const maxWords = Math.max(240, Math.round(actualCount * 24 + 20));
+        const paraTarget = actualCount <= 10 ? 2 : 3;
+        const isRandomTopic = topic.includes('随机');
+
         const sysPrompt =
-          'You are an expert IELTS Academic Reading writer. Write a cohesive 110-140 word Band 7.5 IELTS-style passage naturally weaving ALL given target words with accurate parts of speech. ' +
-          'Return ONLY valid JSON with exact keys: {"title":"...","topic":"...","body":"plain English passage without special brackets","zhSentences":["第1句中文译文","第2句中文译文"],"questions":[{"q":"...","options":["TRUE","FALSE","NOT GIVEN"],"answer":0,"explain":"..."},{"q":"...","options":["...","...","..."],"answer":1,"explain":"..."}]}.';
+          'You are a senior Cambridge IELTS Academic Reading test writer crafting an authentic excerpt in the editorial style of The Economist, New Scientist, and Cambridge IELTS 18-20. ' +
+          'Write ONE cohesive ' + minWords + '-' + maxWords + ' word passage across ' + paraTarget + ' well-structured paragraphs (separated by \\n\\n in body) that weaves ALL target words naturally without sounding stitched together. ' +
+          'Return ONLY valid JSON with exact keys: {"logicOutline":["Paragraph 1 single-thread arc","Paragraph 2 arc"...],"title":"...","topic":"...","body":"plain English passage with \\n\\n between paragraphs and no special brackets","zhSentences":["第1句中文译文","第2句中文译文"],"questions":[{"q":"...","options":["TRUE","FALSE","NOT GIVEN"],"answer":0,"explain":"..."},{"q":"...","options":["...","...","..."],"answer":1,"explain":"..."},{"q":"...","options":["...","...","..."],"answer":2,"explain":"..."}]}.';
         const userPrompt =
-          'Topic preference: ' + topic + '.\n' +
-          'Target words to include (use EVERY word naturally with accurate POS):\n' + wordSpec + '\n\n' +
-          'Requirements:\n' +
-          '1. body must be plain, natural Band 7.5 English (110-140 words).\n' +
-          '2. zhSentences must be an array of concise Chinese translations matching each English sentence in body 1-to-1 in exact order.\n' +
-          '3. questions must have 2 IELTS reading questions (1 TRUE/FALSE/NOT GIVEN + 1 multiple-choice), answer is 0-based index, explain is concise Chinese.';
+          (isRandomTopic
+            ? 'Topic selection: FIRST inspect ALL target words below and choose ONE realistic real-world case study, research finding, or industry phenomenon where EVERY word fits organically together.\n'
+            : 'Topic focus: ' + topic + ' — anchor the entire passage in ONE concrete real-world case study, research study, or historical development within this topic.\n') +
+          'Target words to weave naturally (use EVERY word with accurate POS and idiomatic collocations):\n' + wordSpec + '\n\n' +
+          'Strict quality rules:\n' +
+          '1. Plan logicOutline first (' + paraTarget + ' concise steps showing cause-effect, contrast, evidence, and grounded implication) BEFORE writing body.\n' +
+          '2. Single continuous narrative thread across all ' + paraTarget + ' paragraphs: NEVER jump to unrelated subtopics just to force a vocabulary word. Connect sentences via clear logic and natural reference links (this shift, such measures, the researchers, the resulting shortfall).\n' +
+          '3. Spread target words evenly across sentences (at most 1-2 target words per sentence) inside ' + minWords + '-' + maxWords + ' words total.\n' +
+          '4. STRICTLY FORBIDDEN AI clichés: do NOT use "In conclusion", "One notable tendency", "took a positive twist", "It is worth noting", "In today\'s fast-paced world", "plays a vital role", or "delve into". End with a nuanced, realistic implication rather than a forced moral.\n' +
+          '5. zhSentences must be an array of natural Chinese translations matching EVERY English sentence in body 1-to-1 in exact order.\n' +
+          '6. questions must have 3 IELTS-style questions (1 TRUE/FALSE/NOT GIVEN + 2 paraphrase-based multiple-choice questions), answer is 0-based index, explain is concise Chinese.';
 
         try {
           const rawContent = await callAiChatCompletions(
             cfg,
             {
               model: cfg.model,
-              temperature: 0.7,
+              temperature: 0.65,
               messages: [
                 { role: 'system', content: sysPrompt },
                 { role: 'user', content: userPrompt }
@@ -10596,7 +10655,7 @@
             },
             {
               stream: true,
-              timeoutMs: 90000,
+              timeoutMs: 110000,
               onProgress: (cLen, rLen) => {
                 recvChars = cLen;
                 thinkingChars = rLen;
@@ -10609,7 +10668,7 @@
           const annotated = autoAnnotateTargetWords(parsed.body, sampled);
           const clozeList = annotated.foundCanons.slice(0, 6);
           const cleanQs = Array.isArray(parsed.questions)
-            ? parsed.questions.slice(0, 2).map(q => ({
+            ? parsed.questions.slice(0, 3).map(q => ({
                 q: String(q.q || ''),
                 options: Array.isArray(q.options) && q.options.length ? q.options.map(String) : ['TRUE', 'FALSE', 'NOT GIVEN'],
                 answer: Number(q.answer) || 0,
@@ -10620,12 +10679,16 @@
           const cleanZhSents = Array.isArray(parsed.zhSentences)
             ? parsed.zhSentences.map(x => String(x || '').trim()).filter(Boolean)
             : [];
+          const cleanOutline = Array.isArray(parsed.logicOutline)
+            ? parsed.logicOutline.map(x => String(x || '').trim()).filter(Boolean)
+            : [];
           const newPassage = {
             id: 'ai-' + Date.now(),
             isAi: true,
             badge: '✨ AI 抽词生成 · ' + (aiSamplePool === 'mastered' ? '已掌握词库' : (aiSamplePool === 'weak' ? '错词优先' : '全库随机')),
             topic: String(parsed.topic || topic.replace(/^随机/, '')).slice(0, 12),
             title: String(parsed.title),
+            ...(cleanOutline.length ? { logicOutline: cleanOutline } : {}),
             targetWords: annotated.foundCanons.length ? annotated.foundCanons : sampled.map(w => w.word.toLowerCase()),
             clozeWords: clozeList,
             body: annotated.body,
