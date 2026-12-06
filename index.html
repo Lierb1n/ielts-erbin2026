@@ -3,36 +3,312 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>雅思 7.0 冲刺总控制台</title>
+  <title>雅思 7.0 冲刺应用</title>
   
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="雅思7分训练台" />
-  <meta name="theme-color" content="#1d4ed8" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="雅思7分" />
+  <meta name="theme-color" content="#f5f5f7" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="manifest" href="manifest.json" />
 
-  <style>
+  
+  <style id="appleLiquidGlassTheme">
     :root {
-      --bg: #f4f6f9;
+      --bg: #f5f5f7;
       --paper: #ffffff;
-      --surface: #f8fafc;
-      --ink: #1e293b;
-      --ink-2: #334155;
-      --muted: #64748b;
-      --border: #dbe2ea;
-      --cobalt: #1d4ed8;
-      --cobalt-soft: #eff6ff;
-      --cobalt-bd: #bfdbfe;
-      --crimson: #be123c;
-      --crimson-soft: #fff1f2;
-      --crimson-bd: #fecdd3;
-      --emerald: #047857;
-      --emerald-soft: #ecfdf5;
-      --emerald-bd: #a7f3d0;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", sans-serif;
-      --font-serif: "Georgia", "Noto Serif SC", "Songti SC", serif;
+      --surface: #f5f5f7;
+      --ink: #1d1d1f;
+      --ink-2: #424245;
+      --muted: #6e6e73;
+      --border: rgba(0, 0, 0, 0.08);
+      --cobalt: #0071e3;
+      --cobalt-soft: #eef6ff;
+      --cobalt-bd: #c6e0ff;
+      --indigo: #0071e3;
+      --indigo-soft: #eef6ff;
+      --indigo-bd: #c6e0ff;
+      --crimson: #d70015;
+      --crimson-soft: #fff2f3;
+      --crimson-bd: #ffd1d6;
+      --red: #d70015;
+      --red-soft: #fff2f3;
+      --red-bd: #ffd1d6;
+      --burgundy: #d70015;
+      --burgundy-soft: #fff2f3;
+      --burgundy-bd: #ffd1d6;
+      --emerald: #1d8348;
+      --emerald-soft: #effbf3;
+      --emerald-bd: #c5efd2;
+      --green: #1d8348;
+      --green-soft: #effbf3;
+      --green-bd: #c5efd2;
+      --forest: #1d8348;
+      --forest-soft: #effbf3;
+      --forest-bd: #c5efd2;
+      --amber: #b25000;
+      --amber-soft: #fff7eb;
+      --amber-bd: #ffdfb0;
+      --violet: #7c3aed;
+      --violet-soft: #f6f1ff;
+      --violet-bd: #e3d4ff;
+      --plum: #7c3aed;
+      --plum-soft: #f6f1ff;
+      --plum-bd: #e3d4ff;
+      --radius: 18px;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.045), 0 1px 3px rgba(0, 0, 0, 0.03);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", sans-serif;
     }
+
+    body {
+      background-color: #f5f5f7 !important;
+      background-image:
+        radial-gradient(ellipse 85% 45% at 12% 0%, rgba(0, 113, 227, 0.06), transparent 65%),
+        radial-gradient(ellipse 70% 45% at 88% 4%, rgba(124, 58, 237, 0.045), transparent 65%) !important;
+      background-attachment: fixed !important;
+      color: var(--ink) !important;
+      font-family: var(--font-sans) !important;
+    }
+
+    h1, h2, .card-title {
+      letter-spacing: -0.02em;
+    }
+
+    .topbar, .hero, .card, .word-card, .grammar-card, .output-card, .mistake-card, .panel-card {
+      border-color: rgba(0, 0, 0, 0.08);
+      border-radius: 18px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.025);
+    }
+
+    .topbar, .hero {
+      border-top-width: 3px;
+    }
+
+    /* Multi-Layer Liquid Glass Floating Dock */
+    #appleAppDock {
+      position: fixed;
+      z-index: 70;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.74) 0%, rgba(255, 255, 255, 0.52) 100%);
+      -webkit-backdrop-filter: blur(26px) saturate(210%) brightness(1.06);
+      backdrop-filter: blur(26px) saturate(210%) brightness(1.06);
+      border: 1px solid rgba(255, 255, 255, 0.80);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.36),
+        0 12px 34px rgba(15, 23, 42, 0.11),
+        0 2px 8px rgba(0, 113, 227, 0.06);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #appleAppDock .alg-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: #424245;
+      font-weight: 600;
+      border-radius: 999px;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    #appleAppDock .alg-tab:hover {
+      color: #1d1d1f;
+      background: rgba(255, 255, 255, 0.48);
+    }
+
+    #appleAppDock .alg-tab:active {
+      transform: scale(0.95);
+    }
+
+    #appleAppDock .alg-tab.active {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(238, 246, 255, 0.88) 100%);
+      color: #0071e3;
+      font-weight: 700;
+      box-shadow:
+        inset 0 1px 0 #ffffff,
+        0 3px 12px rgba(0, 113, 227, 0.16),
+        0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
+    #appleAppDock .alg-tab svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    #appleAppDock .alg-brand {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: linear-gradient(145deg, #0a84ff 0%, #0071e3 65%, #004ec2 100%);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 2px 6px rgba(0, 113, 227, 0.28);
+      margin: 0 2px 0 3px;
+      flex-shrink: 0;
+    }
+
+    #appleAppDock .alg-install-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 34px;
+      padding: 0 13px;
+      margin-left: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.52);
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(10, 132, 255, 0.94) 0%, rgba(0, 113, 227, 0.96) 100%);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 12px rgba(0, 113, 227, 0.28);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.16s ease;
+    }
+
+    #appleAppDock .alg-install-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    #appleAppDock .alg-install-btn:active {
+      transform: scale(0.95);
+    }
+
+    #appleAppDock .alg-install-btn[hidden],
+    #installCard[hidden],
+    #hubInstallWrap[hidden] {
+      display: none !important;
+    }
+
+    /* Desktop Top Floating Liquid Glass Pill */
+    @media (min-width: 769px) {
+      body {
+        padding-top: 72px !important;
+      }
+
+      #appleAppDock {
+        top: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 5px 6px;
+        border-radius: 999px;
+        max-width: calc(100vw - 24px);
+        white-space: nowrap;
+      }
+
+      #appleAppDock .alg-tab {
+        gap: 6px;
+        height: 36px;
+        padding: 0 14px;
+        font-size: 13.5px;
+      }
+
+      .toolbar, .sticky-nav {
+        top: 72px !important;
+        background: rgba(255, 255, 255, 0.76) !important;
+        -webkit-backdrop-filter: blur(22px) saturate(190%) !important;
+        backdrop-filter: blur(22px) saturate(190%) !important;
+        border: 1px solid rgba(255, 255, 255, 0.80) !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.90), 0 8px 24px rgba(15, 23, 42, 0.07) !important;
+        border-radius: 18px !important;
+      }
+    }
+
+    /* Mobile / iPhone Bottom Floating iOS 26 Liquid Glass Capsule Dock */
+    @media (max-width: 768px) {
+      body {
+        padding-top: env(safe-area-inset-top) !important;
+        padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important;
+      }
+
+      #appleAppDock {
+        bottom: calc(12px + env(safe-area-inset-bottom));
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(calc(100% - 24px), 392px);
+        height: 62px;
+        padding: 5px;
+        border-radius: 999px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4px;
+        align-items: center;
+      }
+
+      #appleAppDock .alg-brand,
+      #appleAppDock .alg-install-btn {
+        display: none !important;
+      }
+
+      #appleAppDock .alg-tab {
+        flex-direction: column;
+        gap: 2px;
+        height: 50px;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 4px 2px;
+        font-size: 11px;
+        line-height: 1.1;
+      }
+
+      .toolbar, .sticky-nav {
+        background: rgba(255, 255, 255, 0.80) !important;
+        -webkit-backdrop-filter: blur(20px) saturate(185%) !important;
+        backdrop-filter: blur(20px) saturate(185%) !important;
+        border: 1px solid rgba(255, 255, 255, 0.82) !important;
+        border-radius: 16px !important;
+      }
+
+      .toast {
+        bottom: calc(86px + env(safe-area-inset-bottom)) !important;
+        background: rgba(255, 255, 255, 0.82) !important;
+        color: #1d1d1f !important;
+        -webkit-backdrop-filter: blur(22px) saturate(200%) !important;
+        backdrop-filter: blur(22px) saturate(200%) !important;
+        border: 1px solid rgba(255, 255, 255, 0.85) !important;
+        box-shadow: inset 0 1px 0 #ffffff, 0 10px 28px rgba(15, 23, 42, 0.14) !important;
+      }
+
+      .fab-group {
+        bottom: calc(84px + env(safe-area-inset-bottom)) !important;
+      }
+
+      #pwaUpdateBanner {
+        bottom: calc(86px + env(safe-area-inset-bottom)) !important;
+      }
+    }
+
+    @media print {
+      #appleAppDock, #pwaUpdateBanner {
+        display: none !important;
+      }
+      body {
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        background: #ffffff !important;
+      }
+    }
+  </style>
+
+  <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     button, a, [role="button"] {
       touch-action: manipulation;
@@ -40,134 +316,348 @@
     }
     body {
       margin: 0;
-      background: var(--bg);
       color: var(--ink);
       font-family: var(--font-sans);
       line-height: 1.55;
       padding: 16px 14px calc(36px + env(safe-area-inset-bottom));
+      -webkit-font-smoothing: antialiased;
     }
     .shell { max-width: 820px; margin: 0 auto; }
     .hero {
-      background: var(--paper);
-      border: 1px solid var(--border);
-      border-top: 5px solid var(--cobalt);
-      border-radius: 16px;
-      padding: 20px 18px;
-      box-shadow: 0 8px 24px rgba(30, 58, 138, 0.06);
+      background: rgba(255, 255, 255, 0.88);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 22px;
+      padding: 22px 20px;
+      box-shadow: inset 0 1px 0 #ffffff, 0 8px 28px rgba(0, 0, 0, 0.045);
       margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .hero-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 113, 227, 0.24);
+      flex-shrink: 0;
     }
     .eyebrow {
       display: inline-block;
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--cobalt);
-      background: var(--cobalt-soft);
-      border: 1px solid var(--cobalt-bd);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #0071e3;
+      background: #eef6ff;
+      border: 1px solid #c6e0ff;
       border-radius: 999px;
-      padding: 3px 10px;
-      margin-bottom: 8px;
-    }
-    h1 {
-      margin: 0 0 6px;
-      font-family: var(--font-serif);
-      font-size: 24px;
-      line-height: 1.25;
-    }
-    .sub { margin: 0; color: var(--muted); font-size: 14px; }
-    .grid { display: flex; flex-direction: column; gap: 12px; margin-bottom: 14px; }
-    .nav-card {
-      display: block;
-      text-decoration: none;
-      background: var(--paper);
-      border: 1.5px solid var(--border);
-      border-radius: 15px;
-      padding: 16px 18px;
-      color: var(--ink);
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-      transition: transform 0.14s ease, border-color 0.14s ease;
-    }
-    .nav-card:hover { border-color: var(--cobalt); transform: translateY(-1px); }
-    .nav-card.featured {
-      border-color: var(--cobalt-bd);
-      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
-      border-left: 5px solid var(--cobalt);
-    }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+      padding: 2px 10px;
       margin-bottom: 6px;
     }
-    .card-title { font-family: var(--font-serif); font-size: 18.5px; font-weight: 800; }
-    .pill {
-      font-size: 11.5px;
+    h1 {
+      margin: 0 0 4px;
+      font-size: 23px;
       font-weight: 800;
+      line-height: 1.22;
+      color: #1d1d1f;
+    }
+    .sub { margin: 0; color: #6e6e73; font-size: 13.5px; }
+
+    .install-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(246, 250, 255, 0.82) 100%);
+      -webkit-backdrop-filter: blur(20px) saturate(190%);
+      backdrop-filter: blur(20px) saturate(190%);
+      border: 1px solid rgba(198, 224, 255, 0.9);
+      border-radius: 20px;
+      padding: 16px 18px;
+      box-shadow: inset 0 1px 0 #ffffff, 0 6px 22px rgba(0, 113, 227, 0.06);
+      margin-bottom: 14px;
+    }
+    .install-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .install-head h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #1d1d1f;
+    }
+    .hub-install-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 16px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+      background: linear-gradient(180deg, #0a84ff 0%, #0071e3 100%);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 16px rgba(0, 113, 227, 0.28);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .hub-install-btn:active { transform: scale(0.96); }
+    .install-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .install-box {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: 14px;
+      padding: 12px 13px;
+      font-size: 13px;
+      color: #424245;
+    }
+    .install-box h3 {
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #1d1d1f;
+    }
+    .install-box ol { margin: 0; padding-left: 17px; }
+    .install-box li + li { margin-top: 3px; }
+    .tip-note {
+      margin: 8px 0 0;
+      font-size: 12px;
+      color: #0071e3;
+      font-weight: 600;
+    }
+
+    .grid { display: flex; flex-direction: column; gap: 10px; }
+    .nav-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 20px;
+      padding: 16px 18px;
+      color: var(--ink);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .nav-card:hover {
+      border-color: #c6e0ff;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(0, 113, 227, 0.08);
+    }
+    .nav-card:active { transform: scale(0.985); }
+    .nav-card.featured {
+      border-color: #c6e0ff;
+      background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+    }
+    .squircle {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .squircle svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .sq-blue { background: #eef6ff; color: #0071e3; border: 1px solid #c6e0ff; }
+    .sq-red { background: #fff2f3; color: #d70015; border: 1px solid #ffd1d6; }
+    .sq-green { background: #effbf3; color: #1d8348; border: 1px solid #c5efd2; }
+    .card-body { flex: 1 1 auto; min-width: 0; }
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .card-title { font-size: 17px; font-weight: 700; color: #1d1d1f; }
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
       padding: 2px 9px;
       border-radius: 999px;
       white-space: nowrap;
     }
-    .pill-blue { background: var(--cobalt-soft); color: var(--cobalt); border: 1px solid var(--cobalt-bd); }
-    .pill-red { background: var(--crimson-soft); color: var(--crimson); border: 1px solid var(--crimson-bd); }
-    .pill-green { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald-bd); }
-    .card-desc { margin: 0; font-size: 13.5px; color: var(--ink-2); }
-    .guide-box {
-      background: var(--paper);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      font-size: 13.5px;
-      color: var(--ink-2);
+    .pill-blue { background: #eef6ff; color: #0071e3; border: 1px solid #c6e0ff; }
+    .pill-red { background: #fff2f3; color: #d70015; border: 1px solid #ffd1d6; }
+    .pill-green { background: #effbf3; color: #1d8348; border: 1px solid #c5efd2; }
+    .card-desc { margin: 0; font-size: 13px; color: #424245; }
+    .chevron {
+      color: #aeaeb2;
+      font-size: 20px;
+      font-weight: 600;
+      flex-shrink: 0;
+      line-height: 1;
     }
-    .guide-box h2 { margin: 0 0 6px; font-size: 15px; color: var(--ink); }
-    .guide-box ol { margin: 0; padding-left: 18px; }
+
+    @media (max-width: 640px) {
+      .hero { padding: 16px; gap: 12px; }
+      .hero-icon { width: 52px; height: 52px; border-radius: 13px; }
+      h1 { font-size: 20px; }
+      .install-cols { grid-template-columns: 1fr; }
+      .nav-card { padding: 14px; gap: 12px; }
+    }
   </style>
 </head>
 <body>
+
+  <nav id="appleAppDock" aria-label="主导航">
+    <span class="alg-brand" aria-hidden="true">7.0</span>
+    <a class="alg-tab" href="./trainer.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.75l2.25 5.5 5.5 2.25-5.5 2.25L12 18.25l-2.25-5.5-5.5-2.25 5.5-2.25L12 2.75z"/><path d="M19 16.5l1 2.25 2.25 1-2.25 1L19 23l-1-2.25-2.25-1 2.25-1L19 16.5z"/></svg><span>训练台</span></a><a class="alg-tab" href="./vocab.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22V5.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 2.5V5.5z"/></svg><span>词汇本</span></a><a class="alg-tab" href="./grammar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="#ffffff"/><circle cx="15" cy="12" r="2" fill="#ffffff"/><circle cx="10" cy="18" r="2" fill="#ffffff"/></svg><span>语法</span></a><a class="alg-tab active" href="./index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span>总览</span></a>
+    <button type="button" id="appleInstallBtn" class="alg-install-btn" hidden>
+      <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;"><path d="M12 3v12"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg>
+      <span>安装 App</span>
+    </button>
+  </nav>
+
   <main class="shell">
     <header class="hero">
-      <span class="eyebrow">IELTS 6.5 → 7.0 SPRINT · 三端实时同步版</span>
-      <h1>雅思 7.0 综合冲刺总控制台</h1>
-      <p class="sub">两台电脑 + iPhone Safari 通用入口 · 支持私人口令三端云端同步（未填口令默认纯本地保存）</p>
+      <img class="hero-icon" src="./apple-touch-icon.png" alt="雅思7分" />
+      <div>
+        <span class="eyebrow">IELTS 6.5 → 7.0 · 三端实时同步 App</span>
+        <h1>雅思 7.0 冲刺应用</h1>
+        <p class="sub">台式电脑 · 笔记本电脑 · iPhone 三端独立窗口运行，支持私人口令实时云端同步</p>
+      </div>
     </header>
+
+    <section class="install-card" id="installCard">
+      <div class="install-head">
+        <h2>📲 安装到台式机 / 笔记本 / iPhone（30 秒搞定）</h2>
+        <div id="hubInstallWrap" hidden>
+          <button type="button" id="hubInstallBtn" class="hub-install-btn">💻 一键安装到本机桌面</button>
+        </div>
+      </div>
+      <div class="install-cols">
+        <div class="install-box">
+          <h3>🖥️ Windows 台式机 & 笔记本（Edge / Chrome）</h3>
+          <ol>
+            <li>点击上方蓝色按钮，或点击浏览器地址栏右侧的<strong>「安装应用」图标</strong>。</li>
+            <li>勾选固定到任务栏/桌面，以后双击桌面图标即可<strong>无地址栏独立窗口直进训练台</strong>。</li>
+          </ol>
+        </div>
+        <div class="install-box">
+          <h3>📱 iPhone（Safari 浏览器）</h3>
+          <ol>
+            <li>先点击下方底部栏切换到<strong>「训练台」</strong>页（或直接点下面第一张卡片进入）。</li>
+            <li>点底部<strong>「分享」→「添加到主屏幕」</strong>，桌面点开图标即可全屏直进训练台！</li>
+          </ol>
+          <p class="tip-note">💡 提示：iPhone 会记住添加时的当前页面，在训练台页面添加体验最好。</p>
+        </div>
+      </div>
+    </section>
 
     <section class="grid">
       <a class="nav-card featured" href="./trainer.html">
-        <div class="card-top">
-          <span class="card-title">🧠 03 · 雅思听说读写综合实战训练台</span>
-          <span class="pill pill-blue">听说读写全科主力</span>
+        <div class="squircle sq-blue" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2.75l2.25 5.5 5.5 2.25-5.5 2.25L12 18.25l-2.25-5.5-5.5-2.25 5.5-2.25L12 2.75z"/><path d="M19 16.5l1 2.25 2.25 1-2.25 1L19 23l-1-2.25-2.25-1 2.25-1L19 16.5z"/></svg>
         </div>
-        <p class="card-desc">483 独立词汇 20词分组学新词 + 已掌握随机刷词（柔性容错 · 与02词汇本双向同步）· 16 篇离线微阅读 + 云影AI随机抽词生成短文 · 36 句精听连读 · 56 组同义替换 · 34 道语法造句 + 6 组 PEEL 微写作 · 云端同步。</p>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="card-title">03 · 雅思听说读写综合实战训练台</span>
+            <span class="pill pill-blue">默认主页 · 听说读写主力</span>
+          </div>
+          <p class="card-desc">483 独立词汇 20 词分组刷词 + 已掌握随机抽查（柔性容错 · 与 02 词汇本双向同步）· 16 篇微阅读 + AI 随机短文 · 36 句精听 · 56 组同义替换 · 34 道语法造句 + 6 组 PEEL 微写作。</p>
+        </div>
+        <span class="chevron" aria-hidden="true">›</span>
       </a>
 
       <a class="nav-card" href="./vocab.html">
-        <div class="card-top">
-          <span class="card-title">📖 02 · 雅思动态词汇本</span>
-          <span class="pill pill-red">词汇检索 & 三态自测</span>
+        <div class="squircle sq-red" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22V5.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 2.5V5.5z"/></svg>
         </div>
-        <p class="card-desc">按 ☆重灾区 / 高频遗忘 / 新词待背 / 已掌握分组查阅（共 483 独立词条 · 与实训台实时双向同步），支持遮中文/遮英文自测与英音朗读。</p>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="card-title">02 · 雅思动态词汇本</span>
+            <span class="pill pill-red">检索 & 三态自测</span>
+          </div>
+          <p class="card-desc">按 ☆重灾区 / 高频遗忘 / 新词待背 / 已掌握分组查阅（共 483 独立词条 · 与实训台实时双向同步），支持遮中文/遮英文自测与英音朗读。</p>
+        </div>
+        <span class="chevron" aria-hidden="true">›</span>
       </a>
 
       <a class="nav-card" href="./grammar.html">
-        <div class="card-top">
-          <span class="card-title">📐 01 · 雅思语法体系手册</span>
-          <span class="pill pill-green">11 大语法专题</span>
+        <div class="squircle sq-green" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="#effbf3"/><circle cx="15" cy="12" r="2" fill="#effbf3"/><circle cx="10" cy="18" r="2" fill="#effbf3"/></svg>
         </div>
-        <p class="card-desc">Topic 01–11（含强调句、六大常见错误排雷、倒装句、虚拟语气、非谓语、三大从句），支持填空自测与 Band 7.5+ 高分骨架。</p>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="card-title">01 · 雅思语法体系手册</span>
+            <span class="pill pill-green">11 大语法专题</span>
+          </div>
+          <p class="card-desc">Topic 01–11（强调句、六大常见错误排雷、倒装句、虚拟语气、非谓语、三大从句），支持填空自测与 Band 7.5+ 高分骨架。</p>
+        </div>
+        <span class="chevron" aria-hidden="true">›</span>
       </a>
-    </section>
-
-    <section class="guide-box">
-      <h2>📱 iPhone Safari 添加到主屏幕（变身独立 App，2 步完成）</h2>
-      <ol>
-        <li>在 iPhone 用 <strong>Safari 浏览器</strong> 打开本网页，点击底部工具栏中间的 <strong>「分享」图标（方框带向上箭头）</strong>。</li>
-        <li>向下滑动选择 <strong>「添加到主屏幕」</strong> → 点击右上角「添加」，即可直接从手机桌面秒开刷题！</li>
-      </ol>
     </section>
   </main>
 
   <script>
     (function () {
+      var isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+      var installCard = document.getElementById('installCard');
+      var dockInstallBtn = document.getElementById('appleInstallBtn');
+      var hubInstallWrap = document.getElementById('hubInstallWrap');
+      var hubInstallBtn = document.getElementById('hubInstallBtn');
+      var deferredPrompt = null;
+
+      if (isStandalone && installCard) {
+        installCard.hidden = true;
+      }
+
+      function syncInstallButtons(visible) {
+        var show = Boolean(visible) && !isStandalone;
+        if (dockInstallBtn) dockInstallBtn.hidden = !show;
+        if (hubInstallWrap) hubInstallWrap.hidden = !show;
+      }
+
+      function triggerInstall() {
+        if (!deferredPrompt) return;
+        var promptEvent = deferredPrompt;
+        deferredPrompt = null;
+        promptEvent.prompt();
+        if (promptEvent.userChoice && typeof promptEvent.userChoice.then === 'function') {
+          promptEvent.userChoice.then(function (choice) {
+            if (choice && choice.outcome === 'accepted') {
+              syncInstallButtons(false);
+              if (installCard) installCard.hidden = true;
+            }
+          }).catch(function () {});
+        }
+      }
+
+      if (dockInstallBtn) dockInstallBtn.addEventListener('click', triggerInstall);
+      if (hubInstallBtn) hubInstallBtn.addEventListener('click', triggerInstall);
+
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferredPrompt = e;
+        syncInstallButtons(true);
+      });
+
+      window.addEventListener('appinstalled', function () {
+        deferredPrompt = null;
+        isStandalone = true;
+        syncInstallButtons(false);
+        if (installCard) installCard.hidden = true;
+      });
+
       if (!('serviceWorker' in navigator)) return;
       if (location.protocol !== 'https:' && location.hostname !== 'localhost') return;
       var hadController = Boolean(navigator.serviceWorker.controller);
@@ -178,8 +668,8 @@
         if (!hadController || document.getElementById('pwaUpdateBanner')) return;
         var bar = document.createElement('div');
         bar.id = 'pwaUpdateBanner';
-        bar.style.cssText = 'position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#1d4ed8;color:#ffffff;font-size:12.5px;font-weight:700;box-shadow:0 8px 24px rgba(29,78,216,0.32);cursor:pointer;white-space:nowrap;';
-        bar.innerHTML = '<span>✨ 词库已更新 · 点此加载新版</span><span id="pwaUpdateClose" style="opacity:0.85;padding:0 4px;">×</span>';
+        bar.style.cssText = 'position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:linear-gradient(180deg,rgba(10,132,255,0.90) 0%,rgba(0,113,227,0.94) 100%);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,0.48);color:#ffffff;font-size:12.5px;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,0.5),0 10px 28px rgba(0,113,227,0.30);cursor:pointer;white-space:nowrap;';
+        bar.innerHTML = '<span>✨ 应用已更新 · 点此加载新版</span><span id="pwaUpdateClose" style="opacity:0.85;padding:0 4px;">×</span>';
         bar.addEventListener('click', function (e) {
           if (e.target && e.target.id === 'pwaUpdateClose') { bar.remove(); return; }
           location.reload();
