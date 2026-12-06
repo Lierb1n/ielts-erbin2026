@@ -15,7 +15,16 @@ const CORE_ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.all(
+        CORE_ASSETS.map((asset) =>
+          fetch(asset, { cache: 'no-cache', credentials: 'same-origin' }).then((res) => {
+            if (!res || !res.ok) throw new Error('Pre-cache failed: ' + asset);
+            return cache.put(asset, res);
+          })
+        )
+      )
+    ).then(() => self.skipWaiting())
   );
 });
 
@@ -38,6 +47,43 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.endsWith('/sw.js') || url.pathname.includes('/audio/')) return;
 
+  const isHtmlRequest =
+    event.request.mode === 'navigate' ||
+    url.pathname.endsWith('/') ||
+    url.pathname.endsWith('.html');
+
+  if (isHtmlRequest) {
+    event.respondWith(
+      caches.match(event.request, { ignoreSearch: true }).then((cached) => {
+        const networkFetch = fetch(event.request.url, { cache: 'no-cache', credentials: 'same-origin' })
+          .then((res) => {
+            if (res && res.ok && res.type === 'basic') {
+              const copy = res.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+              return res;
+            }
+            return null;
+          })
+          .catch(() => null);
+
+        if (cached) {
+          event.waitUntil(networkFetch.catch(() => {}));
+          const timeout = new Promise((resolve) => setTimeout(() => resolve(null), 3500));
+          return Promise.race([networkFetch, timeout]).then((res) => res || cached);
+        }
+
+        return networkFetch.then((res) => {
+          if (res) return res;
+          if (event.request.mode === 'navigate') {
+            return caches.match('./trainer.html');
+          }
+          return Response.error();
+        });
+      })
+    );
+    return;
+  }
+
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const networkFetch = fetch(event.request)
@@ -55,13 +101,7 @@ self.addEventListener('fetch', (event) => {
         return cached;
       }
 
-      return networkFetch.then((res) => {
-        if (res) return res;
-        if (event.request.mode === 'navigate') {
-          return caches.match('./trainer.html');
-        }
-        return Response.error();
-      });
+      return networkFetch.then((res) => res || Response.error());
     })
   );
 });
