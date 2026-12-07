@@ -3764,7 +3764,11 @@
       </div>
 
       <div id="readingFeedPane" class="hidden">
-        <div class="panel">
+        <div class="filter-summary-bar" id="feedFilterBar">
+          <span class="filter-summary-text" id="feedFilterSummary">📌 句库：我的生词本</span>
+          <button type="button" class="filter-toggle-btn" id="btnToggleFeedFilter" aria-expanded="false" aria-controls="feedFilterPanel">筛选 ▾</button>
+        </div>
+        <div class="panel hidden" id="feedFilterPanel">
           <div class="ctrl-group">
             <div class="ctrl-row" id="feedSourceRow">
               <span class="ctrl-label">句库来源</span>
@@ -3788,7 +3792,11 @@
       </div>
 
       <div id="listenDrillsPane">
-      <div class="panel">
+      <div class="filter-summary-bar" id="listenFilterBar">
+        <span class="filter-summary-text" id="listenFilterSummary">🎧 全部 4 类 · 盲听挖空 · 1.0x · 已攻克 0/36</span>
+        <button type="button" class="filter-toggle-btn" id="btnToggleListenFilter" aria-expanded="false" aria-controls="listenFilterPanel">设置 ▾</button>
+      </div>
+      <div class="panel hidden" id="listenFilterPanel">
         <div class="ctrl-group">
           <div class="ctrl-row" id="listenCatRow">
             <span class="ctrl-label">语音难点</span>
@@ -3951,7 +3959,11 @@
 
     <!-- MODULE 2: PARAPHRASE TRAINER (READING & LISTENING) -->
     <section id="tabParaphrase" class="hidden">
-      <div class="panel">
+      <div class="filter-summary-bar" id="paraFilterBar">
+        <span class="filter-summary-text" id="paraFilterSummary">🔀 全部 6 类 · 四选一 · 已攻克 0/56</span>
+        <button type="button" class="filter-toggle-btn" id="btnToggleParaFilter" aria-expanded="false" aria-controls="paraFilterPanel">设置 ▾</button>
+      </div>
+      <div class="panel hidden" id="paraFilterPanel">
         <div class="ctrl-group">
           <div class="ctrl-row" id="paraCatRow">
             <span class="ctrl-label">替换场景</span>
@@ -4015,7 +4027,11 @@
       </div>
 
       <div id="sentenceSubPane">
-      <div class="panel">
+      <div class="filter-summary-bar" id="grammarFilterBar">
+        <span class="filter-summary-text" id="grammarFilterSummary">📐 专题：🔥 最新学习优先（推荐）</span>
+        <button type="button" class="filter-toggle-btn" id="btnToggleGrammarFilter" aria-expanded="false" aria-controls="grammarFilterPanel">换专题 ▾</button>
+      </div>
+      <div class="panel hidden" id="grammarFilterPanel">
         <div class="ctrl-group">
           <div class="ctrl-row" id="grammarFilterRow">
             <span class="ctrl-label">专题出题</span>
@@ -4087,7 +4103,11 @@
 
       <!-- SUB-PANE B: PEEL PARAGRAPH MICRO-WRITING -->
       <div id="paragraphSubPane" class="hidden">
-        <div class="panel">
+        <div class="filter-summary-bar" id="pwFilterBar">
+          <span class="filter-summary-text" id="pwFilterSummary">📝 写作话题：Task 2 · 环保与交通</span>
+          <button type="button" class="filter-toggle-btn" id="btnTogglePwFilter" aria-expanded="false" aria-controls="pwFilterPanel">换话题 ▾</button>
+        </div>
+        <div class="panel hidden" id="pwFilterPanel">
           <div class="ctrl-row" id="paraTaskChipRow">
             <span class="ctrl-label">写作话题</span>
           </div>
@@ -4140,7 +4160,11 @@
 
     <!-- MODULE 4: SPEAKING PART 2 & 3 WORKSTATION -->
     <section id="tabSpeaking" class="hidden">
-      <div class="panel">
+      <div class="filter-summary-bar" id="speakingFilterBar">
+        <span class="filter-summary-text" id="speakingFilterSummary">🎙️ 串题卡：01 人物类</span>
+        <button type="button" class="filter-toggle-btn" id="btnToggleSpeakingFilter" aria-expanded="false" aria-controls="speakingFilterPanel">换题卡 ▾</button>
+      </div>
+      <div class="panel hidden" id="speakingFilterPanel">
         <div class="ctrl-row" id="speakingCardRow">
           <span class="ctrl-label">万能串题卡</span>
         </div>
@@ -9887,6 +9911,7 @@
         document.getElementById('gBoundTip').classList.add('hidden');
         document.getElementById('grammarResultBox').classList.add('hidden');
         document.getElementById('grammarResultBox').innerHTML = '';
+        refreshAllFilterSummaries();
       }
 
       document.getElementById('gBoundChips').addEventListener('click', e => {
@@ -12284,6 +12309,7 @@
             '<div class="' + (feedHideZh ? 'hidden' : '') + '" style="margin-top:4px;font-size:13px;color:var(--ink-2);">' + esc(w.example_zh) + ' <span style="color:var(--muted);">（' + esc(w.word) + ': ' + esc(w.meaning) + '）</span></div>' +
           '</div>';
         }).join('');
+        refreshAllFilterSummaries();
       }
 
       document.getElementById('feedSourceRow').addEventListener('click', e => {
@@ -12383,6 +12409,7 @@
           const acc = ls.done ? Math.round((ls.right / ls.done) * 100) : 0;
           stepEl.textContent = '第 ' + Math.max(1, listenStep) + ' 句 · 精准度 ' + acc + '%';
         }
+        refreshAllFilterSummaries();
       }
 
       function renderListenMaskedHtml(item) {
@@ -12601,6 +12628,7 @@
           listenMode = mBtn.getAttribute('data-lmode');
           document.querySelectorAll('#listenModeRow [data-lmode]').forEach(b => b.classList.toggle('active', b === mBtn));
           renderListenCard(false);
+          refreshAllFilterSummaries();
           return;
         }
         const sBtn = e.target.closest('[data-lspeed]');
@@ -12609,6 +12637,7 @@
           document.querySelectorAll('#listenModeRow [data-lspeed]').forEach(b => b.classList.toggle('active', b === sBtn));
           const playBtn = document.getElementById('btnListenPlayFull');
           if (playBtn) playBtn.textContent = '🔊 播放整句 (' + listenSpeed + 'x)';
+          refreshAllFilterSummaries();
         }
       });
 
@@ -13471,6 +13500,7 @@
         document.getElementById('paraMasteredInfo').textContent = '已攻克 ' + ps.masteredIds.length + ' / ' + PARAPHRASE_BANK.length + ' 组';
         const acc = ps.done ? Math.round((ps.right / ps.done) * 100) : 0;
         document.getElementById('paraStepInfo').textContent = '第 ' + Math.max(1, paraStep) + ' 组 · 精准度 ' + acc + '%';
+        refreshAllFilterSummaries();
       }
 
       function pickNextParaphrase(autoSpeak = false) {
@@ -13609,6 +13639,7 @@
           paraMode = btn.getAttribute('data-pmode');
           document.querySelectorAll('[data-pmode]').forEach(b => b.classList.toggle('active', b === btn));
           renderParaCard(false);
+          refreshAllFilterSummaries();
         });
       });
 
@@ -13806,6 +13837,7 @@
         document.querySelectorAll('#paraTaskChipRow [data-pwtid]').forEach(b => {
           b.classList.toggle('active', b.getAttribute('data-pwtid') === t.id);
         });
+        refreshAllFilterSummaries();
       }
 
       const pwChipRow = document.getElementById('paraTaskChipRow');
@@ -14013,6 +14045,7 @@
             '<div style="font-size:13px;color:var(--cobalt);margin-top:5px;"><strong>破题思路：</strong>' + esc(p3.idea) + '</div>' +
           '</div>'
         ).join('');
+        refreshAllFilterSummaries();
       }
 
       spCardRow.addEventListener('click', e => {
@@ -14530,6 +14563,60 @@
         else if (typeof mq.addListener === 'function') mq.addListener(syncRailDocking);
       }
 
+      function bindFilterToggle(btnId, panelId, closedLabel, openLabel) {
+        const btn = document.getElementById(btnId);
+        const panel = document.getElementById(panelId);
+        if (!btn || !panel) return;
+        btn.addEventListener('click', () => {
+          const willOpen = panel.classList.contains('hidden');
+          panel.classList.toggle('hidden', !willOpen);
+          btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+          btn.textContent = willOpen ? openLabel : closedLabel;
+        });
+      }
+
+      function refreshAllFilterSummaries() {
+        const feedEl = document.getElementById('feedFilterSummary');
+        if (feedEl) {
+          const fLbl = feedSource === 'weak' ? '🔴 重灾+遗忘' : (feedSource === 'mastered' ? '🟢 已掌握词' : '📌 我的生词本');
+          feedEl.textContent = '句库：' + fLbl + (feedHideZh ? ' · 🙈 隐中文' : '');
+        }
+        const listenEl = document.getElementById('listenFilterSummary');
+        if (listenEl) {
+          const ls = getListenStats();
+          const catLbl = listenCat === 'all' ? '全部 4 类' : listenCat;
+          const mLbl = listenMode === 'flash' ? '⚡ 闪听自检' : '⌨️ 盲听挖空';
+          listenEl.textContent = '🎧 ' + catLbl + ' · ' + mLbl + ' · ' + listenSpeed + 'x · 已攻克 ' + ls.masteredIds.length + '/' + LISTENING_DRILLS.length;
+        }
+        const paraEl = document.getElementById('paraFilterSummary');
+        if (paraEl) {
+          const ps = getParaStats();
+          const pCatLbl = paraCat === 'all' ? '全部 6 类' : paraCat;
+          const pModeLbl = paraMode === 'type' ? '⌨️ 默写替换词' : '🎯 四选一';
+          paraEl.textContent = '🔀 ' + pCatLbl + ' · ' + pModeLbl + ' · 已攻克 ' + ps.masteredIds.length + '/' + PARAPHRASE_BANK.length;
+        }
+        const gEl = document.getElementById('grammarFilterSummary');
+        if (gEl) {
+          const activeG = document.querySelector('#grammarFilterRow [data-gfilter].active');
+          gEl.textContent = '📐 专题：' + (activeG ? activeG.textContent.trim() : '全部专题');
+        }
+        const pwEl = document.getElementById('pwFilterSummary');
+        if (pwEl && currentPwTask) {
+          pwEl.textContent = '📝 话题：' + currentPwTask.tag;
+        }
+        const spEl = document.getElementById('speakingFilterSummary');
+        if (spEl && currentSpeakingCard) {
+          spEl.textContent = '🎙️ 串题卡：' + currentSpeakingCard.cat + ' · ' + currentSpeakingCard.title;
+        }
+      }
+
+      bindFilterToggle('btnToggleFeedFilter', 'feedFilterPanel', '筛选 ▾', '收起 ▴');
+      bindFilterToggle('btnToggleListenFilter', 'listenFilterPanel', '设置 ▾', '收起 ▴');
+      bindFilterToggle('btnToggleParaFilter', 'paraFilterPanel', '设置 ▾', '收起 ▴');
+      bindFilterToggle('btnToggleGrammarFilter', 'grammarFilterPanel', '换专题 ▾', '收起 ▴');
+      bindFilterToggle('btnTogglePwFilter', 'pwFilterPanel', '换话题 ▾', '收起 ▴');
+      bindFilterToggle('btnToggleSpeakingFilter', 'speakingFilterPanel', '换题卡 ▾', '收起 ▴');
+
       // Hydrate persisted control states & boot
       loadPassageBtRecord((getCurrentPassage() || {}).id);
       applyHydratedUi();
@@ -14539,6 +14626,7 @@
       renderGrammarTask(false);
       renderParagraphTask(false);
       renderSpeakingCard();
+      refreshAllFilterSummaries();
       initDesktopRightRail();
       pullCloudProgress(hashSyncedFromUrl ? { silent: false, force: true } : { silent: true });
     })();

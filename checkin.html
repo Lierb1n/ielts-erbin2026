@@ -611,7 +611,22 @@
       font-weight: 700;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
       z-index: 2000;
-      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      pointer-events: auto;
+    }
+    .toast-undo-btn {
+      appearance: none;
+      border: 1px solid var(--cobalt-bd);
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
     }
 
     @media (max-width: 720px) {
@@ -1935,13 +1950,19 @@
       }
 
       let toastTimer = null;
-      function showToast(msg) {
+      let toastUndoFn = null;
+      function showToast(msg, onUndo) {
         const el = document.getElementById('toastEl');
         if (!el) return;
-        el.textContent = msg;
+        toastUndoFn = typeof onUndo === 'function' ? onUndo : null;
+        el.innerHTML = '<span>' + esc(msg) + '</span>' +
+          (toastUndoFn ? '<button type="button" class="toast-undo-btn" id="btnToastUndo">↩ 撤销</button>' : '');
         el.classList.remove('hidden');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+        toastTimer = setTimeout(() => {
+          el.classList.add('hidden');
+          toastUndoFn = null;
+        }, toastUndoFn ? 5000 : 2200);
       }
 
       // Unified Studio Neural Audio (via shared audio-client.mjs)
@@ -2153,6 +2174,28 @@
       let wlEditingTestId = '';
       let wlSelectedTileByCh = {};
       let wlQuizExpanded = false;
+      let wlShowAll = false;
+      let wlConfirmPassId = '';
+      let wlConfirmTimer = null;
+      let wlRecentPassed = [];
+      let wlMapOpen = false;
+      let wlOpenChapters = new Set();
+      let wlGuideOpen = false;
+      let wlSynOpen = false;
+
+      function renderKeepScroll(fn) {
+        const y = window.scrollY;
+        if (typeof fn === 'function') fn();
+        else renderAll();
+        window.scrollTo(0, y);
+        requestAnimationFrame(() => window.scrollTo(0, y));
+      }
+
+      function stopAudioPlayback() {
+        if (window.IeltsAudio && typeof window.IeltsAudio.stop === 'function') {
+          window.IeltsAudio.stop();
+        }
+      }
 
       function getVocabStats() {
         const todayKey = getTodayKey();
@@ -2275,12 +2318,17 @@
 
       function advanceCursor(cursorKey, step, total, label) {
         const cursors = fullState.dailyCheckin.cursors;
-        let next = Number(cursors[cursorKey] || 0) + step;
+        const prevVal = Number(cursors[cursorKey] || 0);
+        let next = prevVal + step;
         if (next >= total) next = 0;
         cursors[cursorKey] = next;
         saveAndSync();
-        renderAll();
-        showToast('✅ 已完成本组「' + label + '」，推进到下一组');
+        renderKeepScroll();
+        showToast('✅ 已完成本组「' + label + '」，推进下一组', () => {
+          fullState.dailyCheckin.cursors[cursorKey] = prevVal;
+          saveAndSync();
+          renderKeepScroll();
+        });
       }
 
       function stepCursor(cursorKey, delta, total) {
@@ -2290,7 +2338,7 @@
         if (next >= total) next = 0;
         cursors[cursorKey] = next;
         saveAndSync();
-        renderAll();
+        renderKeepScroll();
       }
 
       function renderSpeakingWorkbench(container, isTodayTab) {
@@ -2339,7 +2387,7 @@
           '<button type="button" class="btn btn-primary" data-advance="speaking900,' + batchSize + ',' + batch.total + ',口语900句">✅ 完成本组并推进下一组 ▶</button>' +
         '</div>';
 
-        html += '<details style="margin-top:12px;border:1px solid var(--border);border-radius:12px;padding:8px 12px;">' +
+        html += '<details data-wldetails="syn"' + (wlSynOpen ? ' open' : '') + ' style="margin-top:12px;border:1px solid var(--border);border-radius:12px;padding:8px 12px;">' +
           '<summary style="cursor:pointer;font-weight:800;font-size:13px;">🔗 口语连接词速查（Common Connective Words）</summary>' +
           '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px;">' +
             (MATERIALS.speakingConnectors || []).map(g => (
@@ -2598,8 +2646,9 @@
           }
         }
         const stageTotal = stagePassed + stageQueue.length;
-        const showLimit = 5 + wlExtraCount;
+        const showLimit = wlShowAll ? stageQueue.length : 5;
         const focusItems = stageQueue.slice(0, showLimit);
+        const recentStage = wlRecentPassed.filter(x => x.stage === stage);
 
         let html = '<div class="wl-stage-bar">' +
           [['1.0', '🟢 1.0x 原速'], ['1.2', '🔵 1.2x 提速'], ['1.5', '🟣 1.5x 冲刺']].map(([sp, lbl]) => (
@@ -2610,7 +2659,7 @@
         html += '<div class="toolbar-row">' +
           '<div><strong>当前阶段 ' + stage + 'x</strong> · 已过 <strong style="color:var(--emerald);">' + stagePassed + ' / ' + stageTotal + '</strong> 关' +
           (stage !== '1.0' ? ' <span style="color:var(--muted);">（第5章固定1.0x）</span>' : '') + '</div>' +
-          '<details style="font-size:12px;"><summary style="cursor:pointer;font-weight:700;color:var(--cobalt);">? 背诵指南</summary>' +
+          '<details data-wldetails="guide"' + (wlGuideOpen ? ' open' : '') + ' style="font-size:12px;"><summary style="cursor:pointer;font-weight:700;color:var(--cobalt);">? 背诵指南</summary>' +
             '<div style="margin-top:6px;line-height:1.55;color:var(--ink-2);">顺序 Ch8→3→4→11→5 · 每天5–10个Test · 盲听整章→改错记拼写→达90%后切1.2x→1.5x（第5章不调倍速）</div>' +
           '</details>' +
         '</div>';
@@ -2629,6 +2678,7 @@
         } else {
           for (const { ch, t, score } of focusItems) {
             const isEditing = wlEditingTestId === t.id;
+            const isConfirming = wlConfirmPassId === t.id;
             const hasTry = score != null && score !== '';
             html += '<div class="wl-focus-row">' +
               '<div style="min-width:0;flex:1 1 160px;">' +
@@ -2637,8 +2687,11 @@
                 (hasTry ? ' <span class="pill pill-amber">上次 ' + esc(score) + '%</span>' : '') +
               '</div>' +
               '<div class="wl-focus-actions">' +
-                '<button type="button" class="btn btn-sm btn-emerald" data-wlpass="' + esc(t.id) + '">✅ 达90%</button>' +
-                '<button type="button" class="btn btn-sm" data-wledit="' + esc(t.id) + '">' + (isEditing ? '收起' : '填分') + '</button>' +
+                (isConfirming
+                  ? '<button type="button" class="btn btn-sm" style="background:var(--amber-soft);border-color:var(--amber-bd);color:var(--amber);" data-wlpass="' + esc(t.id) + '" data-wllabel="' + esc(ch.id.toUpperCase() + ' · ' + shortTestLabel(t)) + '">确认过关？</button>' +
+                    '<button type="button" class="btn btn-sm" data-wlcancelpass>取消</button>'
+                  : '<button type="button" class="btn btn-sm btn-emerald" data-wlpass="' + esc(t.id) + '" data-wllabel="' + esc(ch.id.toUpperCase() + ' · ' + shortTestLabel(t)) + '">✅ 达90%</button>' +
+                    '<button type="button" class="btn btn-sm" data-wledit="' + esc(t.id) + '">' + (isEditing ? '收起' : '填分') + '</button>') +
               '</div>' +
               (isEditing
                 ? '<div class="wl-inline-edit">' +
@@ -2650,16 +2703,26 @@
                 : '') +
             '</div>';
           }
-          if (stageQueue.length > showLimit) {
+          if (stageQueue.length > 5) {
             html += '<div style="text-align:center;margin-top:10px;">' +
-              '<button type="button" class="btn btn-sm" id="btnWlMore5">+ 再显示 5 关（今日冲 10 Tests）</button>' +
+              '<button type="button" class="btn btn-sm" id="btnWlToggleAll">' +
+                (wlShowAll ? '收起回 5 关 ▴' : '展开全部（共 ' + stageQueue.length + ' 关）▾') +
+              '</button>' +
             '</div>';
           }
+        }
+        if (recentStage.length) {
+          html += '<div style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--cobalt-bd);display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;">' +
+            '<span style="color:var(--muted);font-weight:700;">刚刚过关（点此撤回）：</span>' +
+            recentStage.map(r => (
+              '<button type="button" class="btn btn-sm" style="padding:3px 9px;font-size:11.5px;" data-wlundo="' + esc(r.id) + '">' + esc(r.label) + ' ↩</button>'
+            )).join('') +
+          '</div>';
         }
         html += '</div>';
 
         // Collapsed 5-Chapter Tile Map
-        html += '<details style="border:1px solid var(--border);border-radius:12px;padding:8px 12px;margin-bottom:12px;">' +
+        html += '<details data-wldetails="map"' + (wlMapOpen ? ' open' : '') + ' style="border:1px solid var(--border);border-radius:12px;padding:8px 12px;margin-bottom:12px;">' +
           '<summary style="cursor:pointer;font-weight:800;font-size:13px;">📊 全部 5 章通关地图（' + stage + 'x：' + stagePassed + ' / ' + stageTotal + ' 关）▾</summary>' +
           '<div style="margin-top:10px;">';
         for (const ch of WANGLU_CHAPTERS) {
@@ -2668,7 +2731,7 @@
           const selTid = wlSelectedTileByCh[ch.id] || '';
           const selObj = selTid ? ch.tests.find(t => t.id === selTid) : null;
           const selScore = selObj ? ((wl[selObj.id] || {})[stage]) : '';
-          html += '<details class="wl-chapter">' +
+          html += '<details class="wl-chapter" data-wldetails="ch:' + ch.id + '"' + (wlOpenChapters.has(ch.id) ? ' open' : '') + '>' +
             '<summary>' +
               '<span>' + esc(ch.title) + '</span>' +
               '<span class="pill">' + (supportsStage ? (chPass + '/' + ch.tests.length) : '仅1.0x') + '</span>' +
@@ -2689,7 +2752,7 @@
             if (selObj) {
               html += '<div style="padding:8px 12px;border-top:1px solid #eceef2;background:#fafafa;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;">' +
                 '<strong>' + esc(selObj.group + ' · ' + shortTestLabel(selObj)) + '</strong>' +
-                '<button type="button" class="btn btn-sm btn-emerald" data-wlpass="' + esc(selObj.id) + '">✅ 达90%</button>' +
+                '<button type="button" class="btn btn-sm btn-emerald" data-wlpass-direct="' + esc(selObj.id) + '" data-wllabel="' + esc(ch.id.toUpperCase() + ' · ' + shortTestLabel(selObj)) + '">✅ 达90%</button>' +
                 '<input type="number" min="0" max="100" class="input-sm" id="inpWlTileScore" style="width:74px;padding:4px 7px;font-size:12px;" placeholder="%" value="' + esc(selScore != null ? selScore : '') + '" />' +
                 '<button type="button" class="btn btn-sm btn-primary" data-wltilesave="' + esc(selObj.id) + '">保存</button>' +
                 '<button type="button" class="btn btn-sm" data-wlclear="' + esc(selObj.id) + '">重置</button>' +
@@ -2746,7 +2809,7 @@
         // Listening synonyms drawer
         const lSyn = MATERIALS.listeningSynonyms || [];
         const lBatch = sliceBatch(lSyn, 'listenSyn', 20);
-        html += '<details style="margin-top:12px;border:1px solid var(--border);border-radius:12px;padding:8px 12px;">' +
+        html += '<details data-wldetails="syn"' + (wlSynOpen ? ' open' : '') + ' style="margin-top:12px;border:1px solid var(--border);border-radius:12px;padding:8px 12px;">' +
           '<summary style="cursor:pointer;font-weight:800;font-size:13px;">🔀 加餐：雅思听力同义替换汇总（第 ' + (lBatch.start + 1) + '–' + lBatch.end + ' / ' + lBatch.total + '）</summary>' +
           '<div class="item-list" style="margin-top:8px;">' +
             lBatch.items.map(it => (
@@ -2840,16 +2903,75 @@
         }
       }
 
+      function applyWlPassWithUndo(tid, label) {
+        const sp = fullState.dailyCheckin.wangluStage || '1.0';
+        if (!fullState.dailyCheckin.wanglu[tid]) fullState.dailyCheckin.wanglu[tid] = {};
+        const prevScore = fullState.dailyCheckin.wanglu[tid][sp];
+        fullState.dailyCheckin.wanglu[tid][sp] = 95;
+        wlConfirmPassId = '';
+        clearTimeout(wlConfirmTimer);
+        wlEditingTestId = '';
+        wlRecentPassed = [
+          { id: tid, label: label || tid, stage: sp, prevScore },
+          ...wlRecentPassed.filter(x => !(x.id === tid && x.stage === sp))
+        ].slice(0, 6);
+        saveAndSync();
+        renderKeepScroll();
+        showToast('✅ 已标记达 90%+', () => undoWlPass(tid, sp));
+      }
+
+      function undoWlPass(tid, stageOverride) {
+        const sp = stageOverride || fullState.dailyCheckin.wangluStage || '1.0';
+        const rec = wlRecentPassed.find(x => x.id === tid && x.stage === sp);
+        if (!fullState.dailyCheckin.wanglu[tid]) fullState.dailyCheckin.wanglu[tid] = {};
+        if (rec && rec.prevScore !== undefined && rec.prevScore !== null && rec.prevScore !== '') {
+          fullState.dailyCheckin.wanglu[tid][sp] = rec.prevScore;
+        } else {
+          delete fullState.dailyCheckin.wanglu[tid][sp];
+        }
+        wlRecentPassed = wlRecentPassed.filter(x => !(x.id === tid && x.stage === sp));
+        saveAndSync();
+        renderKeepScroll();
+      }
+
+      document.addEventListener('toggle', e => {
+        const det = e.target;
+        if (!det || !det.matches || !det.matches('details[data-wldetails]')) return;
+        const key = det.getAttribute('data-wldetails');
+        if (key === 'map') wlMapOpen = det.open;
+        else if (key === 'guide') wlGuideOpen = det.open;
+        else if (key === 'syn') wlSynOpen = det.open;
+        else if (key && key.startsWith('ch:')) {
+          const chId = key.slice(3);
+          if (det.open) wlOpenChapters.add(chId);
+          else wlOpenChapters.delete(chId);
+        }
+      }, true);
+
       // Event Delegation
       document.addEventListener('click', e => {
+        if (e.target.closest('#btnToastUndo')) {
+          const fn = toastUndoFn;
+          toastUndoFn = null;
+          clearTimeout(toastTimer);
+          const el = document.getElementById('toastEl');
+          if (el) el.classList.add('hidden');
+          if (fn) {
+            fn();
+            showToast('已撤回操作');
+          }
+          return;
+        }
         const viewBtn = e.target.closest('.view-tab[data-view]');
         if (viewBtn) {
+          stopAudioPlayback();
           activeView = viewBtn.getAttribute('data-view');
           renderAll();
           return;
         }
         const libBtn = e.target.closest('[data-libsubj]');
         if (libBtn) {
+          stopAudioPlayback();
           activeLibSubj = libBtn.getAttribute('data-libsubj');
           renderLibraryView();
           return;
@@ -2858,7 +2980,7 @@
         if (subjBtn) {
           getLog(activeDate).chosenSubject = subjBtn.getAttribute('data-subj');
           saveAndSync();
-          renderAll();
+          renderKeepScroll();
           return;
         }
         const toggleLogBtn = e.target.closest('[data-toggle-log]');
@@ -2879,27 +3001,62 @@
         if (wlStageBtn) {
           fullState.dailyCheckin.wangluStage = wlStageBtn.getAttribute('data-wlstage');
           wlEditingTestId = '';
+          wlConfirmPassId = '';
           saveAndSync();
-          renderAll();
+          renderKeepScroll();
+          return;
+        }
+        if (e.target.closest('[data-wlcancelpass]')) {
+          wlConfirmPassId = '';
+          clearTimeout(wlConfirmTimer);
+          renderKeepScroll();
+          return;
+        }
+        const wlPassDirectBtn = e.target.closest('[data-wlpass-direct]');
+        if (wlPassDirectBtn) {
+          applyWlPassWithUndo(
+            wlPassDirectBtn.getAttribute('data-wlpass-direct'),
+            wlPassDirectBtn.getAttribute('data-wllabel')
+          );
           return;
         }
         const wlPassBtn = e.target.closest('[data-wlpass]');
         if (wlPassBtn) {
           const tid = wlPassBtn.getAttribute('data-wlpass');
-          const sp = fullState.dailyCheckin.wangluStage || '1.0';
-          if (!fullState.dailyCheckin.wanglu[tid]) fullState.dailyCheckin.wanglu[tid] = {};
-          fullState.dailyCheckin.wanglu[tid][sp] = 95;
-          wlEditingTestId = '';
-          saveAndSync();
-          renderAll();
-          showToast('✅ 已标记达 90%+');
+          const lbl = wlPassBtn.getAttribute('data-wllabel');
+          if (wlConfirmPassId !== tid) {
+            wlConfirmPassId = tid;
+            clearTimeout(wlConfirmTimer);
+            wlConfirmTimer = setTimeout(() => {
+              if (wlConfirmPassId === tid) {
+                wlConfirmPassId = '';
+                renderKeepScroll();
+              }
+            }, 3500);
+            renderKeepScroll();
+            return;
+          }
+          applyWlPassWithUndo(tid, lbl);
+          return;
+        }
+        const wlUndoBtn = e.target.closest('[data-wlundo]');
+        if (wlUndoBtn) {
+          undoWlPass(wlUndoBtn.getAttribute('data-wlundo'));
+          showToast('已撤回该关过关状态');
           return;
         }
         const wlEditBtn = e.target.closest('[data-wledit]');
         if (wlEditBtn) {
           const tid = wlEditBtn.getAttribute('data-wledit');
           wlEditingTestId = (wlEditingTestId === tid) ? '' : tid;
-          renderAll();
+          wlConfirmPassId = '';
+          renderKeepScroll();
+          if (wlEditingTestId) {
+            setTimeout(() => {
+              const inp = document.getElementById('inpWlSingleScore');
+              if (inp) inp.focus();
+            }, 20);
+          }
           return;
         }
         const wlSaveBtn = e.target.closest('[data-wlsave]');
@@ -2913,7 +3070,7 @@
           else fullState.dailyCheckin.wanglu[tid][sp] = Math.max(0, Math.min(100, Number(raw) || 0));
           wlEditingTestId = '';
           saveAndSync();
-          renderAll();
+          renderKeepScroll();
           return;
         }
         const wlClearBtn = e.target.closest('[data-wlclear]');
@@ -2923,14 +3080,15 @@
           if (fullState.dailyCheckin.wanglu[tid]) delete fullState.dailyCheckin.wanglu[tid][sp];
           wlEditingTestId = '';
           saveAndSync();
-          renderAll();
+          renderKeepScroll();
+          showToast('已重置该关进度');
           return;
         }
         const wlTileBtn = e.target.closest('[data-wltile]');
         if (wlTileBtn) {
           const [chId, tid] = wlTileBtn.getAttribute('data-wltile').split(',');
           wlSelectedTileByCh[chId] = wlSelectedTileByCh[chId] === tid ? '' : tid;
-          renderAll();
+          renderKeepScroll();
           return;
         }
         const wlTileSaveBtn = e.target.closest('[data-wltilesave]');
@@ -2943,17 +3101,17 @@
           if (raw === '') delete fullState.dailyCheckin.wanglu[tid][sp];
           else fullState.dailyCheckin.wanglu[tid][sp] = Math.max(0, Math.min(100, Number(raw) || 0));
           saveAndSync();
-          renderAll();
+          renderKeepScroll();
           return;
         }
-        if (e.target.closest('#btnWlMore5')) {
-          wlExtraCount += 5;
-          renderAll();
+        if (e.target.closest('#btnWlToggleAll')) {
+          wlShowAll = !wlShowAll;
+          renderKeepScroll();
           return;
         }
         if (e.target.closest('#btnToggleWlQuiz')) {
           wlQuizExpanded = !wlQuizExpanded;
-          renderAll();
+          renderKeepScroll();
           return;
         }
         const maskEl = e.target.closest('[data-reveal-self]');
@@ -3090,6 +3248,7 @@
         }
         const jumpBtn = e.target.closest('[data-jumpdate]');
         if (jumpBtn) {
+          stopAudioPlayback();
           activeDate = jumpBtn.getAttribute('data-jumpdate');
           activeView = 'today';
           renderAll();
@@ -3097,38 +3256,36 @@
         }
       });
 
-      document.addEventListener('change', e => {
-        const wlInp = e.target.closest('.wl-acc-input');
-        if (wlInp) {
-          const tid = wlInp.getAttribute('data-wltest');
-          const sp = wlInp.getAttribute('data-wlspeed');
-          const raw = wlInp.value.trim();
-          const wl = fullState.dailyCheckin.wanglu;
-          if (!wl[tid]) wl[tid] = {};
-          if (raw === '') delete wl[tid][sp];
-          else wl[tid][sp] = Math.max(0, Math.min(100, Number(raw) || 0));
-          saveAndSync();
-          renderAll();
-        }
-      });
-
       document.addEventListener('keydown', e => {
-        if (e.key === 'Enter' && e.target && e.target.id === 'inpWlQuizAns') {
-          e.preventDefault();
-          const btn = document.getElementById('btnCheckWlQuiz');
-          if (btn) btn.click();
+        if (e.key === 'Enter' && e.target) {
+          if (e.target.id === 'inpWlQuizAns') {
+            e.preventDefault();
+            const btn = document.getElementById('btnCheckWlQuiz');
+            if (btn) btn.click();
+          } else if (e.target.id === 'inpWlSingleScore') {
+            e.preventDefault();
+            const btn = document.querySelector('[data-wlsave]');
+            if (btn) btn.click();
+          } else if (e.target.id === 'inpWlTileScore') {
+            e.preventDefault();
+            const btn = e.target.parentElement && e.target.parentElement.querySelector('[data-wltilesave]');
+            if (btn) btn.click();
+          }
         }
       });
 
       document.getElementById('btnPrevDay').addEventListener('click', () => {
+        stopAudioPlayback();
         activeDate = shiftDate(activeDate, -1);
         renderAll();
       });
       document.getElementById('btnNextDay').addEventListener('click', () => {
+        stopAudioPlayback();
         activeDate = shiftDate(activeDate, 1);
         renderAll();
       });
       document.getElementById('btnBackToday').addEventListener('click', () => {
+        stopAudioPlayback();
         activeDate = getTodayKey();
         renderAll();
       });
