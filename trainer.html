@@ -3364,6 +3364,7 @@
         grid-template-columns: repeat(5, 1fr);
         gap: 3px;
         align-items: center;
+        will-change: transform;
       }
 
       #appleAppDock .alg-head,
@@ -14569,6 +14570,20 @@
             localStorage.setItem('ielts_dock_collapsed_v1', collapsed ? '1' : '0');
           } catch (e) {}
           syncDockToggleText();
+        });
+      }
+
+      var dockNav = document.getElementById('appleAppDock');
+      if (dockNav) {
+        dockNav.addEventListener('click', function (e) {
+          var tab = e.target && e.target.closest ? e.target.closest('a.alg-tab') : null;
+          if (!tab) return;
+          if (tab.classList.contains('active')) {
+            e.preventDefault();
+            return;
+          }
+          dockNav.querySelectorAll('a.alg-tab.active').forEach(function (a) { a.classList.remove('active'); });
+          tab.classList.add('active');
         });
       }
 

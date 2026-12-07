@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ielts7-pwa-1b7232a9d985';
+const CACHE_NAME = 'ielts7-pwa-4560346fd3ab';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -6,6 +6,7 @@ const CORE_ASSETS = [
   './checkin.html',
   './vocab.html',
   './grammar.html',
+  './data/checkin-materials.json',
   './manifest.json',
   './favicon.png',
   './apple-touch-icon.png',
@@ -55,32 +56,22 @@ self.addEventListener('fetch', (event) => {
 
   if (isHtmlRequest) {
     event.respondWith(
-      caches.match(event.request, { ignoreSearch: true }).then((cached) => {
-        const networkFetch = fetch(event.request.url, { cache: 'no-cache', credentials: 'same-origin' })
-          .then((res) => {
-            if (res && res.ok && res.type === 'basic') {
-              const copy = res.clone();
-              caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-              return res;
-            }
-            return null;
-          })
-          .catch(() => null);
-
-        if (cached) {
-          event.waitUntil(networkFetch.catch(() => {}));
-          const timeout = new Promise((resolve) => setTimeout(() => resolve(null), 3500));
-          return Promise.race([networkFetch, timeout]).then((res) => res || cached);
-        }
-
-        return networkFetch.then((res) => {
-          if (res) return res;
-          if (event.request.mode === 'navigate') {
-            return caches.match('./trainer.html');
+      caches.open(CACHE_NAME).then((cache) =>
+        cache.match(event.request, { ignoreSearch: true }).then((cached) => {
+          if (cached) {
+            return cached;
           }
-          return Response.error();
-        });
-      })
+          return fetch(event.request.url, { cache: 'no-cache', credentials: 'same-origin' })
+            .then((res) => {
+              if (res && res.ok && res.type === 'basic') {
+                cache.put(event.request, res.clone());
+                return res;
+              }
+              return res;
+            })
+            .catch(() => (event.request.mode === 'navigate' ? cache.match('./trainer.html') : Response.error()));
+        })
+      )
     );
     return;
   }
