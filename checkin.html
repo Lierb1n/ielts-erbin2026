@@ -1867,8 +1867,7 @@
                   '<summary style="cursor:pointer;font-size:12.5px;font-weight:700;color:var(--cobalt);">展开【单词 · 句法结构 · 中文翻译】</summary>' +
                   '<div style="margin-top:6px;font-size:12.5px;color:var(--ink-2);line-height:1.6;">' +
                     (it.vocab ? '<div><strong>【单词】</strong>' + esc(it.vocab) + '</div>' : '') +
-                    (it.structure ? '<div style="margin-top:4px;white-space:pre-line;"><strong>【结构】</strong>
-' + esc(it.structure) + '</div>' : '') +
+                    (it.structure ? '<div style="margin-top:4px;white-space:pre-line;"><strong>【结构】</strong><br/>' + esc(it.structure) + '</div>' : '') +
                     (it.zh ? '<div style="margin-top:4px;color:var(--emerald);"><strong>【翻译】</strong>' + esc(it.zh) + '</div>' : '') +
                   '</div>' +
                 '</details>' +
