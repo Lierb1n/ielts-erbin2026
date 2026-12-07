@@ -1679,20 +1679,49 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
+      flex-wrap: nowrap;
+      margin-bottom: 8px;
       font-size: 12.5px;
       color: var(--muted);
     }
+    .sd-topbar-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .sd-quick-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 28px;
+      line-height: 1.2;
+      transition: all 0.14s ease;
+    }
+    .sd-quick-pill:hover {
+      border-color: var(--cobalt-bd);
+      color: var(--cobalt);
+    }
+    .sd-quick-pill.active {
+      background: var(--cobalt-soft);
+      border-color: var(--cobalt-bd);
+      color: var(--cobalt);
+    }
     .sd-prev-line {
-      flex: 1 1 200px;
       text-align: left;
       font-family: var(--font-serif);
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      margin-bottom: 6px;
     }
     .sd-prev-line .sd-prev-ok {
       color: var(--emerald);
@@ -1700,16 +1729,14 @@
       margin-left: 4px;
     }
     .sd-zh {
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 700;
       color: var(--ink);
-      line-height: 1.5;
-      margin: 6px 0 14px;
+      line-height: 1.45;
+      margin: 4px 0 12px;
     }
     .sd-zh.is-hidden {
-      font-size: 13.5px;
-      color: var(--muted);
-      font-weight: 600;
+      display: none;
     }
     .sd-slots {
       display: flex;
@@ -1808,9 +1835,26 @@
     .sd-stats-bar strong { color: var(--cobalt); }
     .sd-controls {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .sd-ctrl-primary {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .sd-ctrl-secondary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .sd-ctrl-primary .btn,
+    .sd-ctrl-primary .audio-btn,
+    .sd-ctrl-secondary .btn {
       justify-content: center;
-      gap: 7px;
     }
     .sd-kbd {
       display: inline-block;
@@ -2662,11 +2706,16 @@
       .mistake-compare-card, .word-detail-card, .retype-box { padding: 8px 10px; }
       .btn { min-height: 38px; padding: 6px 11px; font-size: 13.5px; }
       .accent-toggle { margin-left: 0; }
-      .sd-card { padding: 14px 11px; }
-      .sd-card.is-focus .sd-inner { padding: 18px 12px; }
+      .sd-card { padding: 12px 11px 13px; }
+      .sd-card.is-focus .sd-inner { padding: 16px 12px; }
       .sd-zh { font-size: 17px; margin: 4px 0 10px; }
-      .sd-slots { gap: 10px 6px; margin: 10px 0 12px; }
-      .sd-word-input, .sd-punct, .sd-plain-word { font-size: 18px; }
+      .sd-slots { gap: 11px 6px; margin: 10px 0 12px; padding: 4px 0; }
+      .sd-word-input, .sd-punct, .sd-plain-word { font-size: 17px; }
+      .sd-word-input { min-width: 2.6ch; padding: 2px 2px 3px; }
+      .sd-stats-bar { font-size: 11.5px; padding: 5px 11px; gap: 6px 10px; margin-bottom: 10px; }
+      .sd-feedback { font-size: 12px; margin-bottom: 9px; }
+      .sd-ctrl-primary { gap: 6px; }
+      .sd-ctrl-secondary { gap: 6px; }
       .sd-kbd { display: none; }
     }
     @media (max-width: 820px) {
@@ -3307,13 +3356,13 @@
         bottom: calc(12px + env(safe-area-inset-bottom));
         left: 50%;
         transform: translateX(-50%);
-        width: min(calc(100% - 28px), 404px);
+        width: min(calc(100% - 20px), 440px);
         height: 62px;
         padding: 5px;
         border-radius: 999px;
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 4px;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 3px;
         align-items: center;
       }
 
@@ -3330,11 +3379,11 @@
         flex-direction: column;
         gap: 2px;
         height: 50px;
-        min-width: 44px;
+        min-width: 40px;
         min-height: 44px;
-        padding: 4px 2px;
+        padding: 4px 1px;
         border-radius: 999px;
-        font-size: 11px;
+        font-size: 10.5px;
         line-height: 1.1;
       }
 
@@ -3398,7 +3447,7 @@
       <span class="alg-brand" aria-hidden="true">IELTS</span>
       <span class="alg-brand-sub">冲刺工作台</span>
     </div>
-    <div class="alg-nav"><a class="alg-tab active" href="./trainer.html" title="训练台" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.75l2.25 5.5 5.5 2.25-5.5 2.25L12 18.25l-2.25-5.5-5.5-2.25 5.5-2.25L12 2.75z"/><path d="M19 16.5l1 2.25 2.25 1-2.25 1L19 23l-1-2.25-2.25-1 2.25-1L19 16.5z"/></svg><span>训练台</span></a><a class="alg-tab" href="./vocab.html" title="词汇本"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22V5.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 2.5V5.5z"/></svg><span>词汇本</span></a><a class="alg-tab" href="./grammar.html" title="语法"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="#ffffff"/><circle cx="15" cy="12" r="2" fill="#ffffff"/><circle cx="10" cy="18" r="2" fill="#ffffff"/></svg><span>语法</span></a><a class="alg-tab" href="./index.html" title="总览"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span>总览</span></a></div>
+    <div class="alg-nav"><a class="alg-tab active" href="./trainer.html" title="训练台" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.75l2.25 5.5 5.5 2.25-5.5 2.25L12 18.25l-2.25-5.5-5.5-2.25 5.5-2.25L12 2.75z"/><path d="M19 16.5l1 2.25 2.25 1-2.25 1L19 23l-1-2.25-2.25-1 2.25-1L19 16.5z"/></svg><span>训练台</span></a><a class="alg-tab" href="./checkin.html" title="打卡"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><line x1="3.5" y1="9.5" x2="20.5" y2="9.5"/><line x1="8" y1="2.5" x2="8" y2="6.5"/><line x1="16" y1="2.5" x2="16" y2="6.5"/><path d="M8.5 14.5l2.5 2.5 4.5-4.5"/></svg><span>打卡</span></a><a class="alg-tab" href="./vocab.html" title="词汇本"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22V5.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 2.5V5.5z"/></svg><span>词汇本</span></a><a class="alg-tab" href="./grammar.html" title="语法"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="#ffffff"/><circle cx="15" cy="12" r="2" fill="#ffffff"/><circle cx="10" cy="18" r="2" fill="#ffffff"/></svg><span>语法</span></a><a class="alg-tab" href="./index.html" title="总览"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span>总览</span></a></div>
     <div class="alg-foot">
       <div class="alg-goal-card">
         <div class="alg-goal-title">🎯 Band 6.5 → 7.0</div>
@@ -3820,7 +3869,11 @@
       </div>
 
       <div id="listenSentDictPane" class="hidden">
-        <div class="panel">
+        <div class="filter-summary-bar" id="sdFilterBar">
+          <span class="filter-summary-text" id="sdFilterSummary">🟢 已掌握(0) · 🟣 全句盲听 · 🙈 纯盲听 · 1x</span>
+          <button type="button" class="filter-toggle-btn" id="btnToggleSdFilter" aria-expanded="false" aria-controls="sdFilterPanel">设置 ▾</button>
+        </div>
+        <div class="panel hidden" id="sdFilterPanel">
           <div class="ctrl-group">
             <div class="ctrl-row" id="sdPoolRow">
               <span class="ctrl-label">句库范围</span>
@@ -3830,14 +3883,14 @@
             </div>
             <div class="ctrl-row" id="sdDiffRow">
               <span class="ctrl-label">听写难度</span>
-              <button type="button" class="chip-btn active" data-sddiff="cloze">🟢 核心词挖空（新手）</button>
+              <button type="button" class="chip-btn" data-sddiff="cloze">🟢 核心词挖空</button>
               <button type="button" class="chip-btn" data-sddiff="guided">🔵 首字母半盲听</button>
-              <button type="button" class="chip-btn" data-sddiff="full">🟣 全句盲听</button>
+              <button type="button" class="chip-btn active" data-sddiff="full">🟣 全句盲听</button>
             </div>
             <div class="ctrl-row" id="sdOptRow">
               <span class="ctrl-label">听写设置</span>
-              <button type="button" class="chip-btn active" id="btnSdToggleZh">🇨🇳 中文提示：开</button>
-              <button type="button" class="chip-btn" id="btnSdSpeed">🐢 语速：1.0x</button>
+              <button type="button" class="chip-btn" id="btnSdToggleZh">🙈 中文提示：关</button>
+              <button type="button" class="chip-btn" id="btnSdSpeed">🔊 语速：1x</button>
               <button type="button" class="chip-btn" id="btnSdFocus">⛶ 专注全屏</button>
               <button type="button" class="chip-btn" id="btnSdReset" style="margin-left:auto;">↺ 重置本页进度</button>
             </div>
@@ -3856,16 +3909,18 @@
         <article class="sd-card hidden" id="sdMainCard">
           <div class="sd-inner">
             <div class="sd-topbar">
-              <div class="sd-prev-line" id="sdPrevLine">准备就绪 · 听音频逐词拼写整句</div>
-              <div style="display:flex;align-items:center;gap:8px;">
-                <span id="sdProgressText" style="font-weight:800;color:var(--ink-2);">第 0 / 0 句 · 0%</span>
-                <button type="button" class="btn btn-sm hidden" id="btnSdExitFocus">✕ 退出全屏 (Esc)</button>
+              <span id="sdProgressText" style="font-weight:800;color:var(--ink-2);">第 0 / 0 句 · 0%</span>
+              <div class="sd-topbar-right">
+                <button type="button" class="sd-quick-pill" id="btnSdQuickZh" title="切换中文提示">🙈 盲听</button>
+                <button type="button" class="sd-quick-pill" id="btnSdQuickSpeed" title="切换朗读语速">1x</button>
+                <button type="button" class="btn btn-sm hidden" id="btnSdExitFocus">✕ 退出全屏</button>
               </div>
             </div>
+            <div class="sd-prev-line hidden" id="sdPrevLine"></div>
 
-            <div class="sd-zh" id="sdZhPrompt"></div>
+            <div class="sd-zh is-hidden" id="sdZhPrompt"></div>
             <div class="sd-slots" id="sdSlotsWrap"></div>
-            <div class="sd-feedback" id="sdFeedbackLine">输入单词后按 Space 跳下一格，Enter 提交核对</div>
+            <div class="sd-feedback" id="sdFeedbackLine">听音逐词拼写，空格跳格 · 回车核对</div>
             <div class="sd-word-reveal hidden" id="sdRevealCard"></div>
 
             <div>
@@ -3877,12 +3932,16 @@
             </div>
 
             <div class="sd-controls">
-              <button type="button" class="btn btn-sm" id="btnSdPrev">← 上一句 <span class="sd-kbd">Shift+←</span></button>
-              <button type="button" class="audio-btn btn-sm" id="btnSdPlay">🔊 朗读 <span class="sd-kbd">Alt+S</span></button>
-              <button type="button" class="btn btn-violet btn-sm" id="btnSdHint">💡 提示 <span class="sd-kbd">Ctrl</span></button>
-              <button type="button" class="btn btn-primary btn-sm" id="btnSdSubmit">提交 <span class="sd-kbd">Enter</span></button>
-              <button type="button" class="btn btn-sm" id="btnSdStar">☆ 收藏</button>
-              <button type="button" class="btn btn-sm" id="btnSdNext">下一句 → <span class="sd-kbd">Shift+→</span></button>
+              <div class="sd-ctrl-primary">
+                <button type="button" class="audio-btn btn-sm" id="btnSdPlay">🔊 朗读 <span class="sd-kbd">Alt+S</span></button>
+                <button type="button" class="btn btn-primary btn-sm" id="btnSdSubmit">提交 <span class="sd-kbd">Enter</span></button>
+                <button type="button" class="btn btn-violet btn-sm" id="btnSdHint">💡 提示 <span class="sd-kbd">Ctrl</span></button>
+              </div>
+              <div class="sd-ctrl-secondary">
+                <button type="button" class="btn btn-sm" id="btnSdPrev">← 上一句 <span class="sd-kbd">Shift+←</span></button>
+                <button type="button" class="btn btn-sm" id="btnSdStar">☆ 收藏</button>
+                <button type="button" class="btn btn-sm" id="btnSdNext">下一句 → <span class="sd-kbd">Shift+→</span></button>
+              </div>
             </div>
           </div>
         </article>
@@ -4677,11 +4736,13 @@
           masteredIds: [],
           starredIds: [],
           pool: 'mastered',
-          diff: 'cloze',
-          showZh: true,
+          diff: 'full',
+          showZh: false,
+          blindDefaultV1: true,
           speed: 1.0,
           lastWordId: ''
         },
+        dailyCheckin: null,
         todayDate: getTodayKey(),
         todayDone: 0,
         todayRight: 0,
@@ -4807,17 +4868,22 @@
           st.customZhSynonyms = cleanSyn;
         }
         const sdRaw = st.sentDictation && typeof st.sentDictation === 'object' ? st.sentDictation : {};
+        const needsBlindDefault = !sdRaw.blindDefaultV1;
         st.sentDictation = {
           done: Math.max(0, Number(sdRaw.done) || 0),
           right: Math.max(0, Number(sdRaw.right) || 0),
           masteredIds: Array.isArray(sdRaw.masteredIds) ? [...new Set(sdRaw.masteredIds.filter(id => wordById.has(id)))] : [],
           starredIds: Array.isArray(sdRaw.starredIds) ? [...new Set(sdRaw.starredIds.filter(id => wordById.has(id)))] : [],
           pool: ['mastered', 'starred', 'all'].includes(sdRaw.pool) ? sdRaw.pool : 'mastered',
-          diff: ['cloze', 'guided', 'full'].includes(sdRaw.diff) ? sdRaw.diff : 'cloze',
-          showZh: typeof sdRaw.showZh === 'boolean' ? sdRaw.showZh : true,
+          diff: needsBlindDefault ? 'full' : (['cloze', 'guided', 'full'].includes(sdRaw.diff) ? sdRaw.diff : 'full'),
+          showZh: needsBlindDefault ? false : (typeof sdRaw.showZh === 'boolean' ? sdRaw.showZh : false),
+          blindDefaultV1: true,
           speed: [0.75, 0.85, 1.0, 1.15].includes(Number(sdRaw.speed)) ? Number(sdRaw.speed) : 1.0,
           lastWordId: typeof sdRaw.lastWordId === 'string' && wordById.has(sdRaw.lastWordId) ? sdRaw.lastWordId : ''
         };
+        if (st.dailyCheckin && typeof st.dailyCheckin !== 'object') {
+          st.dailyCheckin = null;
+        }
       }
 
       function normalizeClientDateFilter() {
@@ -5465,23 +5531,28 @@
         if (!btn) return;
         if (state === 'idle') {
           btn.classList.remove('loading', 'speaking');
-          if (btn.dataset.origLabel !== undefined) {
-            btn.textContent = btn.dataset.origLabel;
-            delete btn.dataset.origLabel;
+          if (!skipLabelSwap && btn.dataset.origHtml !== undefined) {
+            btn.innerHTML = btn.dataset.origHtml;
+            delete btn.dataset.origHtml;
           }
           return;
         }
-        if (btn.dataset.origLabel === undefined) {
-          btn.dataset.origLabel = btn.textContent;
-        }
-        const compact = btn.dataset.origLabel.trim() === '🔊';
         btn.classList.remove('loading', 'speaking');
+        if (skipLabelSwap) {
+          if (state === 'loading') btn.classList.add('loading');
+          else if (state === 'playing') btn.classList.add('speaking');
+          return;
+        }
+        if (btn.dataset.origHtml === undefined) {
+          btn.dataset.origHtml = btn.innerHTML;
+        }
+        const compact = btn.textContent.trim() === '🔊';
         if (state === 'loading') {
           btn.classList.add('loading');
-          if (!skipLabelSwap) btn.textContent = compact ? '⏳' : '⏳ 加载';
+          btn.textContent = compact ? '⏳' : '⏳ 加载';
         } else if (state === 'playing') {
           btn.classList.add('speaking');
-          if (!skipLabelSwap) btn.textContent = compact ? '⏹' : '⏹ 停止';
+          btn.textContent = compact ? '⏹' : '⏹ 停止';
         }
       }
 
@@ -12649,11 +12720,14 @@
         if (!appState.sentDictation || typeof appState.sentDictation !== 'object') {
           appState.sentDictation = {
             done: 0, right: 0, masteredIds: [], starredIds: [],
-            pool: 'mastered', diff: 'cloze', showZh: true, speed: 1.0, lastWordId: ''
+            pool: 'mastered', diff: 'full', showZh: false, blindDefaultV1: true, speed: 1.0, lastWordId: ''
           };
         }
         if (!['cloze', 'guided', 'full'].includes(appState.sentDictation.diff)) {
-          appState.sentDictation.diff = 'cloze';
+          appState.sentDictation.diff = 'full';
+        }
+        if (typeof appState.sentDictation.showZh !== 'boolean') {
+          appState.sentDictation.showZh = false;
         }
         return appState.sentDictation;
       }
@@ -12788,22 +12862,52 @@
         return -1;
       }
 
+      function setSdFilterOpen(open) {
+        const panel = document.getElementById('sdFilterPanel');
+        const btn = document.getElementById('btnToggleSdFilter');
+        if (!panel || !btn) return;
+        panel.classList.toggle('hidden', !open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.textContent = open ? '收起 ▴' : '设置 ▾';
+      }
+
       function updateSdControlsUi() {
         const sd = getSentDictState();
+        const curDiff = sd.diff || 'full';
         document.querySelectorAll('#sdPoolRow [data-sdpool]').forEach(b => {
           b.classList.toggle('active', b.getAttribute('data-sdpool') === sd.pool);
         });
         document.querySelectorAll('#sdDiffRow [data-sddiff]').forEach(b => {
-          b.classList.toggle('active', b.getAttribute('data-sddiff') === (sd.diff || 'cloze'));
+          b.classList.toggle('active', b.getAttribute('data-sddiff') === curDiff);
         });
         const zhBtn = document.getElementById('btnSdToggleZh');
         if (zhBtn) {
           zhBtn.classList.toggle('active', sd.showZh);
-          zhBtn.textContent = sd.showZh ? '🇨🇳 中文提示：开' : '🙈 中文提示：关（纯盲听）';
+          zhBtn.textContent = sd.showZh ? '🇨🇳 中文提示：开' : '🙈 中文提示：关';
+        }
+        const qZhBtn = document.getElementById('btnSdQuickZh');
+        if (qZhBtn) {
+          qZhBtn.classList.toggle('active', sd.showZh);
+          qZhBtn.textContent = sd.showZh ? '🇨🇳 中文' : '🙈 盲听';
         }
         const spBtn = document.getElementById('btnSdSpeed');
         if (spBtn) {
           spBtn.textContent = (sd.speed < 1 ? '🐢 ' : '🔊 ') + '语速：' + sd.speed + 'x';
+        }
+        const qSpBtn = document.getElementById('btnSdQuickSpeed');
+        if (qSpBtn) {
+          qSpBtn.textContent = sd.speed + 'x';
+        }
+        const sumEl = document.getElementById('sdFilterSummary');
+        if (sumEl) {
+          const mastCnt = (document.getElementById('sdPoolMasteredCnt') || {}).textContent || '0';
+          const starCnt = (document.getElementById('sdPoolStarredCnt') || {}).textContent || '0';
+          const poolLbl = sd.pool === 'starred'
+            ? ('⭐ 收藏(' + starCnt + ')')
+            : (sd.pool === 'all' ? ('📚 全库(' + VOCAB_DATA.length + ')') : ('🟢 已掌握(' + mastCnt + ')'));
+          const diffLbl = curDiff === 'cloze' ? '🟢 挖空' : (curDiff === 'guided' ? '🔵 半盲听' : '🟣 全句盲听');
+          const zhLbl = sd.showZh ? '🇨🇳 有中文' : '🙈 纯盲听';
+          sumEl.textContent = poolLbl + ' · ' + diffLbl + ' · ' + zhLbl + ' · ' + sd.speed + 'x';
         }
         const focusBtn = document.getElementById('btnSdFocus');
         if (focusBtn) {
@@ -12881,22 +12985,22 @@
         const sentEn = content.en;
         const sentZh = content.zh;
         const sentTarget = content.target;
-        const diffMode = sd.diff || 'cloze';
+        const diffMode = sd.diff || 'full';
 
         const prevEl = document.getElementById('sdPrevLine');
         if (prevEl) {
           if (sdLastPassedText) {
             prevEl.innerHTML = '上一句：<span style="color:var(--ink);">' + esc(sdLastPassedText) + '</span><span class="sd-prev-ok">✓</span>';
+            prevEl.classList.remove('hidden');
           } else {
-            prevEl.textContent = diffMode === 'cloze'
-              ? '生活例句 · 听发音填入空缺的已学词汇（' + w.word + '）'
-              : '目标词汇：' + w.word + ' · 听音频逐词拼写短句';
+            prevEl.textContent = '';
+            prevEl.classList.add('hidden');
           }
         }
 
         const zhEl = document.getElementById('sdZhPrompt');
         if (zhEl) {
-          zhEl.textContent = sd.showZh ? sentZh : '🎧 纯盲听模式（点击上方「中文提示」可随时显示中文）';
+          zhEl.textContent = sd.showZh ? sentZh : '';
           zhEl.classList.toggle('is-hidden', !sd.showZh);
         }
 
@@ -12943,8 +13047,8 @@
         }
 
         setSdFeedback(diffMode === 'cloze'
-          ? '听生活短句，填入空缺的已学词汇（Enter 提交核对）'
-          : '输入单词后按 Space 跳下一格，Enter 提交核对');
+          ? '听生活短句，填入空缺词汇（Enter 提交）'
+          : '听音逐词拼写，空格跳格 · 回车核对');
         updateSdStatsUi(pool.length, idx);
 
         const nextW = pool[(idx + 1) % pool.length];
@@ -13192,7 +13296,15 @@
         });
       }
 
-      document.getElementById('btnSdToggleZh').addEventListener('click', () => {
+      const sdFilterToggleBtn = document.getElementById('btnToggleSdFilter');
+      if (sdFilterToggleBtn) {
+        sdFilterToggleBtn.addEventListener('click', () => {
+          const panel = document.getElementById('sdFilterPanel');
+          setSdFilterOpen(panel ? panel.classList.contains('hidden') : false);
+        });
+      }
+
+      function toggleSdZhPrompt() {
         const sd = getSentDictState();
         sd.showZh = !sd.showZh;
         markDirtyAndSync();
@@ -13200,12 +13312,12 @@
         const w = wordById.get(sdCurrentWordId);
         const zhEl = document.getElementById('sdZhPrompt');
         if (zhEl && w) {
-          zhEl.textContent = sd.showZh ? getSentDictContent(w).zh : '🎧 纯盲听模式（点击上方「中文提示」可随时显示中文）';
+          zhEl.textContent = sd.showZh ? getSentDictContent(w).zh : '';
           zhEl.classList.toggle('is-hidden', !sd.showZh);
         }
-      });
+      }
 
-      document.getElementById('btnSdSpeed').addEventListener('click', () => {
+      function cycleSdSpeed() {
         const sd = getSentDictState();
         const speeds = [1.0, 0.85, 0.75, 1.15];
         const nextIdx = (speeds.indexOf(sd.speed) + 1) % speeds.length;
@@ -13214,7 +13326,15 @@
         updateSdControlsUi();
         const w = wordById.get(sdCurrentWordId);
         if (w) playEnglishAudio(getSentDictContent(w).en, { rate: sd.speed, btn: document.getElementById('btnSdPlay'), skipLabelSwap: true });
-      });
+      }
+
+      document.getElementById('btnSdToggleZh').addEventListener('click', toggleSdZhPrompt);
+      const qZhEl = document.getElementById('btnSdQuickZh');
+      if (qZhEl) qZhEl.addEventListener('click', toggleSdZhPrompt);
+
+      document.getElementById('btnSdSpeed').addEventListener('click', cycleSdSpeed);
+      const qSpEl = document.getElementById('btnSdQuickSpeed');
+      if (qSpEl) qSpEl.addEventListener('click', cycleSdSpeed);
 
       document.getElementById('btnSdFocus').addEventListener('click', () => {
         sdFocusMode = !sdFocusMode;
@@ -14089,6 +14209,9 @@
               if ((!merged.aiConfig || !merged.aiConfig.apiKey) && appState.aiConfig && appState.aiConfig.apiKey) {
                 merged.aiConfig = { ...appState.aiConfig };
               }
+              if (!merged.dailyCheckin && appState.dailyCheckin) {
+                merged.dailyCheckin = appState.dailyCheckin;
+              }
               if (merged.todayDate !== getTodayKey()) {
                 merged.todayDate = getTodayKey();
                 merged.todayDone = 0;
@@ -14273,6 +14396,9 @@
           }
           if (parsed.wordStats && typeof parsed.wordStats === 'object') {
             appState.wordStats = parsed.wordStats;
+          }
+          if (parsed.dailyCheckin && typeof parsed.dailyCheckin === 'object') {
+            appState.dailyCheckin = parsed.dailyCheckin;
           }
           if (typeof parsed.syncKey === 'string') {
             appState.syncKey = parsed.syncKey.trim();
