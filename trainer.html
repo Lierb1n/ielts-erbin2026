@@ -4656,10 +4656,28 @@
       var mergedN = {};
       for (var nk = 0; nk < nKeys.length; nk++) {
         var pk = nKeys[nk];
-        var val = String(pN[pk] || '').trim() ? String(pN[pk]) : String(oN[pk] || '');
+        var val = pN[pk] !== undefined ? String(pN[pk] || '') : String(oN[pk] || '');
         if (val) mergedN[pk] = val;
       }
       hwNotes[nid] = mergedN;
+    }
+
+    var hwSentTrans = {};
+    var lSt = isObj(lHw.sentTrans) ? lHw.sentTrans : {};
+    var rSt = isObj(rHw.sentTrans) ? rHw.sentTrans : {};
+    var stHwIds = unionStrings(Object.keys(lSt), Object.keys(rSt));
+    for (var sti = 0; sti < stHwIds.length; sti++) {
+      var stid = stHwIds[sti];
+      var pT = isObj(pHw.sentTrans && pHw.sentTrans[stid]) ? pHw.sentTrans[stid] : {};
+      var oT = isObj(oHw.sentTrans && oHw.sentTrans[stid]) ? oHw.sentTrans[stid] : {};
+      var tKeys = unionStrings(Object.keys(pT), Object.keys(oT));
+      var mergedT = {};
+      for (var tki = 0; tki < tKeys.length; tki++) {
+        var sid = tKeys[tki];
+        var tVal = pT[sid] !== undefined ? String(pT[sid] || '') : String(oT[sid] || '');
+        if (tVal) mergedT[sid] = tVal;
+      }
+      hwSentTrans[stid] = mergedT;
     }
 
     var hwCaptured = {};
@@ -4674,25 +4692,17 @@
       var mergedC = {};
       for (var cki = 0; cki < cKeys.length; cki++) {
         var cpk = cKeys[cki];
-        var arrA = Array.isArray(pC[cpk]) ? pC[cpk] : [];
-        var arrB = Array.isArray(oC[cpk]) ? oC[cpk] : [];
+        var chosenArr = Array.isArray(pC[cpk]) ? pC[cpk] : (Array.isArray(oC[cpk]) ? oC[cpk] : []);
         var seenW = Object.create(null);
         var outArr = [];
-        for (var ai = 0; ai < arrA.length; ai++) {
-          var wItem = arrA[ai];
+        for (var ai = 0; ai < chosenArr.length; ai++) {
+          var wItem = chosenArr[ai];
           var wl = isObj(wItem) ? String(wItem.word || '').toLowerCase().trim() : '';
           if (!wl || seenW[wl]) continue;
           seenW[wl] = true;
           outArr.push(cloneJson(wItem));
         }
-        for (var bi = 0; bi < arrB.length; bi++) {
-          var wItem2 = arrB[bi];
-          var wl2 = isObj(wItem2) ? String(wItem2.word || '').toLowerCase().trim() : '';
-          if (!wl2 || seenW[wl2]) continue;
-          seenW[wl2] = true;
-          outArr.push(cloneJson(wItem2));
-        }
-        if (outArr.length) mergedC[cpk] = outArr;
+        mergedC[cpk] = outArr;
       }
       hwCaptured[chid] = mergedC;
     }
@@ -4713,6 +4723,7 @@
         doneSents: hwDoneSents,
         completedHomeworks: hwCompleted,
         notes: hwNotes,
+        sentTrans: hwSentTrans,
         capturedWords: hwCaptured
       }
     };
