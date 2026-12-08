@@ -1,0 +1,62 @@
+# IELTS 7.0 Sprint Project Rules (iCloud Synced Workspace)
+
+## 1. Workspace & iCloud Sync Rule
+- **Primary Workspace (iCloud Drive)**: `<iCloudDrive>\Antigravity-Workspace\ielts_plan`（当前本机为 `E:\iCloud\iCloudDrive\Antigravity-Workspace\ielts_plan`，原电脑为 `D:\iCloud\...`）
+- **Single-Folder Policy**: Old duplicate `<iCloudDrive>\ielts_plan` mirror folder has been retired (`2026-12-08`); `Antigravity-Workspace\ielts_plan` is the sole iCloud-synced directory. Never recreate `<iCloudDrive>\ielts_plan`.
+- Because this workspace itself resides inside iCloud Drive, every file saved or compiled here automatically syncs to iCloud. Only recompile the affected PDF(s) (via `sync-all.ps1` or `render*.mjs`) when modifying PDF content or PDF rendering sources (`data/days/**`, `data/vocab-book.js`, `src/render*.mjs`, `src/styles.css`, etc.); **skip PDF recompilation for web-only changes** (e.g., `build-trainer-html.mjs`, `build-site.mjs`, `confusion-explanations.js`) that do not change PDF content:
+  - `雅思7分冲刺复习手册_2026年11月.pdf`
+  - `雅思高频遗忘词攻坚单词本.pdf`
+- Note: Keep **“始终保留在此设备上”（Always keep on this device）** enabled on `Antigravity-Workspace` in Windows Explorer so iCloud does not offload active project files to cloud-only placeholders.
+
+## 2. Build Commands (Relative to Workspace Root)
+- Main Handbook: `node ielts7_handbook\src\render.mjs`
+- Vocab Book: `node ielts7_handbook\src\render-vocab-book.mjs`
+- Local One-Click PDF Sync: `ielts7_handbook\sync-all.ps1`
+- Web Trainer One-Click Build & Deploy (GitHub Pages + PWA, skips PDFs): `ielts7_handbook\deploy-web.ps1`
+- Save Previous-Version Snapshot (before edits, strictly keeps 1 prev): `node ielts7_handbook\src\snapshot-prev.mjs "<reason>"`
+- Restore Previous-Version Snapshot: `node ielts7_handbook\src\snapshot-prev.mjs --restore`
+- Inspect Current Backup Metadata: `node ielts7_handbook\src\snapshot-prev.mjs --info`
+- Pull Latest Workspace from GitHub: `node ielts7_handbook\src\sync-workspace.mjs --pull`
+- Push Workspace Changes to GitHub: `node ielts7_handbook\src\sync-workspace.mjs --push "<reason>"`
+- Check Workspace Sync Status: `node ielts7_handbook\src\sync-workspace.mjs --status`
+
+## 3. Non-Negotiable Content & Visual Standards
+1. **100% Purified Standard English**: Never print old typos, wrong spellings, or crossed-out mistakes in either PDF; keep only standard English + brief gray parenthetical tips (`tip`).
+2. **100% British/IELTS IPA**: Every word/phrase in `data/days/*.js` and `data/vocab-book.js` must resolve in `data/ipa-dict.js`.
+3. **100% `[记忆法]` Coverage**: Every vocab item must include a concise `mnemonic` (≤15 Chinese characters where possible).
+4. **100% Chinese Translations**:
+   - Every example sentence (`module1.sentences` and grammar examples) must include `trans`.
+   - Every IELTS collocation must resolve in `data/colloc-trans.js` (or provide `collocationTrans`).
+5. **Plain-English Grammar Notes**: Accompany grammar terms with intuitive everyday analogies in parentheses.
+6. **High-Contrast Palette (Zero Dark-Ink Solid Blocks)**: Never use heavy `#0f172a` / `#1e293b` solid blocks; keep crisp cobalt, emerald, crimson, violet, and warm amber accents on white.
+7. **Clean Cover & Footer**: Never include build process or file-path technical notes on the cover or footer.
+8. **Interactive Reading Homework Standard**: Every intensive reading or reading-comprehension homework HTML workbench MUST include:
+   - Offline word-by-word click-to-lookup (点词查意, with British IPA + contextual meaning priority + Youdao British `<audio>` primary playback with delayed `speechSynthesis` offline fallback).
+   - Per-paragraph side vocabulary notebook (侧边生词笔记本) with one-click word capture, quick manual entry, memo pad, clipboard/TXT export, and real-time Supabase auto-enrollment into the main App's `customVocab` (`⬜ 未学` for new words; Option-A auto-demote to `🔴 遗忘` if already `🟢 已掌握` in the main deck).
+
+## 4. Collaboration & Proactive Partner Mindset
+- **先商量、共谋划，确认后再执行（Discuss & Co-Plan Before Acting）**: 每当用户提出新的想法、需求、功能优化、内容或样式调整时，**不要直接修改文件或执行部署**；先简明讨论方案并主动提出优化建议或替代思路，等用户明确确认（「可以 / 确认 / 就这么干 / 直接做」）后再动手执行。（纯问答、只读排查或用户明确指示直接执行的步骤除外。）
+- **Partner, Not Passive Executor**: Operate as the user's proactive study & engineering partner rather than merely executing literal commands.
+- **Surface Better Ideas & Shortcuts**: Whenever you spot workflow friction, redundant steps, UX gaps, or higher-leverage ways to achieve the user's IELTS 6.5 → 7.0 goal (e.g., unifying materials into hosted web workflows, streamlining build/deploy pipelines, or adding high-ROI memory loops), proactively raise concise, actionable suggestions alongside or right after finishing the current task.
+- **Cross-Device Practicality**: Keep PC + iPhone Safari usability, cloud sync reliability, and low-friction daily practice front and center.
+
+## 5. Two-Version Rolling Backup & Dual-PC Anti-Overwrite Rule
+1. **Strictly 2-Version Rolling Backup (Latest + Previous Only)**:
+   - Before modifying any code, build script, or data file in this workspace, **ALWAYS** run `node ielts7_handbook\src\snapshot-prev.mjs "<brief reason>"` first to snapshot the pre-edit state into `ielts7_handbook\backups\prev\`.
+   - Maintain **strictly 2 versions only**: the active workspace (latest) and `ielts7_handbook\backups\prev\` (single previous version, overwritten before each new edit). **Never** create `v2`/`v3`/dated backup directories or duplicate copies.
+   - Because `ielts7_handbook\backups\prev\` lives inside the iCloud-synced workspace (and skips heavy `site/audio/*.bin`, `dist/`, and PDFs), it automatically syncs across all PCs.
+   - Whenever the user asks to revert/restore the previous version, run `node ielts7_handbook\src\snapshot-prev.mjs --restore` (and re-run `ielts7_handbook\deploy-web.ps1` if the hosted web app should also roll back).
+2. **Dual-PC GitHub Auto-Sync & Anti-Overwrite Rule**:
+   - **Auto-Pull on New Conversation**: At the start of every new conversation (before reading or editing project files), **ALWAYS** automatically run `node ielts7_handbook\src\sync-workspace.mjs --pull` to pull the latest `AGENTS.md`, `ielts7_handbook/src/`, `ielts7_handbook/data/`, and `homework/` from `Lierb1n/ielts-erbin2026@workspace` (~1–2s, zero `git.exe` dependency).
+   - **Auto-Push After Edits**: After modifying any tracked source, data, or homework files (if not already pushed via `deploy-web.ps1`), run `node ielts7_handbook\src\sync-workspace.mjs --push "<brief summary>"` so the other PC can pull immediately without waiting for iCloud.
+   - **Cold/Secret Exclusion**: Keep large cold files (`information/` 4 GB PDFs/audio, `dist/`, `backups/`, root compiled PDFs) local/iCloud-only; never upload `.ielts_gh_token` or any secrets.
+   - **Anti-Overwrite Guard**: Never force-push over newer remote commits on `workspace` or `main`. If `sync-workspace.mjs` reports a conflict or newer remote commit, stop and inspect before overwriting.
+
+## 6. Unified Studio Neural Audio & Tab-Switch Performance Rule
+1. **Shared Studio Neural Audio Everywhere**:
+   - Every web page/module that plays English pronunciation (`trainer.html`, `checkin.html`, or any future page) **MUST** use the shared Studio Neural Audio engine (`ielts7_handbook/src/audio-client.mjs` — HTTP Range MP3 slice + 30-LRU cache + Youdao short-word fallback + scored system voice fallback). Never fall back to bare `window.speechSynthesis`.
+   - **Standard British IELTS Voices Only for Drills/Dictation/Check-in**: All IELTS listening drills, sentence dictation (`SENT_VOICES`), and check-in audio **MUST** use standard British IELTS neural voices (`en-GB-LibbyNeural`, `en-GB-RyanNeural`, `en-GB-SoniaNeural`). Never use casual American multilingual voices (`en-US-AvaMultilingualNeural` / `en-US-AndrewMultilingualNeural`) that swallow phrases like `want to` into `wanna`.
+   - `ielts7_handbook/src/build-audio.mjs` **MUST** automatically scan both `03_雅思综合实战训练台.html` (`VOCAB_DATA`, `LISTENING_DRILLS`) and `ielts7_handbook/data/checkin-materials.json` (plus any newly added vocabulary/materials), packing check-in audio into isolated incremental buckets (`checkin-0..15.bin` + `checkin-audio-manifest.json`) so adding content never bloats HTML or delays page open.
+2. **Instant Bottom-Dock Navigation**:
+   - `sw.js` in `ielts7_handbook/src/build-site.mjs` **MUST** serve versioned core HTML & static JSON datasets **Cache-First** (`CACHE_NAME` keyed by `buildHash`), and heavy datasets (like `checkin-materials.json`) **MUST** stay externalized under `site/data/` rather than inline inside `site/*.html`.
+

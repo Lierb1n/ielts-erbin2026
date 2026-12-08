@@ -1,0 +1,1574 @@
+/* ==========================================================================
+   IELTS 7.0 Sprint Monograph — High-Contrast Deep-Tone Editorial Stylesheet
+   Purified Edition (Zero Error Residue · Priority Highlighting · Deep Palette)
+   ========================================================================== */
+
+:root {
+  --ink: #1f2937;
+  --ink-2: #374151;
+  --ink-muted: #64748b;
+  --paper: #ffffff;
+  --surface: #f8fafc;
+  --rule: #cbd5e1;
+  --rule-strong: #94a3b8;
+
+  /* 1. Royal Cobalt Blue — Grammar Core Rules & Formulas */
+  --indigo: #1d4ed8;
+  --indigo-bg: #eff6ff;
+  --indigo-badge: #dbeafe;
+  --indigo-border: #93c5fd;
+
+  /* 2. Emerald Green — Cambridge Enrichment & Paraphrasing */
+  --forest: #047857;
+  --forest-bg: #ecfdf5;
+  --forest-border: #6ee7b7;
+
+  /* 3. Crimson Rose & Royal Violet — IELTS 7.0+ Upgrades & Appendix */
+  --burgundy: #be123c;
+  --burgundy-bg: #fff1f2;
+  --burgundy-border: #fda4af;
+  --plum: #6d28d9;
+  --plum-bg: #f5f3ff;
+  --plum-border: #c4b5fd;
+
+  /* 4. Vibrant Cobalt & Warm Amber — Executive Summary & Pitfalls (Zero Dark-Ink Blocks) */
+  --slate: #1e40af;
+  --slate-bg: #f8fafc;
+  --amber-header: #b45309;
+  --terracotta: #c2410c;
+  --terracotta-bg: #fff7ed;
+  --terracotta-border: #fdba74;
+
+  /* Priority Star Accent */
+  --amber-dark: #92400e;
+  --amber-bg: #fef3c7;
+  --amber-border: #d97706;
+
+  --font-serif: "Georgia", "Noto Serif SC", "SimSun", serif;
+  --font-sans: "Segoe UI", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
+  --font-mono: "Consolas", "Segoe UI", monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 14.5mm 13mm 15.5mm 13mm;
+  @top-left {
+    content: "IELTS 7.0 SPRINT MONOGRAPH · 2026 NOV";
+    font-family: "Segoe UI", "Noto Sans SC", sans-serif;
+    font-size: 7.2pt;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #475569;
+    border-bottom: 0.8pt solid #94a3b8;
+    padding-bottom: 4pt;
+    margin-bottom: 6pt;
+  }
+  @top-right {
+    content: "雅思 7 分冲刺复习手册 · 2026 年 11 月";
+    font-family: "Noto Serif SC", "Georgia", serif;
+    font-size: 7.5pt;
+    font-weight: 700;
+    color: #1e40af;
+    border-bottom: 0.8pt solid #94a3b8;
+    padding-bottom: 4pt;
+    margin-bottom: 6pt;
+  }
+  @bottom-left {
+    content: "Core Lexis · Cambridge Paraphrasing · Band 7.0 Upgrade · Executive Summary";
+    font-family: "Segoe UI", "Noto Sans SC", sans-serif;
+    font-size: 7pt;
+    color: #64748b;
+    border-top: 0.8pt solid #cbd5e1;
+    padding-top: 4pt;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " / " counter(pages);
+    font-family: "Georgia", serif;
+    font-size: 7.8pt;
+    font-weight: 700;
+    color: #1d4ed8;
+    border-top: 0.8pt solid #cbd5e1;
+    padding-top: 4pt;
+  }
+}
+
+@page :first {
+  margin: 0;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left { content: none; border: none; }
+  @bottom-right { content: none; border: none; }
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #e2e8f0;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 9.1pt;
+  line-height: 1.5;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+@media print {
+  html, body { background: var(--paper); }
+}
+
+.handbook-shell {
+  max-width: 210mm;
+  margin: 0 auto;
+  background: var(--paper);
+}
+
+@media screen {
+  .handbook-shell {
+    margin: 18px auto 40px;
+    box-shadow: 0 12px 42px rgba(15, 23, 42, 0.16);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .day-chapter {
+    padding: 14mm 13mm;
+    border-top: 1px solid var(--rule);
+  }
+}
+
+/* ==========================================================================
+   COVER PAGE (Page 1 — Single-Page High-Contrast Architectural Layout)
+   ========================================================================== */
+
+.cover-page {
+  width: 100%;
+  height: 296mm;
+  padding: 8mm 14mm 7.5mm 14mm;
+  background: linear-gradient(180deg, #eff6ff 0%, #ffffff 34%, #ffffff 100%);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  page-break-after: always;
+  break-after: page;
+  overflow: hidden;
+}
+
+.cover-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 3pt solid var(--indigo);
+  border-bottom: 1pt solid var(--indigo);
+  padding: 4.5pt 0;
+  font-size: 7.5pt;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--indigo);
+  font-weight: 700;
+}
+
+.cover-hero {
+  margin-top: 2.2mm;
+  padding-bottom: 2mm;
+  border-bottom: 1.2pt solid var(--indigo-border);
+}
+
+.cover-eyebrow {
+  display: inline-block;
+  background: var(--indigo);
+  color: #ffffff;
+  font-size: 7pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 2pt 8pt;
+  border-radius: 2pt;
+  margin-bottom: 4.5pt;
+}
+
+.cover-title {
+  font-family: var(--font-serif);
+  font-size: 24.5pt;
+  line-height: 1.14;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 3.5pt 0;
+}
+
+.cover-title span.accent {
+  color: var(--indigo);
+}
+
+.cover-subtitle {
+  font-family: var(--font-serif);
+  font-size: 9.8pt;
+  color: var(--ink-muted);
+  margin: 0 0 4.5pt 0;
+  font-style: italic;
+}
+
+.cover-desc {
+  font-size: 8.4pt;
+  color: var(--ink-2);
+  margin: 0;
+  line-height: 1.46;
+}
+
+/* KPI Strip */
+.cover-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7pt;
+  margin: 2.5mm 0 2.5mm;
+}
+
+.kpi-card {
+  background: #ffffff;
+  border: 1pt solid var(--indigo-border);
+  border-top: 3pt solid var(--indigo);
+  padding: 5pt 8pt;
+  border-radius: 2.5pt;
+}
+
+.kpi-card.indigo { border-top-color: var(--indigo); background: var(--indigo-bg); }
+.kpi-card.forest { border-top-color: var(--forest); background: var(--forest-bg); border-color: var(--forest-border); }
+.kpi-card.burgundy { border-top-color: var(--burgundy); background: var(--burgundy-bg); border-color: var(--burgundy-border); }
+
+.kpi-val {
+  font-family: var(--font-serif);
+  font-size: 17pt;
+  font-weight: 700;
+  color: var(--indigo);
+  line-height: 1.1;
+}
+
+.kpi-card.indigo .kpi-val { color: var(--indigo); }
+.kpi-card.forest .kpi-val { color: var(--forest); }
+.kpi-card.burgundy .kpi-val { color: var(--burgundy); }
+
+.kpi-label {
+  font-size: 7pt;
+  font-weight: 600;
+  color: var(--ink-2);
+  margin-top: 1.5pt;
+}
+
+/* Four Modules Legend */
+.cover-legend {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5pt 8pt;
+  background: #f8fafc;
+  border: 1pt solid var(--indigo-border);
+  border-left: 3.5pt solid var(--indigo);
+  padding: 4.5pt 8pt;
+  border-radius: 2.5pt;
+  margin-bottom: 2.2mm;
+}
+
+.cover-alert-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8pt;
+  background: #fff1f2;
+  border: 0.9pt solid #fda4af;
+  border-left: 3.5pt solid #881337;
+  padding: 3.5pt 8pt;
+  border-radius: 2.5pt;
+  margin-bottom: 2.2mm;
+  font-size: 7.2pt;
+  color: #4c0519;
+  font-weight: 600;
+}
+
+.cover-alert-legend strong {
+  color: #881337;
+  font-weight: 800;
+}
+
+.legend-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 5.5pt;
+  font-size: 7.4pt;
+  color: var(--ink-2);
+  line-height: 1.36;
+}
+
+.legend-swatch {
+  width: 7pt;
+  height: 7pt;
+  border-radius: 1.5pt;
+  margin-top: 2pt;
+  flex-shrink: 0;
+}
+
+.legend-swatch.indigo { background: var(--indigo); }
+.legend-swatch.forest { background: var(--forest); }
+.legend-swatch.burgundy { background: var(--burgundy); }
+.legend-swatch.slate { background: var(--amber-header); }
+
+/* Table of Contents */
+.toc-section { flex: 1; }
+
+.toc-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1.5pt solid var(--indigo);
+  padding-bottom: 2pt;
+  margin-bottom: 3.5pt;
+}
+
+.toc-heading h2 {
+  font-family: var(--font-serif);
+  font-size: 10.4pt;
+  margin: 0;
+  color: var(--indigo);
+}
+
+.toc-heading span {
+  font-size: 6.8pt;
+  font-weight: 600;
+  color: var(--ink-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8pt;
+}
+
+.toc-row {
+  display: grid;
+  grid-template-columns: 34pt 1fr auto;
+  align-items: center;
+  gap: 7pt;
+  padding: 2.1pt 7.5pt;
+  border: 0.8pt solid var(--rule);
+  border-left: 3pt solid var(--indigo);
+  border-radius: 2.5pt;
+  text-decoration: none;
+  color: inherit;
+  background: #ffffff;
+}
+
+.toc-row.map-row {
+  background: var(--plum-bg);
+  border-color: var(--plum-border);
+  border-left-color: var(--plum);
+}
+
+.toc-row.map-row .toc-day { color: var(--plum); font-size: 11.5pt; }
+.toc-row.map-row .toc-badge { background: var(--plum); color: #ffffff; border-color: var(--plum); }
+
+.toc-row.app-row {
+  background: var(--forest-bg);
+  border-color: var(--forest-border);
+  border-left-color: var(--forest);
+}
+.toc-row.app-row .toc-day { color: var(--forest); font-size: 11.5pt; }
+.toc-row.app-row .toc-badge { background: var(--forest); color: #ffffff; border-color: var(--forest); }
+
+.toc-row.latest {
+  background: var(--indigo-bg);
+  border-color: var(--indigo-border);
+  border-left-color: var(--burgundy);
+}
+
+.toc-day {
+  font-family: var(--font-serif);
+  font-size: 14.5pt;
+  font-weight: 700;
+  color: var(--indigo);
+  line-height: 1;
+  text-align: center;
+  border-right: 1pt solid var(--rule);
+  padding-right: 7pt;
+}
+
+.toc-row.latest .toc-day { color: var(--burgundy); }
+
+.toc-day small {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 6pt;
+  font-weight: 700;
+  color: var(--ink-muted);
+  letter-spacing: 0.08em;
+  margin-bottom: 1.5pt;
+}
+
+.toc-main-title {
+  font-weight: 700;
+  font-size: 8.6pt;
+  color: var(--ink);
+  margin-bottom: 0.5pt;
+}
+
+.toc-main-sub {
+  font-size: 7pt;
+  color: var(--ink-muted);
+}
+
+.toc-badge {
+  font-size: 6.8pt;
+  font-weight: 700;
+  padding: 1.5pt 6pt;
+  border-radius: 2pt;
+  background: var(--indigo-bg);
+  color: var(--indigo);
+  border: 0.6pt solid var(--indigo-border);
+  white-space: nowrap;
+}
+
+.toc-row.latest .toc-badge {
+  background: var(--burgundy);
+  color: #ffffff;
+  border-color: var(--burgundy);
+}
+
+.cover-footer {
+  margin-top: 2.5mm;
+  padding-top: 4pt;
+  border-top: 1pt solid var(--indigo);
+  display: flex;
+  justify-content: space-between;
+  font-size: 7.2pt;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   DAY CHAPTER HEADER
+   ========================================================================== */
+
+.day-chapter {
+  page-break-before: always;
+  break-before: page;
+}
+
+.day-header {
+  display: grid;
+  grid-template-columns: 52pt 1fr;
+  gap: 11pt;
+  align-items: stretch;
+  border-top: 3pt solid var(--slate);
+  border-bottom: 1.2pt solid var(--slate);
+  padding: 8pt 0 9pt;
+  margin-bottom: 10pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.day-date-box {
+  background: var(--indigo-bg);
+  color: var(--indigo);
+  border: 1.2pt solid var(--indigo-border);
+  border-top: 3pt solid var(--indigo);
+  border-radius: 2.5pt;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 6pt 4pt;
+}
+
+.day-date-box .month {
+  font-size: 6.8pt;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--indigo);
+}
+
+.day-date-box .num {
+  font-family: var(--font-serif);
+  font-size: 24pt;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.day-meta-top {
+  display: flex;
+  align-items: center;
+  gap: 7pt;
+  margin-bottom: 2.5pt;
+}
+
+.day-date-full {
+  font-size: 8pt;
+  font-weight: 700;
+  color: var(--indigo);
+  letter-spacing: 0.05em;
+}
+
+.latest-pill {
+  font-size: 6.8pt;
+  font-weight: 700;
+  background: var(--burgundy);
+  color: #ffffff;
+  padding: 1.5pt 6pt;
+  border-radius: 2pt;
+  letter-spacing: 0.06em;
+}
+
+.day-title {
+  font-family: var(--font-serif);
+  font-size: 15.5pt;
+  font-weight: 700;
+  color: var(--slate);
+  margin: 0 0 2pt 0;
+  line-height: 1.24;
+}
+
+.day-subtitle {
+  font-family: var(--font-serif);
+  font-size: 8.4pt;
+  color: var(--ink-muted);
+  font-style: italic;
+  margin: 0 0 5pt 0;
+}
+
+.day-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4pt;
+}
+
+.day-tag {
+  font-size: 7.2pt;
+  font-weight: 600;
+  background: var(--slate-bg);
+  border: 0.7pt solid var(--rule-strong);
+  color: var(--slate);
+  padding: 1.2pt 6pt;
+  border-radius: 2pt;
+}
+
+/* ==========================================================================
+   MODULE HEADERS (Multi-Dark High Contrast)
+   ========================================================================== */
+
+.module-block { margin-bottom: 12pt; }
+
+.module-header {
+  display: flex;
+  align-items: center;
+  gap: 8pt;
+  margin: 11pt 0 7pt;
+  padding: 5pt 8pt;
+  border-radius: 2.5pt;
+  color: #ffffff;
+  background: var(--indigo);
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.module-header.m1 { background: var(--indigo); }
+.module-header.m2 { background: var(--forest); }
+.module-header.m3 { background: var(--burgundy); }
+.module-header.m4 { background: var(--amber-header); }
+.module-header.m5 { background: var(--plum); }
+
+.module-num {
+  font-size: 7pt;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 1.5pt 6pt;
+  border-radius: 2pt;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.module-title {
+  font-family: var(--font-serif);
+  font-size: 11pt;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.module-en {
+  margin-left: auto;
+  font-size: 7.1pt;
+  color: rgba(255, 255, 255, 0.84);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sub-heading {
+  font-size: 9.2pt;
+  font-weight: 800;
+  color: var(--indigo);
+  margin: 8.5pt 0 4pt;
+  display: flex;
+  align-items: center;
+  gap: 5.5pt;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.sub-heading::before {
+  content: "";
+  display: inline-block;
+  width: 3.5pt;
+  height: 10pt;
+  background: var(--indigo);
+  border-radius: 1pt;
+}
+
+.sub-heading.forest { color: var(--forest); }
+.sub-heading.forest::before { background: var(--forest); }
+
+.sub-note {
+  font-size: 8pt;
+  color: var(--ink-muted);
+  margin: 0 0 6pt;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* ==========================================================================
+   VOCABULARY & GRAMMAR TABLES + PRIORITY HIGHLIGHTING
+   ========================================================================== */
+
+.editorial-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.3pt;
+  margin-bottom: 8pt;
+}
+
+.editorial-table thead { display: table-header-group; }
+
+.editorial-table th {
+  background: var(--indigo-bg);
+  color: var(--indigo);
+  font-weight: 800;
+  text-align: left;
+  padding: 4.5pt 6pt;
+  border-top: 1.5pt solid var(--indigo);
+  border-bottom: 1pt solid var(--indigo-border);
+  font-size: 7.8pt;
+}
+
+.editorial-table td {
+  padding: 4.2pt 6pt;
+  border-bottom: 0.6pt solid var(--rule);
+  vertical-align: top;
+}
+
+.editorial-table tbody tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.editorial-table tbody tr:nth-child(even) { background: #f8fafc; }
+
+.editorial-table tbody tr.is-priority {
+  background: #f0f6ff;
+}
+
+.editorial-table tbody tr.is-alert-row {
+  background: #fff1f2 !important;
+}
+
+.editorial-table tbody tr.is-alert-row td:first-child {
+  border-left: 3pt solid #9f1239;
+}
+
+/* IELTS Dark-Tone Alert Marks (High Contrast · Zero Heavy Black Blocks) */
+mark.ielts-alert {
+  background: #ffe4e6;
+  color: #881337;
+  font-weight: 800;
+  padding: 0.4pt 3.2pt;
+  border-radius: 2pt;
+  border-bottom: 1.5pt solid #9f1239;
+}
+
+mark.ielts-core {
+  background: #dbeafe;
+  color: #1e3a8a;
+  font-weight: 800;
+  padding: 0.4pt 3.2pt;
+  border-radius: 2pt;
+  border-bottom: 1.5pt solid #1e3a8a;
+}
+
+mark.ielts-trap {
+  background: #ffedd5;
+  color: #9a3412;
+  font-weight: 800;
+  padding: 0.4pt 3.2pt;
+  border-radius: 2pt;
+  border-bottom: 1.5pt solid #9a3412;
+}
+
+.word-cell {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: var(--slate);
+  font-size: 8.8pt;
+}
+
+.word-priority-badge {
+  display: inline-block;
+  background: var(--indigo-badge);
+  color: var(--indigo);
+  border: 0.8pt solid var(--indigo-border);
+  font-family: var(--font-serif);
+  font-weight: 800;
+  padding: 1pt 5pt;
+  border-radius: 2.5pt;
+  line-height: 1.3;
+}
+
+.star-pill {
+  display: inline-block;
+  margin-top: 2.5pt;
+  font-family: var(--font-sans);
+  font-size: 6.5pt;
+  font-weight: 800;
+  background: var(--amber-bg);
+  color: var(--amber-dark);
+  border: 0.7pt solid var(--amber-border);
+  padding: 0.5pt 4.5pt;
+  border-radius: 2pt;
+  letter-spacing: 0.02em;
+}
+
+.pos-cell {
+  font-family: var(--font-mono);
+  font-size: 7.4pt;
+  font-weight: 600;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.colloc-cell {
+  font-family: var(--font-serif);
+  font-size: 8.1pt;
+  font-weight: 600;
+  color: var(--forest);
+}
+
+.colloc-trans {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 7.2pt;
+  font-weight: 500;
+  color: #475569;
+  margin-top: 1.5pt;
+  line-height: 1.36;
+}
+
+.twin-colloc-trans {
+  font-family: var(--font-sans);
+  color: #475569;
+  font-weight: 500;
+}
+
+.rule-tip {
+  color: var(--ink-muted);
+  font-size: 7.6pt;
+}
+
+.ipa-text {
+  display: block;
+  font-family: "Segoe UI", "Arial", sans-serif;
+  font-size: 7.4pt;
+  font-weight: 600;
+  color: #3730a3;
+  margin-top: 1.5pt;
+  line-height: 1.32;
+}
+
+.ipa-inline {
+  font-family: "Segoe UI", "Arial", sans-serif;
+  font-size: 7.5pt;
+  font-weight: 600;
+  color: #3730a3;
+  margin-left: 3pt;
+}
+
+.mnemonic-line {
+  margin-top: 2.5pt;
+  font-size: 7.5pt;
+  line-height: 1.42;
+  color: var(--forest);
+  font-weight: 500;
+}
+
+.mnemonic-tag {
+  display: inline-block;
+  font-size: 6.6pt;
+  font-weight: 800;
+  background: var(--forest-bg);
+  color: var(--forest);
+  border: 0.6pt solid var(--forest-border);
+  padding: 0.3pt 3.5pt;
+  border-radius: 2pt;
+  margin-right: 4pt;
+  vertical-align: 0.5pt;
+}
+
+/* ==========================================================================
+   TWO-COL MINI PANELS
+   ========================================================================== */
+
+.two-col-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7pt;
+  margin-bottom: 8pt;
+}
+
+.mini-panel {
+  background: var(--indigo-bg);
+  border: 0.9pt solid var(--indigo-border);
+  border-left: 3pt solid var(--indigo);
+  border-radius: 2.5pt;
+  padding: 7pt 9pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.mini-panel-title {
+  font-size: 8.3pt;
+  font-weight: 800;
+  color: var(--indigo);
+  margin: 0 0 4.5pt;
+  padding-bottom: 3pt;
+  border-bottom: 0.8pt solid var(--indigo-border);
+}
+
+.mini-kv-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 8pt;
+}
+
+.mini-kv-list li {
+  padding: 2.2pt 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 8pt;
+  border-bottom: 0.5pt dashed #cbd5e1;
+}
+
+.mini-kv-list li:last-child { border-bottom: none; }
+
+.mini-kv-list .k {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: var(--slate);
+}
+
+.mini-kv-list .v {
+  color: var(--ink-2);
+  text-align: right;
+}
+
+/* ==========================================================================
+   STANDARD SENTENCES LIST (100% Purified)
+   ========================================================================== */
+
+.sentence-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4.5pt;
+  margin-bottom: 8pt;
+}
+
+.sentence-card {
+  display: grid;
+  grid-template-columns: 24pt 1fr;
+  gap: 7pt;
+  padding: 5.5pt 8pt;
+  background: #ffffff;
+  border: 0.8pt solid var(--rule);
+  border-left: 2.8pt solid var(--indigo);
+  border-radius: 2pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.sentence-card.is-alert {
+  background: #fff5f6;
+  border-color: #fda4af;
+  border-left: 3.8pt solid #9f1239;
+}
+
+.sentence-alert-tag {
+  display: inline-block;
+  font-size: 6.5pt;
+  font-weight: 800;
+  color: #ffffff;
+  background: #9f1239;
+  padding: 0.5pt 4.5pt;
+  border-radius: 2pt;
+  margin-right: 4pt;
+  vertical-align: middle;
+}
+
+.sentence-num {
+  font-family: var(--font-serif);
+  font-weight: 800;
+  font-size: 8.6pt;
+  color: var(--indigo);
+  padding-top: 1pt;
+}
+
+.sentence-group-tag {
+  display: inline-block;
+  font-size: 6.7pt;
+  font-weight: 700;
+  color: var(--indigo);
+  background: var(--indigo-badge);
+  padding: 0.5pt 4.5pt;
+  border-radius: 2pt;
+  margin-right: 4pt;
+  vertical-align: middle;
+}
+
+.sentence-en {
+  font-family: var(--font-serif);
+  font-size: 8.9pt;
+  color: var(--slate);
+  line-height: 1.48;
+}
+
+.sentence-trans {
+  font-size: 8.1pt;
+  color: #334155;
+  margin-top: 2.5pt;
+  line-height: 1.46;
+}
+
+.sentence-note {
+  font-size: 7.6pt;
+  color: var(--ink-muted);
+  margin-top: 2pt;
+}
+
+/* ==========================================================================
+   GRAMMAR CORE CARDS (Deep Indigo #1E3A8A)
+   ========================================================================== */
+
+.grammar-card {
+  background: #ffffff;
+  border: 1pt solid var(--indigo-border);
+  border-left: 3.5pt solid var(--indigo);
+  border-radius: 3pt;
+  margin-bottom: 7.5pt;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.grammar-card.is-ielts-focus {
+  border-color: #fda4af;
+  border-left: 4.5pt solid #881337;
+}
+
+.grammar-card-head {
+  background: var(--indigo-bg);
+  border-bottom: 0.9pt solid var(--indigo-border);
+  padding: 5.5pt 9.5pt;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6pt;
+}
+
+.grammar-card.is-ielts-focus .grammar-card-head {
+  background: #ffe4e6;
+  border-bottom: 1.2pt solid #be123c;
+}
+
+.grammar-card-title {
+  font-size: 9.2pt;
+  font-weight: 800;
+  color: var(--indigo);
+  margin: 0;
+}
+
+.grammar-card.is-ielts-focus .grammar-card-title {
+  color: #881337;
+}
+
+.ielts-alert-pill {
+  background: #881337;
+  color: #ffffff;
+  font-size: 6.7pt;
+  font-weight: 800;
+  padding: 1.5pt 6pt;
+  border-radius: 2pt;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.grammar-exam-alert {
+  margin-top: 6pt;
+  padding: 5pt 8pt;
+  background: #fff1f2;
+  border: 0.8pt solid #fda4af;
+  border-left: 3.5pt solid #881337;
+  border-radius: 2pt;
+  font-size: 7.9pt;
+  color: #881337;
+  line-height: 1.48;
+}
+
+.grammar-exam-alert strong {
+  color: #881337;
+  font-weight: 800;
+}
+
+.grammar-card-body {
+  padding: 7pt 9.5pt;
+}
+
+.grammar-summary {
+  font-size: 8.2pt;
+  color: var(--ink-2);
+  margin: 0 0 6pt;
+}
+
+.grammar-bullets {
+  margin: 4pt 0 0;
+  padding-left: 14pt;
+  font-size: 8.2pt;
+  color: var(--ink-2);
+}
+
+.grammar-bullets li { margin-bottom: 3pt; }
+
+.grammar-bullets strong, .grammar-summary strong {
+  color: var(--indigo);
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 7.9pt;
+  font-weight: 700;
+  background: var(--indigo-badge);
+  color: var(--indigo);
+  padding: 0.5pt 3.5pt;
+  border-radius: 2pt;
+}
+
+/* ==========================================================================
+   MODULE 2: CAMBRIDGE ENRICHMENT & PARAPHRASING (Deep Forest Green #065F46)
+   ========================================================================== */
+
+.meaning-fix-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6pt;
+  margin-bottom: 8pt;
+}
+
+.meaning-fix-card {
+  background: var(--forest-bg);
+  border: 0.9pt solid var(--forest-border);
+  border-left: 3pt solid var(--forest);
+  border-radius: 2.5pt;
+  padding: 6pt 8.5pt;
+  font-size: 8pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.mf-word {
+  font-family: var(--font-serif);
+  font-weight: 800;
+  font-size: 9.2pt;
+  color: var(--forest);
+  margin-bottom: 2.5pt;
+}
+
+.mf-keep {
+  font-weight: 700;
+  color: var(--slate);
+  margin-bottom: 2pt;
+}
+
+.mf-tip {
+  font-size: 7.5pt;
+  color: var(--ink-2);
+}
+
+.colloc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5.5pt;
+  margin-bottom: 8pt;
+}
+
+.colloc-item {
+  background: #ffffff;
+  border: 0.8pt solid var(--forest-border);
+  border-left: 3pt solid var(--forest);
+  padding: 4.5pt 7.5pt;
+  border-radius: 2pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.colloc-phrase {
+  font-family: var(--font-serif);
+  font-weight: 800;
+  font-size: 8.6pt;
+  color: var(--slate);
+}
+
+.colloc-meaning {
+  font-size: 7.9pt;
+  color: var(--forest);
+  font-weight: 700;
+}
+
+.colloc-ctx {
+  font-size: 7.3pt;
+  color: var(--ink-muted);
+}
+
+.paraphrase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5.5pt;
+  margin-bottom: 6pt;
+}
+
+.para-pill {
+  background: var(--forest-bg);
+  border: 0.9pt solid var(--forest-border);
+  border-radius: 2.5pt;
+  padding: 5pt 7.5pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.para-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5pt;
+}
+
+.para-cat {
+  font-size: 6.6pt;
+  font-weight: 800;
+  color: #ffffff;
+  background: var(--forest);
+  padding: 1pt 4.5pt;
+  border-radius: 2pt;
+  white-space: nowrap;
+}
+
+.para-pair {
+  font-family: var(--font-serif);
+  font-size: 8.2pt;
+  color: var(--slate);
+  line-height: 1.4;
+}
+
+.para-pair .arrow {
+  color: var(--forest);
+  font-weight: 800;
+  margin: 0 3pt;
+}
+
+.para-pair .target {
+  color: var(--forest);
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   MODULE 3: IELTS 7.0 UPGRADE (Deep Burgundy #881337 & Deep Plum #4C1D95)
+   ========================================================================== */
+
+.m3-lead {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.upgrade-card {
+  background: #ffffff;
+  border: 1pt solid var(--burgundy-border);
+  border-top: 3pt solid var(--burgundy);
+  border-left: 3pt solid var(--burgundy);
+  border-radius: 3pt;
+  padding: 8.5pt 10pt;
+  margin-bottom: 8pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.upgrade-badge {
+  display: inline-block;
+  font-size: 7pt;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: var(--burgundy);
+  padding: 1.8pt 7pt;
+  border-radius: 2pt;
+  margin-bottom: 5pt;
+}
+
+.upgrade-orig {
+  font-size: 8pt;
+  color: var(--ink-muted);
+  background: var(--slate-bg);
+  padding: 4pt 7pt;
+  border-radius: 2pt;
+  margin-bottom: 6pt;
+}
+
+.upgrade-orig strong { color: var(--slate); }
+
+.upgrade-model {
+  font-family: var(--font-serif);
+  font-size: 10.2pt;
+  line-height: 1.56;
+  color: var(--slate);
+  font-weight: 700;
+  margin-bottom: 3.5pt;
+}
+
+.upgrade-trans {
+  font-size: 8.1pt;
+  color: var(--ink-2);
+  margin-bottom: 6.5pt;
+}
+
+.breakdown-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4.5pt;
+  margin-bottom: 6pt;
+}
+
+.bd-chip {
+  font-size: 7.6pt;
+  padding: 3.5pt 6.5pt;
+  border-radius: 2pt;
+  border: 0.9pt solid var(--plum-border);
+  background: var(--plum-bg);
+  line-height: 1.38;
+}
+
+.bd-chip.indigo { background: var(--indigo-bg); border-color: var(--indigo-border); }
+.bd-chip.forest { background: var(--forest-bg); border-color: var(--forest-border); }
+.bd-chip.burgundy { background: var(--burgundy-bg); border-color: var(--burgundy-border); }
+.bd-chip.slate { background: var(--slate-bg); border-color: var(--rule-strong); }
+
+.bd-role {
+  display: block;
+  font-size: 6.7pt;
+  font-weight: 800;
+  color: var(--plum);
+  letter-spacing: 0.03em;
+}
+
+.bd-chip.indigo .bd-role { color: var(--indigo); }
+.bd-chip.forest .bd-role { color: var(--forest); }
+.bd-chip.burgundy .bd-role { color: var(--burgundy); }
+.bd-chip.slate .bd-role { color: var(--slate); }
+
+.bd-text {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--slate);
+}
+
+.upgrade-tip {
+  font-size: 7.9pt;
+  color: var(--burgundy);
+  background: var(--burgundy-bg);
+  border-left: 2.5pt solid var(--burgundy);
+  padding: 4.5pt 7.5pt;
+  border-radius: 2pt;
+}
+
+/* ==========================================================================
+   MODULE 4: DAILY EXECUTIVE SUMMARY (Deep Slate #0F172A & Deep Terracotta #9A3412)
+   ========================================================================== */
+
+.summary-card {
+  background: #f8fafc;
+  border: 1pt solid var(--indigo-border);
+  border-top: 3pt solid var(--amber-header);
+  border-radius: 3.5pt;
+  padding: 10pt 11pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9pt;
+  margin-bottom: 8pt;
+}
+
+.summary-col-title {
+  font-size: 8.5pt;
+  font-weight: 800;
+  color: #ffffff;
+  background: var(--indigo);
+  padding: 3.5pt 7pt;
+  border-radius: 2pt;
+  margin: 0 0 5.5pt;
+}
+
+.summary-col-title.pitfall {
+  background: var(--terracotta);
+}
+
+.takeaway-list {
+  margin: 0;
+  padding-left: 13pt;
+  font-size: 8.1pt;
+  color: var(--slate);
+  line-height: 1.5;
+}
+
+.takeaway-list li { margin-bottom: 4.5pt; }
+.takeaway-list strong { color: var(--indigo); font-weight: 800; }
+
+.pitfall-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4.5pt;
+}
+
+.pitfall-item {
+  background: var(--terracotta-bg);
+  border: 0.8pt solid var(--terracotta-border);
+  border-left: 3pt solid var(--terracotta);
+  padding: 4.5pt 7pt;
+  border-radius: 2pt;
+  font-size: 7.8pt;
+  color: var(--slate);
+  line-height: 1.45;
+}
+
+.pitfall-item strong {
+  color: var(--terracotta);
+  font-weight: 800;
+  display: block;
+  margin-bottom: 1pt;
+}
+
+.pitfall-item.is-critical {
+  background: #ffe4e6;
+  border-color: #fb7185;
+  border-left: 4pt solid #881337;
+  color: #4c0519;
+}
+
+.pitfall-item.is-critical strong {
+  color: #881337;
+}
+
+.critical-pill {
+  display: inline-block;
+  background: #881337;
+  color: #ffffff;
+  font-size: 6.3pt;
+  font-weight: 800;
+  padding: 0.5pt 4pt;
+  border-radius: 2pt;
+  margin-left: 4pt;
+  vertical-align: 0.5pt;
+}
+
+.quiz-box {
+  background: #ffffff;
+  border: 1pt solid var(--rule-strong);
+  border-left: 3pt solid var(--indigo);
+  border-radius: 2.5pt;
+  padding: 7pt 9pt;
+}
+
+.quiz-title {
+  font-size: 8.4pt;
+  font-weight: 800;
+  color: var(--indigo);
+  margin: 0 0 4.5pt;
+}
+
+.quiz-list {
+  margin: 0 0 6pt;
+  padding-left: 14pt;
+  font-size: 8pt;
+  color: var(--slate);
+}
+
+.quiz-list li { margin-bottom: 3pt; }
+
+.quiz-answers {
+  border-top: 0.8pt dashed var(--rule-strong);
+  padding-top: 4.5pt;
+  font-size: 7.4pt;
+  color: var(--ink-muted);
+  line-height: 1.48;
+}
+
+.quiz-answers strong { color: var(--forest); font-weight: 800; }
+
+.next-preview {
+  margin-top: 6pt;
+  padding: 4.5pt 7.5pt;
+  background: var(--indigo-bg);
+  border-left: 3pt solid var(--indigo);
+  border-radius: 2pt;
+  font-size: 7.8pt;
+  font-weight: 600;
+  color: var(--indigo);
+}
+
+/* ==========================================================================
+   IRON-LAW CALLOUT & GRAMMAR MAP VISUAL COMPONENTS
+   ========================================================================== */
+
+.iron-law-banner {
+  background: #fef3c7;
+  color: #7c2d12;
+  border: 1.1pt solid #f59e0b;
+  border-left: 4.5pt solid #9a3412;
+  border-radius: 3pt;
+  padding: 8pt 11pt;
+  margin: 0 0 9pt;
+  font-size: 8.6pt;
+  line-height: 1.55;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.iron-law-banner .il-tag {
+  display: inline-block;
+  background: #9a3412;
+  color: #ffffff;
+  font-size: 7pt;
+  font-weight: 800;
+  padding: 1pt 5.5pt;
+  border-radius: 2pt;
+  margin-right: 6pt;
+  vertical-align: middle;
+  letter-spacing: 0.04em;
+}
+
+.onion-box {
+  background: var(--burgundy-bg);
+  border: 1pt solid var(--burgundy-border);
+  border-left: 3.5pt solid var(--burgundy);
+  border-radius: 3pt;
+  padding: 7.5pt 10pt;
+  margin: 7pt 0 9pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.onion-title {
+  font-size: 8.5pt;
+  font-weight: 800;
+  color: var(--burgundy);
+  margin: 0 0 4pt;
+}
+
+.onion-sent {
+  font-family: var(--font-serif);
+  font-size: 8.9pt;
+  font-weight: 700;
+  color: var(--slate);
+  background: #ffffff;
+  padding: 5pt 7.5pt;
+  border-radius: 2pt;
+  border: 0.7pt solid var(--burgundy-border);
+  margin-bottom: 5pt;
+}
+
+.onion-steps {
+  margin: 0;
+  padding-left: 13pt;
+  font-size: 7.9pt;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+.onion-steps li:last-child {
+  font-weight: 800;
+  color: var(--forest);
+}
+
+.bridge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6.5pt;
+  margin: 6pt 0 9pt;
+}
+
+.bridge-card {
+  background: var(--indigo-bg);
+  border: 0.9pt solid var(--indigo-border);
+  border-left: 3.2pt solid var(--indigo);
+  border-radius: 2.5pt;
+  padding: 7pt 9pt;
+  font-size: 8pt;
+  line-height: 1.5;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.bridge-card.terra {
+  background: var(--terracotta-bg);
+  border-color: var(--terracotta-border);
+  border-left-color: var(--terracotta);
+}
+
+.bridge-card.is-critical {
+  background: #fff1f2;
+  border-color: #fda4af;
+  border-left: 4pt solid #881337;
+}
+
+.bridge-card h4 {
+  margin: 0 0 3.5pt;
+  font-size: 8.4pt;
+  font-weight: 800;
+  color: var(--indigo);
+}
+
+.bridge-card.terra h4 {
+  color: var(--terracotta);
+}
+
+.bridge-card.is-critical h4 {
+  color: #881337;
+}
+
+/* Compact 2-Page Spread Polish for Module 00-A Grammar Map */
+.grammar-map-chapter .editorial-table td { padding: 3pt 5.5pt; font-size: 8pt; }
+.grammar-map-chapter .editorial-table th { padding: 3.5pt 5.5pt; font-size: 7.5pt; }
+.grammar-map-chapter .module-header { margin: 7.5pt 0 5pt; padding: 4pt 7.5pt; }
+.grammar-map-chapter .module-block { margin-bottom: 7pt; }
+.grammar-map-chapter .iron-law-banner { padding: 6.5pt 10pt; margin-bottom: 7pt; font-size: 8.3pt; }
+.grammar-map-chapter .onion-box { padding: 6pt 9pt; margin: 5pt 0 7pt; }
+.grammar-map-chapter .bridge-grid { gap: 5pt; margin: 4.5pt 0 5pt; }
+.grammar-map-chapter .bridge-card { padding: 5.5pt 8pt; font-size: 7.7pt; line-height: 1.44; }
