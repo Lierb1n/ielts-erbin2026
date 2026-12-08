@@ -1948,6 +1948,46 @@
     return out;
   }
 
+  function mergeCustomWordLists(a, b, maxLen, preferB) {
+    var lists = preferB
+      ? [Array.isArray(b) ? b : [], Array.isArray(a) ? a : []]
+      : [Array.isArray(a) ? a : [], Array.isArray(b) ? b : []];
+    var map = Object.create(null);
+    var order = [];
+    for (var li = 0; li < lists.length; li++) {
+      var list = lists[li];
+      for (var ji = 0; ji < list.length; ji++) {
+        var it = list[ji];
+        if (!isObj(it) || !it.word) continue;
+        var w = String(it.word || '').trim();
+        var lk = w.toLowerCase();
+        if (!lk) continue;
+        if (!map[lk]) {
+          map[lk] = cloneJson(it);
+          map[lk].word = w;
+          order.push(lk);
+        } else {
+          var prev = map[lk];
+          prev.id = prev.id || it.id || '';
+          prev.ipa = prev.ipa || it.ipa || '';
+          prev.pos = prev.pos || it.pos || '';
+          prev.meaning = prev.meaning || it.meaning || '';
+          prev.source = prev.source || it.source || '';
+          prev.collocation = prev.collocation || it.collocation || '';
+          prev.example_en = prev.example_en || it.example_en || '';
+          prev.example_zh = prev.example_zh || it.example_zh || '';
+          prev.addedAt = Math.max(Number(prev.addedAt || 0), Number(it.addedAt || 0)) || Date.now();
+        }
+      }
+    }
+    var out = [];
+    for (var oi = 0; oi < order.length; oi++) {
+      out.push(map[order[oi]]);
+    }
+    out.sort(function (x, y) { return Number(y.addedAt || 0) - Number(x.addedAt || 0); });
+    return maxLen && out.length > maxLen ? out.slice(0, maxLen) : out;
+  }
+
   function gsScore(gs) {
     if (!isObj(gs)) return -1;
     var comp = Number(gs.completedGroupCount || 0);
@@ -2085,6 +2125,46 @@
     return out;
   }
 
+  function mergeCustomWordLists(a, b, maxLen, preferB) {
+    var lists = preferB
+      ? [Array.isArray(b) ? b : [], Array.isArray(a) ? a : []]
+      : [Array.isArray(a) ? a : [], Array.isArray(b) ? b : []];
+    var map = Object.create(null);
+    var order = [];
+    for (var li = 0; li < lists.length; li++) {
+      var list = lists[li];
+      for (var ji = 0; ji < list.length; ji++) {
+        var it = list[ji];
+        if (!isObj(it) || !it.word) continue;
+        var w = String(it.word || '').trim();
+        var lk = w.toLowerCase();
+        if (!lk) continue;
+        if (!map[lk]) {
+          map[lk] = cloneJson(it);
+          map[lk].word = w;
+          order.push(lk);
+        } else {
+          var prev = map[lk];
+          prev.id = prev.id || it.id || '';
+          prev.ipa = prev.ipa || it.ipa || '';
+          prev.pos = prev.pos || it.pos || '';
+          prev.meaning = prev.meaning || it.meaning || '';
+          prev.source = prev.source || it.source || '';
+          prev.collocation = prev.collocation || it.collocation || '';
+          prev.example_en = prev.example_en || it.example_en || '';
+          prev.example_zh = prev.example_zh || it.example_zh || '';
+          prev.addedAt = Math.max(Number(prev.addedAt || 0), Number(it.addedAt || 0)) || Date.now();
+        }
+      }
+    }
+    var out = [];
+    for (var oi = 0; oi < order.length; oi++) {
+      out.push(map[order[oi]]);
+    }
+    out.sort(function (x, y) { return Number(y.addedAt || 0) - Number(x.addedAt || 0); });
+    return maxLen && out.length > maxLen ? out.slice(0, maxLen) : out;
+  }
+
   function mergeReadingStats(lRs, rRs, rVocabNewer) {
     var a = isObj(lRs) ? lRs : {};
     var b = isObj(rRs) ? rRs : {};
@@ -2150,6 +2230,8 @@
       adopted.syncKey = String(l.syncKey || r.syncKey || '').trim();
       adopted.aiConfig = mergeAiConfig(l.aiConfig, r.aiConfig, true);
       adopted.dailyCheckin = mergeCheckin(l.dailyCheckin, r.dailyCheckin, true);
+      adopted.customNotebook = mergeCustomWordLists(l.customNotebook, r.customNotebook, 300, true);
+      adopted.customVocab = mergeCustomWordLists(l.customVocab, r.customVocab, 500, true);
       adopted.cleanSlateV2 = true;
       adopted.vocabUpdatedAt = rVocabTs;
       adopted.checkinUpdatedAt = Math.max(lCheckTs, rCheckTs);
@@ -2161,6 +2243,8 @@
       kept.syncKey = String(l.syncKey || r.syncKey || '').trim();
       kept.aiConfig = mergeAiConfig(l.aiConfig, r.aiConfig, false);
       kept.dailyCheckin = mergeCheckin(l.dailyCheckin, r.dailyCheckin, false);
+      kept.customNotebook = mergeCustomWordLists(l.customNotebook, r.customNotebook, 300, false);
+      kept.customVocab = mergeCustomWordLists(l.customVocab, r.customVocab, 500, false);
       kept.cleanSlateV2 = true;
       kept.vocabUpdatedAt = lVocabTs;
       kept.checkinUpdatedAt = Math.max(lCheckTs, rCheckTs);
@@ -2250,14 +2334,8 @@
       outNbIds = cloneJson(l.notebookIds);
     }
 
-    var outCustomNb = rVocabNewer
-      ? (Array.isArray(r.customNotebook) ? cloneJson(r.customNotebook) : [])
-      : (Array.isArray(l.customNotebook) ? cloneJson(l.customNotebook) : []);
-    if (!outCustomNb.length && lVocabTs === 0 && Array.isArray(r.customNotebook) && r.customNotebook.length) {
-      outCustomNb = cloneJson(r.customNotebook);
-    } else if (!outCustomNb.length && rVocabTs === 0 && Array.isArray(l.customNotebook) && l.customNotebook.length) {
-      outCustomNb = cloneJson(l.customNotebook);
-    }
+    var outCustomNb = mergeCustomWordLists(l.customNotebook, r.customNotebook, 300, rVocabNewer);
+    var outCustomVocab = mergeCustomWordLists(l.customVocab, r.customVocab, 500, rVocabNewer);
 
     // Merge confusedPairs
     var outPairs = {};
@@ -2365,6 +2443,7 @@
       confusedPairs: outPairs,
       notebookIds: outNbIds,
       customNotebook: outCustomNb,
+      customVocab: outCustomVocab,
       notebookSeeded_20261204: Boolean(l.notebookSeeded_20261204 || r.notebookSeeded_20261204),
       groupSprint: chosenGs,
       readingStats: mergeReadingStats(l.readingStats, r.readingStats, rVocabNewer),
