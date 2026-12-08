@@ -337,6 +337,9 @@ export function createSharedAudioClientScript({
             activeSpeakingBtn = null;
           }
           activeSpeakingState = 'idle';
+          if (typeof opts.onEnd === 'function') {
+            try { opts.onEnd(); } catch (e) {}
+          }
         }
 
         function playTtsFallback(remaining) {

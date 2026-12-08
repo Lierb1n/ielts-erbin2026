@@ -2,11 +2,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { buildUnifiedVocabEntries } from './vocab-dataset.mjs';
 import { createSharedSyncMergeScript } from './sync-client.mjs';
+import { createSharedAudioClientScript } from './audio-client.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const WORKSPACE_ROOT = path.resolve(ROOT, '..');
 const DIST_OUT = path.join(ROOT, 'dist', '02_雅思动态词汇本.html');
 const ROOT_OUT = path.join(WORKSPACE_ROOT, '02_雅思动态词汇本.html');
+const READING_TOPIC_VOCAB = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'reading-topic-vocab.json'), 'utf8'));
 
 function esc(str = '') {
   return String(str)
@@ -956,9 +958,13 @@ const html = `<!DOCTYPE html>
     </div>
   </div>
 
+  <script>${createSharedAudioClientScript({ manifestUrls: ['./audio/audio-manifest.json', './audio/checkin-audio-manifest.json'], defaultAccent: 'en-GB' })}</script>
   <script>${createSharedSyncMergeScript()}</script>
   <script>
     (function () {
+      const READING_TOPIC_VOCAB_INLINE = /*__RTVOCAB_START__*/${JSON.stringify(READING_TOPIC_VOCAB).replace(/<\//g, '<\\/')}/*__RTVOCAB_END__*/;
+      let readingTopicList = Array.isArray(READING_TOPIC_VOCAB_INLINE) ? READING_TOPIC_VOCAB_INLINE : null;
+      const TOPIC_SEED_TS = 1733664000000;
       const TRAINER_STORAGE_KEY = 'ielts_trainer_v1_state';
       const SUPABASE_URL = 'https://snrbyxobrwalngkhhklo.supabase.co';
       const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNucmJ5eG9icndhbG5na2hoa2xvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4NjY5ODMsImV4cCI6MjExMTQ0Mjk4M30.t0UtJj5PLU5295TjF-OgLkenLTBuEHrLuCcmpUiQvh0';
@@ -1062,6 +1068,38 @@ const html = `<!DOCTYPE html>
         return changed;
       }
 
+      function seedReadingTopicVocab(st, list) {
+        if (!st || typeof st !== 'object' || !Array.isArray(list) || !list.length) return false;
+        if (!Array.isArray(st.readingVocab)) st.readingVocab = [];
+        if (!st.readingVocabDeleted || typeof st.readingVocabDeleted !== 'object') st.readingVocabDeleted = {};
+        const rvSet = new Set(st.readingVocab.map(x => String((x && x.word) || '').toLowerCase().trim()).filter(Boolean));
+        let added = false;
+        for (const it of list) {
+          if (!it || !it.word) continue;
+          const w = String(it.word).trim();
+          const lk = w.toLowerCase();
+          if (!lk || rvSet.has(lk) || st.readingVocabDeleted[lk]) continue;
+          rvSet.add(lk);
+          st.readingVocab.push({
+            id: makeRvId(w),
+            word: w,
+            ipa: String(it.ipa || ''),
+            pos: String(it.pos || ''),
+            meaning: String(it.meaning || ''),
+            source: String(it.source || '阅读主题词汇'),
+            contextExplain: '',
+            collocation: '',
+            example_en: '',
+            example_zh: '',
+            known: false,
+            addedAt: TOPIC_SEED_TS,
+            updatedAt: TOPIC_SEED_TS
+          });
+          added = true;
+        }
+        return added;
+      }
+
       function readTrainerState() {
         let parsed = null;
         try {
@@ -1073,7 +1111,9 @@ const html = `<!DOCTYPE html>
         if (!parsed.wordStats || typeof parsed.wordStats !== 'object') parsed.wordStats = {};
         if (typeof parsed.syncKey !== 'string') parsed.syncKey = '';
         if (typeof parsed.updatedAt !== 'number') parsed.updatedAt = Number(parsed.updatedAt || 0);
-        if (migrateReadingWordsOut(parsed)) {
+        const migrated = migrateReadingWordsOut(parsed);
+        const seeded = seedReadingTopicVocab(parsed, readingTopicList);
+        if (migrated || seeded) {
           try { localStorage.setItem(TRAINER_STORAGE_KEY, JSON.stringify(parsed)); } catch (e) {}
         }
         return parsed;
@@ -1741,6 +1781,10 @@ const html = `<!DOCTYPE html>
       }
 
       function speakText(text, btn) {
+        if (window.IeltsAudio && typeof window.IeltsAudio.play === 'function') {
+          window.IeltsAudio.play(text, { rate: 1.0, btn, accent: 'en-GB' });
+          return;
+        }
         if (!('speechSynthesis' in window)) {
           alert('当前浏览器不支持原生 speechSynthesis 语音朗读');
           return;
@@ -2298,6 +2342,16 @@ const html = `<!DOCTYPE html>
       }, 25000);
 
       hydrateFromTrainerState(true);
+      if (!readingTopicList && typeof fetch === 'function') {
+        fetch('./data/reading-topic-vocab.json')
+          .then(r => (r && r.ok ? r.json() : null))
+          .then(data => {
+            if (!Array.isArray(data) || !data.length) return;
+            readingTopicList = data;
+            hydrateFromTrainerState(false);
+          })
+          .catch(() => {});
+      }
       pullCloudProgressFromVocab({ silent: true });
     })();
   </script>

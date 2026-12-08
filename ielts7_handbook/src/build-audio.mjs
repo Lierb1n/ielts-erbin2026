@@ -8,6 +8,8 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace
 const WORKSPACE_ROOT = path.resolve(ROOT, '..');
 const TRAINER_HTML = path.join(WORKSPACE_ROOT, '03_雅思综合实战训练台.html');
 const CHECKIN_JSON = path.join(ROOT, 'data', 'checkin-materials.json');
+const READING_TOPIC_JSON = path.join(ROOT, 'data', 'reading-topic-vocab.json');
+const HOMEWORK_JSON = path.join(ROOT, 'data', 'homework-assignments.json');
 const AUDIO_DIR = path.join(ROOT, 'site', 'audio');
 const STAGE_CACHE_DIR = path.join(os.homedir(), '.ielts-audio-cache');
 const MANIFEST_PATH = path.join(AUDIO_DIR, 'audio-manifest.json');
@@ -185,6 +187,21 @@ for (const w of vocabData) {
   }
 }
 
+if (fs.existsSync(READING_TOPIC_JSON)) {
+  const topicWords = JSON.parse(fs.readFileSync(READING_TOPIC_JSON, 'utf8'));
+  for (const w of topicWords) {
+    const text = cleanSpeechText(w.word || '');
+    const normKey = normalizeAudioKey(text);
+    if (!normKey) continue;
+    for (const accent of ['uk', 'us']) {
+      const id = `${accent}|${normKey}`;
+      if (!desired.has(id)) {
+        desired.set(id, { id, kind: 'word', accent, normKey, text, voice: VOICES[accent] });
+      }
+    }
+  }
+}
+
 for (let dIdx = 0; dIdx < listeningDrills.length; dIdx++) {
   const d = listeningDrills[dIdx];
   const voice = DRILL_VOICES[dIdx % DRILL_VOICES.length];
@@ -316,6 +333,22 @@ if (fs.existsSync(CHECKIN_JSON)) {
   }
   for (const x of (materials.simonTask2 || [])) if (x.essay) rawCheckinTexts.push(x.essay);
   for (const x of (materials.simonTask1 || [])) if (x.essay) rawCheckinTexts.push(x.essay);
+
+  if (fs.existsSync(HOMEWORK_JSON)) {
+    const hwData = JSON.parse(fs.readFileSync(HOMEWORK_JSON, 'utf8'));
+    for (const hw of (hwData.assignments || [])) {
+      for (const psg of (hw.passages || [])) {
+        for (const para of (psg.paragraphs || [])) {
+          for (const s of (para.sentences || [])) {
+            if (s.en) rawCheckinTexts.push(s.en);
+            for (const v of (s.vocab || [])) {
+              if (v && v.word) rawCheckinTexts.push(v.word);
+            }
+          }
+        }
+      }
+    }
+  }
 
   const desiredCheckin = new Map();
   let cIdx = 0;

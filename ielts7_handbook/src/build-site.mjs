@@ -1454,6 +1454,20 @@ ${buildAppDock('index')}
         <span class="chevron" aria-hidden="true">›</span>
       </a>
 
+      <a class="nav-card" href="./checkin.html?view=homework">
+        <div class="squircle sq-blue" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><polyline points="14 4 14 9 19 9"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="card-title">📝 课后作业与整篇精读台</span>
+            <span class="pill pill-blue">按段选做 · 点字查意</span>
+          </div>
+          <p class="card-desc">直连羊驼直播课后作业（当前：阅读 1 · 剑雅 8-1-1 & 16-2-1），支持选段精读、逐句英音朗读、点击查意并同步阅读生词本。</p>
+        </div>
+        <span class="chevron" aria-hidden="true">›</span>
+      </a>
+
       <a class="nav-card" href="./vocab.html">
         <div class="squircle sq-red" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22V5.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 2.5V5.5z"/></svg>
@@ -1563,6 +1577,9 @@ const CORE_ASSETS = [
   './vocab.html',
   './grammar.html',
   './data/checkin-materials.json',
+  './data/homework-assignments.json',
+  './data/homework-word-dict.json',
+  './data/reading-topic-vocab.json',
   './manifest.json',
   './favicon.png',
   './apple-touch-icon.png',
@@ -1665,19 +1682,30 @@ const icon192Png = generateAppIconPng(192, { maskable: false });
 const icon512Png = generateAppIconPng(512, { maskable: false });
 const icon512MaskablePng = generateAppIconPng(512, { maskable: true });
 
-const checkinHtmlExternalized = decoratePage('04_雅思每日打卡与课表.html', 'checkin').replace(
-  /\/\*__MATERIALS_START__\*\/[\s\S]*?\/\*__MATERIALS_END__\*\//,
-  'null'
-);
+const checkinHtmlExternalized = decoratePage('04_雅思每日打卡与课表.html', 'checkin')
+  .replace(/\/\*__MATERIALS_START__\*\/[\s\S]*?\/\*__MATERIALS_END__\*\//, 'null')
+  .replace(/\/\*__HOMEWORK_START__\*\/[\s\S]*?\/\*__HOMEWORK_END__\*\//, 'null')
+  .replace(/\/\*__HWDICT_START__\*\/[\s\S]*?\/\*__HWDICT_END__\*\//, 'null');
+const trainerHtmlExternalized = decoratePage('03_雅思综合实战训练台.html', 'trainer')
+  .replace(/\/\*__RTVOCAB_START__\*\/[\s\S]*?\/\*__RTVOCAB_END__\*\//, 'null');
+const vocabHtmlExternalized = decoratePage('02_雅思动态词汇本.html', 'vocab')
+  .replace(/\/\*__RTVOCAB_START__\*\/[\s\S]*?\/\*__RTVOCAB_END__\*\//, 'null');
+
 const checkinMaterialsBuf = fs.readFileSync(path.join(ROOT, 'data', 'checkin-materials.json'));
+const homeworkAssignmentsBuf = fs.readFileSync(path.join(ROOT, 'data', 'homework-assignments.json'));
+const homeworkWordDictBuf = fs.readFileSync(path.join(ROOT, 'data', 'homework-word-dict.json'));
+const readingTopicVocabBuf = fs.readFileSync(path.join(ROOT, 'data', 'reading-topic-vocab.json'));
 
 const coreFiles = [
   { name: 'index.html', data: Buffer.from(INDEX_HTML, 'utf8') },
-  { name: 'trainer.html', data: Buffer.from(decoratePage('03_雅思综合实战训练台.html', 'trainer'), 'utf8') },
+  { name: 'trainer.html', data: Buffer.from(trainerHtmlExternalized, 'utf8') },
   { name: 'checkin.html', data: Buffer.from(checkinHtmlExternalized, 'utf8') },
-  { name: 'vocab.html', data: Buffer.from(decoratePage('02_雅思动态词汇本.html', 'vocab'), 'utf8') },
+  { name: 'vocab.html', data: Buffer.from(vocabHtmlExternalized, 'utf8') },
   { name: 'grammar.html', data: Buffer.from(decoratePage('01_雅思语法体系手册.html', 'grammar'), 'utf8') },
   { name: 'data/checkin-materials.json', data: checkinMaterialsBuf },
+  { name: 'data/homework-assignments.json', data: homeworkAssignmentsBuf },
+  { name: 'data/homework-word-dict.json', data: homeworkWordDictBuf },
+  { name: 'data/reading-topic-vocab.json', data: readingTopicVocabBuf },
   { name: 'manifest.json', data: Buffer.from(MANIFEST_JSON, 'utf8') },
   { name: 'favicon.png', data: faviconPng },
   { name: 'apple-touch-icon.png', data: appleTouchIconPng },

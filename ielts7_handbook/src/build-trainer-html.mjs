@@ -17,6 +17,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace
 const WORKSPACE_ROOT = path.resolve(ROOT, '..');
 const DIST_OUT = path.join(ROOT, 'dist', '03_雅思综合实战训练台.html');
 const ROOT_OUT = path.join(WORKSPACE_ROOT, '03_雅思综合实战训练台.html');
+const READING_TOPIC_VOCAB = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'reading-topic-vocab.json'), 'utf8'));
 
 async function buildTrainerDataset() {
   const entries = await buildUnifiedVocabEntries();
@@ -3994,6 +3995,9 @@ const CLIENT_SCRIPT = String.raw`
       const PAIR_EXPLANATIONS = __PAIR_EXPLANATIONS__;
       const EXTERNAL_SYNONYM_HINTS = __EXTERNAL_SYNONYM_HINTS__;
       const READING_PASSAGES = __READING_PASSAGES__;
+      const READING_TOPIC_VOCAB_INLINE = /*__RTVOCAB_START__*/__READING_TOPIC_VOCAB__/*__RTVOCAB_END__*/;
+      let readingTopicList = Array.isArray(READING_TOPIC_VOCAB_INLINE) ? READING_TOPIC_VOCAB_INLINE : null;
+      const TOPIC_SEED_TS = 1733664000000;
 
       const STORAGE_KEY = 'ielts_trainer_v1_state';
       const SUPABASE_URL = 'https://snrbyxobrwalngkhhklo.supabase.co';
@@ -4673,9 +4677,42 @@ const CLIENT_SCRIPT = String.raw`
         }
       }
 
+      function seedReadingTopicVocab(st, list) {
+        if (!st || typeof st !== 'object' || !Array.isArray(list) || !list.length) return false;
+        if (!Array.isArray(st.readingVocab)) st.readingVocab = [];
+        if (!st.readingVocabDeleted || typeof st.readingVocabDeleted !== 'object') st.readingVocabDeleted = {};
+        const rvSet = new Set(st.readingVocab.map(x => String((x && x.word) || '').toLowerCase().trim()).filter(Boolean));
+        let added = false;
+        for (const it of list) {
+          if (!it || !it.word) continue;
+          const w = String(it.word).trim();
+          const lk = w.toLowerCase();
+          if (!lk || rvSet.has(lk) || st.readingVocabDeleted[lk]) continue;
+          rvSet.add(lk);
+          st.readingVocab.push({
+            id: makeReadingVocabId(w),
+            word: w,
+            ipa: String(it.ipa || ''),
+            pos: String(it.pos || ''),
+            meaning: String(it.meaning || ''),
+            source: String(it.source || '阅读主题词汇'),
+            contextExplain: '',
+            collocation: '',
+            example_en: '',
+            example_zh: '',
+            known: false,
+            addedAt: TOPIC_SEED_TS,
+            updatedAt: TOPIC_SEED_TS
+          });
+          added = true;
+        }
+        return added;
+      }
+
       function normalizeNotebookAndReading(st) {
         migrateToCleanSlateV2(st);
         migrateReadingWordsOutOfCustomVocab(st);
+        seedReadingTopicVocab(st, readingTopicList);
         dehydrateStaleCustomVocab(st);
         hydrateCustomVocabIntoDeck(st);
         if (!st.statusMeta || typeof st.statusMeta !== 'object') st.statusMeta = {};
@@ -14903,6 +14940,19 @@ const CLIENT_SCRIPT = String.raw`
       renderSpeakingCard();
       refreshAllFilterSummaries();
       initDesktopRightRail();
+      if (!readingTopicList && typeof fetch === 'function') {
+        fetch('./data/reading-topic-vocab.json')
+          .then(r => (r && r.ok ? r.json() : null))
+          .then(data => {
+            if (!Array.isArray(data) || !data.length) return;
+            readingTopicList = data;
+            if (seedReadingTopicVocab(appState, readingTopicList)) {
+              saveState();
+            }
+            refreshReadingVocabUi();
+          })
+          .catch(() => {});
+      }
       pullCloudProgress(hashSyncedFromUrl ? { silent: false, force: true } : { silent: true });
     })();
 `;
@@ -14917,7 +14967,8 @@ const clientScript = CLIENT_SCRIPT
   .replace('__SPEAKING_CARDS__', () => safeJsonEmbed(SPEAKING_CARDS))
   .replace('__PAIR_EXPLANATIONS__', () => safeJsonEmbed(PAIR_EXPLANATIONS))
   .replace('__EXTERNAL_SYNONYM_HINTS__', () => safeJsonEmbed(EXTERNAL_SYNONYM_HINTS))
-  .replace('__READING_PASSAGES__', () => safeJsonEmbed(READING_PASSAGES));
+  .replace('__READING_PASSAGES__', () => safeJsonEmbed(READING_PASSAGES))
+  .replace('__READING_TOPIC_VOCAB__', () => safeJsonEmbed(READING_TOPIC_VOCAB));
 
 const html = htmlTemplate
   .replace('__SHARED_SYNC_CLIENT__', () => createSharedSyncMergeScript())

@@ -173,6 +173,96 @@ export function createSharedSyncMergeScript() {
       }
     }
 
+    function mergeNestedBoolMap(lMap, rMap) {
+      var out = {};
+      var lObj = isObj(lMap) ? lMap : {};
+      var rObj = isObj(rMap) ? rMap : {};
+      var keys = unionStrings(Object.keys(lObj), Object.keys(rObj));
+      for (var k = 0; k < keys.length; k++) {
+        var hwId = keys[k];
+        var a = isObj(lObj[hwId]) ? lObj[hwId] : {};
+        var b = isObj(rObj[hwId]) ? rObj[hwId] : {};
+        var subKeys = unionStrings(Object.keys(a), Object.keys(b));
+        var mergedSub = {};
+        for (var s = 0; s < subKeys.length; s++) {
+          var sk = subKeys[s];
+          if (a[sk] || b[sk]) mergedSub[sk] = true;
+        }
+        out[hwId] = mergedSub;
+      }
+      return out;
+    }
+
+    var lHw = isObj(lDc.homework) ? lDc.homework : {};
+    var rHw = isObj(rDc.homework) ? rDc.homework : {};
+    var pHw = rCheckNewer ? rHw : lHw;
+    var oHw = rCheckNewer ? lHw : rHw;
+
+    var hwDoneParas = mergeNestedBoolMap(lHw.doneParas, rHw.doneParas);
+    var hwDoneSents = mergeNestedBoolMap(lHw.doneSents, rHw.doneSents);
+
+    var hwCompleted = {};
+    var lComp = isObj(lHw.completedHomeworks) ? lHw.completedHomeworks : {};
+    var rComp = isObj(rHw.completedHomeworks) ? rHw.completedHomeworks : {};
+    var compKeys = unionStrings(Object.keys(lComp), Object.keys(rComp));
+    for (var ck2 = 0; ck2 < compKeys.length; ck2++) {
+      var cid = compKeys[ck2];
+      if (lComp[cid] || rComp[cid]) hwCompleted[cid] = true;
+    }
+
+    var hwNotes = {};
+    var lNotes = isObj(lHw.notes) ? lHw.notes : {};
+    var rNotes = isObj(rHw.notes) ? rHw.notes : {};
+    var noteHwIds = unionStrings(Object.keys(lNotes), Object.keys(rNotes));
+    for (var ni = 0; ni < noteHwIds.length; ni++) {
+      var nid = noteHwIds[ni];
+      var pN = isObj(pHw.notes && pHw.notes[nid]) ? pHw.notes[nid] : {};
+      var oN = isObj(oHw.notes && oHw.notes[nid]) ? oHw.notes[nid] : {};
+      var nKeys = unionStrings(Object.keys(pN), Object.keys(oN));
+      var mergedN = {};
+      for (var nk = 0; nk < nKeys.length; nk++) {
+        var pk = nKeys[nk];
+        var val = String(pN[pk] || '').trim() ? String(pN[pk]) : String(oN[pk] || '');
+        if (val) mergedN[pk] = val;
+      }
+      hwNotes[nid] = mergedN;
+    }
+
+    var hwCaptured = {};
+    var lCap = isObj(lHw.capturedWords) ? lHw.capturedWords : {};
+    var rCap = isObj(rHw.capturedWords) ? rHw.capturedWords : {};
+    var capHwIds = unionStrings(Object.keys(lCap), Object.keys(rCap));
+    for (var ci2 = 0; ci2 < capHwIds.length; ci2++) {
+      var chid = capHwIds[ci2];
+      var pC = isObj(pHw.capturedWords && pHw.capturedWords[chid]) ? pHw.capturedWords[chid] : {};
+      var oC = isObj(oHw.capturedWords && oHw.capturedWords[chid]) ? oHw.capturedWords[chid] : {};
+      var cKeys = unionStrings(Object.keys(pC), Object.keys(oC));
+      var mergedC = {};
+      for (var cki = 0; cki < cKeys.length; cki++) {
+        var cpk = cKeys[cki];
+        var arrA = Array.isArray(pC[cpk]) ? pC[cpk] : [];
+        var arrB = Array.isArray(oC[cpk]) ? oC[cpk] : [];
+        var seenW = Object.create(null);
+        var outArr = [];
+        for (var ai = 0; ai < arrA.length; ai++) {
+          var wItem = arrA[ai];
+          var wl = isObj(wItem) ? String(wItem.word || '').toLowerCase().trim() : '';
+          if (!wl || seenW[wl]) continue;
+          seenW[wl] = true;
+          outArr.push(cloneJson(wItem));
+        }
+        for (var bi = 0; bi < arrB.length; bi++) {
+          var wItem2 = arrB[bi];
+          var wl2 = isObj(wItem2) ? String(wItem2.word || '').toLowerCase().trim() : '';
+          if (!wl2 || seenW[wl2]) continue;
+          seenW[wl2] = true;
+          outArr.push(cloneJson(wItem2));
+        }
+        if (outArr.length) mergedC[cpk] = outArr;
+      }
+      hwCaptured[chid] = mergedC;
+    }
+
     return {
       logs: logs,
       cursors: cursors,
@@ -182,7 +272,15 @@ export function createSharedSyncMergeScript() {
       simonKind: String(pref.simonKind || other.simonKind || 't2'),
       wangluStage: String(pref.wangluStage || other.wangluStage || '1.0'),
       wanglu: wanglu,
-      wangluMistakes: mistakesOut
+      wangluMistakes: mistakesOut,
+      homework: {
+        activeHomeworkId: String(pHw.activeHomeworkId || oHw.activeHomeworkId || ''),
+        doneParas: hwDoneParas,
+        doneSents: hwDoneSents,
+        completedHomeworks: hwCompleted,
+        notes: hwNotes,
+        capturedWords: hwCaptured
+      }
     };
   }
 

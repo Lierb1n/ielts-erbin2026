@@ -1,0 +1,2837 @@
+[
+  {
+    "word": "neuron",
+    "pos": "n.",
+    "meaning": "n. 神经元",
+    "ipa": "/ˈnjʊərɒn/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "microbe",
+    "pos": "n.",
+    "meaning": "n. 微生物",
+    "ipa": "/ˈmaɪkrəʊb/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "bacteria",
+    "pos": "n.",
+    "meaning": "n. 细菌",
+    "ipa": "/bækˈtɪəriə/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "ubiquitous",
+    "pos": "adj.",
+    "meaning": "adj. 无所不在的",
+    "ipa": "/juːˈbɪkwɪtəs/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "anatomy",
+    "pos": "n.",
+    "meaning": "n. 解剖学",
+    "ipa": "/əˈnætəmi/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "chromosome",
+    "pos": "n.",
+    "meaning": "n. 染色体",
+    "ipa": "/ˈkrəʊməsəʊm/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "species",
+    "pos": "n.",
+    "meaning": "n. 物种",
+    "ipa": "/ˈspiːʃiːz/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "metabolism",
+    "pos": "n.",
+    "meaning": "n. 新陈代谢",
+    "ipa": "/məˈtæbəlɪzəm/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "photosynthesis",
+    "pos": "n.",
+    "meaning": "n. 光合作用",
+    "ipa": "/ˌfəʊtəʊˈsɪnθəsɪs/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "potent",
+    "pos": "adj.",
+    "meaning": "adj. 强有力的",
+    "ipa": "/ˈpəʊtnt/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "magnify",
+    "pos": "v.",
+    "meaning": "v. 放大",
+    "ipa": "/ˈmæɡnɪfaɪ/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "mutation",
+    "pos": "n.",
+    "meaning": "n. 突变",
+    "ipa": "/mjuːˈteɪʃn/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "acknowledge",
+    "pos": "v.",
+    "meaning": "v. 承认，认可",
+    "ipa": "/əkˈnɒlɪdʒ/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "nurture",
+    "pos": "v.",
+    "meaning": "v. 培养，培育",
+    "ipa": "/ˈnɜːtʃə(r)/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "destructive",
+    "pos": "adj.",
+    "meaning": "adj. 破坏性的",
+    "ipa": "/dɪˈstrʌktɪv/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "organism",
+    "pos": "n.",
+    "meaning": "n. 有机物",
+    "ipa": "/ˈɔːɡənɪzəm/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "digestion",
+    "pos": "n.",
+    "meaning": "n. 消化",
+    "ipa": "/daɪˈdʒestʃən/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "immune",
+    "pos": "adj.",
+    "meaning": "adj. 免疫的",
+    "ipa": "/ɪˈmjuːn/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "eliminate",
+    "pos": "v.",
+    "meaning": "v. 消除",
+    "ipa": "/ɪˈlɪmɪneɪt/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "toxin",
+    "pos": "n.",
+    "meaning": "n. 毒素",
+    "ipa": "/ˈtɒksɪn/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "combat",
+    "pos": "v.",
+    "meaning": "v. 抗击",
+    "ipa": "/ˈkɒmbæt/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "obesity",
+    "pos": "n.",
+    "meaning": "n. 过度肥胖",
+    "ipa": "/əʊˈbiːsəti/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "fibre",
+    "pos": "n.",
+    "meaning": "n. 纤维，纤维素",
+    "ipa": "/ˈfaɪbə(r)/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "detergent",
+    "pos": "n.",
+    "meaning": "n. 清洁剂",
+    "ipa": "/dɪˈtɜːdʒənt/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "halt",
+    "pos": "v.",
+    "meaning": "v. 停止",
+    "ipa": "/hɔːlt/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "predator",
+    "pos": "n.",
+    "meaning": "n. 捕猎者；捕食者",
+    "ipa": "/ˈpredətə(r)/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "manipulate",
+    "pos": "v.",
+    "meaning": "v. 操纵，控制",
+    "ipa": "/məˈnɪpjuleɪt/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "reluctant",
+    "pos": "adj.",
+    "meaning": "adj. 不情愿的",
+    "ipa": "/rɪˈlʌktənt/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "genetics",
+    "pos": "n.",
+    "meaning": "n. 基因学",
+    "ipa": "/dʒəˈnetɪks/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "ecology",
+    "pos": "n.",
+    "meaning": "n. 生态",
+    "ipa": "/iˈkɒlədʒi/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "forefather",
+    "pos": "n.",
+    "meaning": "n. 先辈，先祖",
+    "ipa": "/ˈfɔːfɑːðə(r)/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "identify",
+    "pos": "v.",
+    "meaning": "v. 辨认，确认",
+    "ipa": "/aɪˈdentɪfaɪ/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "accumulate",
+    "pos": "v.",
+    "meaning": "v. 积累，累加",
+    "ipa": "/əˈkjuːmjəleɪt/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "amphibious",
+    "pos": "adj.",
+    "meaning": "adj. 两栖的（名词：amphibian 两栖动物）",
+    "ipa": "/æmˈfɪbiəs/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "decompose",
+    "pos": "v.",
+    "meaning": "v. 分解",
+    "ipa": "/ˌdiːkəmˈpəʊz/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "secrete",
+    "pos": "v.",
+    "meaning": "v. 分泌",
+    "ipa": "/sɪˈkriːt/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "fungus",
+    "pos": "n.",
+    "meaning": "n. 真菌（复数：fungi）",
+    "ipa": "/ˈfʌŋɡəs/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "parasite",
+    "pos": "n.",
+    "meaning": "n. 寄生虫",
+    "ipa": "/ˈpærəsaɪt/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "botany",
+    "pos": "n.",
+    "meaning": "n. 植物学",
+    "ipa": "/ˈbɒtəni/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "chlorophyll",
+    "pos": "n.",
+    "meaning": "n. 叶绿素",
+    "ipa": "/ˈklɒrəfɪl/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "rodent",
+    "pos": "n.",
+    "meaning": "n. 啮齿类动物",
+    "ipa": "/ˈrəʊdnt/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "mammal",
+    "pos": "n.",
+    "meaning": "n. 哺乳类动物",
+    "ipa": "/ˈmæml/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "primate",
+    "pos": "n.",
+    "meaning": "n. 灵长类动物",
+    "ipa": "/ˈpraɪmeɪt/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "reptile",
+    "pos": "n.",
+    "meaning": "n. 爬行动物",
+    "ipa": "/ˈreptaɪl/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "carnivore",
+    "pos": "n.",
+    "meaning": "n. 食肉动物",
+    "ipa": "/ˈkɑːnɪvɔː(r)/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "herbivore",
+    "pos": "n.",
+    "meaning": "n. 食草动物",
+    "ipa": "/ˈhɜːbɪvɔː(r)/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "aquatic",
+    "pos": "adj.",
+    "meaning": "adj. 水生的",
+    "ipa": "/əˈkwætɪk/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "staple",
+    "pos": "n.",
+    "meaning": "n. 主食",
+    "ipa": "/ˈsteɪpl/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "convert",
+    "pos": "v.",
+    "meaning": "v. 改变",
+    "ipa": "/kənˈvɜːt/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "comprise",
+    "pos": "v.",
+    "meaning": "v. 构成",
+    "ipa": "/kəmˈpraɪz/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "sequence",
+    "pos": "n.",
+    "meaning": "n. 序列",
+    "ipa": "/ˈsiːkwəns/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "forage",
+    "pos": "v.",
+    "meaning": "v. 觅食",
+    "ipa": "/ˈfɒrɪdʒ/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "scarce",
+    "pos": "adj.",
+    "meaning": "adj. 稀缺的",
+    "ipa": "/skeəs/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "breed",
+    "pos": "v.",
+    "meaning": "v. 培育，繁殖",
+    "ipa": "/briːd/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "resilient",
+    "pos": "adj.",
+    "meaning": "adj. 有弹力的，能复原的",
+    "ipa": "/rɪˈzɪliənt/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "yield",
+    "pos": "n.",
+    "meaning": "n. 产量，产出",
+    "ipa": "/jiːld/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "activate",
+    "pos": "v.",
+    "meaning": "v. 激活",
+    "ipa": "/ˈæktɪveɪt/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "subsequent",
+    "pos": "adj.",
+    "meaning": "adj. 随后的，后来的",
+    "ipa": "/ˈsʌbsɪkwənt/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "noxious",
+    "pos": "adj.",
+    "meaning": "adj. 有害的",
+    "ipa": "/ˈnɒkʃəs/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "modification",
+    "pos": "n.",
+    "meaning": "n. 修改，改变",
+    "ipa": "/ˌmɒdɪfɪˈkeɪʃn/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "deprive",
+    "pos": "v.",
+    "meaning": "v. 使丧失，剥夺",
+    "ipa": "/dɪˈpraɪv/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "exclusive",
+    "pos": "adj.",
+    "meaning": "adj. 唯一的，排他的",
+    "ipa": "/ɪkˈskluːsɪv/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "primitive",
+    "pos": "adj.",
+    "meaning": "adj. 原始的，基本的",
+    "ipa": "/ˈprɪmətɪv/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "livestock",
+    "pos": "n.",
+    "meaning": "n. 牲畜",
+    "ipa": "/ˈlaɪvstɒk/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "exotic",
+    "pos": "adj.",
+    "meaning": "adj. 外来的",
+    "ipa": "/ɪɡˈzɒtɪk/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "ambiguous",
+    "pos": "adj.",
+    "meaning": "adj. 模棱两可的",
+    "ipa": "/æmˈbɪɡjuəs/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "deceptively",
+    "pos": "adv.",
+    "meaning": "adv. 迷惑地",
+    "ipa": "/dɪˈseptɪvli/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "linger",
+    "pos": "v.",
+    "meaning": "v. 历久犹存，流连",
+    "ipa": "/ˈlɪŋɡə(r)/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "retain",
+    "pos": "v.",
+    "meaning": "v. 保留，维持",
+    "ipa": "/rɪˈteɪn/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "intriguing",
+    "pos": "adj.",
+    "meaning": "adj. 引人入胜的",
+    "ipa": "/ɪnˈtriːɡɪŋ/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "womb",
+    "pos": "n.",
+    "meaning": "n. 子宫",
+    "ipa": "/wuːm/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "embryo",
+    "pos": "n.",
+    "meaning": "n. 胚胎",
+    "ipa": "/ˈembriəʊ/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "trait",
+    "pos": "n.",
+    "meaning": "n. 特征；特质；特性，特点",
+    "ipa": "/treɪt/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "cellular",
+    "pos": "adj.",
+    "meaning": "adj. 细胞的",
+    "ipa": "/ˈseljələ(r)/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "invasion",
+    "pos": "n.",
+    "meaning": "n. 入侵",
+    "ipa": "/ɪnˈveɪʒn/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "terrestrial",
+    "pos": "adj.",
+    "meaning": "adj. 陆地的，陆生的",
+    "ipa": "/təˈrestriəl/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "streamlined",
+    "pos": "adj.",
+    "meaning": "adj. 流线型的",
+    "ipa": "/ˈstriːmlaɪnd/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "branch",
+    "pos": "n.",
+    "meaning": "n. 分支",
+    "ipa": "/brɑːntʃ/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "constitute",
+    "pos": "v.",
+    "meaning": "v. 构成",
+    "ipa": "/ˈkɒnstɪtjuːt/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "cluster",
+    "pos": "n.",
+    "meaning": "n. 组，簇（a cluster of 一簇）",
+    "ipa": "/ˈklʌstə(r)/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "coral reef",
+    "pos": "n.",
+    "meaning": "n. 珊瑚礁",
+    "ipa": "/ˈkɒrəl riːf/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "conservationist",
+    "pos": "n.",
+    "meaning": "n. 保育人士",
+    "ipa": "/ˌkɒnsəˈveɪʃənɪst/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "artificial reef",
+    "pos": "n.",
+    "meaning": "n. 人工珊瑚礁",
+    "ipa": "/ˌɑːtɪˈfɪʃl riːf/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "invertebrate",
+    "pos": "n.",
+    "meaning": "n. 无脊椎动物",
+    "ipa": "/ɪnˈvɜːtɪbrət/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "ecosystem",
+    "pos": "n.",
+    "meaning": "n. 生态系统",
+    "ipa": "/ˈiːkəʊsɪstəm/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "global warming",
+    "pos": "n.",
+    "meaning": "n. 全球变暖",
+    "ipa": "/ˌɡləʊbl ˈwɔːmɪŋ/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "polyp",
+    "pos": "n.",
+    "meaning": "n. 珊瑚虫",
+    "ipa": "/ˈpɒlɪp/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "algae",
+    "pos": "n.",
+    "meaning": "n. 藻类",
+    "ipa": "/ˈældʒiː/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "symbiotic",
+    "pos": "adj.",
+    "meaning": "adj. 共生的",
+    "ipa": "/ˌsɪmbaɪˈɒtɪk/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "marine species",
+    "pos": "n.",
+    "meaning": "n. 海洋物种",
+    "ipa": "/məˈriːn ˈspiːʃiːz/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "ocean acidification",
+    "pos": "n.",
+    "meaning": "n. 海洋酸化",
+    "ipa": "/ˈəʊʃn əˌsɪdɪfɪˈkeɪʃn/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "deoxygenation",
+    "pos": "n.",
+    "meaning": "n. 脱氧",
+    "ipa": "/diːˌɒksɪdʒəˈneɪʃn/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "climate crisis",
+    "pos": "n.",
+    "meaning": "n. 气候危机",
+    "ipa": "/ˈklaɪmət ˈkraɪsɪs/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "habitat destruction",
+    "pos": "n.",
+    "meaning": "n. 栖息地破坏",
+    "ipa": "/ˈhæbɪtæt dɪˈstrʌkʃn/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "greenhouse gas emission",
+    "pos": "n.",
+    "meaning": "n. 温室气体排放",
+    "ipa": "/ˈɡriːnhaʊs ɡæs ɪˈmɪʃn/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "wave erosion",
+    "pos": "n.",
+    "meaning": "n. 波浪侵蚀",
+    "ipa": "/weɪv ɪˈrəʊʒn/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "breeding rate",
+    "pos": "n.",
+    "meaning": "n. 繁殖率",
+    "ipa": "/ˈbriːdɪŋ reɪt/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "spawn",
+    "pos": "v.",
+    "meaning": "v. 产卵",
+    "ipa": "/spɔːn/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "aquarium",
+    "pos": "n.",
+    "meaning": "n. 水族馆",
+    "ipa": "/əˈkweəriəm/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "restoration",
+    "pos": "n.",
+    "meaning": "n. 修复；复辟",
+    "ipa": "/ˌrestəˈreɪʃn/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "stripe",
+    "pos": "n.",
+    "meaning": "n. 条纹",
+    "ipa": "/straɪp/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "habitat",
+    "pos": "n.",
+    "meaning": "n. 栖息地",
+    "ipa": "/ˈhæbɪtæt/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "carnivorous",
+    "pos": "adj.",
+    "meaning": "adj. 肉食性的",
+    "ipa": "/kɑːˈnɪvərəs/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "prey",
+    "pos": "n.",
+    "meaning": "n. 猎物",
+    "ipa": "/preɪ/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "nocturnal",
+    "pos": "adj.",
+    "meaning": "adj. 夜行的",
+    "ipa": "/nɒkˈtɜːnl/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "breeding season",
+    "pos": "n.",
+    "meaning": "n. 繁殖季节",
+    "ipa": "/ˈbriːdɪŋ ˈsiːzn/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "pouch",
+    "pos": "n.",
+    "meaning": "n. 育儿袋",
+    "ipa": "/paʊtʃ/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "lair",
+    "pos": "n.",
+    "meaning": "n. 巢穴",
+    "ipa": "/leə(r)/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "extinction",
+    "pos": "n.",
+    "meaning": "n. 灭绝",
+    "ipa": "/ɪkˈstɪŋkʃn/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "bounty hunter",
+    "pos": "n.",
+    "meaning": "n. 悬赏猎人",
+    "ipa": "/ˈbaʊnti ˈhʌntə(r)/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "competition",
+    "pos": "n.",
+    "meaning": "n. 竞争",
+    "ipa": "/ˌkɒmpəˈtɪʃn/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "introduced species",
+    "pos": "n.",
+    "meaning": "n. 引入物种",
+    "ipa": "/ˌɪntrəˈdjuːst ˈspiːʃiːz/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "captivity",
+    "pos": "n.",
+    "meaning": "n. 关起来，囚禁",
+    "ipa": "/kæpˈtɪvəti/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "extermination",
+    "pos": "n.",
+    "meaning": "n. 灭绝",
+    "ipa": "/ɪkˌstɜːmɪˈneɪʃn/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "preservation",
+    "pos": "n.",
+    "meaning": "n. 保护",
+    "ipa": "/ˌprezəˈveɪʃn/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "scarcity",
+    "pos": "n.",
+    "meaning": "n. 稀缺",
+    "ipa": "/ˈskeəsəti/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "expedition",
+    "pos": "n.",
+    "meaning": "n. 考察；探险",
+    "ipa": "/ˌekspəˈdɪʃn/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "extinct",
+    "pos": "adj.",
+    "meaning": "adj. 灭绝的",
+    "ipa": "/ɪkˈstɪŋkt/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "caterpillar",
+    "pos": "n.",
+    "meaning": "n. 毛虫",
+    "ipa": "/ˈkætəpɪlə(r)/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "reproduce",
+    "pos": "v.",
+    "meaning": "v. 繁殖",
+    "ipa": "/ˌriːprəˈdjuːs/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "Arctic Circle",
+    "pos": "n.",
+    "meaning": "n. 北极圈",
+    "ipa": "/ˈɑːktɪk ˈsɜːkl/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "adipose tissue",
+    "pos": "n.",
+    "meaning": "n. 脂肪组织",
+    "ipa": "/ˈædɪpəʊs ˈtɪʃuː/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "genetic structure",
+    "pos": "n.",
+    "meaning": "n. 遗传结构",
+    "ipa": "/dʒəˈnetɪk ˈstrʌktʃə(r)/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "bone density",
+    "pos": "n.",
+    "meaning": "n. 骨密度",
+    "ipa": "/bəʊn ˈdensəti/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "fasting",
+    "pos": "n.",
+    "meaning": "n. 禁食",
+    "ipa": "/ˈfɑːstɪŋ/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "calcium",
+    "pos": "n.",
+    "meaning": "n. 钙",
+    "ipa": "/ˈkælsiəm/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "hibernation",
+    "pos": "n.",
+    "meaning": "n. 冬眠",
+    "ipa": "/ˌhaɪbəˈneɪʃn/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "intelligent",
+    "pos": "adj.",
+    "meaning": "adj. 有智慧的",
+    "ipa": "/ɪnˈtelɪdʒənt/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "native plant",
+    "pos": "n.",
+    "meaning": "n. 本土植物",
+    "ipa": "/ˈneɪtɪv plɑːnt/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "landscape",
+    "pos": "n.",
+    "meaning": "n. 景观",
+    "ipa": "/ˈlændskeɪp/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "drought",
+    "pos": "n.",
+    "meaning": "n. 干旱",
+    "ipa": "/draʊt/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "habitat restoration",
+    "pos": "n.",
+    "meaning": "n. 栖息地恢复",
+    "ipa": "/ˈhæbɪtæt ˌrestəˈreɪʃn/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "organic farm",
+    "pos": "n.",
+    "meaning": "n. 有机农场",
+    "ipa": "/ɔːˈɡænɪk fɑːm/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "organic market",
+    "pos": "n.",
+    "meaning": "n. 有机市场",
+    "ipa": "/ɔːˈɡænɪk ˈmɑːkɪt/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "forest corridor",
+    "pos": "n.",
+    "meaning": "n. 森林廊道",
+    "ipa": "/ˈfɒrɪst ˈkɒrɪdɔː(r)/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "water usage",
+    "pos": "n.",
+    "meaning": "n. 用水量",
+    "ipa": "/ˈwɔːtə(r) ˈjuːsɪdʒ/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "evaporation",
+    "pos": "n.",
+    "meaning": "n. 蒸发",
+    "ipa": "/ɪˌvæpəˈreɪʃn/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "biodiversity",
+    "pos": "n.",
+    "meaning": "n. 生物多样性",
+    "ipa": "/ˌbaɪəʊdaɪˈvɜːsəti/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "arid area",
+    "pos": "n.",
+    "meaning": "n. 干旱地区",
+    "ipa": "/ˈærɪd ˈeəriə/",
+    "source": "阅读主题·动植物与环保"
+  },
+  {
+    "word": "edible",
+    "pos": "adj.",
+    "meaning": "adj. 可食用的",
+    "ipa": "/ˈedəbl/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "primarily",
+    "pos": "adv.",
+    "meaning": "adv. 首要地",
+    "ipa": "/praɪˈmerəli/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "property",
+    "pos": "n.",
+    "meaning": "n. 属性",
+    "ipa": "/ˈprɒpəti/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "solid",
+    "pos": "adj.",
+    "meaning": "adj. 固态",
+    "ipa": "/ˈsɒlɪd/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "ingredient",
+    "pos": "n.",
+    "meaning": "n. 配料，成分",
+    "ipa": "/ɪnˈɡriːdiənt/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "initiative",
+    "pos": "n.",
+    "meaning": "n. 倡议",
+    "ipa": "/ɪˈnɪʃətɪv/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "virtually",
+    "pos": "adv.",
+    "meaning": "adv. 事实上",
+    "ipa": "/ˈvɜːtʃuəli/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "control group",
+    "pos": "n. phr.",
+    "meaning": "n. phr. 实验的对照组",
+    "ipa": "/kənˈtrəʊl ɡruːp/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "subject",
+    "pos": "n.",
+    "meaning": "n. 实验对象",
+    "ipa": "/ˈsʌbdʒɪkt/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "consensus",
+    "pos": "n.",
+    "meaning": "n. 意见一致",
+    "ipa": "/kənˈsensəs/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "deem",
+    "pos": "v.",
+    "meaning": "v. 认为",
+    "ipa": "/diːm/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "incentive",
+    "pos": "n.",
+    "meaning": "n. 动机",
+    "ipa": "/ɪnˈsentɪv/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "relevant",
+    "pos": "adj.",
+    "meaning": "adj. 相关的",
+    "ipa": "/ˈreləvənt/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "complementary",
+    "pos": "adj.",
+    "meaning": "adj. 互补的",
+    "ipa": "/ˌkɒmplɪˈmentri/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "tempt",
+    "pos": "v.",
+    "meaning": "v. 诱惑",
+    "ipa": "/tempt/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "duplicate",
+    "pos": "v.",
+    "meaning": "v. 复制",
+    "ipa": "/ˈdjuːplɪkeɪt/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "interval",
+    "pos": "n.",
+    "meaning": "n. 间隔",
+    "ipa": "/ˈɪntəvl/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "turbine",
+    "pos": "n.",
+    "meaning": "n. 涡轮机",
+    "ipa": "/ˈtɜːbaɪn/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "blade",
+    "pos": "n.",
+    "meaning": "n. 叶片",
+    "ipa": "/bleɪd/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "diameter",
+    "pos": "n.",
+    "meaning": "n. 直径",
+    "ipa": "/daɪˈæmɪtə(r)/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "grid",
+    "pos": "n.",
+    "meaning": "n. 电网",
+    "ipa": "/ɡrɪd/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "vibration",
+    "pos": "n.",
+    "meaning": "n. 振动",
+    "ipa": "/vaɪˈbreɪʃn/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "circuit",
+    "pos": "n.",
+    "meaning": "n. 电路",
+    "ipa": "/ˈsɜːkɪt/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "methodology",
+    "pos": "n.",
+    "meaning": "n. 方法论",
+    "ipa": "/ˌmeθəˈdɒlədʒi/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "variable",
+    "pos": "adj./n.",
+    "meaning": "adj. 多变的 / n. 变量",
+    "ipa": "/ˈveəriəbl/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "patent",
+    "pos": "n.",
+    "meaning": "n. 专利",
+    "ipa": "/ˈpeɪtnt/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "substance",
+    "pos": "n.",
+    "meaning": "n. 物质",
+    "ipa": "/ˈsʌbstəns/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "interfere",
+    "pos": "v.",
+    "meaning": "v. 干扰",
+    "ipa": "/ˌɪntəˈfɪə(r)/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "impetus",
+    "pos": "n.",
+    "meaning": "n. 动力",
+    "ipa": "/ˈɪmpɪtəs/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "vacuum",
+    "pos": "n.",
+    "meaning": "n. 真空；吸尘器",
+    "ipa": "/ˈvækjuəm/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "extract",
+    "pos": "v.",
+    "meaning": "v. 提取",
+    "ipa": "/ɪkˈstrækt/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "vanish",
+    "pos": "v.",
+    "meaning": "v. 消失",
+    "ipa": "/ˈvænɪʃ/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "consciousness",
+    "pos": "n.",
+    "meaning": "n. 意识",
+    "ipa": "/ˈkɒnʃəsnəs/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "ignite",
+    "pos": "v.",
+    "meaning": "v. 引发",
+    "ipa": "/ɪɡˈnaɪt/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "launch",
+    "pos": "v.",
+    "meaning": "v. 发动",
+    "ipa": "/lɔːntʃ/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "prototype",
+    "pos": "n.",
+    "meaning": "n. 原型",
+    "ipa": "/ˈprəʊtətaɪp/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "implement",
+    "pos": "v.",
+    "meaning": "v. 实施",
+    "ipa": "/ˈɪmplɪment/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "processor",
+    "pos": "n.",
+    "meaning": "n. 处理器",
+    "ipa": "/ˈprəʊsesə(r)/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "reckon",
+    "pos": "v.",
+    "meaning": "v. 认为",
+    "ipa": "/ˈrekən/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "exacerbate",
+    "pos": "v.",
+    "meaning": "v. 恶化",
+    "ipa": "/ɪɡˈzæsəbeɪt/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "transcribe",
+    "pos": "v.",
+    "meaning": "v. 记录",
+    "ipa": "/trænˈskraɪb/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "press",
+    "pos": "n.",
+    "meaning": "n. 新闻",
+    "ipa": "/pres/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "shatter",
+    "pos": "v.",
+    "meaning": "v. 粉碎",
+    "ipa": "/ˈʃætə(r)/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "conventional",
+    "pos": "adj.",
+    "meaning": "adj. 传统的，常规的",
+    "ipa": "/kənˈvenʃənl/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "integrate",
+    "pos": "v.",
+    "meaning": "v. 一体化",
+    "ipa": "/ˈɪntɪɡreɪt/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "arduous",
+    "pos": "adj.",
+    "meaning": "adj. 艰苦的",
+    "ipa": "/ˈɑːdʒuəs/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "refinement",
+    "pos": "n.",
+    "meaning": "n. 改良，改进",
+    "ipa": "/rɪˈfaɪnmənt/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "transmission",
+    "pos": "n.",
+    "meaning": "n. 传播",
+    "ipa": "/trænzˈmɪʃn/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "domesticate",
+    "pos": "v.",
+    "meaning": "v. 驯养",
+    "ipa": "/dəˈmestɪkeɪt/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "exhaustive",
+    "pos": "adj.",
+    "meaning": "adj. 彻底的，详尽的",
+    "ipa": "/ɪɡˈzɔːstɪv/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "deduce",
+    "pos": "v.",
+    "meaning": "v. 推论",
+    "ipa": "/dɪˈdjuːs/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "permanent",
+    "pos": "adj.",
+    "meaning": "adj. 永恒的",
+    "ipa": "/ˈpɜːmənənt/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "amenity",
+    "pos": "n.",
+    "meaning": "n. 便利设施",
+    "ipa": "/əˈmiːnəti/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "empirical",
+    "pos": "adj.",
+    "meaning": "adj. 实证的",
+    "ipa": "/ɪmˈpɪrɪkl/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "scheme",
+    "pos": "n.",
+    "meaning": "n. 计划",
+    "ipa": "/skiːm/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "slum",
+    "pos": "n.",
+    "meaning": "n. 贫民窟",
+    "ipa": "/slʌm/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "ventilation",
+    "pos": "n.",
+    "meaning": "n. 通风",
+    "ipa": "/ˌventɪˈleɪʃn/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "rendition",
+    "pos": "n.",
+    "meaning": "n. 处理",
+    "ipa": "/renˈdɪʃn/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "interpret",
+    "pos": "v.",
+    "meaning": "v. 解释说明",
+    "ipa": "/ɪnˈtɜːprɪt/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "practitioner",
+    "pos": "n.",
+    "meaning": "n. 从业者",
+    "ipa": "/prækˈtɪʃənə(r)/",
+    "source": "阅读主题·科技"
+  },
+  {
+    "word": "defeat",
+    "pos": "n.",
+    "meaning": "n. 战败",
+    "ipa": "/dɪˈfiːt/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "execution",
+    "pos": "n.",
+    "meaning": "n. 处决",
+    "ipa": "/ˌeksɪˈkjuːʃn/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "Parliamentarian",
+    "pos": "n.",
+    "meaning": "n. 议会派成员",
+    "ipa": "/ˌpɑːləmenˈteəriən/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "crown",
+    "pos": "v.",
+    "meaning": "v. 加冕",
+    "ipa": "/kraʊn/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "capture",
+    "pos": "n.",
+    "meaning": "n. 捕获",
+    "ipa": "/ˈkæptʃə(r)/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "evade",
+    "pos": "v.",
+    "meaning": "v. 逃避",
+    "ipa": "/ɪˈveɪd/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "refuge",
+    "pos": "n.",
+    "meaning": "n. 避难",
+    "ipa": "/ˈrefjuːdʒ/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "fugitive",
+    "pos": "n.",
+    "meaning": "n. 逃亡者",
+    "ipa": "/ˈfjuːdʒətɪv/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "narrative",
+    "pos": "n.",
+    "meaning": "n. 叙述",
+    "ipa": "/ˈnærətɪv/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "disguise",
+    "pos": "n.",
+    "meaning": "n. 伪装",
+    "ipa": "/dɪsˈɡaɪz/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "memorialise",
+    "pos": "v.",
+    "meaning": "v. 纪念",
+    "ipa": "/məˈmɔːriəlaɪz/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "order of chivalry",
+    "pos": "n. phr.",
+    "meaning": "n. phr. 骑士团",
+    "ipa": "/ˈɔːdə(r) əv ˈʃɪvəlri/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "monarch",
+    "pos": "n.",
+    "meaning": "n. 君主",
+    "ipa": "/ˈmɒnək/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "republican regime",
+    "pos": "n.",
+    "meaning": "n. 共和政权",
+    "ipa": "/rɪˈpʌblɪkən reɪˈʒiːm/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "trickery",
+    "pos": "n.",
+    "meaning": "n. 诡计",
+    "ipa": "/ˈtrɪkəri/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "fairy tale",
+    "pos": "n.",
+    "meaning": "n. 童话故事",
+    "ipa": "/ˈfeəri teɪl/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "version",
+    "pos": "n.",
+    "meaning": "n. 版本",
+    "ipa": "/ˈvɜːʃn/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "cautionary message",
+    "pos": "n.",
+    "meaning": "n. 警示信息",
+    "ipa": "/ˈkɔːʃənəri ˈmesɪdʒ/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "anthropologist",
+    "pos": "n.",
+    "meaning": "n. 人类学家",
+    "ipa": "/ˌænθrəˈpɒlədʒɪst/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "folklorist",
+    "pos": "n.",
+    "meaning": "n. 民俗学家",
+    "ipa": "/ˈfəʊklɔːrɪst/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "evolve",
+    "pos": "v.",
+    "meaning": "v. 演化",
+    "ipa": "/ɪˈvɒlv/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "element",
+    "pos": "n.",
+    "meaning": "n. 元素",
+    "ipa": "/ˈelɪmənt/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "variant",
+    "pos": "n.",
+    "meaning": "n. 变体",
+    "ipa": "/ˈveəriənt/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "oral tradition",
+    "pos": "n.",
+    "meaning": "n. 口头传统",
+    "ipa": "/ˈɔːrəl trəˈdɪʃn/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "episode",
+    "pos": "n.",
+    "meaning": "n. 情节",
+    "ipa": "/ˈepɪsəʊd/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "generation",
+    "pos": "n.",
+    "meaning": "n. 世代",
+    "ipa": "/ˌdʒenəˈreɪʃn/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "blood-thirsty",
+    "pos": "adj.",
+    "meaning": "adj. 嗜血的",
+    "ipa": "/ˈblʌd θɜːsti/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "gruesome",
+    "pos": "adj.",
+    "meaning": "adj. 可怕的",
+    "ipa": "/ˈɡruːsəm/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "theme",
+    "pos": "n.",
+    "meaning": "n. 主题",
+    "ipa": "/θiːm/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "victim",
+    "pos": "n.",
+    "meaning": "n. 受害者",
+    "ipa": "/ˈvɪktɪm/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "villain",
+    "pos": "n.",
+    "meaning": "n. 反派",
+    "ipa": "/ˈvɪlən/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "scout",
+    "pos": "n.",
+    "meaning": "n. 侦察者",
+    "ipa": "/skaʊt/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "nomadic",
+    "pos": "adj.",
+    "meaning": "adj. 游牧的",
+    "ipa": "/nəʊˈmædɪk/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "instinct",
+    "pos": "n.",
+    "meaning": "n. 本能",
+    "ipa": "/ˈɪnstɪŋkt/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "define",
+    "pos": "v.",
+    "meaning": "v. 定义",
+    "ipa": "/dɪˈfaɪn/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "endeavour",
+    "pos": "n.",
+    "meaning": "n. 事业",
+    "ipa": "/ɪnˈdevə(r)/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "pioneer",
+    "pos": "n.",
+    "meaning": "n. 先驱",
+    "ipa": "/ˌpaɪəˈnɪə(r)/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "objective",
+    "pos": "n.",
+    "meaning": "n. 目标",
+    "ipa": "/əbˈdʒektɪv/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "continental voyage",
+    "pos": "n.",
+    "meaning": "n. 大陆航行",
+    "ipa": "/ˌkɒntɪˈnentl ˈvɔɪɪdʒ/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "fresh interpretation",
+    "pos": "n.",
+    "meaning": "n. 新的诠释",
+    "ipa": "/freʃ ɪnˌtɜːprɪˈteɪʃn/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "insight",
+    "pos": "n.",
+    "meaning": "n. 洞见",
+    "ipa": "/ˈɪnsaɪt/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "collective well-being",
+    "pos": "n.",
+    "meaning": "n. 集体福祉",
+    "ipa": "/kəˈlektɪv ˈwel biːɪŋ/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "philosophical literature",
+    "pos": "n.",
+    "meaning": "n. 哲学文献",
+    "ipa": "/ˌfɪləˈsɒfɪkl ˈlɪtrətʃə(r)/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "ethical reflection",
+    "pos": "n.",
+    "meaning": "n. 伦理反思",
+    "ipa": "/ˈeθɪkl rɪˈflekʃn/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "moral inquiry",
+    "pos": "n.",
+    "meaning": "n. 道德探究",
+    "ipa": "/ˈmɒrəl ɪnˈkwaɪəri/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "quantify",
+    "pos": "v.",
+    "meaning": "v. 量化",
+    "ipa": "/ˈkwɒntɪfaɪ/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "capitalism",
+    "pos": "n.",
+    "meaning": "n. 资本主义",
+    "ipa": "/ˈkæpɪtəlɪzəm/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "business practice",
+    "pos": "n.",
+    "meaning": "n. 商业实践",
+    "ipa": "/ˈbɪznəs ˈpræktɪs/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "psychological malady",
+    "pos": "n.",
+    "meaning": "n. 心理疾病",
+    "ipa": "/ˌsaɪkəˈlɒdʒɪkl ˈmælədi/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "inner state",
+    "pos": "n.",
+    "meaning": "n. 内心状态",
+    "ipa": "/ˈɪnə(r) steɪt/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "socially desirable",
+    "pos": "adj.",
+    "meaning": "adj. 符合社会期望",
+    "ipa": "/ˈsəʊʃəli dɪˈzaɪərəbl/",
+    "source": "阅读主题·文学"
+  },
+  {
+    "word": "procrastination",
+    "pos": "n.",
+    "meaning": "n. 拖延症",
+    "ipa": "/prəˌkræstɪˈneɪʃn/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "brain imaging",
+    "pos": "n.",
+    "meaning": "n. 脑成像",
+    "ipa": "/breɪn ˈɪmɪdʒɪŋ/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "emotion regulation",
+    "pos": "n.",
+    "meaning": "n. 情绪调节",
+    "ipa": "/ɪˈməʊʃn ˌreɡjuˈleɪʃn/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "self-esteem",
+    "pos": "n.",
+    "meaning": "n. 自尊",
+    "ipa": "/ˌself ɪˈstiːm/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "perfectionist",
+    "pos": "n.",
+    "meaning": "n. 完美主义者",
+    "ipa": "/pəˈfekʃənɪst/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "rewarding",
+    "pos": "adj.",
+    "meaning": "adj. 有回报的",
+    "ipa": "/rɪˈwɔːdɪŋ/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "mood repair",
+    "pos": "n.",
+    "meaning": "n. 情绪修复",
+    "ipa": "/muːd rɪˈpeə(r)/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "productivity",
+    "pos": "n.",
+    "meaning": "n. 生产力",
+    "ipa": "/ˌprɒdʌkˈtɪvəti/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "misconduct",
+    "pos": "n.",
+    "meaning": "n. 不当行为",
+    "ipa": "/ˌmɪsˈkɒndʌkt/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "plagiarism",
+    "pos": "n.",
+    "meaning": "n. 抄袭",
+    "ipa": "/ˈpleɪdʒərɪzəm/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "depression",
+    "pos": "n.",
+    "meaning": "n. 抑郁",
+    "ipa": "/dɪˈpreʃn/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "anxiety",
+    "pos": "n.",
+    "meaning": "n. 焦虑",
+    "ipa": "/æŋˈzaɪəti/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "coping strategy",
+    "pos": "n.",
+    "meaning": "n. 应对策略",
+    "ipa": "/ˈkəʊpɪŋ ˈstrætədʒi/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "vicious cycle",
+    "pos": "n.",
+    "meaning": "n. 恶性循环",
+    "ipa": "/ˈvɪʃəs ˈsaɪkl/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "distraction",
+    "pos": "n.",
+    "meaning": "n. 分心",
+    "ipa": "/dɪˈstrækʃn/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "compassion",
+    "pos": "n.",
+    "meaning": "n. 同情",
+    "ipa": "/kəmˈpæʃn/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "critical",
+    "pos": "adj.",
+    "meaning": "adj. 苛责的",
+    "ipa": "/ˈkrɪtɪkl/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "neuroscientist",
+    "pos": "n.",
+    "meaning": "n. 神经科学家",
+    "ipa": "/ˌnjʊərəʊˈsaɪəntɪst/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "perceived threat",
+    "pos": "n.",
+    "meaning": "n. 感知到的威胁",
+    "ipa": "/pəˈsiːvd θret/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "optimistic",
+    "pos": "adj.",
+    "meaning": "adj. 乐观的",
+    "ipa": "/ˌɒptɪˈmɪstɪk/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "hyper-vigilant",
+    "pos": "adj.",
+    "meaning": "adj. 高度警觉的",
+    "ipa": "/ˌhaɪpəˈvɪdʒɪlənt/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "cortisol level",
+    "pos": "n.",
+    "meaning": "n. 皮质醇水平",
+    "ipa": "/ˈkɔːtɪzɒl ˈlevl/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "physiological change",
+    "pos": "n.",
+    "meaning": "n. 生理变化",
+    "ipa": "/ˌfɪziəˈlɒdʒɪkl tʃeɪndʒ/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "neural signal",
+    "pos": "n.",
+    "meaning": "n. 神经信号",
+    "ipa": "/ˈnjʊərəl ˈsɪɡnəl/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "hazard",
+    "pos": "n.",
+    "meaning": "n. 危险",
+    "ipa": "/ˈhæzəd/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "physiological reaction",
+    "pos": "n.",
+    "meaning": "n. 生理反应",
+    "ipa": "/ˌfɪziəˈlɒdʒɪkl riˈækʃn/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "evolution",
+    "pos": "n.",
+    "meaning": "n. 进化",
+    "ipa": "/ˌevəˈluːʃn/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "contagious",
+    "pos": "adj.",
+    "meaning": "adj. 具有感染力的",
+    "ipa": "/kənˈteɪdʒəs/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "selfish",
+    "pos": "adj.",
+    "meaning": "adj. 自私的",
+    "ipa": "/ˈselfɪʃ/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "human nature",
+    "pos": "n.",
+    "meaning": "n. 人性",
+    "ipa": "/ˈhjuːmən ˈneɪtʃə(r)/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "impulse",
+    "pos": "n.",
+    "meaning": "n. 冲动",
+    "ipa": "/ˈɪmpʌls/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "innate",
+    "pos": "adj.",
+    "meaning": "adj. 天生的",
+    "ipa": "/ɪˈneɪt/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "aggression",
+    "pos": "n.",
+    "meaning": "n. 攻击性",
+    "ipa": "/əˈɡreʃn/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "ruthlessness",
+    "pos": "n.",
+    "meaning": "n. 冷酷",
+    "ipa": "/ˈruːθləsnəs/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "racism",
+    "pos": "n.",
+    "meaning": "n. 种族主义",
+    "ipa": "/ˈreɪsɪzəm/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "egalitarianism",
+    "pos": "n.",
+    "meaning": "n. 平等主义",
+    "ipa": "/iˌɡælɪˈteəriənɪzəm/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "ethical obligation",
+    "pos": "n.",
+    "meaning": "n. 道德义务",
+    "ipa": "/ˈeθɪkl ˌɒblɪˈɡeɪʃn/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "disparity",
+    "pos": "n.",
+    "meaning": "n. 差异",
+    "ipa": "/dɪˈspærəti/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "status",
+    "pos": "n.",
+    "meaning": "n. 地位",
+    "ipa": "/ˈsteɪtəs/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "domineering",
+    "pos": "adj.",
+    "meaning": "adj. 专横的",
+    "ipa": "/ˌdɒmɪˈnɪərɪŋ/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "autonomy",
+    "pos": "n.",
+    "meaning": "n. 自主权",
+    "ipa": "/ɔːˈtɒnəmi/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "altruism",
+    "pos": "n.",
+    "meaning": "n. 利他主义",
+    "ipa": "/ˈæltruɪzəm/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "individuality",
+    "pos": "n.",
+    "meaning": "n. 个体性",
+    "ipa": "/ˌɪndɪˌvɪdʒuˈæləti/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "hierarchical society",
+    "pos": "n.",
+    "meaning": "n. 等级社会",
+    "ipa": "/ˌhaɪəˈrɑːkɪkl səˈsaɪəti/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "patriarchy",
+    "pos": "n.",
+    "meaning": "n. 父权制",
+    "ipa": "/ˈpeɪtriɑːki/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "boredom",
+    "pos": "n.",
+    "meaning": "n. 无聊",
+    "ipa": "/ˈbɔːdəm/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "apathy",
+    "pos": "n.",
+    "meaning": "n. 冷漠",
+    "ipa": "/ˈæpəθi/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "indifference",
+    "pos": "n.",
+    "meaning": "n. 漠不关心",
+    "ipa": "/ɪnˈdɪfrəns/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "agitated",
+    "pos": "adj.",
+    "meaning": "adj. 焦躁不安的",
+    "ipa": "/ˈædʒɪteɪtɪd/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "restless",
+    "pos": "adj.",
+    "meaning": "adj. 坐立不安的",
+    "ipa": "/ˈrestləs/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "disgust",
+    "pos": "n.",
+    "meaning": "n. 厌恶",
+    "ipa": "/dɪsˈɡʌst/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "infectious",
+    "pos": "adj.",
+    "meaning": "adj. 具感染性的",
+    "ipa": "/ɪnˈfekʃəs/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "mind-wandering",
+    "pos": "n.",
+    "meaning": "n. 走神",
+    "ipa": "/ˈmaɪnd wɒndərɪŋ/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "adaptive",
+    "pos": "adj.",
+    "meaning": "adj. 适应性的",
+    "ipa": "/əˈdæptɪv/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "toxic",
+    "pos": "adj.",
+    "meaning": "adj. 有害的",
+    "ipa": "/ˈtɒksɪk/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "irritability",
+    "pos": "n.",
+    "meaning": "n. 易怒",
+    "ipa": "/ˌɪrɪtəˈbɪləti/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "proneness",
+    "pos": "n.",
+    "meaning": "n. 倾向",
+    "ipa": "/ˈprəʊnnəs/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "curiosity",
+    "pos": "n.",
+    "meaning": "n. 好奇心",
+    "ipa": "/ˌkjʊəriˈɒsəti/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "boredom threshold",
+    "pos": "n.",
+    "meaning": "n. 无聊阈值",
+    "ipa": "/ˈbɔːdəm ˈθreʃhəʊld/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "detrimental effect",
+    "pos": "n.",
+    "meaning": "n. 有害影响",
+    "ipa": "/ˌdetrɪˈmentl ɪˈfekt/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "prospect",
+    "pos": "n.",
+    "meaning": "n. 前景",
+    "ipa": "/ˈprɒspekt/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "alleviate",
+    "pos": "v.",
+    "meaning": "v. 缓解",
+    "ipa": "/əˈliːvieɪt/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "overstimulation",
+    "pos": "n.",
+    "meaning": "n. 过度刺激",
+    "ipa": "/ˌəʊvəˌstɪmjuˈleɪʃn/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "oxytocin",
+    "pos": "n.",
+    "meaning": "n. 催产素",
+    "ipa": "/ˌɒksɪˈtəʊsɪn/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "hormone",
+    "pos": "n.",
+    "meaning": "n. 激素；荷尔蒙",
+    "ipa": "/ˈhɔːməʊn/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "attachment",
+    "pos": "n.",
+    "meaning": "n. 依恋",
+    "ipa": "/əˈtætʃmənt/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "empathetic",
+    "pos": "adj.",
+    "meaning": "adj. 有同理心的；感同身受的",
+    "ipa": "/ˌempəˈθetɪk/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "generous",
+    "pos": "adj.",
+    "meaning": "adj. 慷慨的",
+    "ipa": "/ˈdʒenərəs/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "cooperative",
+    "pos": "adj.",
+    "meaning": "adj. 合作的",
+    "ipa": "/kəʊˈɒpərətɪv/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "social interaction",
+    "pos": "n.",
+    "meaning": "n. 社会互动",
+    "ipa": "/ˈsəʊʃl ˌɪntərˈækʃn/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "nasal spray",
+    "pos": "n.",
+    "meaning": "n. 鼻喷雾剂",
+    "ipa": "/ˈneɪzl spreɪ/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "placebo",
+    "pos": "n.",
+    "meaning": "n. 安慰剂",
+    "ipa": "/pləˈsiːbəʊ/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "charitable",
+    "pos": "adj.",
+    "meaning": "adj. 有慈善心的；慈善的",
+    "ipa": "/ˈtʃærətəbl/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "disposition",
+    "pos": "n.",
+    "meaning": "n. 性格；性情；倾向",
+    "ipa": "/ˌdɪspəˈzɪʃn/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "socially adept",
+    "pos": "adj.",
+    "meaning": "adj. 善于社交的",
+    "ipa": "/ˈsəʊʃəli əˈdept/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "rejection",
+    "pos": "n.",
+    "meaning": "n. 拒绝",
+    "ipa": "/rɪˈdʒekʃn/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "favouritism",
+    "pos": "n.",
+    "meaning": "n. 偏袒",
+    "ipa": "/ˈfeɪvərɪtɪzəm/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "bias",
+    "pos": "n.",
+    "meaning": "n. 偏见",
+    "ipa": "/ˈbaɪəs/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "goodwill",
+    "pos": "n.",
+    "meaning": "n. 善意",
+    "ipa": "/ˌɡʊdˈwɪl/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "amygdala",
+    "pos": "n.",
+    "meaning": "n. 杏仁核",
+    "ipa": "/əˈmɪɡdələ/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "social hierarchy",
+    "pos": "n.",
+    "meaning": "n. 社会等级",
+    "ipa": "/ˈsəʊʃl ˈhaɪərɑːki/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "high-status",
+    "pos": "adj.",
+    "meaning": "adj. 高地位的",
+    "ipa": "/ˌhaɪ ˈsteɪtəs/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "low-status",
+    "pos": "adj.",
+    "meaning": "adj. 低地位的",
+    "ipa": "/ˌləʊ ˈsteɪtəs/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "dominant",
+    "pos": "adj.",
+    "meaning": "adj. 主导性的",
+    "ipa": "/ˈdɒmɪnənt/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "submissive",
+    "pos": "adj.",
+    "meaning": "adj. 顺从性的",
+    "ipa": "/səbˈmɪsɪv/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "tease",
+    "pos": "v.",
+    "meaning": "v. 戏弄",
+    "ipa": "/tiːz/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "pitch",
+    "pos": "n.",
+    "meaning": "n. 音高",
+    "ipa": "/pɪtʃ/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "tone",
+    "pos": "n.",
+    "meaning": "n. 音调",
+    "ipa": "/təʊn/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "recognition of limits",
+    "pos": "n.",
+    "meaning": "n. 认识局限",
+    "ipa": "/ˌrekəɡˈnɪʃn əv ˈlɪmɪts/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "compromise",
+    "pos": "n.",
+    "meaning": "n. 妥协",
+    "ipa": "/ˈkɒmprəmaɪz/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "integration",
+    "pos": "n.",
+    "meaning": "n. 整合",
+    "ipa": "/ˌɪntɪˈɡreɪʃn/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "third-party perspective",
+    "pos": "n.",
+    "meaning": "n. 第三视角",
+    "ipa": "/ˌθɜːd ˈpɑːti pəˈspektɪv/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "first-person viewpoint",
+    "pos": "n.",
+    "meaning": "n. 第一视角",
+    "ipa": "/ˌfɜːst ˈpɜːsn ˈvjuːpɔɪnt/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "justice",
+    "pos": "n.",
+    "meaning": "n. 公正",
+    "ipa": "/ˈdʒʌstɪs/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "impartiality",
+    "pos": "n.",
+    "meaning": "n. 不偏不倚",
+    "ipa": "/ˌɪmˌpɑːʃiˈæləti/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "egocentric",
+    "pos": "adj.",
+    "meaning": "adj. 自我中心的",
+    "ipa": "/ˌiːɡəʊˈsentrɪk/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "retaliate",
+    "pos": "v.",
+    "meaning": "v. 报复",
+    "ipa": "/rɪˈtælieɪt/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "pharmaceutical",
+    "pos": "adj.",
+    "meaning": "adj. 制药的",
+    "ipa": "/ˌfɑːməˈsjuːtɪkl/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "pharmacy",
+    "pos": "n.",
+    "meaning": "n. 药店",
+    "ipa": "/ˈfɑːməsi/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "physician",
+    "pos": "n.",
+    "meaning": "n. 医师",
+    "ipa": "/fɪˈzɪʃn/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "outlook",
+    "pos": "n.",
+    "meaning": "n. 前景",
+    "ipa": "/ˈaʊtlʊk/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "prescribe",
+    "pos": "v.",
+    "meaning": "v. 开药",
+    "ipa": "/prɪˈskraɪb/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "obligation",
+    "pos": "n.",
+    "meaning": "n. 义务",
+    "ipa": "/ˌɒblɪˈɡeɪʃn/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "hypnosis",
+    "pos": "n.",
+    "meaning": "n. 催眠",
+    "ipa": "/hɪpˈnəʊsɪs/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "hypothesis",
+    "pos": "n.",
+    "meaning": "n. 假设",
+    "ipa": "/haɪˈpɒθəsɪs/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "volatile",
+    "pos": "adj.",
+    "meaning": "adj. 易挥发的",
+    "ipa": "/ˈvɒlətaɪl/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "strike",
+    "pos": "v.",
+    "meaning": "v. 发病，发作",
+    "ipa": "/straɪk/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "brochure",
+    "pos": "n.",
+    "meaning": "n. 小册子",
+    "ipa": "/ˈbrəʊʃə(r)/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "tablet",
+    "pos": "n.",
+    "meaning": "n. 药片",
+    "ipa": "/ˈtæblət/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "tremendous",
+    "pos": "adj.",
+    "meaning": "adj. 巨大的",
+    "ipa": "/trəˈmendəs/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "arthritis",
+    "pos": "n.",
+    "meaning": "n. 关节炎",
+    "ipa": "/ɑːˈθraɪtɪs/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "accelerate",
+    "pos": "v.",
+    "meaning": "v. 加速",
+    "ipa": "/əkˈseləreɪt/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "nutrition",
+    "pos": "n.",
+    "meaning": "n. 营养",
+    "ipa": "/njuˈtrɪʃn/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "nutrient",
+    "pos": "n.",
+    "meaning": "n. 养分",
+    "ipa": "/ˈnjuːtriənt/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "exposure",
+    "pos": "n.",
+    "meaning": "n. 暴露",
+    "ipa": "/ɪkˈspəʊʒə(r)/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "assess",
+    "pos": "v.",
+    "meaning": "v. 评估",
+    "ipa": "/əˈses/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "deteriorate",
+    "pos": "v.",
+    "meaning": "v. 恶化",
+    "ipa": "/dɪˈtɪəriəreɪt/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "underestimate",
+    "pos": "v.",
+    "meaning": "v. 低估",
+    "ipa": "/ˌʌndərˈestɪmeɪt/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "vigor",
+    "pos": "n.",
+    "meaning": "n. 活力",
+    "ipa": "/ˈvɪɡə(r)/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "vulnerability",
+    "pos": "n.",
+    "meaning": "n. 脆弱",
+    "ipa": "/ˌvʌlnərəˈbɪləti/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "longevity",
+    "pos": "n.",
+    "meaning": "n. 寿命",
+    "ipa": "/lɒnˈdʒevəti/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "lifespan",
+    "pos": "n.",
+    "meaning": "n. 寿命",
+    "ipa": "/ˈlaɪfspæn/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "intake",
+    "pos": "n.",
+    "meaning": "n. 摄入",
+    "ipa": "/ˈɪnteɪk/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "mortal",
+    "pos": "n.",
+    "meaning": "n. 凡人",
+    "ipa": "/ˈmɔːtl/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "mortality",
+    "pos": "n.",
+    "meaning": "n. 死亡率",
+    "ipa": "/mɔːˈtæləti/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "incidence",
+    "pos": "n.",
+    "meaning": "n. 发生频率",
+    "ipa": "/ˈɪnsɪdəns/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "postpone",
+    "pos": "v.",
+    "meaning": "v. 延迟",
+    "ipa": "/pəˈspəʊn/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "indicator",
+    "pos": "n.",
+    "meaning": "n. 指标",
+    "ipa": "/ˈɪndɪkeɪtə(r)/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "retard",
+    "pos": "v.",
+    "meaning": "v. 延缓，阻碍",
+    "ipa": "/rɪˈtɑːd/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "diabetes",
+    "pos": "n.",
+    "meaning": "n. 糖尿病",
+    "ipa": "/ˌdaɪəˈbiːtiːz/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "recipient",
+    "pos": "n.",
+    "meaning": "n. 接受者；容器",
+    "ipa": "/rɪˈsɪpiənt/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "comprehensive",
+    "pos": "adj.",
+    "meaning": "adj. 综合的",
+    "ipa": "/ˌkɒmprɪˈhensɪv/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "dispense",
+    "pos": "v.",
+    "meaning": "v. 发放；配（药）",
+    "ipa": "/dɪˈspens/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "scrutinize",
+    "pos": "v.",
+    "meaning": "v. 细察",
+    "ipa": "/ˈskruːtɪnaɪz/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "auditory",
+    "pos": "adj.",
+    "meaning": "adj. 听力的",
+    "ipa": "/ˈɔːdətəri/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "impairment",
+    "pos": "n.",
+    "meaning": "n. 损伤",
+    "ipa": "/ɪmˈpeəmənt/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "preliminary",
+    "pos": "adj.",
+    "meaning": "adj. 初步的",
+    "ipa": "/prɪˈlɪmɪnəri/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "deficit",
+    "pos": "n.",
+    "meaning": "n. 缺陷",
+    "ipa": "/ˈdefɪsɪt/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "generate",
+    "pos": "v.",
+    "meaning": "v. 造成，产生",
+    "ipa": "/ˈdʒenəreɪt/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "sensory",
+    "pos": "adj.",
+    "meaning": "adj. 感觉的，感官的",
+    "ipa": "/ˈsensəri/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "imperative",
+    "pos": "adj.",
+    "meaning": "adj. 必要的，势在必行的",
+    "ipa": "/ɪmˈperətɪv/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "antibiotic",
+    "pos": "n.",
+    "meaning": "n. 抗生素",
+    "ipa": "/ˌæntibaɪˈɒtɪk/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "density",
+    "pos": "n.",
+    "meaning": "n. 密度",
+    "ipa": "/ˈdensəti/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "spectrum",
+    "pos": "n.",
+    "meaning": "n. 范围；光谱",
+    "ipa": "/ˈspektrəm/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "allocate",
+    "pos": "v.",
+    "meaning": "v. 分配",
+    "ipa": "/ˈæləkeɪt/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "reinforce",
+    "pos": "v.",
+    "meaning": "v. 加强",
+    "ipa": "/ˌriːɪnˈfɔːs/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "mate",
+    "pos": "v.",
+    "meaning": "v. 交配",
+    "ipa": "/meɪt/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "groundbreaking",
+    "pos": "adj.",
+    "meaning": "adj. 突破的；全新的",
+    "ipa": "/ˈɡraʊndbreɪkɪŋ/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "inhale",
+    "pos": "v.",
+    "meaning": "v. 吸入",
+    "ipa": "/ɪnˈheɪl/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "dose",
+    "pos": "n.",
+    "meaning": "n. 一剂（药物）",
+    "ipa": "/dəʊs/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "pinpoint",
+    "pos": "v.",
+    "meaning": "v. 确定；准确描述",
+    "ipa": "/ˈpɪnpɔɪnt/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "mutually",
+    "pos": "adv.",
+    "meaning": "adv. 相互地",
+    "ipa": "/ˈmjuːtʃuəli/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "prone to",
+    "pos": "phr.",
+    "meaning": "phr. 倾向于",
+    "ipa": "/prəʊn tuː/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "doctoral",
+    "pos": "adj.",
+    "meaning": "adj. 博士的",
+    "ipa": "/ˈdɒktərəl/",
+    "source": "阅读主题·心理与神经科学"
+  },
+  {
+    "word": "senescence",
+    "pos": "n.",
+    "meaning": "n. 衰老",
+    "ipa": "/sɪˈnesns/",
+    "source": "阅读主题·心理与神经科学"
+  }
+]
