@@ -847,15 +847,52 @@
       background: var(--paper);
       resize: vertical;
     }
-    .hw-popover {
-      position: fixed;
-      z-index: 2500;
-      width: min(350px, calc(100vw - 24px));
+    .hw-sent-trans {
+      min-height: 56px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .hw-word.is-active {
+      background: #dbeafe;
+      border-bottom-color: var(--cobalt);
+      color: #1e40af;
+      font-weight: 700;
+    }
+    .rd-peek-card {
       background: var(--paper);
-      border: 1px solid var(--cobalt-bd);
-      border-radius: 14px;
+      border: 1.5px solid var(--cobalt-bd);
+      border-left: 4px solid var(--cobalt);
+      border-radius: 12px;
       padding: 12px 14px;
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
+      margin: 9px 0 10px;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
+    }
+    .rd-act-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qs-btn {
+      appearance: none;
+      border: 1px solid var(--emerald-bd);
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qs-btn.active-nb {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
     }
 
     @media (max-width: 860px) {
@@ -1594,7 +1631,7 @@
     <section id="viewSchedule" class="hidden">
       <div class="card">
         <div class="sec-head">
-          <h2 class="sec-title">🗓️ 7分直播畅学班 13 周总课表（2026/12/7 – 2027/3/7）</h2>
+          <h2 class="sec-title">🗓️ 7分直播畅学班 13 周总课表</h2>
           <span class="pill pill-emerald" id="schedDoneCount">已打卡 0 天</span>
         </div>
         <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">点击任意日期卡片即可直达该日打卡与对应学习资料。</div>
@@ -1606,7 +1643,7 @@
     <section id="viewLibrary" class="hidden">
       <div class="card">
         <div class="sec-head">
-          <h2 class="sec-title">📚 全科打卡资料库（随时自由加练）</h2>
+          <h2 class="sec-title">📚 全科打卡资料库</h2>
         </div>
         <div class="sub-tabs" id="libSubjTabs">
           <button type="button" class="chip active" data-libsubj="speaking">🎙️ 口语 900句 / 连接词</button>
@@ -1624,7 +1661,6 @@
     </section>
   </div>
 
-  <div id="hwPopover" class="hw-popover hidden" role="dialog" aria-label="词义速查"></div>
   <div id="toastEl" class="toast hidden"></div>
 
   <script>
@@ -2374,10 +2410,28 @@
       var mergedN = {};
       for (var nk = 0; nk < nKeys.length; nk++) {
         var pk = nKeys[nk];
-        var val = String(pN[pk] || '').trim() ? String(pN[pk]) : String(oN[pk] || '');
+        var val = pN[pk] !== undefined ? String(pN[pk] || '') : String(oN[pk] || '');
         if (val) mergedN[pk] = val;
       }
       hwNotes[nid] = mergedN;
+    }
+
+    var hwSentTrans = {};
+    var lSt = isObj(lHw.sentTrans) ? lHw.sentTrans : {};
+    var rSt = isObj(rHw.sentTrans) ? rHw.sentTrans : {};
+    var stHwIds = unionStrings(Object.keys(lSt), Object.keys(rSt));
+    for (var sti = 0; sti < stHwIds.length; sti++) {
+      var stid = stHwIds[sti];
+      var pT = isObj(pHw.sentTrans && pHw.sentTrans[stid]) ? pHw.sentTrans[stid] : {};
+      var oT = isObj(oHw.sentTrans && oHw.sentTrans[stid]) ? oHw.sentTrans[stid] : {};
+      var tKeys = unionStrings(Object.keys(pT), Object.keys(oT));
+      var mergedT = {};
+      for (var tki = 0; tki < tKeys.length; tki++) {
+        var sid = tKeys[tki];
+        var tVal = pT[sid] !== undefined ? String(pT[sid] || '') : String(oT[sid] || '');
+        if (tVal) mergedT[sid] = tVal;
+      }
+      hwSentTrans[stid] = mergedT;
     }
 
     var hwCaptured = {};
@@ -2392,25 +2446,17 @@
       var mergedC = {};
       for (var cki = 0; cki < cKeys.length; cki++) {
         var cpk = cKeys[cki];
-        var arrA = Array.isArray(pC[cpk]) ? pC[cpk] : [];
-        var arrB = Array.isArray(oC[cpk]) ? oC[cpk] : [];
+        var chosenArr = Array.isArray(pC[cpk]) ? pC[cpk] : (Array.isArray(oC[cpk]) ? oC[cpk] : []);
         var seenW = Object.create(null);
         var outArr = [];
-        for (var ai = 0; ai < arrA.length; ai++) {
-          var wItem = arrA[ai];
+        for (var ai = 0; ai < chosenArr.length; ai++) {
+          var wItem = chosenArr[ai];
           var wl = isObj(wItem) ? String(wItem.word || '').toLowerCase().trim() : '';
           if (!wl || seenW[wl]) continue;
           seenW[wl] = true;
           outArr.push(cloneJson(wItem));
         }
-        for (var bi = 0; bi < arrB.length; bi++) {
-          var wItem2 = arrB[bi];
-          var wl2 = isObj(wItem2) ? String(wItem2.word || '').toLowerCase().trim() : '';
-          if (!wl2 || seenW[wl2]) continue;
-          seenW[wl2] = true;
-          outArr.push(cloneJson(wItem2));
-        }
-        if (outArr.length) mergedC[cpk] = outArr;
+        mergedC[cpk] = outArr;
       }
       hwCaptured[chid] = mergedC;
     }
@@ -2431,6 +2477,7 @@
         doneSents: hwDoneSents,
         completedHomeworks: hwCompleted,
         notes: hwNotes,
+        sentTrans: hwSentTrans,
         capturedWords: hwCaptured
       }
     };
@@ -3098,6 +3145,7 @@
             doneSents: {},
             completedHomeworks: {},
             notes: {},
+            sentTrans: {},
             capturedWords: {}
           }
         };
@@ -3111,6 +3159,7 @@
           doneSents: (hw.doneSents && typeof hw.doneSents === 'object') ? hw.doneSents : {},
           completedHomeworks: (hw.completedHomeworks && typeof hw.completedHomeworks === 'object') ? hw.completedHomeworks : {},
           notes: (hw.notes && typeof hw.notes === 'object') ? hw.notes : {},
+          sentTrans: (hw.sentTrans && typeof hw.sentTrans === 'object') ? hw.sentTrans : {},
           capturedWords: (hw.capturedWords && typeof hw.capturedWords === 'object') ? hw.capturedWords : {}
         };
       }
@@ -3178,6 +3227,7 @@
           if (!raw) return false;
           const disk = JSON.parse(raw);
           if (!disk || typeof disk !== 'object') return false;
+          if (Number(disk.updatedAt || 0) <= Number(fullState.updatedAt || 0)) return false;
           const syncApi = window.__IELTS_SYNC__;
           if (syncApi && syncApi.statesDiffer(fullState, disk)) {
             const merged = normalizeCheckinShape(syncApi.mergeStates(fullState, disk));
@@ -3379,7 +3429,9 @@
       let hwRevealedZh = new Set();
       let hwPlayingParaKey = '';
       let hwSeqRunId = 0;
-      let hwLookupContext = null;
+      let hwActivePeek = null;
+      let hwPeekReqSeq = 0;
+      let hwInputTimer = null;
       let activeLibSubj = 'speaking';
       let maskSpeaking = false;
       let maskReading = false;
@@ -4266,55 +4318,227 @@
         return false;
       }
 
-      function hideHwPopover() {
-        const pop = document.getElementById('hwPopover');
-        if (pop) pop.classList.add('hidden');
-        hwLookupContext = null;
+      function closeHwPeek() {
+        hwActivePeek = null;
+        hwPeekReqSeq++;
+        renderKeepScroll(() => renderHomeworkView());
       }
 
-      function showHwPopover(wordEl, rawWord, paraKey, sentIdx) {
+      function getHwAiCfg() {
+        const stCfg = (fullState && fullState.aiConfig && fullState.aiConfig.apiKey) ? fullState.aiConfig : null;
+        if (stCfg) return stCfg;
+        try {
+          const raw = localStorage.getItem('ielts_ai_cfg_v1');
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && p.apiKey) return { baseUrl: String(p.baseUrl || ''), apiKey: String(p.apiKey).trim(), model: String(p.model || '') };
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      function getHwExtCache() {
+        try {
+          const raw = localStorage.getItem('ielts_ext_dict_cache_v1');
+          if (raw) return JSON.parse(raw) || {};
+        } catch (e) {}
+        return {};
+      }
+
+      function setHwExtCache(cacheObj) {
+        try { localStorage.setItem('ielts_ext_dict_cache_v1', JSON.stringify(cacheObj)); } catch (e) {}
+      }
+
+      function makeHwExtKey(word, sentEn) {
+        return String(word || '').toLowerCase().trim() + '::' + String(sentEn || '').trim().slice(0, 80);
+      }
+
+      async function fetchHwAiExplain(word, sentEn, psgTitle) {
+        const cfg = getHwAiCfg();
+        if (!cfg || !cfg.apiKey) return null;
+        let url = String(cfg.baseUrl || 'https://api.siliconflow.cn/v1').trim().replace(/\/+$/, '');
+        if (!/\/chat\/completions$/i.test(url)) url += '/chat/completions';
+        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 22000) : null;
+        try {
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: 'Bearer ' + cfg.apiKey
+            },
+            signal: ctrl ? ctrl.signal : undefined,
+            body: JSON.stringify({
+              model: cfg.model || 'deepseek-ai/DeepSeek-V3',
+              temperature: 0.2,
+              max_tokens: 600,
+              messages: [
+                {
+                  role: 'system',
+                  content: 'You are an expert IELTS English-Chinese dictionary tutor. Return ONLY valid JSON: {"lemma":"base form","ipa":"/uk_ipa/","pos":"n./v./adj./adv./prep./conj.","meaning":"该词在当前句词性下的精准中文释义","contextExplain":"1句自然中文解释该词在本句中的具体含义、语法作用与所指","commonMeanings":"其他2-3个常见词义","collocation":"2个雅思高频搭配（含中文）","memoryTip":"1句简洁词根或用法提示"}.'
+                },
+                {
+                  role: 'user',
+                  content: (psgTitle ? 'Passage: "' + psgTitle + '"\n' : '') + 'Word: "' + word + '"\nSentence: "' + sentEn + '"'
+                }
+              ]
+            })
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          const txt = data && data.choices && data.choices[0] && data.choices[0].message ? String(data.choices[0].message.content || '') : '';
+          const m = txt.match(/\{[\s\S]*\}/);
+          if (!m) return null;
+          const parsed = JSON.parse(m[0]);
+          if (!parsed || !parsed.meaning) return null;
+          return {
+            lemma: String(parsed.lemma || word).trim(),
+            ipa: String(parsed.ipa || '').trim(),
+            pos: String(parsed.pos || '').trim(),
+            meaning: String(parsed.meaning || '').trim(),
+            contextExplain: String(parsed.contextExplain || '').trim(),
+            commonMeanings: String(parsed.commonMeanings || '').trim(),
+            collocation: String(parsed.collocation || '').trim(),
+            memoryTip: String(parsed.memoryTip || '').trim(),
+            source: '✨ AI 语境精讲'
+          };
+        } catch (e) {
+          return null;
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
+      }
+
+      function isWordInParaNotebook(hwId, paraKey, wordStr) {
+        const hwState = getHwState();
+        const list = (hwState.capturedWords[hwId] && hwState.capturedWords[hwId][paraKey]) || [];
+        const lk = String(wordStr || '').toLowerCase().trim();
+        return Boolean(lk && list.some(x => String(x.word || '').toLowerCase().trim() === lk));
+      }
+
+      function toggleWordInParaNotebook(hwId, paraKey, entry) {
+        const hwState = getHwState();
+        if (!hwState.capturedWords[hwId] || typeof hwState.capturedWords[hwId] !== 'object') hwState.capturedWords[hwId] = {};
+        if (!Array.isArray(hwState.capturedWords[hwId][paraKey])) hwState.capturedWords[hwId][paraKey] = [];
+        const list = hwState.capturedWords[hwId][paraKey];
+        const lk = String(entry.word || '').toLowerCase().trim();
+        if (!lk) return false;
+        const idx = list.findIndex(x => String(x.word || '').toLowerCase().trim() === lk);
+        if (idx >= 0) {
+          list.splice(idx, 1);
+          return false;
+        }
+        list.push({
+          word: entry.word,
+          ipa: String(entry.ipa || ''),
+          pos: String(entry.pos || ''),
+          meaning: String(entry.meaning || ''),
+          addedAt: Date.now()
+        });
+        return true;
+      }
+
+      function openHwInlinePeek(rawWord, paraKey, sentIdx, opts = {}) {
         const hw = getActiveHomework();
         if (!hw) return;
         const psg = hw.passages[hwPassageIdx] || hw.passages[0];
         if (!psg) return;
         const para = (psg.paragraphs || []).find(p => (psg.code + '::' + p.para) === paraKey);
         const sent = para && para.sentences ? para.sentences[sentIdx] : null;
-        const info = lookupHwWord(rawWord, sent ? sent.vocab : []);
-        hwLookupContext = { ...info, hwId: hw.id, paraKey, sourceLabel: hw.date + ' ' + psg.code + ' ' + para.para + '段' };
+        if (!sent) return;
 
-        const pop = document.getElementById('hwPopover');
-        if (!pop) return;
-        pop.innerHTML =
-          '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">' +
-            '<div>' +
-              '<div style="font-family:var(--font-serif);font-size:20px;font-weight:800;color:var(--ink);">' + esc(info.word) + '</div>' +
-              '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:2px;">' +
-                (info.ipa ? '<span style="font-size:12.5px;color:var(--muted);">' + esc(info.ipa) + '</span>' : '') +
-                (info.pos ? '<span class="pill pill-cobalt" style="padding:1px 7px;font-size:11px;">' + esc(info.pos) + '</span>' : '') +
-                (info.fromSent ? '<span class="pill pill-emerald" style="padding:1px 7px;font-size:11px;">语境优先义</span>' : '') +
-              '</div>' +
-            '</div>' +
-            '<button type="button" class="btn btn-sm" id="btnCloseHwPop" style="padding:3px 8px;">✕</button>' +
-          '</div>' +
-          '<div style="margin:9px 0;font-size:13.5px;line-height:1.5;color:var(--ink);">' +
-            (info.meaning ? esc(info.meaning) : '<span style="color:var(--muted);">离线词库暂无该词，可在右侧手动补充加入笔记本。</span>') +
-          '</div>' +
-          '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-            '<button type="button" class="btn btn-sm" id="btnPopSpeakHw">🔊 英音朗读</button>' +
-            '<button type="button" class="btn btn-sm btn-emerald" id="btnPopAddRv">📗 加入阅读生词本</button>' +
-            '<button type="button" class="btn btn-sm btn-primary" id="btnPopAddCore">⭐ 加入核心词库</button>' +
-          '</div>';
-        pop.classList.remove('hidden');
+        const baseInfo = lookupHwWord(rawWord, sent.vocab || []);
+        const cacheKey = makeHwExtKey(rawWord, sent.en);
+        const cache = getHwExtCache();
+        const cachedAi = (!opts.forceRefresh && cache[cacheKey]) ? cache[cacheKey] : null;
+        const mySeq = ++hwPeekReqSeq;
+        const aiCfg = getHwAiCfg();
+        const canFetchAi = Boolean(aiCfg && aiCfg.apiKey && (!cachedAi || opts.forceRefresh));
 
-        const rect = wordEl.getBoundingClientRect();
-        const popW = Math.min(350, window.innerWidth - 24);
-        const left = Math.max(12, Math.min(window.innerWidth - popW - 12, rect.left));
-        let top = rect.bottom + 8;
-        if (top + 190 > window.innerHeight) {
-          top = Math.max(12, rect.top - 190);
+        const mergedInfo = cachedAi ? {
+          ...baseInfo,
+          ...cachedAi,
+          ipa: cachedAi.ipa || baseInfo.ipa,
+          pos: cachedAi.pos || baseInfo.pos,
+          meaning: cachedAi.meaning || baseInfo.meaning
+        } : {
+          ...baseInfo,
+          contextExplain: baseInfo.fromSent ? ('本句语境义：' + baseInfo.meaning) : (sent.zh ? ('参考句意：' + sent.zh) : ''),
+          source: baseInfo.fromSent ? '本句核心词' : (baseInfo.meaning ? '离线词库' : '外链速查')
+        };
+
+        hwActivePeek = {
+          sentId: sent.id,
+          paraKey,
+          sentIdx,
+          displayWord: rawWord,
+          info: mergedInfo,
+          loadingAi: canFetchAi
+        };
+        renderKeepScroll(() => renderHomeworkView());
+
+        if (canFetchAi) {
+          fetchHwAiExplain(rawWord, sent.en, psg.code + ' ' + psg.title).then(aiRes => {
+            if (mySeq !== hwPeekReqSeq || !hwActivePeek || hwActivePeek.sentId !== sent.id) return;
+            hwActivePeek.loadingAi = false;
+            if (aiRes) {
+              const nextCache = getHwExtCache();
+              nextCache[cacheKey] = aiRes;
+              setHwExtCache(nextCache);
+              hwActivePeek.info = {
+                ...baseInfo,
+                ...aiRes,
+                ipa: aiRes.ipa || baseInfo.ipa,
+                pos: aiRes.pos || baseInfo.pos
+              };
+            }
+            renderKeepScroll(() => renderHomeworkView());
+          });
         }
-        pop.style.left = left + 'px';
-        pop.style.top = top + 'px';
+      }
+
+      function renderHwInlinePeekCard(hwId, paraKey, sent) {
+        if (!hwActivePeek || hwActivePeek.sentId !== sent.id) return '';
+        const info = hwActivePeek.info || {};
+        const saveWord = String(info.lemma || info.word || hwActivePeek.displayWord || '').trim();
+        const staged = isWordInParaNotebook(hwId, paraKey, saveWord) || isWordInParaNotebook(hwId, paraKey, hwActivePeek.displayWord);
+        const qWord = encodeURIComponent(saveWord.toLowerCase());
+        const youdaoUrl = 'https://dict.youdao.com/result?word=' + qWord + '&lang=en';
+        const eudicUrl = 'https://dict.eudic.net/dicts/en/' + qWord;
+        const bingUrl = 'https://cn.bing.com/dict/search?q=' + qWord;
+        const lemmaTag = (info.lemma && info.lemma.toLowerCase() !== hwActivePeek.displayWord.toLowerCase())
+          ? ('<span style="font-size:12px;color:var(--muted);">原形 ' + esc(info.lemma) + '</span>')
+          : '';
+
+        return '<div class="rd-peek-card is-inline" id="hwInlinePeekCard">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
+            '<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">' +
+              '<strong style="font-family:var(--font-serif);font-size:19px;color:var(--ink);">' + esc(hwActivePeek.displayWord) + '</strong>' +
+              lemmaTag +
+              (info.ipa ? '<span style="font-size:12.5px;color:var(--muted);">' + esc(info.ipa) + '</span>' : '') +
+              (info.pos ? '<span class="pill pill-cobalt" style="padding:1px 7px;font-size:11px;">' + esc(info.pos) + '</span>' : '') +
+              '<button type="button" class="btn btn-sm" data-speak="' + esc(hwActivePeek.displayWord) + '" style="min-height:26px;padding:2px 8px;font-size:12px;">🔊</button>' +
+            '</div>' +
+            '<div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">' +
+              '<span style="font-size:11.5px;color:var(--muted);font-weight:700;">' + esc(hwActivePeek.loadingAi ? '⏳ AI 语境解析中...' : (info.source || '词典释义')) + '</span>' +
+              '<button type="button" class="rd-act-btn" id="btnHwPeekRetry">🔄 重查</button>' +
+              '<button type="button" class="qs-btn' + (staged ? ' active-nb' : '') + '" id="btnHwPeekStage">' + (staged ? '✓ 已存右侧' : '📓 暂存右侧') + '</button>' +
+              '<button type="button" class="rd-act-btn" id="btnHwPeekClose">×</button>' +
+            '</div>' +
+          '</div>' +
+          '<div style="font-size:15px;font-weight:800;color:var(--ink);margin-bottom:5px;">' +
+            esc(info.meaning || '暂无离线释义，可点下方词典直查或右侧手动记录') +
+          '</div>' +
+          (info.contextExplain ? '<div style="font-size:13px;line-height:1.55;color:#1d1d1f;background:var(--cobalt-soft);border:1px solid var(--cobalt-bd);border-radius:10px;padding:7px 10px;margin:6px 0 7px;"><strong style="color:var(--cobalt);">📍 在本句中：</strong>' + esc(info.contextExplain) + '</div>' : '') +
+          (info.commonMeanings ? '<div style="font-size:13px;color:var(--ink-2);margin-bottom:4px;">📚 <strong>其他常见义项：</strong>' + esc(info.commonMeanings) + '</div>' : '') +
+          (info.collocation ? '<div style="font-size:13px;color:var(--cobalt);font-weight:700;margin-bottom:4px;">🔗 <strong>雅思搭配：</strong>' + esc(info.collocation) + '</div>' : '') +
+          (info.memoryTip ? '<div style="font-size:12.5px;color:var(--ink-2);margin-bottom:5px;">💡 ' + esc(info.memoryTip) + '</div>' : '') +
+          '<div style="margin-top:6px;display:flex;gap:12px;flex-wrap:wrap;font-size:12px;font-weight:700;">' +
+            '<a href="' + youdaoUrl + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">有道词典 ↗</a>' +
+            '<a href="' + eudicUrl + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">欧路词典 ↗</a>' +
+            '<a href="' + bingUrl + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">必应词典 ↗</a>' +
+          '</div>' +
+        '</div>';
       }
 
       function playHomeworkParagraph(paraKey, sents, btn) {
@@ -4355,34 +4579,172 @@
         playNext();
       }
 
-      function buildHomeworkExportText(hw) {
-        if (!hw) return '';
+      function xmlEsc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&apos;');
+      }
+
+      const ZIP_CRC_TABLE = (() => {
+        const t = new Uint32Array(256);
+        for (let n = 0; n < 256; n++) {
+          let c = n;
+          for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+          t[n] = c >>> 0;
+        }
+        return t;
+      })();
+
+      function crc32Bytes(u8) {
+        let c = 0xffffffff;
+        for (let i = 0; i < u8.length; i++) c = ZIP_CRC_TABLE[(c ^ u8[i]) & 0xff] ^ (c >>> 8);
+        return (c ^ 0xffffffff) >>> 0;
+      }
+
+      function buildStoreZipBlob(entries, mimeType) {
+        const enc = new TextEncoder();
+        const locals = [];
+        const centrals = [];
+        let offset = 0;
+        for (const ent of entries) {
+          const nameBytes = enc.encode(ent.name);
+          const dataBytes = enc.encode(ent.text);
+          const crc = crc32Bytes(dataBytes);
+
+          const lf = new Uint8Array(30 + nameBytes.length);
+          const lv = new DataView(lf.buffer);
+          lv.setUint32(0, 0x04034b50, true);
+          lv.setUint16(4, 20, true);
+          lv.setUint16(6, 0x0800, true);
+          lv.setUint16(8, 0, true);
+          lv.setUint32(14, crc, true);
+          lv.setUint32(18, dataBytes.length, true);
+          lv.setUint32(22, dataBytes.length, true);
+          lv.setUint16(26, nameBytes.length, true);
+          lf.set(nameBytes, 30);
+          locals.push(lf, dataBytes);
+
+          const cf = new Uint8Array(46 + nameBytes.length);
+          const cv = new DataView(cf.buffer);
+          cv.setUint32(0, 0x02014b50, true);
+          cv.setUint16(4, 20, true);
+          cv.setUint16(6, 20, true);
+          cv.setUint16(8, 0x0800, true);
+          cv.setUint16(10, 0, true);
+          cv.setUint32(16, crc, true);
+          cv.setUint32(20, dataBytes.length, true);
+          cv.setUint32(24, dataBytes.length, true);
+          cv.setUint16(28, nameBytes.length, true);
+          cv.setUint32(42, offset, true);
+          cf.set(nameBytes, 46);
+          centrals.push(cf);
+
+          offset += lf.length + dataBytes.length;
+        }
+        const centralSize = centrals.reduce((s, a) => s + a.length, 0);
+        const eocd = new Uint8Array(22);
+        const ev = new DataView(eocd.buffer);
+        ev.setUint32(0, 0x06054b50, true);
+        ev.setUint16(8, entries.length, true);
+        ev.setUint16(10, entries.length, true);
+        ev.setUint32(12, centralSize, true);
+        ev.setUint32(16, offset, true);
+        return new Blob([...locals, ...centrals, eocd], { type: mimeType });
+      }
+
+      function buildPassageDocxBlob(hw, psg) {
         const hwState = getHwState();
-        const doneP = hwState.doneParas[hw.id] || {};
-        const notes = hwState.notes[hw.id] || {};
-        const caps = hwState.capturedWords[hw.id] || {};
-        const prog = getHomeworkProgress(hw);
-        const lines = [
-          '【' + hw.course + '】' + hw.title,
-          '日期：' + hw.date + ' | 进度：' + prog.doneParas + '/' + prog.totalParas + ' 段',
-          '========================================'
-        ];
-        for (const psg of (hw.passages || [])) {
-          lines.push('', '📖 ' + psg.code + ' — ' + psg.title);
-          for (const para of (psg.paragraphs || [])) {
-            const pk = psg.code + '::' + para.para;
-            const status = doneP[pk] ? '✅ 已通关' : '⬜ 未完成';
-            const n = String(notes[pk] || '').trim();
-            const wList = Array.isArray(caps[pk]) ? caps[pk] : [];
-            if (!doneP[pk] && !n && !wList.length) continue;
-            lines.push('  [' + para.para + ' 段] ' + status + (para.paraSummary ? ' · ' + para.paraSummary : ''));
-            if (n) lines.push('    口译/笔记：' + n);
-            if (wList.length) {
-              lines.push('    生词本：' + wList.map(w => w.word + (w.meaning ? '（' + w.meaning + '）' : '')).join('；'));
+        const transMap = (hwState.sentTrans && hwState.sentTrans[hw.id]) ? hwState.sentTrans[hw.id] : {};
+        const headerLine = psg.code + '——' + psg.title;
+        const parasXml = [];
+        parasXml.push(
+          '<w:p><w:pPr><w:spacing w:after="240"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="32"/></w:rPr><w:t xml:space="preserve">' +
+          xmlEsc(headerLine) + '</w:t></w:r></w:p>'
+        );
+        for (const para of (psg.paragraphs || [])) {
+          for (const s of (para.sentences || [])) {
+            parasXml.push(
+              '<w:p><w:pPr><w:spacing w:before="120" w:after="60"/></w:pPr><w:r><w:rPr><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">' +
+              xmlEsc(s.en) + '</w:t></w:r></w:p>'
+            );
+            const tVal = String(transMap[s.id] || '').trim();
+            if (tVal) {
+              for (const tLine of tVal.split(/\r?\n/)) {
+                parasXml.push(
+                  '<w:p><w:pPr><w:spacing w:after="120"/></w:pPr><w:r><w:rPr><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">' +
+                  xmlEsc(tLine) + '</w:t></w:r></w:p>'
+                );
+              }
             }
           }
         }
-        return lines.join('\n');
+        const docXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' +
+          parasXml.join('') +
+          '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr>' +
+          '</w:body></w:document>';
+        const ctXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+          '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+          '<Default Extension="xml" ContentType="application/xml"/>' +
+          '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+          '</Types>';
+        const relsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+          '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+          '</Relationships>';
+        return buildStoreZipBlob([
+          { name: '[Content_Types].xml', text: ctXml },
+          { name: '_rels/.rels', text: relsXml },
+          { name: 'word/document.xml', text: docXml }
+        ], 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+      }
+
+      function openPassagePdfPrint(hw, psg) {
+        const hwState = getHwState();
+        const transMap = (hwState.sentTrans && hwState.sentTrans[hw.id]) ? hwState.sentTrans[hw.id] : {};
+        const headerLine = psg.code + '——' + psg.title;
+        const blocks = [];
+        for (const para of (psg.paragraphs || [])) {
+          for (const s of (para.sentences || [])) {
+            const tVal = String(transMap[s.id] || '').trim();
+            blocks.push(
+              '<div class="item"><p class="en">' + esc(s.en) + '</p>' +
+              (tVal ? '<p class="zh">' + esc(tVal).replace(/\n/g, '<br/>') + '</p>' : '') +
+              '</div>'
+            );
+          }
+        }
+        const win = window.open('', '_blank');
+        if (!win) { showToast('请允许弹出窗口以导出 PDF'); return; }
+        win.document.write(
+          '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"/><title>' + esc(headerLine) + '<\/title>' +
+          '<style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:760px;margin:28px auto;padding:0 20px;color:#111;line-height:1.65;}' +
+          'h1{font-size:20px;margin:0 0 18px;border-bottom:1px solid #ddd;padding-bottom:8px;}' +
+          '.item{margin-bottom:14px;page-break-inside:avoid;}' +
+          '.en{font-family:Georgia,serif;font-size:14.5px;margin:0 0 4px;}' +
+          '.zh{font-size:14px;color:#222;margin:0;}<\/style><\/head><body>' +
+          '<h1>' + esc(headerLine) + '</h1>' + blocks.join('') + '<\/body><\/html>'
+        );
+        win.document.close();
+        setTimeout(() => { win.focus(); win.print(); }, 250);
+      }
+
+      function countPassageStagedWords(hw, psg) {
+        const hwState = getHwState();
+        const caps = hwState.capturedWords[hw.id] || {};
+        const seen = new Set();
+        for (const para of (psg.paragraphs || [])) {
+          const pk = psg.code + '::' + para.para;
+          for (const cw of (caps[pk] || [])) {
+            const lk = String(cw.word || '').toLowerCase().trim();
+            if (lk) seen.add(lk);
+          }
+        }
+        return seen.size;
       }
 
       function renderHomeworkView() {
@@ -4404,7 +4766,9 @@
         const donePMap = hwState.doneParas[hw.id] || {};
         const doneSMap = hwState.doneSents[hw.id] || {};
         const notesMap = hwState.notes[hw.id] || {};
+        const transMap = hwState.sentTrans[hw.id] || {};
         const capsMap = hwState.capturedWords[hw.id] || {};
+        const stagedCnt = countPassageStagedWords(hw, psg);
 
         let html = '';
         html += '<div class="card">' +
@@ -4412,40 +4776,30 @@
             '<div>' +
               '<span class="pill pill-cobalt">' + esc(hw.course) + ' · ' + esc(hw.date) + '</span>' +
               '<h2 class="sec-title" style="margin-top:6px;">' + esc(hw.title) + '</h2>' +
-              '<div style="font-size:12.5px;color:var(--muted);margin-top:2px;">作业要求：' + esc(hw.requirement || '') + '</div>' +
             '</div>' +
             '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-              '<button type="button" class="btn btn-sm" id="btnHwCopyNotes">📋 复制笔记</button>' +
-              '<button type="button" class="btn btn-sm" id="btnHwExportTxt">⬇️ 导出 TXT</button>' +
+              '<button type="button" class="btn btn-sm" id="btnHwExportDocx">📄 导出 Word</button>' +
+              '<button type="button" class="btn btn-sm" id="btnHwExportPdf">🖨️ 导出 PDF</button>' +
             '</div>' +
           '</div>' +
           '<div class="hw-lock-bar' + (isLocked ? '' : ' unlocked') + '">' +
             '<div style="font-size:12.5px;font-weight:800;color:' + (isLocked ? 'var(--amber)' : 'var(--emerald)') + ';">' +
               (isLocked
-                ? '🔒 当前作业未完成（' + prog.doneParas + '/' + prog.totalParas + ' 段），完成全部段落前锁定不可更换作业'
-                : '✅ 本次作业已全部通关（' + prog.totalParas + '/' + prog.totalParas + ' 段），已解锁切换下一份作业') +
+                ? '🔒 未完成 ' + prog.doneParas + '/' + prog.totalParas + ' 段，完成前不可更换作业'
+                : '✅ 本次作业已通关，可切换下一份作业') +
             '</div>' +
-            '<select id="hwSelect" class="hw-select"' + (isLocked ? ' disabled title="完成当前全部段落后解锁更换"' : '') + '>' +
+            '<select id="hwSelect" class="hw-select"' + (isLocked ? ' disabled' : '') + '>' +
               list.map(a => '<option value="' + esc(a.id) + '"' + (a.id === hw.id ? ' selected' : '') + '>' + esc(a.date + ' · ' + a.course) + '</option>').join('') +
             '</select>' +
           '</div>' +
           '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin-top:8px;">' +
-            '<span>段落通关进度：' + prog.doneParas + ' / ' + prog.totalParas + ' 段 · 句数 ' + prog.doneSents + ' / ' + prog.totalSents + ' 句</span>' +
+            '<span>已完成 ' + prog.doneParas + ' / ' + prog.totalParas + ' 段 · ' + prog.doneSents + ' / ' + prog.totalSents + ' 句</span>' +
             '<strong>' + pct + '%</strong>' +
           '</div>' +
-          '<div class="hw-prog-track"><div class="hw-prog-fill" style="width:' + pct + '%;"></div></div>';
+          '<div class="hw-prog-track"><div class="hw-prog-fill" style="width:' + pct + '%;"></div></div>' +
+        '</div>';
 
-        if (Array.isArray(hw.oralMethod) && hw.oralMethod.length) {
-          html += '<details style="margin-top:10px;">' +
-            '<summary style="cursor:pointer;font-size:12.5px;font-weight:800;color:var(--cobalt);">💡 查看四步口译精读法（点字查意 · 逐句英音 · 侧边笔记本）</summary>' +
-            '<div style="margin-top:6px;padding:9px 11px;background:var(--surface);border-radius:10px;font-size:12.5px;color:var(--ink-2);">' +
-              hw.oralMethod.map(m => '<div style="margin-bottom:4px;">' + esc(m) + '</div>').join('') +
-            '</div>' +
-          '</details>';
-        }
-        html += '</div>';
-
-        // Passage tabs + Paragraph selection + Reading mode
+        // Passage tabs + Paragraph selection + Reading mode + Batch Enroll
         html += '<div class="card">' +
           '<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;">' +
             '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
@@ -4453,21 +4807,22 @@
                 const pDone = (p.paragraphs || []).filter(pr => donePMap[p.code + '::' + pr.para]).length;
                 const pTot = (p.paragraphs || []).length;
                 return '<button type="button" class="chip' + (idx === hwPassageIdx ? ' active' : '') + '" data-hwpassage="' + idx + '">' +
-                  esc(p.code) + ' · ' + esc(p.title) + ' (' + pDone + '/' + pTot + ')</button>';
+                  esc(p.code) + ' · ' + esc(p.title) + ' ' + pDone + '/' + pTot + '</button>';
               }).join('') +
             '</div>' +
-            '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
               [
                 ['bare', '🎯 裸读口译'],
                 ['syntax', '🔬 主干拆解'],
                 ['full', '📖 全显对照']
               ].map(([mKey, mLbl]) => '<button type="button" class="chip' + (hwMode === mKey ? ' active' : '') + '" data-hwmode="' + mKey + '">' + mLbl + '</button>').join('') +
+              '<button type="button" class="btn btn-sm btn-emerald" id="btnHwBatchEnrollRv">📗 整篇生词录入阅读生词本 ' + stagedCnt + '</button>' +
             '</div>' +
           '</div>' +
           '<div class="hw-para-chips">' +
-            '<span style="font-size:12px;font-weight:800;color:var(--muted);">选段做题：</span>' +
-            '<button type="button" class="hw-para-chip' + (hwFilterMode === 'all' ? ' active' : '') + '" data-hwfilter="all">全部 (' + psg.paragraphs.length + ')</button>' +
-            '<button type="button" class="hw-para-chip' + (hwFilterMode === 'todo' ? ' active' : '') + '" data-hwfilter="todo">仅看未完成</button>' +
+            '<span style="font-size:12px;font-weight:800;color:var(--muted);">选段：</span>' +
+            '<button type="button" class="hw-para-chip' + (hwFilterMode === 'all' ? ' active' : '') + '" data-hwfilter="all">全部</button>' +
+            '<button type="button" class="hw-para-chip' + (hwFilterMode === 'todo' ? ' active' : '') + '" data-hwfilter="todo">未完成</button>' +
             psg.paragraphs.map(pr => {
               const pk = psg.code + '::' + pr.para;
               const isD = Boolean(donePMap[pk]);
@@ -4486,7 +4841,7 @@
         });
 
         if (!visibleParas.length) {
-          html += '<div class="card" style="text-align:center;color:var(--emerald);font-weight:700;">🎉 当前筛选的段落已全部完成！可切换「全部」或另一篇文章继续。</div>';
+          html += '<div class="card" style="text-align:center;color:var(--emerald);font-weight:700;">🎉 当前筛选段落已全部完成</div>';
         }
 
         for (const para of visibleParas) {
@@ -4500,7 +4855,7 @@
             '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid var(--border);">' +
               '<div>' +
                 '<span class="pill ' + (isParaDone ? 'pill-emerald' : 'pill-cobalt') + '">第 ' + esc(para.para) + ' 段 · ' + (para.sentences || []).length + ' 句</span>' +
-                (para.paraSummary ? '<div style="font-size:12.5px;color:var(--muted);margin-top:4px;">段落主旨：' + esc(para.paraSummary) + '</div>' : '') +
+                (para.paraSummary ? '<div style="font-size:12.5px;color:var(--muted);margin-top:4px;">' + esc(para.paraSummary) + '</div>' : '') +
               '</div>' +
               '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
                 '<button type="button" class="btn btn-sm" data-hwplaypara="' + esc(pk) + '">' + (isPlayingThis ? '⏹ 停止本段' : '🔊 朗读本段') + '</button>' +
@@ -4514,6 +4869,7 @@
             const sDone = Boolean(doneSMap[s.id]);
             const showSyntax = hwMode === 'syntax' || hwMode === 'full';
             const showZh = hwMode === 'full' || hwRevealedZh.has(s.id);
+            const sentTransVal = String(transMap[s.id] || '');
             const enMarkup = (showSyntax && s.syntaxHtml)
               ? tokenizeTextNodes(s.syntaxHtml, true)
               : tokenizeTextNodes(s.en, false);
@@ -4530,7 +4886,8 @@
                   '<button type="button" class="btn btn-sm ' + (sDone ? 'btn-emerald' : '') + '" data-hwdonesent="' + esc(s.id) + '">' + (sDone ? '✓ 已口译' : '标为已口译') + '</button>' +
                 '</div>' +
               '</div>' +
-              '<div class="hw-sent-en">' + enMarkup + '</div>';
+              '<div class="hw-sent-en">' + enMarkup + '</div>' +
+              renderHwInlinePeekCard(hw.id, pk, s);
 
             if (showSyntax && s.syntaxPlain) {
               html += '<div class="hw-syntax-plain">🔎 ' + esc(s.syntaxPlain) + '</div>';
@@ -4539,20 +4896,25 @@
               html += '<div class="hw-grammar-note">📐 ' + esc(s.grammarNote) + '</div>';
             }
             if ((showSyntax || hwMode === 'full') && s.oralTip) {
-              html += '<div class="hw-oral-tip">🗣️ 口译技巧：' + esc(s.oralTip) + '</div>';
+              html += '<div class="hw-oral-tip">🗣️ ' + esc(s.oralTip) + '</div>';
             }
+
+            html += '<div style="margin-top:8px;">' +
+              '<div style="font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:4px;">✍️ 翻译记录</div>' +
+              '<textarea class="hw-textarea hw-sent-trans" data-hwsenttrans="' + esc(s.id) + '" placeholder="输入本句翻译...">' + esc(sentTransVal) + '</textarea>' +
+            '</div>';
+
             if (showZh) {
               html += '<div class="hw-zh-box" data-hwzh="' + esc(s.id) + '" style="cursor:pointer;">🇨🇳 ' + esc(s.zh || '') + '</div>';
             } else {
-              html += '<button type="button" class="hw-zh-toggle" data-hwzh="' + esc(s.id) + '">👀 点击核对中文参考译文</button>';
+              html += '<button type="button" class="hw-zh-toggle" data-hwzh="' + esc(s.id) + '">👀 核对参考译文</button>';
             }
             html += '</div>';
           });
 
           html += '</div>' +
             '<aside class="hw-side-box">' +
-              '<div style="font-size:13px;font-weight:800;margin-bottom:6px;">📓 ' + esc(para.para) + '段 · 生词与口译笔记本</div>' +
-              '<div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">点左侧任意英文单词即可查词，并一键收录到本段 & 阅读生词本。</div>' +
+              '<div style="font-size:13px;font-weight:800;margin-bottom:8px;">📓 ' + esc(para.para) + '段生词</div>' +
               '<div style="display:flex;gap:5px;margin-bottom:8px;">' +
                 '<input type="text" class="input-sm" id="hwManWord_' + esc(pk) + '" placeholder="单词" style="flex:1 1 85px;min-width:0;" />' +
                 '<input type="text" class="input-sm" id="hwManZh_' + esc(pk) + '" placeholder="中文释义" style="flex:1 1 100px;min-width:0;" />' +
@@ -4572,15 +4934,22 @@
               '</div>'
             )).join('');
           } else {
-            html += '<div style="font-size:12px;color:var(--muted);padding:6px 0;">暂无收录生词，点左侧正文单词即可加入。</div>';
+            html += '<div style="font-size:12px;color:var(--muted);padding:4px 0;">暂未收录生词</div>';
           }
 
           html += '<div style="margin-top:8px;">' +
-            '<div style="font-size:12px;font-weight:700;margin-bottom:4px;">✍️ 本段口译草稿 / 易错点备忘</div>' +
-            '<textarea class="hw-textarea" data-hwnote="' + esc(pk) + '" placeholder="可记录本段顺译要点、专有名词或卡壳处...">' + esc(noteVal) + '</textarea>' +
+            '<div style="font-size:12px;font-weight:700;margin-bottom:4px;">✍️ 段落备忘</div>' +
+            '<textarea class="hw-textarea" data-hwnote="' + esc(pk) + '" placeholder="记录重点或卡壳处...">' + esc(noteVal) + '</textarea>' +
           '</div>' +
           '</aside>' +
           '</div>' +
+          '</div>';
+        }
+
+        if (stagedCnt > 0) {
+          html += '<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">' +
+            '<span style="font-size:13px;font-weight:700;color:var(--ink);">本篇已暂存 ' + stagedCnt + ' 个生词</span>' +
+            '<button type="button" class="btn btn-emerald" id="btnHwBatchEnrollRvFooter">📗 整篇生词录入阅读生词本</button>' +
           '</div>';
         }
 
@@ -4671,42 +5040,37 @@
         const viewBtn = e.target.closest('.view-tab[data-view]');
         if (viewBtn) {
           stopAudioPlayback();
-          hideHwPopover();
+          hwActivePeek = null;
           activeView = viewBtn.getAttribute('data-view');
           renderAll();
           return;
         }
-        // Homework click-to-lookup popover & controls
-        if (e.target.closest('#btnCloseHwPop')) {
-          hideHwPopover();
+        // Homework inline word lookup card & controls
+        if (e.target.closest('#btnHwPeekClose')) {
+          closeHwPeek();
           return;
         }
-        if (e.target.closest('#btnPopSpeakHw')) {
-          if (hwLookupContext && hwLookupContext.word) {
-            speakEn(hwLookupContext.word, 1.0, e.target.closest('#btnPopSpeakHw'));
+        if (e.target.closest('#btnHwPeekRetry')) {
+          if (hwActivePeek) {
+            openHwInlinePeek(hwActivePeek.displayWord, hwActivePeek.paraKey, hwActivePeek.sentIdx, { forceRefresh: true });
           }
           return;
         }
-        if (e.target.closest('#btnPopAddRv')) {
-          if (!hwLookupContext) return;
+        if (e.target.closest('#btnHwPeekStage')) {
+          if (!hwActivePeek) return;
           const hw = getActiveHomework();
-          const addedPara = hw ? addWordToParaNotebook(hw.id, hwLookupContext.paraKey, hwLookupContext) : false;
-          const addedRv = addWordToReadingVocabFromHw(hwLookupContext, hwLookupContext.sourceLabel);
-          saveAndSync({ readingVocab: true });
+          if (!hw) return;
+          const info = hwActivePeek.info || {};
+          const wSave = String(info.lemma || info.word || hwActivePeek.displayWord || '').trim();
+          const added = toggleWordInParaNotebook(hw.id, hwActivePeek.paraKey, {
+            word: wSave,
+            ipa: info.ipa || '',
+            pos: info.pos || '',
+            meaning: info.meaning || ''
+          });
+          saveAndSync();
           renderKeepScroll(() => renderHomeworkView());
-          showToast(addedRv ? '📗 已加入「阅读生词本」与本段笔记本' : (addedPara ? '📓 已加入本段笔记本（阅读生词本已有）' : '该词已在阅读生词本中'));
-          return;
-        }
-        if (e.target.closest('#btnPopAddCore')) {
-          if (!hwLookupContext) return;
-          const hw = getActiveHomework();
-          if (hw) addWordToParaNotebook(hw.id, hwLookupContext.paraKey, hwLookupContext);
-          const res = addWordToCoreDeckFromHw(hwLookupContext, hwLookupContext.sourceLabel);
-          saveAndSync({ vocab: true });
-          renderKeepScroll(() => renderHomeworkView());
-          if (res === 'demoted') showToast('⬇️ 该词原为「已掌握」，已自动降级为「🔴 遗忘」');
-          else if (res === 'added_custom' || res === 'marked_new') showToast('⭐ 已加入「核心词库（未学）」');
-          else showToast('该词已在你的核心词库中');
+          showToast(added ? '📓 已暂存到右侧段落生词' : '已从右侧段落生词移除');
           return;
         }
         const hwWordEl = e.target.closest('.hw-word[data-hwword]');
@@ -4714,8 +5078,7 @@
           e.stopPropagation();
           const cardEl = hwWordEl.closest('.hw-sent-card[data-hwpk]');
           if (cardEl) {
-            showHwPopover(
-              hwWordEl,
+            openHwInlinePeek(
               hwWordEl.getAttribute('data-hwword'),
               cardEl.getAttribute('data-hwpk'),
               Number(cardEl.getAttribute('data-hwsidx') || 0)
@@ -4723,12 +5086,10 @@
           }
           return;
         }
-        if (!e.target.closest('#hwPopover')) {
-          hideHwPopover();
-        }
         const hwPsgBtn = e.target.closest('[data-hwpassage]');
         if (hwPsgBtn) {
           stopAudioPlayback();
+          hwActivePeek = null;
           hwPassageIdx = Number(hwPsgBtn.getAttribute('data-hwpassage') || 0);
           hwFilterMode = 'all';
           hwSelectedParas.clear();
@@ -4826,11 +5187,37 @@
             pos: dictInfo.pos || '',
             meaning: zVal || dictInfo.meaning || ''
           };
-          addWordToParaNotebook(hw.id, pk, entry);
-          addWordToReadingVocabFromHw(entry, hw.date + ' ' + pk.replace('::', ' ') + '段');
-          saveAndSync({ readingVocab: true });
+          if (!isWordInParaNotebook(hw.id, pk, wVal)) {
+            toggleWordInParaNotebook(hw.id, pk, entry);
+          }
+          saveAndSync();
           renderKeepScroll(() => renderHomeworkView());
-          showToast('📗 已记录「' + wVal + '」并同步到阅读生词本');
+          showToast('📓 已暂存「' + wVal + '」到右侧生词');
+          return;
+        }
+        if (e.target.closest('#btnHwBatchEnrollRv') || e.target.closest('#btnHwBatchEnrollRvFooter')) {
+          const hw = getActiveHomework();
+          const psg = hw && hw.passages ? hw.passages[hwPassageIdx] : null;
+          if (!hw || !psg) return;
+          const hwState = getHwState();
+          const caps = hwState.capturedWords[hw.id] || {};
+          let newCnt = 0;
+          let totalCnt = 0;
+          for (const para of (psg.paragraphs || [])) {
+            const pk = psg.code + '::' + para.para;
+            for (const cw of (caps[pk] || [])) {
+              totalCnt++;
+              if (addWordToReadingVocabFromHw(cw, psg.code + ' ' + para.para + '段')) {
+                newCnt++;
+              }
+            }
+          }
+          if (!totalCnt) {
+            showToast('本篇暂未记录生词');
+            return;
+          }
+          saveAndSync({ readingVocab: true });
+          showToast(newCnt > 0 ? ('📗 已录入 ' + newCnt + ' 个新词到阅读生词本') : '本篇生词均已在阅读生词本中');
           return;
         }
         const hwDelCapBtn = e.target.closest('[data-hwdelcap]');
@@ -4843,29 +5230,29 @@
             list.splice(Number(idxStr), 1);
             saveAndSync();
             renderKeepScroll(() => renderHomeworkView());
+            showToast('已删除该生词');
           }
           return;
         }
-        if (e.target.closest('#btnHwCopyNotes')) {
-          const txt = buildHomeworkExportText(getActiveHomework());
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(txt).then(() => showToast('📋 已复制作业笔记到剪贴板')).catch(() => showToast('复制失败，请使用导出 TXT'));
-          } else {
-            showToast('请使用导出 TXT');
-          }
-          return;
-        }
-        if (e.target.closest('#btnHwExportTxt')) {
+        if (e.target.closest('#btnHwExportDocx')) {
           const hw = getActiveHomework();
-          const txt = buildHomeworkExportText(hw);
-          const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+          const psg = hw && hw.passages ? hw.passages[hwPassageIdx] : null;
+          if (!hw || !psg) return;
+          const blob = buildPassageDocxBlob(hw, psg);
           const a = document.createElement('a');
           a.href = URL.createObjectURL(blob);
-          a.download = (hw ? hw.date + '_' + hw.course : 'homework') + '_笔记.txt';
+          a.download = psg.code + '——' + psg.title + '.docx';
           document.body.appendChild(a);
           a.click();
           setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 100);
-          showToast('⬇️ 已导出 TXT 笔记');
+          showToast('📄 已导出 Word');
+          return;
+        }
+        if (e.target.closest('#btnHwExportPdf')) {
+          const hw = getActiveHomework();
+          const psg = hw && hw.passages ? hw.passages[hwPassageIdx] : null;
+          if (!hw || !psg) return;
+          openPassagePdfPrint(hw, psg);
           return;
         }
         const libBtn = e.target.closest('[data-libsubj]');
@@ -5180,6 +5567,37 @@
           if (!hwState.notes[hw.id] || typeof hwState.notes[hw.id] !== 'object') hwState.notes[hw.id] = {};
           hwState.notes[hw.id][pk] = e.target.value;
           saveAndSync();
+        }
+        if (e.target && e.target.matches('textarea[data-hwsenttrans]')) {
+          const hw = getActiveHomework();
+          if (!hw) return;
+          const sid = e.target.getAttribute('data-hwsenttrans');
+          const hwState = getHwState();
+          if (!hwState.sentTrans[hw.id] || typeof hwState.sentTrans[hw.id] !== 'object') hwState.sentTrans[hw.id] = {};
+          hwState.sentTrans[hw.id][sid] = e.target.value;
+          saveAndSync();
+        }
+      });
+
+      document.addEventListener('input', e => {
+        if (e.target && e.target.matches('textarea[data-hwsenttrans]')) {
+          const hw = getActiveHomework();
+          if (!hw) return;
+          const sid = e.target.getAttribute('data-hwsenttrans');
+          const hwState = getHwState();
+          if (!hwState.sentTrans[hw.id] || typeof hwState.sentTrans[hw.id] !== 'object') hwState.sentTrans[hw.id] = {};
+          hwState.sentTrans[hw.id][sid] = e.target.value;
+          clearTimeout(hwInputTimer);
+          hwInputTimer = setTimeout(() => saveAndSync(), 400);
+        } else if (e.target && e.target.matches('textarea[data-hwnote]')) {
+          const hw = getActiveHomework();
+          if (!hw) return;
+          const pk = e.target.getAttribute('data-hwnote');
+          const hwState = getHwState();
+          if (!hwState.notes[hw.id] || typeof hwState.notes[hw.id] !== 'object') hwState.notes[hw.id] = {};
+          hwState.notes[hw.id][pk] = e.target.value;
+          clearTimeout(hwInputTimer);
+          hwInputTimer = setTimeout(() => saveAndSync(), 400);
         }
       });
 
