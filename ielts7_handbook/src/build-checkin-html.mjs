@@ -2193,10 +2193,13 @@ const htmlTemplate = `<!DOCTYPE html>
         return { totalParas, doneParas, totalSents, doneSents, isDone: totalParas > 0 && doneParas >= totalParas };
       }
 
-      function tokenizeTextNodes(raw, isHtml) {
+      function tokenizeTextNodes(raw, isHtml, activeTokIdx = -1) {
+        let tokIdx = 0;
         const wrapText = (txt) => String(txt || '').replace(/(&[a-zA-Z0-9#]+;|[A-Za-z]+(?:[-'][A-Za-z]+)*)/g, (tok) => {
           if (tok.startsWith('&')) return tok;
-          return '<span class="hw-word" data-hwword="' + esc(tok) + '">' + tok + '</span>';
+          const idx = tokIdx++;
+          const cls = idx === activeTokIdx ? 'hw-word is-active' : 'hw-word';
+          return '<span class="' + cls + '" data-hwword="' + esc(tok) + '" data-hwidx="' + idx + '">' + tok + '</span>';
         });
         if (!isHtml) return wrapText(esc(raw));
         return String(raw || '').split(/(<[^>]+>)/g).map(seg => (seg.startsWith('<') ? seg : wrapText(seg))).join('');
@@ -2473,6 +2476,7 @@ const htmlTemplate = `<!DOCTYPE html>
           sentId: sent.id,
           paraKey,
           sentIdx,
+          tokenIdx: Number.isFinite(opts.tokenIdx) ? opts.tokenIdx : -1,
           displayWord: rawWord,
           info: mergedInfo,
           loadingAi: canFetchAi
@@ -2872,9 +2876,12 @@ const htmlTemplate = `<!DOCTYPE html>
             const showSyntax = hwMode === 'syntax' || hwMode === 'full';
             const showZh = hwMode === 'full' || hwRevealedZh.has(s.id);
             const sentTransVal = String(transMap[s.id] || '');
+            const activeTokIdx = (hwActivePeek && hwActivePeek.sentId === s.id && Number.isFinite(hwActivePeek.tokenIdx))
+              ? hwActivePeek.tokenIdx
+              : -1;
             const enMarkup = (showSyntax && s.syntaxHtml)
-              ? tokenizeTextNodes(s.syntaxHtml, true)
-              : tokenizeTextNodes(s.en, false);
+              ? tokenizeTextNodes(s.syntaxHtml, true, activeTokIdx)
+              : tokenizeTextNodes(s.en, false, activeTokIdx);
 
             html += '<div class="hw-sent-card' + (sDone ? ' is-done' : '') + '" data-hwpk="' + esc(pk) + '" data-hwsidx="' + sIdx + '">' +
               '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">' +
@@ -3054,7 +3061,7 @@ const htmlTemplate = `<!DOCTYPE html>
         }
         if (e.target.closest('#btnHwPeekRetry')) {
           if (hwActivePeek) {
-            openHwInlinePeek(hwActivePeek.displayWord, hwActivePeek.paraKey, hwActivePeek.sentIdx, { forceRefresh: true });
+            openHwInlinePeek(hwActivePeek.displayWord, hwActivePeek.paraKey, hwActivePeek.sentIdx, { forceRefresh: true, tokenIdx: hwActivePeek.tokenIdx });
           }
           return;
         }
@@ -3080,12 +3087,24 @@ const htmlTemplate = `<!DOCTYPE html>
           e.stopPropagation();
           const cardEl = hwWordEl.closest('.hw-sent-card[data-hwpk]');
           if (cardEl) {
+            const pk = cardEl.getAttribute('data-hwpk');
+            const sIdx = Number(cardEl.getAttribute('data-hwsidx') || 0);
+            const tIdx = Number(hwWordEl.getAttribute('data-hwidx'));
+            if (hwActivePeek && hwActivePeek.paraKey === pk && hwActivePeek.sentIdx === sIdx && hwActivePeek.tokenIdx === tIdx) {
+              closeHwPeek();
+              return;
+            }
             openHwInlinePeek(
               hwWordEl.getAttribute('data-hwword'),
-              cardEl.getAttribute('data-hwpk'),
-              Number(cardEl.getAttribute('data-hwsidx') || 0)
+              pk,
+              sIdx,
+              { tokenIdx: Number.isFinite(tIdx) ? tIdx : -1 }
             );
           }
+          return;
+        }
+        if (hwActivePeek && e.target.closest('.hw-sent-en')) {
+          closeHwPeek();
           return;
         }
         const hwPsgBtn = e.target.closest('[data-hwpassage]');
