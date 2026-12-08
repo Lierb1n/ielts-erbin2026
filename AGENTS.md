@@ -30,9 +30,11 @@
 5. **Plain-English Grammar Notes**: Accompany grammar terms with intuitive everyday analogies in parentheses.
 6. **High-Contrast Palette (Zero Dark-Ink Solid Blocks)**: Never use heavy `#0f172a` / `#1e293b` solid blocks; keep crisp cobalt, emerald, crimson, violet, and warm amber accents on white.
 7. **Clean Cover & Footer**: Never include build process or file-path technical notes on the cover or footer.
-8. **Interactive Reading Homework Standard**: Every intensive reading or reading-comprehension homework HTML workbench MUST include:
-   - Offline word-by-word click-to-lookup (点词查意, with British IPA + contextual meaning priority + Youdao British `<audio>` primary playback with delayed `speechSynthesis` offline fallback).
-   - Per-paragraph side vocabulary notebook (侧边生词笔记本) with one-click word capture, quick manual entry, memo pad, clipboard/TXT export, and real-time Supabase auto-enrollment into the main App's `customVocab` (`⬜ 未学` for new words; Option-A auto-demote to `🔴 遗忘` if already `🟢 已掌握` in the main deck).
+8. **Interactive Reading Homework Standard**: Every intensive reading or reading-comprehension workbench (`checkin.html?view=homework` and any future reading homework) MUST follow these standards:
+   - **Inline Contextual Lookup Card (`.rd-peek-card.is-inline`, matching `trainer.html`)**: Never use floating popovers. Clicking any word must expand the inline contextual card directly beneath the sentence with British IPA, Studio Neural British audio (`audio-client.mjs`), `📍 在本句中` contextual explanation (via AI config + shared cache, with offline dictionary fallback), common meanings, collocations, and dictionary links (Youdao / Eudic / Bing).
+   - **Stage-First Side Notebook & Batch Enroll**: Clicking `📓 暂存右侧` or adding manually stages words ONLY in the right-side per-paragraph notebook (`capturedWords`, with reliable `×` deletion synced via Supabase without resurrection); provide a passage-level `📗 整篇生词录入阅读生词本` button to batch-enroll staged words into `readingVocab` after finishing the passage.
+   - **Per-Sentence Translation Input & Minimal Word/PDF Export**: Include a `✍️ 翻译记录` input box beneath every sentence (`sentTrans`, debounced auto-save + Supabase sync) and export buttons for **`.docx` Word** and **PDF** containing ONLY `CxTxPx —— 文章标题` followed by each English sentence and the user's recorded translation.
+   - **Concise UI Labels**: Avoid redundant parenthetical descriptions in headings, tabs, and input labels.
 
 ## 4. Collaboration & Proactive Partner Mindset
 - **先商量、共谋划，确认后再执行（Discuss & Co-Plan Before Acting）**: 每当用户提出新的想法、需求、功能优化、内容或样式调整时，**不要直接修改文件或执行部署**；先简明讨论方案并主动提出优化建议或替代思路，等用户明确确认（「可以 / 确认 / 就这么干 / 直接做」）后再动手执行。（纯问答、只读排查或用户明确指示直接执行的步骤除外。）
