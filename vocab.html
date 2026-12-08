@@ -23282,6 +23282,536 @@
   </div>
 
   <script>
+    (function () {
+      const MANIFEST_URLS = ["./audio/audio-manifest.json","./audio/checkin-audio-manifest.json"];
+      const DEFAULT_ACCENT = "en-GB";
+      const audioPlayer = typeof Audio !== 'undefined' ? new Audio() : null;
+      if (audioPlayer) {
+        audioPlayer.preload = 'auto';
+        try {
+          audioPlayer.playsInline = true;
+          audioPlayer.setAttribute('playsinline', '');
+        } catch (e) {}
+      }
+
+      let speakSeq = 0;
+      let speechTimer = null;
+      let audioLoadTimer = null;
+      let activeSpeakingBtn = null;
+      let activeSpeakingState = 'idle';
+      let cachedVoices = [];
+      let autoPlayBlockedNotified = false;
+
+      const MAX_AUDIO_CACHE = 30;
+      const audioBlobCache = new Map();
+      const audioInFlight = new Map();
+      const loadedManifests = new Array(MANIFEST_URLS.length).fill(null);
+      let manifestsPromise = null;
+
+      function isHttpOrigin() {
+        return location.protocol === 'http:' || location.protocol === 'https:';
+      }
+
+      function ensureManifests() {
+        if (manifestsPromise) return manifestsPromise;
+        if (!isHttpOrigin() || typeof fetch !== 'function') {
+          return Promise.resolve(loadedManifests);
+        }
+        manifestsPromise = Promise.all(
+          MANIFEST_URLS.map((url, idx) =>
+            fetch(url, { cache: 'no-cache' })
+              .then(res => (res && res.ok ? res.json() : null))
+              .then(json => {
+                if (json && json.packs && json.uk) {
+                  loadedManifests[idx] = json;
+                  return json;
+                }
+                return null;
+              })
+              .catch(() => null)
+          )
+        );
+        return manifestsPromise;
+      }
+
+      if (isHttpOrigin()) {
+        ensureManifests();
+      }
+
+      function refreshVoices() {
+        if (!('speechSynthesis' in window)) return [];
+        try {
+          const list = window.speechSynthesis.getVoices();
+          if (Array.isArray(list) && list.length) cachedVoices = list;
+        } catch (e) {}
+        return cachedVoices;
+      }
+
+      function getCachedVoices() {
+        return cachedVoices.length ? cachedVoices : refreshVoices();
+      }
+
+      if ('speechSynthesis' in window) {
+        refreshVoices();
+        if (window.speechSynthesis.onvoiceschanged !== undefined) {
+          window.speechSynthesis.onvoiceschanged = refreshVoices;
+        }
+        if (typeof window.speechSynthesis.addEventListener === 'function') {
+          window.speechSynthesis.addEventListener('voiceschanged', refreshVoices);
+        }
+      }
+
+      function cleanSpeechText(raw) {
+        return String(raw || '')
+          .replace(/\*\*/g, '')
+          .replace(/^\s*Q\d+\s*[:：.)\-]?\s*/i, '')
+          .replace(/[\r\n]+/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function splitLongSpeechChunks(text, maxLen) {
+        const limit = maxLen || 150;
+        if (text.length <= limit) return [text];
+        const sentences = text.match(/[^.!?;]+[.!?;]+(?:\s+|$)|[^.!?;]+$/g) || [text];
+        const chunks = [];
+        let buf = '';
+        for (const rawSeg of sentences) {
+          const seg = rawSeg.trim();
+          if (!seg) continue;
+          if (!buf) buf = seg;
+          else if (buf.length + 1 + seg.length <= limit) buf += ' ' + seg;
+          else {
+            chunks.push(buf);
+            buf = seg;
+          }
+        }
+        if (buf) chunks.push(buf);
+        return chunks.length ? chunks : [text];
+      }
+
+      function getCachedBlobUrl(cacheKey) {
+        if (!audioBlobCache.has(cacheKey)) return null;
+        const url = audioBlobCache.get(cacheKey);
+        audioBlobCache.delete(cacheKey);
+        audioBlobCache.set(cacheKey, url);
+        return url;
+      }
+
+      function putCachedBlobUrl(cacheKey, blobUrl) {
+        if (!blobUrl) return;
+        if (audioBlobCache.has(cacheKey)) {
+          const prev = audioBlobCache.get(cacheKey);
+          audioBlobCache.delete(cacheKey);
+          if (prev && prev !== blobUrl) {
+            try { URL.revokeObjectURL(prev); } catch (e) {}
+          }
+        }
+        audioBlobCache.set(cacheKey, blobUrl);
+        while (audioBlobCache.size > MAX_AUDIO_CACHE) {
+          const oldestKey = audioBlobCache.keys().next().value;
+          const oldestUrl = audioBlobCache.get(oldestKey);
+          audioBlobCache.delete(oldestKey);
+          if (oldestUrl) {
+            try { URL.revokeObjectURL(oldestUrl); } catch (e) {}
+          }
+        }
+      }
+
+      function resolveManifestEntry(normKey, preferredAccent) {
+        if (!normKey) return null;
+        const order = preferredAccent === 'us' ? ['us', 'uk'] : ['uk', 'us'];
+        for (let mIdx = 0; mIdx < loadedManifests.length; mIdx++) {
+          const man = loadedManifests[mIdx];
+          if (!man) continue;
+          for (const acc of order) {
+            const ref = man[acc] && man[acc][normKey];
+            if (Array.isArray(ref) && ref.length >= 3 && man.packs[ref[0]]) {
+              return {
+                manifestIdx: mIdx,
+                accent: acc,
+                packName: man.packs[ref[0]],
+                offset: ref[1],
+                length: ref[2]
+              };
+            }
+          }
+        }
+        return null;
+      }
+
+      async function fetchPackedAudioBlobUrl(normKey, preferredAccent) {
+        if (!normKey || typeof fetch !== 'function') return null;
+        await ensureManifests();
+        const entry = resolveManifestEntry(normKey, preferredAccent);
+        if (!entry) return null;
+
+        const cacheKey = entry.manifestIdx + '|' + entry.accent + '|' + normKey;
+        const cached = getCachedBlobUrl(cacheKey);
+        if (cached) return cached;
+        if (audioInFlight.has(cacheKey)) return audioInFlight.get(cacheKey);
+
+        const task = (async () => {
+          try {
+            const endByte = entry.offset + entry.length - 1;
+            const res = await fetch('./audio/' + entry.packName, {
+              headers: { Range: 'bytes=' + entry.offset + '-' + endByte }
+            });
+            if (!res || (!res.ok && res.status !== 206)) return null;
+            const rawBuf = await res.arrayBuffer();
+            const slice = res.status === 206
+              ? rawBuf.slice(0, entry.length)
+              : rawBuf.slice(entry.offset, entry.offset + entry.length);
+            if (!slice || slice.byteLength < 128) return null;
+            const blobUrl = URL.createObjectURL(new Blob([slice], { type: 'audio/mpeg' }));
+            putCachedBlobUrl(cacheKey, blobUrl);
+            return blobUrl;
+          } catch (e) {
+            return null;
+          } finally {
+            audioInFlight.delete(cacheKey);
+          }
+        })();
+
+        audioInFlight.set(cacheKey, task);
+        return task;
+      }
+
+      function setAudioBtnState(btn, state, skipLabelSwap) {
+        if (!btn) return;
+        if (state === 'idle') {
+          btn.classList.remove('loading', 'speaking');
+          if (!skipLabelSwap && btn.dataset.origHtml !== undefined) {
+            btn.innerHTML = btn.dataset.origHtml;
+            delete btn.dataset.origHtml;
+          }
+          return;
+        }
+        btn.classList.remove('loading', 'speaking');
+        if (skipLabelSwap) {
+          if (state === 'loading') btn.classList.add('loading');
+          else if (state === 'playing') btn.classList.add('speaking');
+          return;
+        }
+        if (btn.dataset.origHtml === undefined) {
+          btn.dataset.origHtml = btn.innerHTML;
+        }
+        const compact = btn.textContent.trim() === '🔊';
+        if (state === 'loading') {
+          btn.classList.add('loading');
+          btn.textContent = compact ? '⏳' : '⏳ 加载';
+        } else if (state === 'playing') {
+          btn.classList.add('speaking');
+          btn.textContent = compact ? '⏹' : '⏹ 停止';
+        }
+      }
+
+      function pickBestSystemVoice(voices, langTarget) {
+        if (!Array.isArray(voices) || !voices.length) return null;
+        const targetLower = (langTarget || 'en-GB').replace(/_/g, '-').toLowerCase();
+        const altLower = targetLower === 'en-gb' ? 'en-us' : 'en-gb';
+        let best = null;
+        let bestScore = -Infinity;
+        for (const v of voices) {
+          const lang = (v.lang || '').replace(/_/g, '-').toLowerCase();
+          if (!(lang === 'en' || lang.startsWith('en-'))) continue;
+          const name = v.name || '';
+          let score = 0;
+          if (lang === targetLower) score += 120;
+          else if (lang === altLower) score += 80;
+          else score += 30;
+          if (/natural|neural|online|google/i.test(name)) score += 60;
+          if (/enhanced|premium/i.test(name)) score += 50;
+          if (/serena|daniel|arthur|martha|samantha|ava|allison|libby|sonia|ryan|jenny|aria/i.test(name)) score += 35;
+          if (/compact/i.test(name)) score -= 15;
+          if (/albert|bad news|bahh|bells|boing|bubbles|cellos|fred|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox/i.test(name)) score -= 60;
+          if (score > bestScore) {
+            bestScore = score;
+            best = v;
+          }
+        }
+        return best;
+      }
+
+      function stop() {
+        speakSeq++;
+        clearTimeout(speechTimer);
+        clearTimeout(audioLoadTimer);
+        window._activeUtterance = null;
+        if (audioPlayer) {
+          try {
+            audioPlayer.pause();
+            audioPlayer.onplaying = null;
+            audioPlayer.onended = null;
+            audioPlayer.onerror = null;
+          } catch (e) {}
+        }
+        if ('speechSynthesis' in window) {
+          try {
+            if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+              window.speechSynthesis.cancel();
+            }
+          } catch (e) {}
+        }
+        if (activeSpeakingBtn) {
+          setAudioBtnState(activeSpeakingBtn, 'idle');
+          activeSpeakingBtn = null;
+        }
+        activeSpeakingState = 'idle';
+      }
+
+      function play(text, rateOrOpts) {
+        const opts = (typeof rateOrOpts === 'number')
+          ? { rate: rateOrOpts }
+          : (rateOrOpts || {});
+        const btn = opts.btn || null;
+        const skipLabelSwap = Boolean(opts.skipLabelSwap);
+
+        if (btn && btn === activeSpeakingBtn) {
+          if (activeSpeakingState === 'loading') return false;
+          if (activeSpeakingState === 'playing') {
+            stop();
+            return false;
+          }
+        }
+
+        const cleanText = cleanSpeechText(text);
+        if (!cleanText) return false;
+
+        stop();
+        const seq = speakSeq;
+        const repeat = opts.repeat || 1;
+        const langTarget = (opts.accent === 'en-US' || opts.accent === 'en-GB') ? opts.accent : DEFAULT_ACCENT;
+        const accentCode = langTarget === 'en-US' ? 'us' : 'uk';
+        const normKey = cleanText.toLowerCase();
+        const audioRate = opts.rate ? opts.rate : 1.0;
+        const ttsRate = opts.rate ? Math.max(0.55, Math.min(1.5, opts.rate)) : 0.92;
+        const wordCount = cleanText.split(/\s+/).filter(Boolean).length;
+        const canTryYoudao = Boolean(audioPlayer) && navigator.onLine !== false && wordCount <= 3 && cleanText.length <= 45;
+        const loadTimeoutMs = cleanText.length > 180 ? 4500 : 2500;
+
+        activeSpeakingBtn = btn;
+
+        function setVisual(state) {
+          if (seq !== speakSeq) return;
+          activeSpeakingState = state;
+          if (btn) setAudioBtnState(btn, state, skipLabelSwap);
+        }
+
+        function finishSpeaking() {
+          if (seq !== speakSeq) return;
+          clearTimeout(speechTimer);
+          clearTimeout(audioLoadTimer);
+          window._activeUtterance = null;
+          if (activeSpeakingBtn) {
+            setAudioBtnState(activeSpeakingBtn, 'idle');
+            activeSpeakingBtn = null;
+          }
+          activeSpeakingState = 'idle';
+          if (typeof opts.onEnd === 'function') {
+            try { opts.onEnd(); } catch (e) {}
+          }
+        }
+
+        function playTtsFallback(remaining) {
+          if (seq !== speakSeq) return;
+          if (!('speechSynthesis' in window)) {
+            finishSpeaking();
+            if (typeof opts.onNotify === 'function') opts.onNotify('当前环境不支持语音朗读');
+            return;
+          }
+          let wasBusy = false;
+          try {
+            wasBusy = Boolean(window.speechSynthesis.speaking || window.speechSynthesis.pending);
+            if (wasBusy) window.speechSynthesis.cancel();
+            if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+          } catch (e) {}
+
+          const voice = pickBestSystemVoice(getCachedVoices(), langTarget);
+          const chunks = splitLongSpeechChunks(cleanText, 150);
+
+          function playChunk(chunkIdx) {
+            if (seq !== speakSeq) return;
+            const rawChunk = chunks[chunkIdx];
+            if (!rawChunk) {
+              if (remaining > 1) {
+                speechTimer = setTimeout(() => playTtsFallback(remaining - 1), 580);
+              } else {
+                finishSpeaking();
+              }
+              return;
+            }
+            const spokenChunk = /\s/.test(rawChunk) ? rawChunk : rawChunk + '.';
+            const u = new SpeechSynthesisUtterance(spokenChunk);
+            window._activeUtterance = u;
+            if (voice) {
+              u.voice = voice;
+              u.lang = voice.lang || langTarget;
+            } else {
+              u.lang = langTarget;
+            }
+            u.rate = ttsRate;
+            setVisual('playing');
+            u.onstart = () => { if (seq === speakSeq) setVisual('playing'); };
+            u.onend = () => {
+              if (seq !== speakSeq) return;
+              if (chunkIdx + 1 < chunks.length) playChunk(chunkIdx + 1);
+              else if (remaining > 1) speechTimer = setTimeout(() => playTtsFallback(remaining - 1), 580);
+              else finishSpeaking();
+            };
+            u.onerror = () => finishSpeaking();
+            try {
+              if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+              window.speechSynthesis.speak(u);
+            } catch (e) {
+              finishSpeaking();
+            }
+          }
+
+          if (wasBusy) speechTimer = setTimeout(() => playChunk(0), 60);
+          else playChunk(0);
+        }
+
+        function playAudioUrlOnce(audioSrc, remaining, onAbortFallback) {
+          if (seq !== speakSeq || !audioPlayer) {
+            onAbortFallback();
+            return;
+          }
+          let started = false;
+          let fallbackDone = false;
+          const triggerFallback = () => {
+            if (fallbackDone || seq !== speakSeq) return;
+            fallbackDone = true;
+            clearTimeout(audioLoadTimer);
+            try {
+              audioPlayer.pause();
+              audioPlayer.onplaying = null;
+              audioPlayer.onended = null;
+              audioPlayer.onerror = null;
+            } catch (e) {}
+            onAbortFallback();
+          };
+
+          clearTimeout(audioLoadTimer);
+          audioLoadTimer = setTimeout(() => {
+            if (!started) triggerFallback();
+          }, loadTimeoutMs);
+
+          audioPlayer.onplaying = () => {
+            started = true;
+            clearTimeout(audioLoadTimer);
+            if (seq !== speakSeq) return;
+            try { audioPlayer.playbackRate = audioRate; } catch (e) {}
+            setVisual('playing');
+          };
+          audioPlayer.onended = () => {
+            clearTimeout(audioLoadTimer);
+            if (seq !== speakSeq) return;
+            if (remaining > 1) {
+              speechTimer = setTimeout(() => playAudioUrlOnce(audioSrc, remaining - 1, onAbortFallback), 520);
+            } else {
+              finishSpeaking();
+            }
+          };
+          audioPlayer.onerror = () => triggerFallback();
+
+          try {
+            audioPlayer.src = audioSrc;
+            audioPlayer.defaultPlaybackRate = audioRate;
+            audioPlayer.playbackRate = audioRate;
+            const p = audioPlayer.play();
+            if (p && typeof p.catch === 'function') {
+              p.catch(err => {
+                if (err && err.name === 'NotAllowedError' && opts.isAuto) {
+                  finishSpeaking();
+                  if (!autoPlayBlockedNotified && typeof opts.onNotify === 'function') {
+                    autoPlayBlockedNotified = true;
+                    opts.onNotify('🔇 请轻点一下「🔊 朗读」开启声音');
+                  }
+                } else {
+                  triggerFallback();
+                }
+              });
+            }
+          } catch (e) {
+            triggerFallback();
+          }
+        }
+
+        const manifestHit = resolveManifestEntry(normKey, accentCode);
+        const cachedUrl = manifestHit ? getCachedBlobUrl(manifestHit.manifestIdx + '|' + manifestHit.accent + '|' + normKey) : null;
+        if (cachedUrl && audioPlayer) {
+          setVisual('playing');
+          playAudioUrlOnce(cachedUrl, repeat, () => playTtsFallback(repeat));
+          return true;
+        }
+
+        setVisual('loading');
+        const allManifestsReady = loadedManifests.every(Boolean);
+
+        if (isHttpOrigin() && audioPlayer && (!allManifestsReady || manifestHit)) {
+          let settled = false;
+          const guardTimer = setTimeout(() => {
+            if (settled || seq !== speakSeq) return;
+            settled = true;
+            if (canTryYoudao) {
+              const accentType = accentCode === 'us' ? '2' : '1';
+              playAudioUrlOnce(
+                'https://dict.youdao.com/dictvoice?audio=' + encodeURIComponent(cleanText) + '&type=' + accentType,
+                repeat,
+                () => playTtsFallback(repeat)
+              );
+            } else {
+              playTtsFallback(repeat);
+            }
+          }, loadTimeoutMs);
+
+          fetchPackedAudioBlobUrl(normKey, accentCode).then(blobUrl => {
+            if (settled || seq !== speakSeq) return;
+            settled = true;
+            clearTimeout(guardTimer);
+            if (blobUrl) {
+              playAudioUrlOnce(blobUrl, repeat, () => playTtsFallback(repeat));
+            } else if (canTryYoudao) {
+              const accentType = accentCode === 'us' ? '2' : '1';
+              playAudioUrlOnce(
+                'https://dict.youdao.com/dictvoice?audio=' + encodeURIComponent(cleanText) + '&type=' + accentType,
+                repeat,
+                () => playTtsFallback(repeat)
+              );
+            } else {
+              playTtsFallback(repeat);
+            }
+          });
+          return true;
+        }
+
+        if (canTryYoudao) {
+          const accentType = accentCode === 'us' ? '2' : '1';
+          playAudioUrlOnce(
+            'https://dict.youdao.com/dictvoice?audio=' + encodeURIComponent(cleanText) + '&type=' + accentType,
+            repeat,
+            () => playTtsFallback(repeat)
+          );
+          return true;
+        }
+
+        playTtsFallback(repeat);
+        return true;
+      }
+
+      function preload(text, preferredAccent) {
+        if (!isHttpOrigin()) return;
+        const cleanText = cleanSpeechText(text);
+        if (!cleanText) return;
+        const acc = (preferredAccent === 'en-US' || preferredAccent === 'us') ? 'us' : 'uk';
+        fetchPackedAudioBlobUrl(cleanText.toLowerCase(), acc).catch(() => {});
+      }
+
+      window.IeltsAudio = { play, stop, preload, ensureManifests, cleanSpeechText };
+    })();
+  </script>
+  <script>
 (function (global) {
   'use strict';
 
@@ -23449,6 +23979,96 @@
       }
     }
 
+    function mergeNestedBoolMap(lMap, rMap) {
+      var out = {};
+      var lObj = isObj(lMap) ? lMap : {};
+      var rObj = isObj(rMap) ? rMap : {};
+      var keys = unionStrings(Object.keys(lObj), Object.keys(rObj));
+      for (var k = 0; k < keys.length; k++) {
+        var hwId = keys[k];
+        var a = isObj(lObj[hwId]) ? lObj[hwId] : {};
+        var b = isObj(rObj[hwId]) ? rObj[hwId] : {};
+        var subKeys = unionStrings(Object.keys(a), Object.keys(b));
+        var mergedSub = {};
+        for (var s = 0; s < subKeys.length; s++) {
+          var sk = subKeys[s];
+          if (a[sk] || b[sk]) mergedSub[sk] = true;
+        }
+        out[hwId] = mergedSub;
+      }
+      return out;
+    }
+
+    var lHw = isObj(lDc.homework) ? lDc.homework : {};
+    var rHw = isObj(rDc.homework) ? rDc.homework : {};
+    var pHw = rCheckNewer ? rHw : lHw;
+    var oHw = rCheckNewer ? lHw : rHw;
+
+    var hwDoneParas = mergeNestedBoolMap(lHw.doneParas, rHw.doneParas);
+    var hwDoneSents = mergeNestedBoolMap(lHw.doneSents, rHw.doneSents);
+
+    var hwCompleted = {};
+    var lComp = isObj(lHw.completedHomeworks) ? lHw.completedHomeworks : {};
+    var rComp = isObj(rHw.completedHomeworks) ? rHw.completedHomeworks : {};
+    var compKeys = unionStrings(Object.keys(lComp), Object.keys(rComp));
+    for (var ck2 = 0; ck2 < compKeys.length; ck2++) {
+      var cid = compKeys[ck2];
+      if (lComp[cid] || rComp[cid]) hwCompleted[cid] = true;
+    }
+
+    var hwNotes = {};
+    var lNotes = isObj(lHw.notes) ? lHw.notes : {};
+    var rNotes = isObj(rHw.notes) ? rHw.notes : {};
+    var noteHwIds = unionStrings(Object.keys(lNotes), Object.keys(rNotes));
+    for (var ni = 0; ni < noteHwIds.length; ni++) {
+      var nid = noteHwIds[ni];
+      var pN = isObj(pHw.notes && pHw.notes[nid]) ? pHw.notes[nid] : {};
+      var oN = isObj(oHw.notes && oHw.notes[nid]) ? oHw.notes[nid] : {};
+      var nKeys = unionStrings(Object.keys(pN), Object.keys(oN));
+      var mergedN = {};
+      for (var nk = 0; nk < nKeys.length; nk++) {
+        var pk = nKeys[nk];
+        var val = String(pN[pk] || '').trim() ? String(pN[pk]) : String(oN[pk] || '');
+        if (val) mergedN[pk] = val;
+      }
+      hwNotes[nid] = mergedN;
+    }
+
+    var hwCaptured = {};
+    var lCap = isObj(lHw.capturedWords) ? lHw.capturedWords : {};
+    var rCap = isObj(rHw.capturedWords) ? rHw.capturedWords : {};
+    var capHwIds = unionStrings(Object.keys(lCap), Object.keys(rCap));
+    for (var ci2 = 0; ci2 < capHwIds.length; ci2++) {
+      var chid = capHwIds[ci2];
+      var pC = isObj(pHw.capturedWords && pHw.capturedWords[chid]) ? pHw.capturedWords[chid] : {};
+      var oC = isObj(oHw.capturedWords && oHw.capturedWords[chid]) ? oHw.capturedWords[chid] : {};
+      var cKeys = unionStrings(Object.keys(pC), Object.keys(oC));
+      var mergedC = {};
+      for (var cki = 0; cki < cKeys.length; cki++) {
+        var cpk = cKeys[cki];
+        var arrA = Array.isArray(pC[cpk]) ? pC[cpk] : [];
+        var arrB = Array.isArray(oC[cpk]) ? oC[cpk] : [];
+        var seenW = Object.create(null);
+        var outArr = [];
+        for (var ai = 0; ai < arrA.length; ai++) {
+          var wItem = arrA[ai];
+          var wl = isObj(wItem) ? String(wItem.word || '').toLowerCase().trim() : '';
+          if (!wl || seenW[wl]) continue;
+          seenW[wl] = true;
+          outArr.push(cloneJson(wItem));
+        }
+        for (var bi = 0; bi < arrB.length; bi++) {
+          var wItem2 = arrB[bi];
+          var wl2 = isObj(wItem2) ? String(wItem2.word || '').toLowerCase().trim() : '';
+          if (!wl2 || seenW[wl2]) continue;
+          seenW[wl2] = true;
+          outArr.push(cloneJson(wItem2));
+        }
+        if (outArr.length) mergedC[cpk] = outArr;
+      }
+      hwCaptured[chid] = mergedC;
+    }
+
     return {
       logs: logs,
       cursors: cursors,
@@ -23458,7 +24078,15 @@
       simonKind: String(pref.simonKind || other.simonKind || 't2'),
       wangluStage: String(pref.wangluStage || other.wangluStage || '1.0'),
       wanglu: wanglu,
-      wangluMistakes: mistakesOut
+      wangluMistakes: mistakesOut,
+      homework: {
+        activeHomeworkId: String(pHw.activeHomeworkId || oHw.activeHomeworkId || ''),
+        doneParas: hwDoneParas,
+        doneSents: hwDoneSents,
+        completedHomeworks: hwCompleted,
+        notes: hwNotes,
+        capturedWords: hwCaptured
+      }
     };
   }
 
@@ -24031,6 +24659,9 @@
 </script>
   <script>
     (function () {
+      const READING_TOPIC_VOCAB_INLINE = null;
+      let readingTopicList = Array.isArray(READING_TOPIC_VOCAB_INLINE) ? READING_TOPIC_VOCAB_INLINE : null;
+      const TOPIC_SEED_TS = 1733664000000;
       const TRAINER_STORAGE_KEY = 'ielts_trainer_v1_state';
       const SUPABASE_URL = 'https://snrbyxobrwalngkhhklo.supabase.co';
       const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNucmJ5eG9icndhbG5na2hoa2xvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4NjY5ODMsImV4cCI6MjExMTQ0Mjk4M30.t0UtJj5PLU5295TjF-OgLkenLTBuEHrLuCcmpUiQvh0';
@@ -24134,6 +24765,38 @@
         return changed;
       }
 
+      function seedReadingTopicVocab(st, list) {
+        if (!st || typeof st !== 'object' || !Array.isArray(list) || !list.length) return false;
+        if (!Array.isArray(st.readingVocab)) st.readingVocab = [];
+        if (!st.readingVocabDeleted || typeof st.readingVocabDeleted !== 'object') st.readingVocabDeleted = {};
+        const rvSet = new Set(st.readingVocab.map(x => String((x && x.word) || '').toLowerCase().trim()).filter(Boolean));
+        let added = false;
+        for (const it of list) {
+          if (!it || !it.word) continue;
+          const w = String(it.word).trim();
+          const lk = w.toLowerCase();
+          if (!lk || rvSet.has(lk) || st.readingVocabDeleted[lk]) continue;
+          rvSet.add(lk);
+          st.readingVocab.push({
+            id: makeRvId(w),
+            word: w,
+            ipa: String(it.ipa || ''),
+            pos: String(it.pos || ''),
+            meaning: String(it.meaning || ''),
+            source: String(it.source || '阅读主题词汇'),
+            contextExplain: '',
+            collocation: '',
+            example_en: '',
+            example_zh: '',
+            known: false,
+            addedAt: TOPIC_SEED_TS,
+            updatedAt: TOPIC_SEED_TS
+          });
+          added = true;
+        }
+        return added;
+      }
+
       function readTrainerState() {
         let parsed = null;
         try {
@@ -24145,7 +24808,9 @@
         if (!parsed.wordStats || typeof parsed.wordStats !== 'object') parsed.wordStats = {};
         if (typeof parsed.syncKey !== 'string') parsed.syncKey = '';
         if (typeof parsed.updatedAt !== 'number') parsed.updatedAt = Number(parsed.updatedAt || 0);
-        if (migrateReadingWordsOut(parsed)) {
+        const migrated = migrateReadingWordsOut(parsed);
+        const seeded = seedReadingTopicVocab(parsed, readingTopicList);
+        if (migrated || seeded) {
           try { localStorage.setItem(TRAINER_STORAGE_KEY, JSON.stringify(parsed)); } catch (e) {}
         }
         return parsed;
@@ -24813,6 +25478,10 @@
       }
 
       function speakText(text, btn) {
+        if (window.IeltsAudio && typeof window.IeltsAudio.play === 'function') {
+          window.IeltsAudio.play(text, { rate: 1.0, btn, accent: 'en-GB' });
+          return;
+        }
         if (!('speechSynthesis' in window)) {
           alert('当前浏览器不支持原生 speechSynthesis 语音朗读');
           return;
@@ -25370,6 +26039,16 @@
       }, 25000);
 
       hydrateFromTrainerState(true);
+      if (!readingTopicList && typeof fetch === 'function') {
+        fetch('./data/reading-topic-vocab.json')
+          .then(r => (r && r.ok ? r.json() : null))
+          .then(data => {
+            if (!Array.isArray(data) || !data.length) return;
+            readingTopicList = data;
+            hydrateFromTrainerState(false);
+          })
+          .catch(() => {});
+      }
       pullCloudProgressFromVocab({ silent: true });
     })();
   </script>
