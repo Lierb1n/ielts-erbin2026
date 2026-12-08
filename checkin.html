@@ -2210,7 +2210,96 @@
     };
   }
 
+  // Independent Reading Vocab Book (看词知意): isolated from core customVocab / statuses.
+  function mergeReadingVocab(lList, rList, lDel, rDel, preferB) {
+    var delOut = {};
+    var lD = isObj(lDel) ? lDel : {};
+    var rD = isObj(rDel) ? rDel : {};
+    var dKeys = unionStrings(Object.keys(lD), Object.keys(rD));
+    for (var di = 0; di < dKeys.length; di++) {
+      var dk = dKeys[di];
+      var dv = Math.max(Number(lD[dk] || 0), Number(rD[dk] || 0));
+      if (dv > 0) delOut[dk] = dv;
+    }
+    var FIELDS = ['id', 'ipa', 'pos', 'meaning', 'source', 'contextExplain', 'collocation', 'example_en', 'example_zh'];
+    var map = Object.create(null);
+    var order = [];
+    var lists = preferB
+      ? [Array.isArray(rList) ? rList : [], Array.isArray(lList) ? lList : []]
+      : [Array.isArray(lList) ? lList : [], Array.isArray(rList) ? rList : []];
+    for (var li = 0; li < lists.length; li++) {
+      var list = lists[li];
+      for (var ji = 0; ji < list.length; ji++) {
+        var it = list[ji];
+        if (!isObj(it) || !it.word) continue;
+        var w = String(it.word || '').trim();
+        var lk = w.toLowerCase();
+        if (!lk) continue;
+        if (!map[lk]) {
+          map[lk] = cloneJson(it);
+          map[lk].word = w;
+          order.push(lk);
+          continue;
+        }
+        var prev = map[lk];
+        var pTs = Number(prev.updatedAt || prev.addedAt || 0);
+        var iTs = Number(it.updatedAt || it.addedAt || 0);
+        var winner = iTs > pTs ? cloneJson(it) : prev;
+        var loser = iTs > pTs ? prev : it;
+        for (var fi = 0; fi < FIELDS.length; fi++) {
+          var f = FIELDS[fi];
+          if (!winner[f] && loser[f]) winner[f] = loser[f];
+        }
+        winner.word = winner.word || w;
+        winner.known = Boolean(winner.known);
+        winner.addedAt = Math.min(Number(prev.addedAt || iTs || Date.now()), Number(it.addedAt || pTs || Date.now()));
+        winner.updatedAt = Math.max(pTs, iTs);
+        map[lk] = winner;
+      }
+    }
+    var out = [];
+    for (var oi = 0; oi < order.length; oi++) {
+      var e = map[order[oi]];
+      var eTs = Number(e.updatedAt || e.addedAt || 0);
+      if (delOut[order[oi]] && delOut[order[oi]] >= eTs) continue;
+      e.known = Boolean(e.known);
+      out.push(e);
+    }
+    out.sort(function (x, y) { return Number(y.addedAt || 0) - Number(x.addedAt || 0); });
+    if (out.length > 1000) out = out.slice(0, 1000);
+    return { list: out, deletedMap: delOut };
+  }
+
   function mergeStates(localRaw, remoteRaw) {
+    var l0 = isObj(localRaw) ? localRaw : {};
+    var r0 = isObj(remoteRaw) ? remoteRaw : {};
+    var merged = mergeStatesCore(l0, r0);
+    var lRvTs = Number(l0.readingVocabUpdatedAt || 0);
+    var rRvTs = Number(r0.readingVocabUpdatedAt || 0);
+    var rv = mergeReadingVocab(l0.readingVocab, r0.readingVocab, l0.readingVocabDeleted, r0.readingVocabDeleted, rRvTs > lRvTs);
+    merged.readingVocab = rv.list;
+    merged.readingVocabDeleted = rv.deletedMap;
+    merged.readingVocabUpdatedAt = Math.max(lRvTs, rRvTs);
+    var rvSet = Object.create(null);
+    for (var ri = 0; ri < rv.list.length; ri++) rvSet[String(rv.list[ri].word || '').toLowerCase()] = true;
+    for (var rk in rv.deletedMap) rvSet[rk] = true;
+    if (Array.isArray(merged.customVocab)) {
+      var removedIds = [];
+      merged.customVocab = merged.customVocab.filter(function (it) {
+        var k = String((it && it.word) || '').trim().toLowerCase();
+        if (k && rvSet[k]) { if (it.id) removedIds.push(it.id); return false; }
+        return true;
+      });
+      for (var xi = 0; xi < removedIds.length; xi++) {
+        if (isObj(merged.statuses)) delete merged.statuses[removedIds[xi]];
+        if (isObj(merged.statusMeta)) delete merged.statusMeta[removedIds[xi]];
+      }
+    }
+    merged.updatedAt = Math.max(Number(merged.updatedAt || 0), merged.readingVocabUpdatedAt);
+    return merged;
+  }
+
+  function mergeStatesCore(localRaw, remoteRaw) {
     var l = isObj(localRaw) ? localRaw : {};
     var r = isObj(remoteRaw) ? remoteRaw : {};
 
@@ -2555,6 +2644,9 @@
       if (JSON.stringify(a.dailyCheckin || null) !== JSON.stringify(b.dailyCheckin || null)) return true;
       if (JSON.stringify(a.sentDictation || {}) !== JSON.stringify(b.sentDictation || {})) return true;
       if (JSON.stringify(a.readingStats || {}) !== JSON.stringify(b.readingStats || {})) return true;
+      if (Number(a.readingVocabUpdatedAt || 0) !== Number(b.readingVocabUpdatedAt || 0)) return true;
+      if (JSON.stringify(a.readingVocab || []) !== JSON.stringify(b.readingVocab || [])) return true;
+      if (JSON.stringify(a.customVocab || []) !== JSON.stringify(b.customVocab || [])) return true;
       return false;
     } catch (e) {
       return true;

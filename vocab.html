@@ -194,6 +194,20 @@
     .filter-btn[data-filter="weak"].active { background: var(--red); border-color: var(--red); }
     .filter-btn[data-filter="new"].active { background: var(--amber); border-color: var(--amber); }
     .filter-btn[data-filter="mastered"].active { background: var(--green); border-color: var(--green); }
+    .filter-btn.filter-rvocab { border-color: #6ee7b7; background: #ecfdf5; color: #065f46; margin-left: auto; }
+    .filter-btn.filter-rvocab.active { background: #059669; border-color: #059669; color: #ffffff; }
+
+    .rv-panel { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+    .rv-panel[hidden] { display: none; }
+    .rv-banner { background: #ecfdf5; border: 1px solid #a7f3d0; border-left: 4px solid #059669; border-radius: 10px; padding: 10px 14px; font-size: 13px; color: #065f46; font-weight: 700; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .rv-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; background: var(--paper); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; }
+    .rv-flash { background: var(--paper); border: 1.5px solid #a7f3d0; border-top: 4px solid #059669; border-radius: 12px; padding: 16px; text-align: center; }
+    .rv-flash-box { margin-top: 10px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; text-align: left; }
+    .rv-row { background: var(--paper); border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .rv-row.is-known { background: #fafffd; border-color: #a7f3d0; }
+    .rv-mask-pill { display: inline-block; padding: 2px 9px; border-radius: 6px; background: var(--indigo-soft); color: var(--indigo); border: 1px dashed var(--indigo-bd); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .rv-row.is-masked:not(.is-revealed) .rv-m-body { display: none; }
+    .rv-row.is-revealed .rv-mask-pill { display: none; }
 
     .controls-row {
       display: flex;
@@ -1298,6 +1312,7 @@
         <button type="button" class="filter-btn" data-filter="weak">🔴 重灾+遗忘 (<span class="cnt-weak">0</span>)</button>
         <button type="button" class="filter-btn" data-filter="new">🟡 新词待背 (<span class="cnt-new">483</span>)</button>
         <button type="button" class="filter-btn" data-filter="mastered">🟢 已掌握 (<span class="cnt-mastered">0</span>)</button>
+        <button type="button" class="filter-btn filter-rvocab" data-filter="rvocab">📗 阅读生词本 (<span class="cnt-rvocab">0</span>)</button>
       </div>
 
       <div class="controls-row">
@@ -22573,6 +22588,23 @@
     </article>
   
     </main>
+
+    <section class="rv-panel" id="readingVocabPanel" hidden>
+      <div class="rv-banner">
+        <span>📗 独立阅读生词本 · 看词知意即可（与核心词库隔离，不考拼写）</span>
+        <span id="rvSummaryLine" style="font-size:12px;">共 0 词 · 待眼熟 0</span>
+      </div>
+      <div class="rv-controls">
+        <button type="button" class="ghost-btn" data-rvstat="all">全部 (<span id="rvStAll">0</span>)</button>
+        <button type="button" class="ghost-btn" data-rvstat="todo">🟡 待眼熟 (<span id="rvStTodo">0</span>)</button>
+        <button type="button" class="ghost-btn" data-rvstat="known">🟢 已眼熟 (<span id="rvStKnown">0</span>)</button>
+        <select id="rvSrcSel" class="ghost-btn" aria-label="来源筛选"><option value="all">全部来源</option></select>
+        <button type="button" class="ghost-btn" id="rvMaskBtn">🙈 遮中文自测</button>
+        <button type="button" class="mode-btn" id="rvFlashBtn">⚡ 速刷模式</button>
+      </div>
+      <div id="rvFlashBox" hidden></div>
+      <div id="rvListEl" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </section>
   </div>
 
   <div class="modal-backdrop" id="exportModal" hidden>
@@ -22886,7 +22918,96 @@
     };
   }
 
+  // Independent Reading Vocab Book (看词知意): isolated from core customVocab / statuses.
+  function mergeReadingVocab(lList, rList, lDel, rDel, preferB) {
+    var delOut = {};
+    var lD = isObj(lDel) ? lDel : {};
+    var rD = isObj(rDel) ? rDel : {};
+    var dKeys = unionStrings(Object.keys(lD), Object.keys(rD));
+    for (var di = 0; di < dKeys.length; di++) {
+      var dk = dKeys[di];
+      var dv = Math.max(Number(lD[dk] || 0), Number(rD[dk] || 0));
+      if (dv > 0) delOut[dk] = dv;
+    }
+    var FIELDS = ['id', 'ipa', 'pos', 'meaning', 'source', 'contextExplain', 'collocation', 'example_en', 'example_zh'];
+    var map = Object.create(null);
+    var order = [];
+    var lists = preferB
+      ? [Array.isArray(rList) ? rList : [], Array.isArray(lList) ? lList : []]
+      : [Array.isArray(lList) ? lList : [], Array.isArray(rList) ? rList : []];
+    for (var li = 0; li < lists.length; li++) {
+      var list = lists[li];
+      for (var ji = 0; ji < list.length; ji++) {
+        var it = list[ji];
+        if (!isObj(it) || !it.word) continue;
+        var w = String(it.word || '').trim();
+        var lk = w.toLowerCase();
+        if (!lk) continue;
+        if (!map[lk]) {
+          map[lk] = cloneJson(it);
+          map[lk].word = w;
+          order.push(lk);
+          continue;
+        }
+        var prev = map[lk];
+        var pTs = Number(prev.updatedAt || prev.addedAt || 0);
+        var iTs = Number(it.updatedAt || it.addedAt || 0);
+        var winner = iTs > pTs ? cloneJson(it) : prev;
+        var loser = iTs > pTs ? prev : it;
+        for (var fi = 0; fi < FIELDS.length; fi++) {
+          var f = FIELDS[fi];
+          if (!winner[f] && loser[f]) winner[f] = loser[f];
+        }
+        winner.word = winner.word || w;
+        winner.known = Boolean(winner.known);
+        winner.addedAt = Math.min(Number(prev.addedAt || iTs || Date.now()), Number(it.addedAt || pTs || Date.now()));
+        winner.updatedAt = Math.max(pTs, iTs);
+        map[lk] = winner;
+      }
+    }
+    var out = [];
+    for (var oi = 0; oi < order.length; oi++) {
+      var e = map[order[oi]];
+      var eTs = Number(e.updatedAt || e.addedAt || 0);
+      if (delOut[order[oi]] && delOut[order[oi]] >= eTs) continue;
+      e.known = Boolean(e.known);
+      out.push(e);
+    }
+    out.sort(function (x, y) { return Number(y.addedAt || 0) - Number(x.addedAt || 0); });
+    if (out.length > 1000) out = out.slice(0, 1000);
+    return { list: out, deletedMap: delOut };
+  }
+
   function mergeStates(localRaw, remoteRaw) {
+    var l0 = isObj(localRaw) ? localRaw : {};
+    var r0 = isObj(remoteRaw) ? remoteRaw : {};
+    var merged = mergeStatesCore(l0, r0);
+    var lRvTs = Number(l0.readingVocabUpdatedAt || 0);
+    var rRvTs = Number(r0.readingVocabUpdatedAt || 0);
+    var rv = mergeReadingVocab(l0.readingVocab, r0.readingVocab, l0.readingVocabDeleted, r0.readingVocabDeleted, rRvTs > lRvTs);
+    merged.readingVocab = rv.list;
+    merged.readingVocabDeleted = rv.deletedMap;
+    merged.readingVocabUpdatedAt = Math.max(lRvTs, rRvTs);
+    var rvSet = Object.create(null);
+    for (var ri = 0; ri < rv.list.length; ri++) rvSet[String(rv.list[ri].word || '').toLowerCase()] = true;
+    for (var rk in rv.deletedMap) rvSet[rk] = true;
+    if (Array.isArray(merged.customVocab)) {
+      var removedIds = [];
+      merged.customVocab = merged.customVocab.filter(function (it) {
+        var k = String((it && it.word) || '').trim().toLowerCase();
+        if (k && rvSet[k]) { if (it.id) removedIds.push(it.id); return false; }
+        return true;
+      });
+      for (var xi = 0; xi < removedIds.length; xi++) {
+        if (isObj(merged.statuses)) delete merged.statuses[removedIds[xi]];
+        if (isObj(merged.statusMeta)) delete merged.statusMeta[removedIds[xi]];
+      }
+    }
+    merged.updatedAt = Math.max(Number(merged.updatedAt || 0), merged.readingVocabUpdatedAt);
+    return merged;
+  }
+
+  function mergeStatesCore(localRaw, remoteRaw) {
     var l = isObj(localRaw) ? localRaw : {};
     var r = isObj(remoteRaw) ? remoteRaw : {};
 
@@ -23231,6 +23352,9 @@
       if (JSON.stringify(a.dailyCheckin || null) !== JSON.stringify(b.dailyCheckin || null)) return true;
       if (JSON.stringify(a.sentDictation || {}) !== JSON.stringify(b.sentDictation || {})) return true;
       if (JSON.stringify(a.readingStats || {}) !== JSON.stringify(b.readingStats || {})) return true;
+      if (Number(a.readingVocabUpdatedAt || 0) !== Number(b.readingVocabUpdatedAt || 0)) return true;
+      if (JSON.stringify(a.readingVocab || []) !== JSON.stringify(b.readingVocab || [])) return true;
+      if (JSON.stringify(a.customVocab || []) !== JSON.stringify(b.customVocab || [])) return true;
       return false;
     } catch (e) {
       return true;
@@ -23295,6 +23419,61 @@
       let hasPulledCloudOnce = false;
       let cloudSyncPromise = null;
 
+      const READING_SRC_RE = /Cd+Td+|阅读|语境/i;
+      function makeRvId(w) {
+        return 'rv_' + String(w || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+      }
+
+      function migrateReadingWordsOut(st) {
+        if (!st || typeof st !== 'object') return false;
+        if (!Array.isArray(st.readingVocab)) st.readingVocab = [];
+        if (!st.readingVocabDeleted || typeof st.readingVocabDeleted !== 'object') st.readingVocabDeleted = {};
+        const rvSet = new Set(st.readingVocab.map(x => String((x && x.word) || '').toLowerCase().trim()).filter(Boolean));
+        const now = Date.now();
+        let changed = false;
+        const pushRv = (it, src) => {
+          const w = String(it.word || '').trim();
+          const lk = w.toLowerCase();
+          if (!lk || rvSet.has(lk)) return;
+          if (Number(st.readingVocabDeleted[lk] || 0) >= Number(it.addedAt || 0) && st.readingVocabDeleted[lk]) return;
+          rvSet.add(lk);
+          st.readingVocab.unshift({
+            id: makeRvId(w), word: w, ipa: String(it.ipa || ''), pos: String(it.pos || ''),
+            meaning: String(it.meaning || ''), source: String(it.source || src || '微短文阅读'),
+            contextExplain: String(it.contextExplain || ''), collocation: String(it.collocation || ''),
+            example_en: String(it.example_en || ''), example_zh: String(it.example_zh || ''),
+            known: false, addedAt: Number(it.addedAt || now), updatedAt: now
+          });
+          changed = true;
+        };
+        if (Array.isArray(st.customVocab) && st.customVocab.length) {
+          const keep = [];
+          for (const it of st.customVocab) {
+            if (!it || !it.word) continue;
+            const lk = String(it.word).toLowerCase().trim();
+            if (READING_SRC_RE.test(String(it.source || '')) || rvSet.has(lk) || st.readingVocabDeleted[lk]) {
+              pushRv(it, it.source);
+              const cvId = it.id || ('cv_' + lk.replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''));
+              if (st.statuses) delete st.statuses[cvId];
+              if (st.statusMeta) delete st.statusMeta[cvId];
+              changed = true;
+            } else keep.push(it);
+          }
+          st.customVocab = keep;
+        }
+        if (Array.isArray(st.customNotebook) && st.customNotebook.length) {
+          for (const it of st.customNotebook) if (it && it.word) pushRv(it, '微短文阅读');
+          st.customNotebook = [];
+          changed = true;
+        }
+        if (changed) {
+          st.readingVocabUpdatedAt = Math.max(Number(st.readingVocabUpdatedAt || 0), now);
+          st.vocabUpdatedAt = Math.max(Number(st.vocabUpdatedAt || 0), now);
+          st.updatedAt = Math.max(Number(st.updatedAt || 0), now);
+        }
+        return changed;
+      }
+
       function readTrainerState() {
         let parsed = null;
         try {
@@ -23306,6 +23485,9 @@
         if (!parsed.wordStats || typeof parsed.wordStats !== 'object') parsed.wordStats = {};
         if (typeof parsed.syncKey !== 'string') parsed.syncKey = '';
         if (typeof parsed.updatedAt !== 'number') parsed.updatedAt = Number(parsed.updatedAt || 0);
+        if (migrateReadingWordsOut(parsed)) {
+          try { localStorage.setItem(TRAINER_STORAGE_KEY, JSON.stringify(parsed)); } catch (e) {}
+        }
         return parsed;
       }
 
@@ -23433,8 +23615,176 @@
         });
       }
 
+      let rvStatus = 'all';
+      let rvSource = 'all';
+      let rvMasked = false;
+      let rvFlashOn = false;
+      let rvFlashReveal = false;
+      let rvFlashIdx = 0;
+
+      function renderReadingVocabPanel(st) {
+        const state = st || readTrainerState();
+        const list = Array.isArray(state.readingVocab) ? state.readingVocab : [];
+        document.querySelectorAll('.cnt-rvocab').forEach(el => { el.textContent = list.length; });
+        const knownCnt = list.filter(x => x && x.known).length;
+        const todoCnt = list.length - knownCnt;
+        const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+        setTxt('rvStAll', list.length);
+        setTxt('rvStTodo', todoCnt);
+        setTxt('rvStKnown', knownCnt);
+        setTxt('rvSummaryLine', '共 ' + list.length + ' 词 · 待眼熟 ' + todoCnt);
+
+        const srcSel = document.getElementById('rvSrcSel');
+        if (srcSel) {
+          const srcs = [...new Set(list.map(x => String((x && x.source) || '未分组')).filter(Boolean))];
+          srcSel.innerHTML = '<option value="all">全部来源 (' + list.length + ')</option>' +
+            srcs.map(s => '<option value="' + escDom(s) + '">' + escDom(s) + '</option>').join('');
+          srcSel.value = srcs.includes(rvSource) ? rvSource : 'all';
+          rvSource = srcSel.value;
+        }
+        const mBtn = document.getElementById('rvMaskBtn');
+        if (mBtn) mBtn.textContent = rvMasked ? '👁️ 退出遮中文' : '🙈 遮中文自测';
+        const fBtn = document.getElementById('rvFlashBtn');
+        if (fBtn) fBtn.textContent = rvFlashOn ? '✕ 关闭速刷' : '⚡ 速刷模式';
+
+        const q = searchEl.value.trim().toLowerCase();
+        const filtered = list.filter(it => {
+          if (!it || !it.word) return false;
+          if (rvStatus === 'todo' && it.known) return false;
+          if (rvStatus === 'known' && !it.known) return false;
+          if (rvSource !== 'all' && String(it.source || '未分组') !== rvSource) return false;
+          if (q && !(it.word + ' ' + (it.meaning || '') + ' ' + (it.source || '')).toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        const flashBox = document.getElementById('rvFlashBox');
+        if (flashBox) {
+          if (!rvFlashOn) {
+            flashBox.hidden = true;
+            flashBox.innerHTML = '';
+          } else {
+            flashBox.hidden = false;
+            const todoPool = filtered.filter(x => !x.known);
+            const pool = todoPool.length ? todoPool : filtered;
+            if (!pool.length) {
+              flashBox.innerHTML = '<div class="rv-flash" style="color:var(--muted);">暂无可速刷的阅读生词</div>';
+            } else {
+              if (rvFlashIdx >= pool.length) rvFlashIdx = 0;
+              const cur = pool[rvFlashIdx];
+              flashBox.innerHTML =
+                '<div class="rv-flash">' +
+                  '<div style="font-size:12px;color:var(--muted);display:flex;justify-content:space-between;margin-bottom:6px;">' +
+                    '<span>⚡ 看词知意速刷（' + (rvFlashIdx + 1) + ' / ' + pool.length + '）</span>' +
+                    '<span>' + escDom(cur.source || '') + '</span>' +
+                  '</div>' +
+                  '<div style="font-family:var(--font-serif);font-size:26px;font-weight:800;color:var(--ink);">' + escDom(cur.word) + '</div>' +
+                  '<div style="margin:4px 0 6px;display:flex;justify-content:center;gap:8px;align-items:center;">' +
+                    (cur.ipa ? '<span style="font-family:var(--font-mono);font-size:12.5px;color:var(--muted);">' + escDom(cur.ipa) + '</span>' : '') +
+                    (cur.pos ? '<span class="pos-tag">' + escDom(cur.pos) + '</span>' : '') +
+                    '<button type="button" class="tts-btn" data-speak="' + escDom(cur.word) + '">🔊</button>' +
+                  '</div>' +
+                  '<div class="rv-flash-box" id="rvFlashInner">' +
+                    (rvFlashReveal
+                      ? '<div style="font-size:15.5px;font-weight:800;">' + escDom(cur.meaning || '（暂无释义）') + '</div>' +
+                        (cur.contextExplain ? '<div style="font-size:12.5px;color:var(--indigo);margin-top:3px;">📍 ' + escDom(cur.contextExplain) + '</div>' : '')
+                      : '<div style="text-align:center;color:var(--indigo);font-weight:700;">👀 点击揭晓中文意思</div>'
+                    ) +
+                  '</div>' +
+                  '<div style="display:flex;justify-content:center;gap:10px;margin-top:10px;">' +
+                    '<button type="button" class="ghost-btn" id="rvFlashOk" style="border-color:var(--green);color:var(--green);">✓ 认识（已眼熟）</button>' +
+                    '<button type="button" class="ghost-btn" id="rvFlashNext">↻ 仍模糊（下一词）</button>' +
+                  '</div>' +
+                '</div>';
+              document.getElementById('rvFlashInner').addEventListener('click', () => { rvFlashReveal = !rvFlashReveal; renderReadingVocabPanel(state); });
+              document.getElementById('rvFlashOk').addEventListener('click', () => {
+                rvFlashReveal = false;
+                toggleRvKnown(cur.word, true);
+              });
+              document.getElementById('rvFlashNext').addEventListener('click', () => {
+                rvFlashReveal = false;
+                rvFlashIdx = (rvFlashIdx + 1) % pool.length;
+                renderReadingVocabPanel(state);
+              });
+            }
+          }
+        }
+
+        const listNode = document.getElementById('rvListEl');
+        if (!listNode) return;
+        if (!filtered.length) {
+          listNode.innerHTML = '<div class="rv-row" style="justify-content:center;color:var(--muted);">暂无阅读生词；在阅读1精读网页或03微短文收录的词汇会自动汇总于此。</div>';
+          return;
+        }
+        listNode.innerHTML = filtered.map((it, idx) => {
+          return '<article class="rv-row' + (it.known ? ' is-known' : '') + (rvMasked ? ' is-masked' : '') + '">' +
+            '<div style="min-width:0;flex:1;">' +
+              '<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:4px;">' +
+                '<span class="row-idx">' + String(idx + 1).padStart(3, '0') + '</span>' +
+                '<span class="word-text">' + escDom(it.word) + '</span>' +
+                '<button type="button" class="tts-btn" data-speak="' + escDom(it.word) + '" title="朗读单词">🔊</button>' +
+                (it.ipa ? '<span class="ipa-line" style="padding:0;">' + escDom(it.ipa) + '</span>' : '') +
+                (it.pos ? '<span class="pos-tag">' + escDom(it.pos) + '</span>' : '') +
+                (it.source ? '<span class="sync-meta-tag">' + escDom(it.source) + '</span>' : '') +
+              '</div>' +
+              (rvMasked ? '<span class="rv-mask-pill">🙈 点击看中文意思</span>' : '') +
+              '<div class="rv-m-body">' +
+                '<div class="meaning-text">' + escDom(it.meaning || '（暂无释义）') + '</div>' +
+                (it.contextExplain ? '<div style="font-size:12.5px;color:var(--indigo);margin-top:2px;">📍 ' + escDom(it.contextExplain) + '</div>' : '') +
+                (it.collocation ? '<div style="font-size:12.5px;color:var(--muted);margin-top:2px;">🔗 ' + escDom(it.collocation) + '</div>' : '') +
+              '</div>' +
+            '</div>' +
+            '<div style="display:flex;gap:5px;flex-shrink:0;">' +
+              '<button type="button" class="ghost-btn" data-rvknown="' + escDom(it.word) + '" style="' + (it.known ? 'border-color:var(--green);color:var(--green);background:var(--green-soft);' : '') + '">' + (it.known ? '🟢 已眼熟' : '🟡 标为眼熟') + '</button>' +
+              '<button type="button" class="ghost-btn" data-rvdel="' + escDom(it.word) + '">✕</button>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+      }
+
+      function toggleRvKnown(wordStr, forceVal) {
+        const st = readTrainerState();
+        if (!Array.isArray(st.readingVocab)) st.readingVocab = [];
+        const lk = String(wordStr || '').toLowerCase().trim();
+        const it = st.readingVocab.find(x => String(x.word || '').toLowerCase() === lk);
+        if (!it) return;
+        it.known = typeof forceVal === 'boolean' ? forceVal : !it.known;
+        it.updatedAt = Date.now();
+        st.readingVocabUpdatedAt = it.updatedAt;
+        st.updatedAt = Math.max(Number(st.updatedAt || 0), it.updatedAt);
+        writeTrainerState(st);
+        renderReadingVocabPanel(st);
+        pushCloudProgressFromVocab();
+      }
+
+      function removeRvWord(wordStr) {
+        const st = readTrainerState();
+        if (!Array.isArray(st.readingVocab)) st.readingVocab = [];
+        if (!st.readingVocabDeleted || typeof st.readingVocabDeleted !== 'object') st.readingVocabDeleted = {};
+        const lk = String(wordStr || '').toLowerCase().trim();
+        st.readingVocab = st.readingVocab.filter(x => String(x.word || '').toLowerCase() !== lk);
+        const now = Date.now();
+        st.readingVocabDeleted[lk] = now;
+        st.readingVocabUpdatedAt = now;
+        st.updatedAt = Math.max(Number(st.updatedAt || 0), now);
+        writeTrainerState(st);
+        renderReadingVocabPanel(st);
+        pushCloudProgressFromVocab();
+      }
+
       function applyFilter() {
         const q = searchEl.value.trim().toLowerCase();
+        const isRv = activeFilter === 'rvocab';
+        const rvPanel = document.getElementById('readingVocabPanel');
+        listEl.hidden = isRv;
+        listEl.style.display = isRv ? 'none' : '';
+        if (rvPanel) rvPanel.hidden = !isRv;
+        if (isRv) {
+          const st = readTrainerState();
+          renderReadingVocabPanel(st);
+          const cnt = Array.isArray(st.readingVocab) ? st.readingVocab.length : 0;
+          visibleInfo.textContent = '📗 独立阅读生词本（共 ' + cnt + ' 词 · 看词知意即可）';
+          return;
+        }
         let vis = 0;
         rows.forEach(row => {
           const tr = row.getAttribute('data-tr-status');
@@ -23513,6 +23863,18 @@
 
       function hydrateFromTrainerState(shouldSort = true) {
         const st = readTrainerState();
+        const keepCv = new Set((Array.isArray(st.customVocab) ? st.customVocab : []).map(x => String(x.id || ('cv_' + String(x.word || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '')))));
+        for (let i = rows.length - 1; i >= 0; i--) {
+          const r = rows[i];
+          const id = r.getAttribute('data-id') || '';
+          if (id.startsWith('cv_') && !keepCv.has(id)) {
+            const lk = String(r.getAttribute('data-word') || '').toLowerCase().trim();
+            r.remove();
+            rows.splice(i, 1);
+            rowById.delete(id);
+            if (rowByLowerWord.get(lk) === r) rowByLowerWord.delete(lk);
+          }
+        }
         ensureCustomVocabRows(st);
         rows.forEach(row => {
           const id = row.getAttribute('data-id');
@@ -23523,6 +23885,7 @@
         });
         if (shouldSort && !isShuffled) sortRowsByStatus();
         updateCounts();
+        renderReadingVocabPanel(st);
         applyFilter();
         refreshSyncPillForState(st);
       }
@@ -23887,6 +24250,29 @@
       });
 
       searchEl.addEventListener('input', applyFilter);
+
+      const rvPanelNode = document.getElementById('readingVocabPanel');
+      if (rvPanelNode) {
+        rvPanelNode.addEventListener('click', e => {
+          const stBtn = e.target.closest('[data-rvstat]');
+          if (stBtn) {
+            rvStatus = stBtn.getAttribute('data-rvstat');
+            rvFlashIdx = 0;
+            renderReadingVocabPanel();
+            return;
+          }
+          if (e.target.closest('#rvMaskBtn')) { rvMasked = !rvMasked; renderReadingVocabPanel(); return; }
+          if (e.target.closest('#rvFlashBtn')) { rvFlashOn = !rvFlashOn; rvFlashReveal = false; renderReadingVocabPanel(); return; }
+          const kBtn = e.target.closest('[data-rvknown]');
+          if (kBtn) { toggleRvKnown(kBtn.getAttribute('data-rvknown')); return; }
+          const dBtn = e.target.closest('[data-rvdel]');
+          if (dBtn) { removeRvWord(dBtn.getAttribute('data-rvdel')); return; }
+          const row = e.target.closest('.rv-row');
+          if (row && rvMasked) row.classList.toggle('is-revealed');
+        });
+        const srcSelNode = document.getElementById('rvSrcSel');
+        if (srcSelNode) srcSelNode.addEventListener('change', e => { rvSource = e.target.value; rvFlashIdx = 0; renderReadingVocabPanel(); });
+      }
 
       // 3-State Self-Test Toggle
       selfTestBtn.addEventListener('click', () => {
