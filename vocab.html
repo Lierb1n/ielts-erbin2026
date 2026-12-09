@@ -24016,40 +24016,55 @@
       if (lComp[cid] || rComp[cid]) hwCompleted[cid] = true;
     }
 
-    var hwNotes = {};
-    var lNotes = isObj(lHw.notes) ? lHw.notes : {};
-    var rNotes = isObj(rHw.notes) ? rHw.notes : {};
-    var noteHwIds = unionStrings(Object.keys(lNotes), Object.keys(rNotes));
-    for (var ni = 0; ni < noteHwIds.length; ni++) {
-      var nid = noteHwIds[ni];
-      var pN = isObj(pHw.notes && pHw.notes[nid]) ? pHw.notes[nid] : {};
-      var oN = isObj(oHw.notes && oHw.notes[nid]) ? oHw.notes[nid] : {};
-      var nKeys = unionStrings(Object.keys(pN), Object.keys(oN));
-      var mergedN = {};
-      for (var nk = 0; nk < nKeys.length; nk++) {
-        var pk = nKeys[nk];
-        var val = pN[pk] !== undefined ? String(pN[pk] || '') : String(oN[pk] || '');
-        if (val) mergedN[pk] = val;
+    function mergeNestedStringMap(pMap, oMap) {
+      var out = {};
+      var pObj = isObj(pMap) ? pMap : {};
+      var oObj = isObj(oMap) ? oMap : {};
+      var hwIds = unionStrings(Object.keys(pObj), Object.keys(oObj));
+      for (var i = 0; i < hwIds.length; i++) {
+        var hid = hwIds[i];
+        var pSub = isObj(pObj[hid]) ? pObj[hid] : {};
+        var oSub = isObj(oObj[hid]) ? oObj[hid] : {};
+        var sKeys = unionStrings(Object.keys(pSub), Object.keys(oSub));
+        var mergedSub = {};
+        for (var j = 0; j < sKeys.length; j++) {
+          var sk = sKeys[j];
+          var val = pSub[sk] !== undefined ? String(pSub[sk] || '') : String(oSub[sk] || '');
+          if (val) mergedSub[sk] = val;
+        }
+        out[hid] = mergedSub;
       }
-      hwNotes[nid] = mergedN;
+      return out;
     }
 
-    var hwSentTrans = {};
-    var lSt = isObj(lHw.sentTrans) ? lHw.sentTrans : {};
-    var rSt = isObj(rHw.sentTrans) ? rHw.sentTrans : {};
-    var stHwIds = unionStrings(Object.keys(lSt), Object.keys(rSt));
-    for (var sti = 0; sti < stHwIds.length; sti++) {
-      var stid = stHwIds[sti];
-      var pT = isObj(pHw.sentTrans && pHw.sentTrans[stid]) ? pHw.sentTrans[stid] : {};
-      var oT = isObj(oHw.sentTrans && oHw.sentTrans[stid]) ? oHw.sentTrans[stid] : {};
-      var tKeys = unionStrings(Object.keys(pT), Object.keys(oT));
-      var mergedT = {};
-      for (var tki = 0; tki < tKeys.length; tki++) {
-        var sid = tKeys[tki];
-        var tVal = pT[sid] !== undefined ? String(pT[sid] || '') : String(oT[sid] || '');
-        if (tVal) mergedT[sid] = tVal;
+    var hwNotes = mergeNestedStringMap(pHw.notes, oHw.notes);
+    var hwSentTrans = mergeNestedStringMap(pHw.sentTrans, oHw.sentTrans);
+    var hwSpeakingDrafts = mergeNestedStringMap(pHw.speakingDrafts, oHw.speakingDrafts);
+    var hwSpeakingChecks = mergeNestedBoolMap(lHw.speakingChecks, rHw.speakingChecks);
+
+    var hwArchivedPassages = {};
+    var pArch = isObj(pHw.archivedPassages) ? pHw.archivedPassages : {};
+    var oArch = isObj(oHw.archivedPassages) ? oHw.archivedPassages : {};
+    var archKeys = unionStrings(Object.keys(pArch), Object.keys(oArch));
+    for (var aki = 0; aki < archKeys.length; aki++) {
+      var ak = archKeys[aki];
+      var chosenArch = pArch[ak] !== undefined ? pArch[ak] : oArch[ak];
+      if (isObj(chosenArch)) {
+        hwArchivedPassages[ak] = {
+          archived: Boolean(chosenArch.archived),
+          completedAt: String(chosenArch.completedAt || '')
+        };
       }
-      hwSentTrans[stid] = mergedT;
+    }
+
+    var hwHandoutNotes = {};
+    var pHn = isObj(pHw.handoutNotes) ? pHw.handoutNotes : {};
+    var oHn = isObj(oHw.handoutNotes) ? oHw.handoutNotes : {};
+    var hnKeys = unionStrings(Object.keys(pHn), Object.keys(oHn));
+    for (var hni = 0; hni < hnKeys.length; hni++) {
+      var hnk = hnKeys[hni];
+      var hnVal = pHn[hnk] !== undefined ? String(pHn[hnk] || '') : String(oHn[hnk] || '');
+      if (hnVal) hwHandoutNotes[hnk] = hnVal;
     }
 
     var hwCaptured = {};
@@ -24096,7 +24111,11 @@
         completedHomeworks: hwCompleted,
         notes: hwNotes,
         sentTrans: hwSentTrans,
-        capturedWords: hwCaptured
+        capturedWords: hwCaptured,
+        speakingDrafts: hwSpeakingDrafts,
+        speakingChecks: hwSpeakingChecks,
+        archivedPassages: hwArchivedPassages,
+        handoutNotes: hwHandoutNotes
       }
     };
   }

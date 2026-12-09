@@ -1054,7 +1054,50 @@
                 }
               ]
             }
-          ]
+          ],
+          "defaultArchived": true,
+          "defaultCompletedDate": "2026-12-09",
+          "handout": {
+            "summary": "《计时编年史》是剑雅 8 开篇经典历史说明文：按“自然周期历法 → 季节时与日晷/水钟 → 机械钟与擒纵机构 → 摆钟与现代原子/卫星授时”四阶段展开，集中考察长定语、同位语、并列目的状语与倒装句的顺译拆解。",
+            "keyPoints": [
+              "长难句切分口诀：先抓主谓宾主干，遇到 which / through which / where 等定语从句，优先用“其中…… / 用来……”向后顺译。",
+              "同位语与插入语：如 The sundial’s counterpart, the water clock，先译前词再自然补出“也就是水钟”，避免把修饰语硬塞回名词前面。",
+              "分词结果状语：F、G 段高频出现 allowing... / enabling... / shaped like...，口译时直接拆成“从而让…… / 形状像……”的独立短句。",
+              "倒装句识别：注意 H 段 So dependent have we become on... 的“So + 形容词 + 部分倒装”结构，还原语序即“我们对……变得如此依赖，以至于……”。"
+            ],
+            "synonymPairs": [
+              {
+                "en": "advent",
+                "para": "appear / arrival / emergence",
+                "zh": "出现，到来"
+              },
+              {
+                "en": "co-ordinate",
+                "para": "organise / align / synchronize",
+                "zh": "协调，使一致"
+              },
+              {
+                "en": "counterpart",
+                "para": "equivalent / corresponding device",
+                "zh": "对应的另一方/同类物"
+              },
+              {
+                "en": "regulate",
+                "para": "control / govern / standardize",
+                "zh": "规范，调节"
+              },
+              {
+                "en": "ubiquitous",
+                "para": "omnipresent / everywhere / widespread",
+                "zh": "无处不在的"
+              },
+              {
+                "en": "dependable",
+                "para": "reliable / trustworthy / accurate",
+                "zh": "可靠的"
+              }
+            ]
+          }
         },
         {
           "code": "C16T2P1",
@@ -2031,7 +2074,157 @@
                 }
               ]
             }
-          ]
+          ],
+          "handout": {
+            "summary": "《厄芬顿白马》属于考古论证型阅读：围绕英国白垩地画的年代争议与文化用途展开，重点训练“同位语套娃”“名词性主语从句（The fact that...）”以及“旧观点（had been thought）vs 新证据（OSL testing）”的对比信号。",
+            "keyPoints": [
+              "主语从句顺译：The fact that so many survive... is testament to... 可先译“有这么多留存下来这一事实，本身就证明了……”。",
+              "时间转折定位：遇到 had been thought / previously assumed 后必跟转折词（however / in fact / later tests），正是判断题高频出题点。",
+              "并列视觉描摹：P4 段用一串名词短语勾勒白马特征（slender body, disjointed legs, streaming tail），口译时逐项点出即可。",
+              "文化专有名词处理：OSL、Bronze Age、Iron Age、Epona 等首次出现保留核心概念即可，不必纠结音译细节。"
+            ],
+            "synonymPairs": [
+              {
+                "en": "testament to",
+                "para": "evidence of / proof of",
+                "zh": "……的证明/佐证"
+              },
+              {
+                "en": "enigma",
+                "para": "mystery / puzzle",
+                "zh": "谜团，难解之谜"
+              },
+              {
+                "en": "continuity",
+                "para": "persistence / unbroken tradition",
+                "zh": "延续性，连贯性"
+              },
+              {
+                "en": "imported",
+                "para": "introduced / brought in",
+                "zh": "传入，引进"
+              },
+              {
+                "en": "tribal territory",
+                "para": "clan boundary / regional border",
+                "zh": "部落疆域"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "hw-2026-12-09-s1",
+      "subject": "speaking",
+      "date": "2026-12-09",
+      "course": "口语1：Part1 基本答题思路和框架",
+      "title": "Part 1 日常问答 3 题口语稿与直播批改",
+      "liveCheckNote": "在网校预约口语批改时间，根据预约时间参加直播口语批改，参加完成后将直播截图或笔记截图上传，即为完成作业。",
+      "framework": [
+        {
+          "step": "1. 直接回应（Direct Answer）",
+          "desc": "第一句开门见山给出明确态度（Yes / No / Well, it depends），别绕弯。"
+        },
+        {
+          "step": "2. 1–2 个理由或小例子（Reason & Example）",
+          "desc": "用日常生活场景撑起细节（如早高峰地铁、周末咖啡馆、出门前照镜子）。"
+        },
+        {
+          "step": "3. 对比或感受收尾（Contrast & Feeling）",
+          "desc": "补一句时间/地点对比或个人感受，整题控制在 25–35 秒（约 55–75 词）。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "s1-q1",
+          "en": "Is the city where you live crowded?",
+          "zh": "你居住的城市拥挤吗？",
+          "angleTips": [
+            "直接切入：先说明城市整体人口比较多，或分时段/区域作答（工作日早晚高峰 vs 周末郊区）。",
+            "具体画面：举一个生活细节，比如早高峰地铁站排队、热门商圈或主干道堵车。",
+            "平衡感受：虽然热闹拥挤，但也正因为如此，生活设施和交通非常便利。"
+          ],
+          "usefulChunks": [
+            {
+              "en": "densely populated",
+              "zh": "人口稠密的"
+            },
+            {
+              "en": "during rush hour",
+              "zh": "在早晚高峰期"
+            },
+            {
+              "en": "packed like sardines",
+              "zh": "像沙丁鱼罐头一样挤（地道习语，适度使用）"
+            },
+            {
+              "en": "vibrant and convenient",
+              "zh": "充满活力且便利的"
+            }
+          ],
+          "sampleEn": "Yes, it can get quite crowded, especially in the city centre during rush hour. On weekday mornings, subway stations are usually packed with commuters heading to work. However, if you move away from the main commercial areas toward the suburbs or parks at weekends, the atmosphere feels much quieter and more spacious.",
+          "sampleZh": "是的，确实挺拥挤的，尤其是市中心在早晚高峰的时候。工作日早上，地铁站通常挤满了赶着上班的通勤族。不过到了周末，只要离开主要商圈去往郊区或公园，氛围就会安静宽敞得多。"
+        },
+        {
+          "id": "s1-q2",
+          "en": "Do you like chatting with friends?",
+          "zh": "你喜欢和朋友聊天吗？",
+          "angleTips": [
+            "明确态度：非常喜欢，这是我平时放松解压最直接的方式。",
+            "聊什么 & 怎么聊：既可以面对面喝杯东西闲聊近况，平时忙的时候也会在微信上发语音分享日常趣事。",
+            "情绪价值：和朋友吐槽压力或互相打气后，心情会瞬间轻松很多。"
+          ],
+          "usefulChunks": [
+            {
+              "en": "catch up with friends",
+              "zh": "和朋友叙旧、聊近况"
+            },
+            {
+              "en": "a great stress reliever",
+              "zh": "很好的解压方式"
+            },
+            {
+              "en": "chat over a cup of coffee",
+              "zh": "喝着咖啡闲聊"
+            },
+            {
+              "en": "share funny moments",
+              "zh": "分享有趣的小事"
+            }
+          ],
+          "sampleEn": "Definitely yes. Chatting with friends is one of my favourite ways to unwind after a busy day of studying. Whenever we have free time, we like to catch up over a cup of coffee and talk about everything from daily routines to recent films. Even a short conversation on the phone helps relieve stress and keeps me in a good mood.",
+          "sampleZh": "当然喜欢。和朋友聊天是我在忙碌学习一天后最喜欢的放松方式之一。只要有空，我们就会喝着咖啡叙旧，从日常琐事聊到最近的电影。哪怕只是打个简短的电话聊几句，也能帮我缓解压力，保持好心情。"
+        },
+        {
+          "id": "s1-q3",
+          "en": "Do you like looking at yourself in the mirror? How often?",
+          "zh": "你喜欢照镜子吗？多久照一次？",
+          "angleTips": [
+            "真实自然定位：谈不上特别“喜欢”，但每天出于整理仪容的习惯肯定会照（避免回答太单一）。",
+            "回答第二问 How often：明确频率——每天早晚洗漱和出门前都会看两眼，一天大约两三次。",
+            "具体目的：主要是确认头发没有乱、衣服搭配得体，这样出门或上课会更有精神和自信。"
+          ],
+          "usefulChunks": [
+            {
+              "en": "check my appearance",
+              "zh": "检查仪容仪表"
+            },
+            {
+              "en": "two or three times a day",
+              "zh": "一天两三次"
+            },
+            {
+              "en": "before heading out",
+              "zh": "出门前"
+            },
+            {
+              "en": "look neat and presentable",
+              "zh": "看起来整洁得体"
+            }
+          ],
+          "sampleEn": "Not really out of vanity, to be honest, but I do look in the mirror fairly regularly as part of my daily routine. Usually, I check myself two or three times a day, mainly in the morning before heading out and once after washing my face at night. It is simply a practical way to make sure my hair and outfit look neat and presentable.",
+          "sampleZh": "老实说谈不上特别爱照，但作为日常习惯我确实会定期照镜子。通常我一天会看两三次，主要是在早上出门前以及晚上洗完脸之后。这只是为了确认自己的发型和穿搭整洁得体，算是一个很实用的习惯。"
         }
       ]
     }
