@@ -1,0 +1,2232 @@
+{
+  "version": 1,
+  "defaultActiveId": "hw-2026-12-08-r1",
+  "assignments": [
+    {
+      "id": "hw-2026-12-08-r1",
+      "date": "2026-12-08",
+      "subject": "reading",
+      "course": "阅读1：长难句理解",
+      "title": "剑雅 8-1-1 & 剑雅 16-2-1 整篇精读与流畅中文口译",
+      "requirement": "完成剑雅8-1-1, 16-2-1文章的整篇精读（要求：能口译成流畅的中文）",
+      "oralMethod": [
+        "1. 切主干（抓谁做了什么）：先跳过介词短语、插入语和长定语，用眼睛锁死「主语 + 谓语 + 宾语」。",
+        "2. 标断句点（找连词和标点）：见到 which/that/where/when、现在分词 -ing、过去分词 -ed 或分号/破折号，心里切一刀。",
+        "3. 顺译不回视（短定语前置，长从句拆成独立短句）：口译不要憋着把十几个字的定语塞在“的”前面，直接用“它/这种制度/从而”往后顺着说。",
+        "4. 查卡壳词（区分熟词僻义与专有名词）：专有名词如 decans、escapement、OSL、Epona 直接读出中文名即可，重点扫清决定逻辑的动词和抽象名词。"
+      ],
+      "passages": [
+        {
+          "code": "C8T1P1",
+          "label": "剑雅 8-1-1",
+          "title": "A Chronicle of Timekeeping",
+          "subtitle": "Our conception of time depends on the way we measure it",
+          "zhTitle": "计时编年史：我们对时间的认知取决于衡量时间的方式",
+          "topic": "历史科技 · 天文历法与计时器演进",
+          "footnotes": [],
+          "readingStrategy": [
+            "【时间轴 + 并列列举】前四段按文明推进，高频出现“地点/时间状语前置 + 三段式并列（to..., to..., and to... / 分号并列）”与非限定性定语从句（which...）。",
+            "【因果倒装与对比连接】注意 not only... but also... 的部分倒装、neither... nor... 并列结构，以及 So + 形容词 + 倒装 的结果状语从句（H 段终局神句）。",
+            "【机械装置过程描摹】F、G 两段密集使用“动词 + 宾语 + 分词结果状语（allowing... / shaped like...）”，口译时把分词拆成“从而让…… / 像……一样”的顺译短句最流畅。"
+          ],
+          "overview": [
+            {
+              "para": "A",
+              "gist": "古巴比伦人在5000多年前发明历法以协调农商活动，并以日、月、年三大自然周期为基础。"
+            },
+            {
+              "para": "B",
+              "gist": "不同纬度历法重点不同：低纬赤道偏重阴历（月相），北方农耕区与罗马帝国偏重阳历（四季）。"
+            },
+            {
+              "para": "C",
+              "gist": "古埃及结合天狼星与十日星组（旬星）制定太阳历并划分‘季节时’（昼夜各12等份，时长随季节变化），后传遍希腊罗马2500余年。"
+            },
+            {
+              "para": "D",
+              "gist": "日晷测白昼，水钟（刻漏）测黑夜，但二者在多云严寒的北欧容易失灵。"
+            },
+            {
+              "para": "E",
+              "gist": "14世纪机械钟推广“等长小时制”，但各地起点不一（日落/日出/正午/子夜），最终统一为法国小钟制（从午夜算起两个12小时）。"
+            },
+            {
+              "para": "F",
+              "gist": "1283年重锤机械钟问世，真正革命性的部件是“擒纵机构”；15世纪初发条均力器出现，16世纪摆钟因摆幅过大效率不高。"
+            },
+            {
+              "para": "G",
+              "gist": "1670年英国发明“锚式擒纵机构”，缩小摆幅并配长钟摆实现每秒一拍，催生了落地式老座钟（爷爷钟）。"
+            },
+            {
+              "para": "H",
+              "gist": "现代高精度计时技术（石英钟、GPS卫星授时）已深嵌电脑、手机、股市与电网，只有故障时人们才意识到对它的依赖。"
+            }
+          ],
+          "paragraphs": [
+            {
+              "para": "A",
+              "paraSummary": "古巴比伦人开启计时与历法，依据太阳日、朔望月、太阳年三大自然周期。",
+              "sentences": [
+                {
+                  "id": "c8-A-1",
+                  "en": "According to archaeological evidence, at least 5,000 years ago, and long before the advent of the Roman Empire, the Babylonians began to measure time, introducing calendars to co-ordinate communal activities, to plan the shipment of goods and, in particular, to regulate planting and harvesting.",
+                  "isHard": true,
+                  "syntaxHtml": "<span class=\"s-mod\">【据考古/时间】According to archaeological evidence, at least 5,000 years ago, and long before the advent of the Roman Empire,</span> <span class=\"s-main\">the Babylonians began to measure time,</span> <span class=\"s-mod\">【伴随目的】introducing calendars (1) to co-ordinate communal activities, (2) to plan the shipment of goods and, in particular, (3) to regulate planting and harvesting.</span>",
+                  "syntaxPlain": "【时间背景】至少5000年前、远在罗马帝国到来前 ｜ 【主干】巴比伦人开始测量时间 ｜ 【伴随目的】引入历法来协调(1)社区活动、(2)货物运输、(3)尤其是播种与收获。",
+                  "grammarNote": "“三层前奏 + 主干 + 三并列目的”（就像电影开场字幕先报年代和地点，镜头再切到主角，最后连续放三个动作镜头）：introducing calendars 是现在分词作伴随状语，后面的三个 to do 不定式并列说明历法的三大用途。",
+                  "oralTip": "先按时间背景起头，再译主句“开始计时”，遇到 introducing calendars 直接顺说“并制定历法来……”，三个不定式一气呵成读出。",
+                  "vocab": [
+                    {
+                      "word": "archaeological",
+                      "ipa": "/ˌɑːkiˈlɒdʒɪkl/",
+                      "pos": "adj.",
+                      "meaning": "考古学的"
+                    },
+                    {
+                      "word": "advent",
+                      "ipa": "/ˈædvent/",
+                      "pos": "n.",
+                      "meaning": "出现，到来（正式用词）"
+                    },
+                    {
+                      "word": "co-ordinate",
+                      "ipa": "/kəʊˈɔːdɪneɪt/",
+                      "pos": "v.",
+                      "meaning": "协调，配合"
+                    },
+                    {
+                      "word": "communal",
+                      "ipa": "/ˈkɒmjənl/",
+                      "pos": "adj.",
+                      "meaning": "社区的，公共的"
+                    },
+                    {
+                      "word": "regulate",
+                      "ipa": "/ˈreɡjuleɪt/",
+                      "pos": "v.",
+                      "meaning": "规范，管理，调节"
+                    }
+                  ],
+                  "zh": "根据考古证据，早在至少五千年前、远在罗马帝国兴起之前，古巴比伦人就已经开始计量时间，并引入历法来协调集体活动、规划货物运输，尤其是用来安排播种与收割。"
+                },
+                {
+                  "id": "c8-A-2",
+                  "en": "They based their calendars on three natural cycles: the solar day, marked by the successive periods of light and darkness as the earth rotates on its axis; the lunar month, following the phases of the moon as it orbits the earth; and the solar year, defined by the changing seasons that accompany our planet's revolution around the sun.",
+                  "isHard": true,
+                  "syntaxHtml": "<span class=\"s-main\">They based their calendars on three natural cycles:</span> <span class=\"s-mod\">【并列1】the solar day (, marked by... as the earth rotates on its axis); 【并列2】the lunar month (, following... as it orbits the earth); and 【并列3】the solar year (, defined by... that accompany our planet's revolution around the sun).</span>",
+                  "syntaxPlain": "【主干】他们以三大自然周期为基础制定历法 ｜ 【分号并列】①太阳日（地球自转带来明暗交替）；②朔望月（月球绕地球呈现月相变化）；③太阳年（地球公转伴随四季更替）。",
+                  "grammarNote": "“总起主句 + 冒号 + 三个分号并列结构”（好比一张菜单总标题下面列三道结构完全工整的菜名+配料说明）：三个周期都用“核心名词 + 过去/现在分词短语作后置定语 + 从句”对称展开。",
+                  "oralTip": "见到冒号和分号直接用“分别是第一……、第二……、第三……”切开；每个分号内部先说出名词本身（太阳日/阴历月/太阳年），再用“即……”补充后面解释。",
+                  "vocab": [
+                    {
+                      "word": "successive",
+                      "ipa": "/səkˈsesɪv/",
+                      "pos": "adj.",
+                      "meaning": "连续的，交替接续的"
+                    },
+                    {
+                      "word": "rotate on its axis",
+                      "ipa": "/rəʊˈteɪt/",
+                      "pos": "phrase",
+                      "meaning": "绕地轴自转"
+                    },
+                    {
+                      "word": "phase",
+                      "ipa": "/feɪz/",
+                      "pos": "n.",
+                      "meaning": "月相；（发展）阶段"
+                    },
+                    {
+                      "word": "orbit",
+                      "ipa": "/ˈɔːbɪt/",
+                      "pos": "v.",
+                      "meaning": "绕……轨道运行"
+                    },
+                    {
+                      "word": "revolution",
+                      "ipa": "/ˌrevəˈluːʃn/",
+                      "pos": "n.",
+                      "meaning": "（天体）公转；革命"
+                    }
+                  ],
+                  "zh": "他们以三种自然周期作为历法基础：一是太阳日，以地球自转带来的昼夜交替为标志；二是朔望月，追随月球绕地球运行时的月相变化；三是太阳年，以地球绕日公转所伴随的四季更替来界定。"
+                }
+              ]
+            },
+            {
+              "para": "B",
+              "paraSummary": "低纬看月亮、高纬重太阳：自然环境决定南北历法的侧重差异。",
+              "sentences": [
+                {
+                  "id": "c8-B-1",
+                  "en": "Before the invention of artificial light, the moon had greater social impact.",
+                  "isHard": false,
+                  "syntaxHtml": "<span class=\"s-mod\">【时间状语】Before the invention of artificial light,</span> <span class=\"s-main\">the moon had greater social impact.</span>",
+                  "syntaxPlain": "【时间】在人造照明发明前 ｜ 【主干】月亮具有更大的社会影响。",
+                  "grammarNote": "简单句：介词短语提前点明历史前提。",
+                  "oralTip": "直接按语序顺译即可，artificial light 译作“人造光 / 人工照明”。",
+                  "vocab": [
+                    {
+                      "word": "artificial",
+                      "ipa": "/ˌɑːtɪˈfɪʃl/",
+                      "pos": "adj.",
+                      "meaning": "人造的，人工的"
+                    }
+                  ],
+                  "zh": "在人工照明发明以前，月亮对人类社会有着更大的影响。"
+                },
+                {
+                  "id": "c8-B-2",
+                  "en": "And, for those living near the equator in particular, its waxing and waning was more conspicuous than the passing of the seasons.",
+                  "isHard": true,
+                  "syntaxHtml": "<span class=\"s-mod\">And, 【对象状语】for those living near the equator in particular,</span> <span class=\"s-main\">its waxing and waning was more conspicuous than the passing of the seasons.</span>",
+                  "syntaxPlain": "【对象】尤其是对赤道附近居民而言 ｜ 【主干】月亮的盈亏圆缺比四季更替更为显眼。",
+                  "grammarNote": "those living... 中的 living 是现在分词作后置定语修饰代词 those（意为“那些居住在……的人”）；waxing and waning 作整体主语概念，所以谓语用单数 was。",
+                  "oralTip": "those + 分词固定口译为“那些……的人”；waxing and waning 是高频天文配对词，固定记成“月之盈亏圆缺”。",
+                  "vocab": [
+                    {
+                      "word": "equator",
+                      "ipa": "/ɪˈkweɪtə(r)/",
+                      "pos": "n.",
+                      "meaning": "赤道"
+                    },
+                    {
+                      "word": "waxing and waning",
+                      "ipa": "/ˈwæksɪŋ ənd ˈweɪnɪŋ/",
+                      "pos": "n.",
+                      "meaning": "（月亮的）盈亏、阴晴圆缺；盛衰"
+                    },
+                    {
+                      "word": "conspicuous",
+                      "ipa": "/kənˈspɪkjuəs/",
+                      "pos": "adj.",
+                      "meaning": "显眼的，引人注目的"
+                    }
+                  ],
+                  "zh": "而且，尤其对于生活在赤道附近的人们来说，月亮的阴晴圆缺比季节交替更加显而易见。"
+                },
+                {
+                  "id": "c8-B-3",
+                  "en": "Hence, the calendars that were developed at the lower latitudes were influenced more by the lunar cycle than by the solar year.",
+                  "isHard": false,
+                  "syntaxHtml": "<span class=\"s-mod\">Hence,</span> <span class=\"s-main\">the calendars <span class=\"s-mod\">【定语从句】that were developed at the lower latitudes</span> were influenced more by the lunar cycle than by the solar year.</span>",
+                  "syntaxPlain": "【主干】历法受阴历周期的影响多于太阳年 ｜ 【定语】那些在较低纬度发展起来的（历法）。",
+                  "grammarNote": "主语内嵌一个简短的定语从句 that were developed at the lower latitudes；more by A than by B 表示“更多受 A 而非 B 的影响”。",
+                  "oralTip": "短定语可前置翻译：“低纬度地区制定出的历法……”。",
+                  "vocab": [
+                    {
+                      "word": "hence",
+                      "ipa": "/hens/",
+                      "pos": "adv.",
+                      "meaning": "因此，所以"
+                    },
+                    {
+                      "word": "latitude",
+                      "ipa": "/ˈlætɪtjuːd/",
+                      "pos": "n.",
+                      "meaning": "纬度"
+                    }
+                  ],
+                  "zh": "因此，在低纬度地区发展起来的历法，更多受到阴历周期而非太阳年的影响。"
+                },
+                {
+                  "id": "c8-B-4",
+                  "en": "In more northern climes, however, where seasonal agriculture was practised, the solar year became more crucial.",
+                  "isHard": false,
+                  "syntaxHtml": "<span class=\"s-mod\">【地点+定语从句】In more northern climes, however, where seasonal agriculture was practised,</span> <span class=\"s-main\">the solar year became more crucial.</span>",
+                  "syntaxPlain": "【地点与修饰】在实行季节性农业的更北方气候带 ｜ 【主干】太阳年变得更为关键。",
+                  "grammarNote": "however 作插入语放中间表转折；where 引导非限定性定语从句补充说明 northern climes。",
+                  "oralTip": "口译时把 however 提到句首说“然而，在……的北方地区”。",
+                  "vocab": [
+                    {
+                      "word": "climes",
+                      "ipa": "/klaɪmz/",
+                      "pos": "n.",
+                      "meaning": "（书面语）气候带，地带，地区"
+                    },
+                    {
+                      "word": "crucial",
+                      "ipa": "/ˈkruːʃl/",
+                      "pos": "adj.",
+                      "meaning": "至关重要的"
+                    }
+                  ],
+                  "zh": "然而，在实行季节性农业的较北方地区，太阳年则变得更为关键。"
+                },
+                {
+                  "id": "c8-B-5",
+                  "en": "As the Roman Empire expanded northward, it organised its activity chart for the most part around the solar year.",
+                  "isHard": false,
+                  "syntaxHtml": "<span class=\"s-mod\">【时间状语】As the Roman Empire expanded northward,</span> <span class=\"s-main\">it organised its activity chart <span class=\"s-mod\">【程度】for the most part</span> around the solar year.</span>",
+                  "syntaxPlain": "【背景】随着罗马帝国向北扩张 ｜ 【主干】它主要围绕太阳年来安排活动日程表。",
+                  "grammarNote": "for the most part 为插入短语，相当于 mostly（在很大程度上、主要是）。",
+                  "oralTip": "for the most part 在句中作状语，译成“主要是 / 大多”放到动词前面最地道。",
+                  "vocab": [
+                    {
+                      "word": "organise",
+                      "ipa": "/ˈɔːɡənaɪz/",
+                      "pos": "v.",
+                      "meaning": "安排，规划"
+                    },
+                    {
+                      "word": "for the most part",
+                      "ipa": "/fə ðə ˈməʊst pɑːt/",
+                      "pos": "phrase",
+                      "meaning": "多半，在很大程度上"
+                    }
+                  ],
+                  "zh": "随着罗马帝国向北扩张，帝国大体上也是围绕太阳年来规划其日常活动日程的。"
+                }
+              ]
+            },
+            {
+              "para": "C",
+              "paraSummary": "古埃及创建太阳市政历并用“旬星”划分12个可变长的“季节时”，影响西方两千五百多年。",
+              "sentences": [
+                {
+                  "id": "c8-C-1",
+                  "en": "Centuries before the Roman Empire, the Egyptians had formulated a municipal calendar having 12 months of 30 days, with five days added to approximate the solar year.",
+                  "isHard": true,
+                  "syntaxHtml": "<span class=\"s-mod\">【时间】Centuries before the Roman Empire,</span> <span class=\"s-main\">the Egyptians had formulated a municipal calendar</span> <span class=\"s-mod\">【分词修饰】having 12 months of 30 days, 【独立补充】with five days added to approximate the solar year.</span>",
+                  "syntaxPlain": "【时间】早于罗马帝国数百年 ｜ 【主干】埃及人制定了市政历 ｜ 【细则】每月30天共12个月，外加5天以近似太阳年。",
+                  "grammarNote": "“主干 + having 分词定语 + with 复合结构”（就像先说“买了一套房”，再用“带三室一厅、外加一个大阳台”来补细节）：with five days added 中 days 与 add 为被动关系，故用过去分词 added，to approximate 表示目的。",
+                  "oralTip": "先说完“埃及人早已制定出一套历法”，随后用“共12个月、每月30天，再额外加上5天，使之接近太阳年的长度”一口气带出。",
+                  "vocab": [
+                    {
+                      "word": "formulate",
+                      "ipa": "/ˈfɔːmjuleɪt/",
+                      "pos": "v.",
+                      "meaning": "制定，构想出"
+                    },
+                    {
+                      "word": "municipal",
+                      "ipa": "/mjuːˈnɪsɪpl/",
+                      "pos": "adj.",
+                      "meaning": "市政的，公共行政的"
+                    },
+                    {
+                      "word": "approximate",
+                      "ipa": "/əˈprɒksɪmət/",
+                      "pos": "v.",
+                      "meaning": "（熟词僻义）接近，近似于"
+                    }
+                  ],
+                  "zh": "早在罗马帝国出现前几百年，古埃及人就制定出了一套市政历法：一年共有12个月、每月30天，另外再补上5天，使之近似于一个太阳年。"
+                },
+                {
+                  "id": "c8-C-2",
+                  "en": "Each period of ten days was marked by the appearance of special groups of stars called decans.",
+                  "isHard": false,
+                  "syntaxHtml": "<span class=\"s-main\">Each period of ten days was marked by the appearance of special groups of stars <span class=\"s-mod\">【过去分词定语】called decans.</span></span>",
+                  "syntaxPlain": "【主干】每十天一段周期都以特殊星群的出现为标志 ｜ 【定语】这些星群叫“旬星”（decans）。",
+                  "grammarNote": "called decans 是过去分词作后置定语，等效于 which were called decans。",
+                  "oralTip": "英文常用被动 was marked by...，口译既可用“以……为标志”，也可灵活说成“每十天都会有……出现作为标记”。",
+                  "vocab": [
+                    {
+                      "word": "decans",
+                      "ipa": "/ˈdekənz/",
+                      "pos": "n.",
+                      "meaning": "旬星（古埃及每十天观测的特定星群）"
+                    }
+                  ],
+                  "zh": "每十天为一个周期，都以被称作“旬星”的特定星群的出现作为标志。"
+                },
+                {
+                  "id": "c8-C-3",
+                  "en": "At the rise of the star Sirius just before sunrise, which occurred around the all-important annual flooding of the Nile, 12 decans could be seen spanning the heavens.",
+                  "isHard": true,
+                  "syntaxHtml": "<span class=\"s-mod\">【时间+非限定定语】At the rise of the star Sirius just before sunrise, (which occurred around the all-important annual flooding of the Nile),</span> <span class=\"s-main\">12 decans could be seen spanning the heavens.</span>",
+                  "syntaxPlain": "【时间】在天狼星黎明前升起之时（恰逢至关重要的尼罗河年度泛滥前后） ｜ 【主干】可见12组旬星横跨夜空。",
+                  "grammarNote": "主句核心其实是最后的 12 decans could be seen spanning...（see sb/sth doing 的被动形式）；前面长串介词短语里有 which 非限定性定语从句当“插播解说词”。",
+                  "oralTip": "先译“当……的时候”，括号里的 which 顺带说成“（这恰好发生在……左右）”，然后立刻落到主句“夜空中就能看到12组旬星”。",
+                  "vocab": [
+                    {
+                      "word": "Sirius",
+                      "ipa": "/ˈsɪriəs/",
+                      "pos": "n.",
+                      "meaning": "天狼星"
+                    },
+                    {
+                      "word": "all-important",
+                      "ipa": "/ˌɔːl ɪmˈpɔːtnt/",
+                      "pos": "adj.",
+                      "meaning": "至关重要的"
+                    },
+                    {
+                      "word": "span",
+                      "ipa": "/spæn/",
+                      "pos": "v.",
+                      "meaning": "横跨，跨越"
+                    }
+                  ],
+                  "zh": "每天狼星赶在日出前升起时——这恰好发生在至关重要的尼罗河年度泛滥期前后——人们就能看到12组旬星横跨天际。"
+                },
+                {
+                  "id": "c8-C-4",
+                  "en": "The cosmic significance the Egyptians placed in the 12 decans led them to develop a system in which each interval of darkness (and later, each interval of daylight) was divided into a dozen equal parts.",
+                  "isHard": true,
+                  "syntaxHtml": "<span class=\"s-main\">The cosmic significance <span class=\"s-mod\">【省略that的定语】the Egyptians placed in the 12 decans</span> led them to develop a system</span> <span class=\"s-mod\">【定语从句 in which】in which each interval of darkness (and later, each interval of daylight) was divided into a dozen equal parts.</span>",
+                  "syntaxPlain": "【主干】埃及人赋予12旬星的宇宙意义促使他们建立了一套体系 ｜ 【系统内容】在其中，每段黑夜（及后来的白昼）都被平均分为12份。",
+                  "grammarNote": "两个定语从句套娃：第一个在主语后面省略了关系代词 that（the Egyptians placed in...）；第二个是“介词 + which”（in which = in that system）紧跟在 system 后说明具体规则。",
+                  "oralTip": "遇见“A + 某人给它的定语 + led them to + B + in which 具体做法”，可以切两句口译：“埃及人非常看重12旬星的宇宙意义，因此设计出一套体系：把每段黑夜……”。",
+                  "vocab": [
+                    {
+                      "word": "cosmic",
+                      "ipa": "/ˈkɒzmɪk/",
+                      "pos": "adj.",
+                      "meaning": "宇宙的；无比重大的"
+                    },
+                    {
+                      "word": "interval",
+                      "ipa": "/ˈɪntəvl/",
+                      "pos": "n.",
+                      "meaning": "间隔，一段（时间）"
+                    },
+                    {
+                      "word": "a dozen",
+                      "ipa": "/ə ˈdʌzn/",
+                      "pos": "phrase",
+                      "meaning": "一打，十二个"
+                    }
+                  ],
+                  "zh": "古埃及人赋予这12组旬星重大的宇宙意义，这也促使他们建立起一套计时制度：将每段黑夜（后来也包括每段白昼）均分为十二等份。"
+                },
+                {
+                  "id": "c8-C-5",
+                  "en": "These periods became known as temporal hours because their duration varied according to the changing length of days and nights with the passing of the seasons.",
+                  "isHard": false,
+                  "syntaxHtml": "<span class=\"s-main\">These periods became known as temporal hours</span> <span class=\"s-mod\">【原因状语】because their duration varied according to the changing length of days and nights with the passing of the seasons.</span>",
+                  "syntaxPlain": "【主干】这些时段被称为“季节时 / 不等长小时” ｜ 【原因】因为它们的持续时长会随四季流转带来的昼夜长短变化而改变。",
+                  "grammarNote": "temporal hours 是历史专有名词（意为“季节时 / 临时时 / 不等长小时”），后面 because 解释为什么得名。",
+                  "oralTip": "长介词链条“of days and nights with the passing of the seasons”按时间逻辑整合：“随季节更替而发生的昼夜长短变化”。",
+                  "vocab": [
+                    {
+                      "word": "temporal",
+                      "ipa": "/ˈtempərəl/",
+                      "pos": "adj.",
+                      "meaning": "时间的，暂时的；（此处指随季节变化长短的）季节时的"
+                    },
+                    {
+                      "word": "duration",
+                      "ipa": "/djuˈreɪʃn/",
+                      "pos": "n.",
+                      "meaning": "持续时间"
+                    }
+                  ],
+                  "zh": "这些时段后来被称为“季节时”，因为每个小时的时长会随着四季推移、昼夜长短的改变而变化。"
+                },
+                {
+                  "id": "c8-C-6",
+                  "en": "Summer hours were long, winter ones short; only at the spring and autumn equinoxes were the hours of daylight and darkness equal.",
+                  "isHard": true,
+                  "syntaxHtml": "<span class=\"s-main\">Summer hours were long, winter ones (were) short;</span> <span class=\"s-mod\">【only + 状语引发部分倒装】only at the spring and autumn equinoxes</span> <span class=\"s-main\">were the hours of daylight and darkness equal.</span>",
+                  "syntaxPlain": "【并列+省略】夏时久、冬时短； ｜ 【倒装】只有在春分和秋分时，白昼与黑夜的小时时长才相等。",
+                  "grammarNote": "两点高能语法：(1) winter ones short 承前省略了系动词 were（对称省词）；(2) 分号后“only + 介词短语”放句首，引发部分倒装，把系动词 were 提到了主语 the hours 前面！",
+                  "oralTip": "口译时不用模仿英文倒装，还原语序说：“只有在春分和秋分这两天，白天和黑夜的小时才一样长。”",
+                  "vocab": [
+                    {
+                      "word": "equinox",
+                      "ipa": "/ˈiːkwɪnɒks/",
+                      "pos": "n.",
+                      "meaning": "昼夜平分点（春分/秋分）"
+                    }
+                  ],
+                  "zh": "夏天的一小时较长，冬天的一小时较短；唯有在春分和秋分时，昼夜每一小时的时长才完全相等。"
+                },
+                {
+                  "id": "c8-C-7",
+                  "en": "Temporal hours, which were first adopted by the Greeks and then the Romans, who disseminated them through Europe, remained in use for more than 2,500 years.",
+                  "isHard": true,
+                  "syntaxHtml": "<span class=\"s-main\">Temporal hours,</span> <span class=\"s-mod\">【双重非限定定语嵌套】which were first adopted by the Greeks and then the Romans, (who disseminated them through Europe),</span> <span class=\"s-main\">remained in use for more than 2,500 years.</span>",
+                  "syntaxPlain": "【主干】“季节时”持续使用了2500多年 ｜ 【插入嵌套】它们先被希腊人采用，后传给罗马人，再由罗马人传播到全欧洲。",
+                  "grammarNote": "“主语被双层定语撕开”的典型考题：主语 Temporal hours 和它的谓语 remained in use 之间横插了两个非限定性定语从句（which 套 who）！好比说话说一半先插入一段传播史再接回主谓。",
+                  "oralTip": "读到逗号后插播，直接顺说：“‘季节时’先是被希腊人采用，后来罗马人接手并将其传遍了欧洲；这一计时法整整沿用了两千五百多年。”切忌憋在最后再译“使用”。",
+                  "vocab": [
+                    {
+                      "word": "adopt",
+                      "ipa": "/əˈdɒpt/",
+                      "pos": "v.",
+                      "meaning": "采用，采纳"
+                    },
+                    {
+                      "word": "disseminate",
+                      "ipa": "/dɪˈsemɪneɪt/",
+                      "pos": "v.",
+                      "meaning": "传播，散布（理念、信息等）"
+                    }
+                  ],
+                  "zh": "“季节时”先是被希腊人采用，之后又由罗马人采纳并传遍欧洲，前前后后共沿用了2500多年。"
+                }
+              ]
+            },
+            {
+              "para": "D",
+              "paraSummary": "人们用日晷测白昼、水钟测黑夜，但二者在地中海以外的多云严寒北欧水土不服。",
+              "sentences": [
+                {
+                  "id": "c8-D-1",
+                  "en": "In order to track temporal hours during the day, inventors created sundials, which indicate time by the length or direction of the sun's shadow.",
+                  "isHard": false,
+                  "syntaxHtml": "<span class=\"s-mod\">【目的】In order to track temporal hours during the day,</span> <span class=\"s-main\">inventors created sundials, <span class=\"s-mod\">【非限定定语】which indicate time by the length or direction of the sun's shadow.</span></span>",
+                  "syntaxPlain": "【目的】为了追踪白天的季节时 ｜ 【主干】发明者造出了日晷 ｜ 【补充】它通过太阳影子的长短或方向来指示时间。",
+                  "grammarNote": "目的状语前置 + 主句 + which 顺延说明工具原理。",
+                  "oralTip": "which 后直接顺接：“……造出了日晷，通过太阳影子的长短和方向来报时。”",
+                  "vocab": [
+                    {
+                      "word": "track",
+                      "ipa": "/træk/",
+                      "pos": "v.",
+                      "meaning": "追踪，记录"
+                    },
+                    {
+                      "word": "sundial",
+                      "ipa": "/ˈsʌndaɪəl/",
+                      "pos": "n.",
+                      "meaning": "日晷"
+                    }
+                  ],
+                  "zh": "为了在白天追踪“季节时”，发明家们造出了日晷，通过太阳投影的长度或方向来指示时间。"
+                },
+                {
+                  "id": "c8-D-2",
+                  "en": "The sundial's counterpart, the water clock, was designed to measure temporal hours at night.",
+                  "isHard": false,
+                  "syntaxHtml": "<span class=\"s-main\">The sundial's counterpart, <span class=\"s-mod\">【同位语】the water clock,</span> was designed to measure temporal hours at night.</span>",
+                  "syntaxPlain": "【主干】与日晷相对应的水钟，专为测量夜晚的季节时而设计。",
+                  "grammarNote": "the water clock 是 The sundial's counterpart 的同位语（即“对应的另一半就是水钟”）。",
+                  "oralTip": "counterpart 遇到仪器/职位对比，口译成“对应的另一款工具 / 与之相配的……”。",
+                  "vocab": [
+                    {
+                      "word": "counterpart",
+                      "ipa": "/ˈkaʊntəpɑːt/",
+                      "pos": "n.",
+                      "meaning": "相对应的人或物"
+                    }
+                  ],
+                  "zh": "与日晷相对应的水钟（刻漏），则是专门用来在夜间测量“季节时”的。"
+                },
+                {
+                  "id": "c8-D-3",
+                  "en": "One of the first water clocks was a basin with a small hole near the bottom through which the water dripped out.",
+                  "isHard": false,
+                  "syntaxHtml": "<span class=\"s-main\">One of the first water clocks was a basin <span class=\"s-mod\">【定语】with a small hole near the bottom 【介词+which】through which the water dripped out.</span></span>",
+                  "syntaxPlain": "【主干】最早的水钟之一是一个水盆 ｜ 【定语】底部附近有个小孔，水从中一滴滴漏出。",
+                  "grammarNote": "through which 引导定语从句修饰 a small hole，相当于水“通过那个小孔”滴出。",
+                  "oralTip": "先译“底部附近有个小孔”，再接“水从孔里一滴一滴漏出去”。",
+                  "vocab": [
+                    {
+                      "word": "basin",
+                      "ipa": "/ˈbeɪsn/",
+                      "pos": "n.",
+                      "meaning": "盆，水盆"
+                    },
+                    {
+                      "word": "drip",
+                      "ipa": "/drɪp/",
+                      "pos": "v.",
+                      "meaning": "滴下，滴落"
+                    }
+                  ],
+                  "zh": "最早的水钟之一就是一个底部附近钻有小孔的盆，水会从这个小孔一滴滴往外渗漏。"
+                },
+                {
+                  "id": "c8-D-4",
+                  "en": "The falling water level denoted the passing hour as it dipped below hour lines inscribed on the inner surface.",
+                  "isHard": true,
+                  "syntaxHtml": "<span class=\"s-main\">The falling water level denoted the passing hour</span> <span class=\"s-mod\">【时间状语】as it dipped below hour lines <span class=\"s-mod\">【过去分词定语】inscribed on the inner surface.</span></span>",
+                  "syntaxPlain": "【主干】下降的水位指示流逝的小时 ｜ 【方式/时间】当水位低于内壁刻画的时间刻度线时。",
+                  "grammarNote": "inscribed on the inner surface 是过去分词作后置定语修饰 hour lines（刻在盆内壁上的时刻线）。",
+                  "oralTip": "主句先译“下降的水位代表时间流逝”，as 后可顺译为“每当水面降到盆内壁刻画的时刻线以下时”。",
+                  "vocab": [
+                    {
+                      "word": "denote",
+                      "ipa": "/dɪˈnəʊt/",
+                      "pos": "v.",
+                      "meaning": "表示，象征，指示"
+                    },
+                    {
+                      "word": "dip",
+                      "ipa": "/dɪp/",
+                      "pos": "v.",
+                      "meaning": "下降，下沉"
+                    },
+                    {
+                      "word": "inscribe",
+                      "ipa": "/ɪnˈskraɪb/",
+                      "pos": "v.",
+                      "meaning": "刻，铭刻"
+                    }
+                  ],
+                  "zh": "不断下降的水位指示着时间的流逝：每当水面降到内壁刻好的时刻线以下，就说明又过去了一个小时。"
+                },
+                {
+                  "id": "c8-D-5",
+                  "en": "Although these devices performed satisfactorily around the Mediterranean, they could not always be depended on in the cloudy and often freezing weather of northern Europe.",
+                  "isHard": false,
+                  "syntaxHtml": "<span class=\"s-mod\">【让步】Although these devices performed satisfactorily around the Mediterranean,</span> <span class=\"s-main\">they could not always be depended on</span> <span class=\"s-mod\">【地点】in the cloudy and often freezing weather of northern Europe.</span>",
+                  "syntaxPlain": "【让步】尽管这些装置在地中海一带表现不错 ｜ 【主干】但在多云且常结冰的北欧天气里并不总是靠得住。",
+                  "grammarNote": "not always 为部分否定（“并非总是”）；be depended on 把不及物短语 depend on 变成被动语态（“被指望、靠得住”）。",
+                  "oralTip": "被动变主动口译最顺：“在北欧那种经常阴云密布甚至冰冻的天气里，它们就不太靠得住了（日晷没太阳，水钟会结冰）。”",
+                  "vocab": [
+                    {
+                      "word": "satisfactorily",
+                      "ipa": "/ˌsætɪsˈfæktərəli/",
+                      "pos": "adv.",
+                      "meaning": "令人满意地，尚可地"
+                    },
+                    {
+                      "word": "Mediterranean",
+                      "ipa": "/ˌmedɪtəˈreɪniən/",
+                      "pos": "n.",
+                      "meaning": "地中海（地区）"
+                    }
+                  ],
+                  "zh": "尽管这些装置在地中海周边地区运行得不错，但在经常多云甚至严寒结冰的北欧天气里，它们却未必总能靠得住。"
+                }
+              ]
+            },
+            {
+              "para": "E",
+              "paraSummary": "机械钟普及“等长小时制”，各地以不同时刻作为一天起点，最终统一为法国“小钟制”。",
+              "sentences": [
+                {
+                  "id": "c8-E-1",
+                  "en": "The advent of the mechanical clock meant that although it could be adjusted to maintain temporal hours, it was naturally suited to keeping equal ones.",
+                  "isHard": true,
+                  "syntaxHtml": "<span class=\"s-main\">The advent of the mechanical clock meant <span class=\"s-mod\">【宾语从句】that 【让步】although it could be adjusted to maintain temporal hours,</span> it was naturally suited to keeping equal ones.</span>",
+                  "syntaxPlain": "【主干】机械钟的到来意味着 ｜ 【让步+结论】虽然也能调成季节时，但它天生更适合维持等长小时。",
+                  "grammarNote": "宾语从句内部嵌套了一个 although 让步从句（that 之后先拐个弯让步再落回 it was...）；结尾的 ones 指代前文的 hours（复数代词回指）。",
+                  "oralTip": "mean that 顺说成“意味着”，紧接着说“虽然……但其实它天生更适合用来走等长的小时”。",
+                  "vocab": [
+                    {
+                      "word": "mechanical",
+                      "ipa": "/məˈkænɪkl/",
+                      "pos": "adj.",
+                      "meaning": "机械的"
+                    },
+                    {
+                      "word": "be suited to",
+                      "ipa": "/ˈsuːtɪd tuː/",
+                      "pos": "phrase",
+                      "meaning": "适合于"
+                    }
+                  ],
+                  "zh": "机械钟的出现意味着：虽然它经过调校也能保持“季节时”，但它天生还是更适合计量长度相等的小时。"
+                },
+                {
+                  "id": "c8-E-2",
+                  "en": "With these, however, arose the question of when to begin counting, and so, in the early 14th century, a number of systems evolved.",
+                  "isHard": true,
+                  "syntaxHtml": "<span class=\"s-mod\">【介词短语+完全倒装】With these, however, arose</span> <span class=\"s-main\">the question of when to begin counting,</span> <span class=\"s-mod\">and so, in the early 14th century,</span> <span class=\"s-main\">a number of systems evolved.</span>",
+                  "syntaxPlain": "【倒装主句】然而随之出现了“从何时开始计数”的问题 ｜ 【结果主句】因此14世纪初演变出好几套体系。",
+                  "grammarNote": "前半句是“地点/关联介词短语放句首的完全倒装”：正常语序是 the question... arose with these（问题随之出现）。把动词 arose 放到主语 the question 前面是为了引出长长的 of 后置修饰。",
+                  "oralTip": "看到 With these... arose X，不要犹豫，按中文习惯顺译成“随之而来的是这样一个问题：……”。",
+                  "vocab": [
+                    {
+                      "word": "arise (arose)",
+                      "ipa": "/əˈraɪz/",
+                      "pos": "v.",
+                      "meaning": "出现，产生"
+                    },
+                    {
+                      "word": "evolve",
+                      "ipa": "/ɪˈvɒlv/",
+                      "pos": "v.",
+                      "meaning": "演变，逐步发展出"
+                    }
+                  ],
+                  "zh": "然而，随之而来的问题是从什么时候开始计时；因此，到了14世纪初，好几套不同的计时系统演变了出来。"
+                },
+                {
+                  "id": "c8-E-3",
+                  "en": "The schemes that divided the day into 24 equal parts varied according to the start of the count: Italian hours began at sunset, Babylonian hours at sunrise, astronomical hours at midday and 'great clock' hours, used for some large public clocks in Germany, at midnight.",
+                  "isHard": true,
+                  "syntaxHtml": "<span class=\"s-main\">The schemes <span class=\"s-mod\">【定语】that divided the day into 24 equal parts</span> varied according to the start of the count:</span> <span class=\"s-mod\">【4组并列+省略动词 began】Italian hours began at sunset, Babylonian hours (began) at sunrise, astronomical hours (began) at midday and 'great clock' hours, (used for some large public clocks in Germany), (began) at midnight.</span>",
+                  "syntaxPlain": "【主干】把一天分为24等份的方案因起点不同而各异 ｜ 【具体列举】意大利时从日落起算，巴比伦时从日出起算，天文时从正午起算，而德国大型公共时钟使用的“大钟时”则从午夜起算。",
+                  "grammarNote": "冒号后四个并列分句中，后三个全部承前省略了谓语动词 began！尤其是第四项 'great clock' hours 和它的时间 at midnight 之间，还塞了一句过去分词插入语 used for some large public clocks in Germany。",
+                  "oralTip": "口译时给后三项自觉补回“起算于 / 从……算起”；遇到德国公共时钟那句插播，直接顺说“而德国部分大型公共钟表采用的‘大钟时’，则从午夜开始算”。",
+                  "vocab": [
+                    {
+                      "word": "scheme",
+                      "ipa": "/skiːm/",
+                      "pos": "n.",
+                      "meaning": "方案，体系"
+                    },
+                    {
+                      "word": "astronomical",
+                      "ipa": "/ˌæstrəˈnɒmɪkl/",
+                      "pos": "adj.",
+                      "meaning": "天文学的"
+                    }
+                  ],
+                  "zh": "这些把一天划分为24等份的方案因计数起点不同而各不相同：意大利时从日落算起，巴比伦时从日出算起，天文时从正午算起，而德国部分大型公共时钟所用的“大钟时”则从午夜算起。"
+                },
+                {
+                  "id": "c8-E-4",
+                  "en": "Eventually these were superseded by 'small clock', or French, hours, which split the day into two 12-hour periods commencing at midnight.",
+                  "isHard": false,
+                  "syntaxHtml": "<span class=\"s-mod\">Eventually</span> <span class=\"s-main\">these were superseded by 'small clock', or French, hours,</span> <span class=\"s-mod\">【定语从句】which split the day into two 12-hour periods commencing at midnight.</span>",
+                  "syntaxPlain": "【主干】最终这些被“小钟时”（即法国时）取代 ｜ 【具体内容】它把一天分成两个从午夜起算的12小时时段。",
+                  "grammarNote": "or French 这里作同位解释（即“也叫法国时”）；commencing at midnight 是现在分词作后置定语修饰 two 12-hour periods。",
+                  "oralTip": "commencing = starting，这里正好就是我们现在还在用的“上午12小时 + 下午12小时”表盘制。",
+                  "vocab": [
+                    {
+                      "word": "supersede",
+                      "ipa": "/ˌsuːpəˈsiːd/",
+                      "pos": "v.",
+                      "meaning": "取代，替代"
+                    },
+                    {
+                      "word": "commence",
+                      "ipa": "/kəˈmens/",
+                      "pos": "v.",
+                      "meaning": "开始（正式用词）"
+                    }
+                  ],
+                  "zh": "最终，这些体系都被“小钟时”（也叫法国时）取代了——它把一天分成两个从午夜开始算起的12小时阶段。"
+                }
+              ]
+            },
+            {
+              "para": "F",
+              "paraSummary": "1283年重锤机械钟核心在于“擒纵机构”，15世纪出现均力发条，16世纪摆钟效率仍受限。",
+              "sentences": [
+                {
+                  "id": "c8-F-1",
+                  "en": "The earliest recorded weight-driven mechanical clock was built in 1283 in Bedfordshire in England.",
+                  "isHard": false,
+                  "syntaxHtml": "<span class=\"s-main\">The earliest recorded weight-driven mechanical clock was built in 1283 in Bedfordshire in England.</span>",
+                  "syntaxPlain": "【主干】有记载的最早重锤驱动机械钟于1283年建于英国贝德福德郡。",
+                  "grammarNote": "多个形容词并列前置修饰：earliest（最早）+ recorded（有记录的）+ weight-driven（重锤驱动的）。",
+                  "oralTip": "先点年代地点或按英语主语开讲均可，汉语通常“有史料记载最早的……”很自然。",
+                  "vocab": [
+                    {
+                      "word": "weight-driven",
+                      "ipa": "/ˈweɪt drɪvn/",
+                      "pos": "adj.",
+                      "meaning": "重锤驱动的"
+                    }
+                  ],
+                  "zh": "有记载的最早一座重锤驱动机械钟，于1283年建在英国的贝德福德郡。"
+                },
+                {
+                  "id": "c8-F-2",
+                  "en": "The revolutionary aspect of this new timekeeper was neither the descending weight that provided its motive force nor the gear wheels (which had been around for at least 1,300 years) that transferred the power; it was the part called the escapement.",
+                  "isHard": true,
+                  "syntaxHtml": "<span class=\"s-main\">The revolutionary aspect of this new timekeeper was neither the descending weight <span class=\"s-mod\">【定语】that provided its motive force</span> nor the gear wheels <span class=\"s-mod\">(which had been around for at least 1,300 years) 【定语】that transferred the power</span>;</span> <span class=\"s-main\">it was the part called the escapement.</span>",
+                  "syntaxPlain": "【否定并列】这款新计时器的革命性所在，既不是提供动力的下坠重锤，也不是（已存在至少1300年的）传动齿轮； ｜ 【肯定结论】而是名叫“擒纵机构”的部件。",
+                  "grammarNote": "“neither A nor B; it was C”（好比侦探破案排除了两个嫌疑人，分号后点出真凶）：难点在于 B（the gear wheels）后面竟然挂了一前一后两个定语——括号里的非限定定语 + 紧接着的 that transferred... 限制性定语！",
+                  "oralTip": "死死抓住 neither... nor...；it was... 的骨架，先吐出“既不是……，也不是……，而是那个叫擒纵机构的部件”，括号里的“至少已存在1300年”前置修饰齿轮即可。",
+                  "vocab": [
+                    {
+                      "word": "timekeeper",
+                      "ipa": "/ˈtaɪmkiːpə(r)/",
+                      "pos": "n.",
+                      "meaning": "计时器，记时装置"
+                    },
+                    {
+                      "word": "descending",
+                      "ipa": "/dɪˈsendɪŋ/",
+                      "pos": "adj.",
+                      "meaning": "下降的，下坠的"
+                    },
+                    {
+                      "word": "motive force",
+                      "ipa": "/ˈməʊtɪv fɔːs/",
+                      "pos": "n.",
+                      "meaning": "驱动力，原动力"
+                    },
+                    {
+                      "word": "gear wheels",
+                      "ipa": "/ɡɪə wiːlz/",
+                      "pos": "n.",
+                      "meaning": "齿轮（组）"
+                    },
+                    {
+                      "word": "escapement",
+                      "ipa": "/ɪˈskeɪpmənt/",
+                      "pos": "n.",
+                      "meaning": "擒纵机构（控制时钟走时节奏的核心部件）"
+                    }
+                  ],
+                  "zh": "这种新型计时器真正具有革命性的一点，既不是提供动力的下坠重锤，也不是负责传输动力、早已问世至少1300年的齿轮，而是一个名叫“擒纵机构”的部件。"
+                },
+                {
+                  "id": "c8-F-3",
+                  "en": "In the early 1400s came the invention of the coiled spring or fusee which maintained constant force to the gear wheels of the timekeeper despite the changing tension of its mainspring.",
+                  "isHard": true,
+                  "syntaxHtml": "<span class=\"s-mod\">【时间倒装】In the early 1400s came</span> <span class=\"s-main\">the invention of the coiled spring or fusee</span> <span class=\"s-mod\">【定语从句】which maintained constant force to the gear wheels of the timekeeper 【让步】despite the changing tension of its mainspring.</span>",
+                  "syntaxPlain": "【倒装主句】15世纪初出现了螺旋发条/宝塔轮发明 ｜ 【功能】无论主发条张力如何变化，它都能向计时器齿轮输出恒定的力。",
+                  "grammarNote": "又是完全倒装：In the early 1400s came [主语]（正常语序为 [主语] came in the early 1400s）。despite 为介词，引导让步关系，后面跟名词短语。",
+                  "oralTip": "the early 1400s 口译说“15世纪初”或“1400年代初”；despite 顺说成“即使主发条的松紧度（张力）不断变化，它也能……”。",
+                  "vocab": [
+                    {
+                      "word": "coiled spring",
+                      "ipa": "/kɔɪld sprɪŋ/",
+                      "pos": "n.",
+                      "meaning": "盘簧，螺旋发条"
+                    },
+                    {
+                      "word": "fusee",
+                      "ipa": "/fjuːˈziː/",
+                      "pos": "n.",
+                      "meaning": "均力圆锥轮（钟表宝塔轮）"
+                    },
+                    {
+                      "word": "constant",
+                      "ipa": "/ˈkɒnstənt/",
+                      "pos": "adj.",
+                      "meaning": "恒定的，持续不变的"
+                    },
+                    {
+                      "word": "tension",
+                      "ipa": "/ˈtenʃn/",
+                      "pos": "n.",
+                      "meaning": "张力，紧绷程度"
+                    },
+                    {
+                      "word": "mainspring",
+                      "ipa": "/ˈmeɪnsprɪŋ/",
+                      "pos": "n.",
+                      "meaning": "主发条"
+                    }
+                  ],
+                  "zh": "到了15世纪初，人们发明了螺旋发条或均力圆锥轮，使得即便在主发条张力不断变化的情况下，依然能向计时器齿轮提供恒定不变的驱动力。"
+                },
+                {
+                  "id": "c8-F-4",
+                  "en": "By the 16th century, a pendulum clock had been devised, but the pendulum swung in a large arc and thus was not very efficient.",
+                  "isHard": false,
+                  "syntaxHtml": "<span class=\"s-mod\">【时间】By the 16th century,</span> <span class=\"s-main\">a pendulum clock had been devised,</span> <span class=\"s-mod\">but</span> <span class=\"s-main\">the pendulum swung in a large arc and thus was not very efficient.</span>",
+                  "syntaxPlain": "【主句1】到16世纪时，摆钟已被设计出来 ｜ 【转折主句2】但钟摆摆动弧度很大，因此效率不高。",
+                  "grammarNote": "but 连接两个并列分句，后句内用 and thus 表因果结果。",
+                  "oralTip": "had been devised 口译转成“人们就已经发明出了摆钟”，比死板的“已被发明”更自然。",
+                  "vocab": [
+                    {
+                      "word": "pendulum",
+                      "ipa": "/ˈpendjələm/",
+                      "pos": "n.",
+                      "meaning": "钟摆"
+                    },
+                    {
+                      "word": "devise",
+                      "ipa": "/dɪˈvaɪz/",
+                      "pos": "v.",
+                      "meaning": "设计，发明"
+                    },
+                    {
+                      "word": "arc",
+                      "ipa": "/ɑːk/",
+                      "pos": "n.",
+                      "meaning": "弧，弧线"
+                    }
+                  ],
+                  "zh": "到16世纪时，摆钟已经问世，但它的钟摆摆动幅度过大，因此运行效率并不高。"
+                }
+              ]
+            },
+            {
+              "para": "G",
+              "paraSummary": "1670年“锚式擒纵机构”用小摆幅和长钟摆实现精确走时，直接催生了“爷爷钟”。",
+              "sentences": [
+                {
+                  "id": "c8-G-1",
+                  "en": "To address this, a variation on the original escapement was invented in 1670, in England.",
+                  "isHard": false,
+                  "syntaxHtml": "<span class=\"s-mod\">【目的】To address this,</span> <span class=\"s-main\">a variation on the original escapement was invented in 1670, in England.</span>",
+                  "syntaxPlain": "【目的】为解决这一问题 ｜ 【主干】1670年英国发明出原有擒纵机构的一种改良变体。",
+                  "grammarNote": "this 回指上一段末句“摆动弧度大、效率低”的问题；variation on sth 意为“在某物基础上改出的变体/改良版”。",
+                  "oralTip": "To address this 固定译法：“为了解决这个问题”。",
+                  "vocab": [
+                    {
+                      "word": "variation",
+                      "ipa": "/ˌveəriˈeɪʃn/",
+                      "pos": "n.",
+                      "meaning": "变体，改良版，变化形式"
+                    }
+                  ],
+                  "zh": "为了解决这个问题，1670年英国人在原有擒纵机构的基础上发明了一种改良装置。"
+                },
+                {
+                  "id": "c8-G-2",
+                  "en": "It was called the anchor escapement, which was a lever-based device shaped like a ship's anchor.",
+                  "isHard": false,
+                  "syntaxHtml": "<span class=\"s-main\">It was called the anchor escapement,</span> <span class=\"s-mod\">【非限定定语】which was a lever-based device <span class=\"s-mod\">【分词】shaped like a ship's anchor.</span></span>",
+                  "syntaxPlain": "【主干】它叫锚式擒纵机构 ｜ 【解释】是一个形状像船锚的杠杆式装置。",
+                  "grammarNote": "shaped like... 是过去分词短语作后置定语修饰 device。",
+                  "oralTip": "先说名字“叫作锚式擒纵机构”，再顺说“它其实是一个形似船锚的杠杆装置”。",
+                  "vocab": [
+                    {
+                      "word": "lever-based",
+                      "ipa": "/ˈliːvə(r) beɪst/",
+                      "pos": "adj.",
+                      "meaning": "基于杠杆原理的"
+                    }
+                  ],
+                  "zh": "它被称作“锚式擒纵机构”，是一种外形酷似船锚的杠杆装置。"
+                },
+                {
+                  "id": "c8-G-3",
+                  "en": "The motion of a pendulum rocks this device so that it catches and then releases each tooth of the escape wheel, in turn allowing it to turn a precise amount.",
+                  "isHard": true,
+                  "syntaxHtml": "<span class=\"s-main\">The motion of a pendulum rocks this device</span> <span class=\"s-mod\">【结果】so that it catches and then releases each tooth of the escape wheel, 【分词结果】in turn allowing it to turn a precise amount.</span>",
+                  "syntaxPlain": "【主干】钟摆的摆动使这个装置来回摇晃 ｜ 【结果】从而卡住再放开擒纵轮的每一个齿，进而让齿轮精确转动一个固定角度。",
+                  "grammarNote": "注意几个小词的精准指代：rock 此处作动词“摇动、使来回晃动”；两个 it 指代不同——第一个 it 指 device（锚），第二个 it 指 escape wheel（擒纵轮）！in turn allowing... 是现在分词作连环结果状语。",
+                  "oralTip": "把精密动作串联起来说顺最重要：“钟摆一摆，带动这个装置左右摇晃，卡住再松开擒纵轮的每一个齿，反过来让擒纵轮每次精确转动一点点。”",
+                  "vocab": [
+                    {
+                      "word": "rock",
+                      "ipa": "/rɒk/",
+                      "pos": "v.",
+                      "meaning": "（熟词僻义）来回摇晃，摆动"
+                    },
+                    {
+                      "word": "escape wheel",
+                      "ipa": "/ɪˈskeɪp wiːl/",
+                      "pos": "n.",
+                      "meaning": "擒纵轮"
+                    },
+                    {
+                      "word": "in turn",
+                      "ipa": "/ɪn ˈtɜːn/",
+                      "pos": "phrase",
+                      "meaning": "进而，相应地"
+                    }
+                  ],
+                  "zh": "钟摆的运动会带动这一装置来回摇摆，使其卡住并随后释放擒纵轮的每一个轮齿，从而让擒纵轮每次都精确转动一个固定幅度。"
+                },
+                {
+                  "id": "c8-G-4",
+                  "en": "Unlike the original form used in early pendulum clocks, the anchor escapement permitted the pendulum to travel in a very small arc.",
+                  "isHard": false,
+                  "syntaxHtml": "<span class=\"s-mod\">【对比状语】Unlike the original form <span class=\"s-mod\">【分词】used in early pendulum clocks,</span></span> <span class=\"s-main\">the anchor escapement permitted the pendulum to travel in a very small arc.</span>",
+                  "syntaxPlain": "【对比】与早期摆钟所用的原始形式不同 ｜ 【主干】锚式擒纵机构让钟摆能在极小的弧度内摆动。",
+                  "grammarNote": "Unlike A, B... 对比结构；used in... 为过去分词定语。",
+                  "oralTip": "直接按句意顺翻，travel 在这里意为“运动、摆动”。",
+                  "vocab": [
+                    {
+                      "word": "permit",
+                      "ipa": "/pəˈmɪt/",
+                      "pos": "v.",
+                      "meaning": "允许，使能够"
+                    }
+                  ],
+                  "zh": "与早期摆钟所用的旧式机构不同，锚式擒纵机构让钟摆只需要在很小的弧度内摆动即可。"
+                },
+                {
+                  "id": "c8-G-5",
+                  "en": "Moreover, this invention allowed the use of a long pendulum which could beat once a second and thus led to the development of a new floor-standing case design, which became known as the grandfather clock.",
+                  "isHard": true,
+                  "syntaxHtml": "<span class=\"s-mod\">Moreover,</span> <span class=\"s-main\">this invention allowed the use of a long pendulum <span class=\"s-mod\">【定语】which could beat once a second</span> and thus led to the development of a new floor-standing case design,</span> <span class=\"s-mod\">【非限定定语】which became known as the grandfather clock.</span>",
+                  "syntaxPlain": "【主干并列】这项发明使每秒摆动一次的长钟摆得以应用，并由此催生了一种新的落地式外壳设计 ｜ 【定语】它后来就是著名的“爷爷钟（落地大摆钟）”。",
+                  "grammarNote": "并列谓语 allowed... and thus led to... 之间穿插了一个短定语（which could beat once a second），结尾又带出一个非限定定语从句交代最终名称。",
+                  "oralTip": "先合并说出长钟摆的特征：“每秒一拍的长钟摆”，接着顺接“从而催生了一种全新的落地钟箱设计，也就是后来广为人知的‘爷爷钟’（老座钟）”。",
+                  "vocab": [
+                    {
+                      "word": "floor-standing",
+                      "ipa": "/ˈflɔː(r) stændɪŋ/",
+                      "pos": "adj.",
+                      "meaning": "落地式的"
+                    },
+                    {
+                      "word": "grandfather clock",
+                      "ipa": "/ˈɡrænfɑːðə klɒk/",
+                      "pos": "n.",
+                      "meaning": "落地大摆钟，爷爷钟"
+                    }
+                  ],
+                  "zh": "此外，这项发明让每秒摆动一次的长钟摆得以使用，进而催生出一种全新的落地式钟壳设计，也就是后来大家常说的“爷爷钟”（落地大摆钟）。"
+                }
+              ]
+            },
+            {
+              "para": "H",
+              "paraSummary": "精密计时已融入现代电脑、GPS、手机、股票交易和国家电网，一旦停摆社会方知其重要。",
+              "sentences": [
+                {
+                  "id": "c8-H-1",
+                  "en": "Today, highly accurate timekeeping instruments set the beat for most electronic devices.",
+                  "isHard": false,
+                  "syntaxHtml": "<span class=\"s-mod\">Today,</span> <span class=\"s-main\">highly accurate timekeeping instruments set the beat for most electronic devices.</span>",
+                  "syntaxPlain": "【主干】如今，高精度的计时仪器为绝大多数电子设备设定着节拍。",
+                  "grammarNote": "set the beat 属于形象比喻：“像乐队指挥打节拍一样，控制节奏”。",
+                  "oralTip": "set the beat 可译作“设定节拍 / 把控运行节奏”。",
+                  "vocab": [
+                    {
+                      "word": "accurate",
+                      "ipa": "/ˈækjərət/",
+                      "pos": "adj.",
+                      "meaning": "精确的，准确的"
+                    },
+                    {
+                      "word": "set the beat",
+                      "ipa": "/set ðə biːt/",
+                      "pos": "phrase",
+                      "meaning": "定下节拍，控制运行节奏"
+                    }
+                  ],
+                  "zh": "如今，高度精确的计时仪器为绝大多数电子设备设定着运行节拍。"
+                },
+                {
+                  "id": "c8-H-2",
+                  "en": "Nearly all computers contain a quartz-crystal clock to regulate their operation.",
+                  "isHard": false,
+                  "syntaxHtml": "<span class=\"s-main\">Nearly all computers contain a quartz-crystal clock <span class=\"s-mod\">【目的】to regulate their operation.</span></span>",
+                  "syntaxPlain": "【主干】几乎所有电脑内部都装有石英晶体时钟，以规范其运作。",
+                  "grammarNote": "简单主谓宾 + 目的状语。",
+                  "oralTip": "quartz-crystal clock 直译为“石英晶体时钟 / 石英钟”。",
+                  "vocab": [
+                    {
+                      "word": "quartz-crystal",
+                      "ipa": "/kwɔːts ˈkrɪstl/",
+                      "pos": "n.",
+                      "meaning": "石英晶体的"
+                    }
+                  ],
+                  "zh": "几乎所有计算机内部都配有一个石英晶体时钟，用来规范和协调其运行。"
+                },
+                {
+                  "id": "c8-H-3",
+                  "en": "Moreover, not only do time signals beamed down from Global Positioning System satellites calibrate the functions of precision navigation equipment, they do so as well for mobile phones, instant stock-trading systems and nationwide power-distribution grids.",
+                  "isHard": true,
+                  "syntaxHtml": "<span class=\"s-mod\">Moreover, 【not only 引发部分倒装】not only do</span> <span class=\"s-main\">time signals <span class=\"s-mod\">【过去分词定语】beamed down from Global Positioning System satellites</span> calibrate the functions of precision navigation equipment,</span> <span class=\"s-main\">they do so as well for mobile phones, instant stock-trading systems and nationwide power-distribution grids.</span>",
+                  "syntaxPlain": "【倒装1】GPS卫星发回的时间信号不仅校准精密导航设备的功能， ｜ 【顺接2】而且还同样为手机、即时股票交易系统和全国电网提供校准。",
+                  "grammarNote": "两处考试最爱考的点：(1) not only 置于句首引发部分倒装（do... calibrate 相当于 signals calibrate）；(2) 后半句的 they do so 避免重复动词短语，回指“calibrate the functions（校准功能）”。",
+                  "oralTip": "先扫清主语“GPS卫星发射下来的时间信号”，然后按“不仅用来校准……，而且同样服务于（手机、……、……）”一口气翻完。",
+                  "vocab": [
+                    {
+                      "word": "beam down",
+                      "ipa": "/biːm daʊn/",
+                      "pos": "phrase",
+                      "meaning": "（卫星向地面）发射信号"
+                    },
+                    {
+                      "word": "calibrate",
+                      "ipa": "/ˈkælɪbreɪt/",
+                      "pos": "v.",
+                      "meaning": "校准，精确标定"
+                    },
+                    {
+                      "word": "instant stock-trading",
+                      "ipa": "/ˈɪnstənt stɒk ˈtreɪdɪŋ/",
+                      "pos": "n.",
+                      "meaning": "即时股票交易"
+                    },
+                    {
+                      "word": "power-distribution grid",
+                      "ipa": "/ˌpaʊə dɪstrɪˈbjuːʃn ɡrɪd/",
+                      "pos": "n.",
+                      "meaning": "配电网络，电网"
+                    }
+                  ],
+                  "zh": "不仅如此，全球定位系统（GPS）卫星向地面发回的时间信号，不仅能够校准精密导航设备的运行功能，也同样为手机、即时股票交易系统以及全国配电网络提供授时校准。"
+                },
+                {
+                  "id": "c8-H-4",
+                  "en": "So integral have these time-based technologies become to day-to-day existence that our dependency on them is recognised only when they fail to work.",
+                  "isHard": true,
+                  "syntaxHtml": "<span class=\"s-mod\">【So + 形容词 + 部分倒装】So integral have</span> <span class=\"s-main\">these time-based technologies become to day-to-day existence</span> <span class=\"s-mod\">【that 结果状语】that our dependency on them is recognised only when they fail to work.</span>",
+                  "syntaxPlain": "【倒装原因】这些基于时间的技术已变得与日常生活如此密不可分， ｜ 【结果】以至于唯有当它们失灵时，我们才会意识到自己对它们的依赖。",
+                  "grammarNote": "本篇压轴黄金句型：“So + 形容词 + 助动词 have + 主语 + 谓语 become... that...”！正常语序是 These time-based technologies have become so integral to day-to-day existence that...，把 integral 提前是为极度强调“不可或缺”。",
+                  "oralTip": "口译时把倒装还原为中文常见强调句：“这些基于时间的技术已经深深融入我们的日常生活，以至于只有等它们出故障时，人们才会意识到自己有多依赖它们。”",
+                  "vocab": [
+                    {
+                      "word": "integral",
+                      "ipa": "/ˈɪntɪɡrəl/",
+                      "pos": "adj.",
+                      "meaning": "不可或缺的，密不可分的"
+                    },
+                    {
+                      "word": "day-to-day existence",
+                      "ipa": "/ˌdeɪ tə ˈdeɪ ɪɡˈzɪstəns/",
+                      "pos": "n.",
+                      "meaning": "日常生活，日常生存"
+                    },
+                    {
+                      "word": "dependency",
+                      "ipa": "/dɪˈpendənsi/",
+                      "pos": "n.",
+                      "meaning": "依赖，依靠"
+                    }
+                  ],
+                  "zh": "这些基于时间的技术已经变得与人们的日常生活密不可分，以至于往往只有在它们失灵停摆的时候，我们才会意识到自己对它们的依赖究竟有多深。"
+                }
+              ]
+            }
+          ],
+          "defaultArchived": true,
+          "defaultCompletedDate": "2026-12-09",
+          "handout": {
+            "summary": "《计时编年史》是剑雅 8 开篇经典历史说明文：按“自然周期历法 → 季节时与日晷/水钟 → 机械钟与擒纵机构 → 摆钟与现代原子/卫星授时”四阶段展开，集中考察长定语、同位语、并列目的状语与倒装句的顺译拆解。",
+            "keyPoints": [
+              "长难句切分口诀：先抓主谓宾主干，遇到 which / through which / where 等定语从句，优先用“其中…… / 用来……”向后顺译。",
+              "同位语与插入语：如 The sundial’s counterpart, the water clock，先译前词再自然补出“也就是水钟”，避免把修饰语硬塞回名词前面。",
+              "分词结果状语：F、G 段高频出现 allowing... / enabling... / shaped like...，口译时直接拆成“从而让…… / 形状像……”的独立短句。",
+              "倒装句识别：注意 H 段 So dependent have we become on... 的“So + 形容词 + 部分倒装”结构，还原语序即“我们对……变得如此依赖，以至于……”。"
+            ],
+            "synonymPairs": [
+              {
+                "en": "advent",
+                "para": "appear / arrival / emergence",
+                "zh": "出现，到来"
+              },
+              {
+                "en": "co-ordinate",
+                "para": "organise / align / synchronize",
+                "zh": "协调，使一致"
+              },
+              {
+                "en": "counterpart",
+                "para": "equivalent / corresponding device",
+                "zh": "对应的另一方/同类物"
+              },
+              {
+                "en": "regulate",
+                "para": "control / govern / standardize",
+                "zh": "规范，调节"
+              },
+              {
+                "en": "ubiquitous",
+                "para": "omnipresent / everywhere / widespread",
+                "zh": "无处不在的"
+              },
+              {
+                "en": "dependable",
+                "para": "reliable / trustworthy / accurate",
+                "zh": "可靠的"
+              }
+            ]
+          }
+        },
+        {
+          "code": "C16T2P1",
+          "label": "剑雅 16-2-1",
+          "title": "The White Horse of Uffington",
+          "subtitle": "剑桥雅思 16 Test 2 Reading Passage 1（考古与文化地理）",
+          "zhTitle": "厄芬顿白马：英国山丘白垩地画之谜与千年溯源",
+          "topic": "考古地理 · 英国史前地画（Geoglyphs）",
+          "footnotes": [
+            "*Iron Age：铁器时代（英国约公元前800年—公元43年），以使用铁制工具为特征。",
+            "*Bronze Age：青铜时代（英国约公元前2500年—公元前800年），以制造青铜工具为特征。",
+            "**Neolithic：新石器时代（英国约公元前4000年—公元前2500年），以农业传播和使用石器为特征。",
+            "***Celtic：凯尔特人，指罗马人之前从欧洲大陆迁徙至不列颠的古代民族。"
+          ],
+          "readingStrategy": [
+            "【同位语 & 破折号/括号插入】描述地点环境时，经常出现“地名 + 同位语（the valley containing and named after...）”，先译名字，再顺势加一句“也就是那座……”最自然。",
+            "【“为什么能保存/没保存”长名词性主语从句】The fact that... is testament to... / indicates that... 是核心结构，口译时可先译“事实上……，这正好证明/表明……”。",
+            "【年代推断的被动转折】had been thought（曾被认为）vs. in 1995 OSL testing（1995年光释光测年推翻旧说）、was not imported until...（直到……才传入）是精读与判断真伪（TRUE/FALSE/NOT GIVEN）的逻辑命门。"
+          ],
+          "overview": [
+            {
+              "para": "P1",
+              "gist": "英国在山坡刻巨型地画已有3000多年历史，现存56处（多在南部白垩丘陵），多数仅几百年历史，但极少数远更古老。"
+            },
+            {
+              "para": "P2",
+              "gist": "最著名也最神秘的是牛津郡厄芬顿白马（经重新测年比此前认为的前罗马铁器时代更古老）；另有争议更大的威明顿长人。"
+            },
+            {
+              "para": "P3",
+              "gist": "刻画方式是剥除表层草皮露白垩土，但需大型团队定期铲草维护；许多地画因传统消逝而消失，或因重刻偏移而变形；留存至今证明当地习俗延续数千年。"
+            },
+            {
+              "para": "P4",
+              "gist": "描绘白马造型（细长背、断开的四肢、飘尾、鸟喙状头）及地理坐标：距村2.5公里陡坡，靠近青铜晚期山丘堡垒和史前山脊古道。"
+            },
+            {
+              "para": "P5",
+              "gist": "周边环绕青铜时代古墓群，近看难窥全貌，最宜航拍俯瞰，但白马谷部分地点在晴朗时30公里外可见。"
+            },
+            {
+              "para": "P6",
+              "gist": "最早文字记载在公元1070与1190年，曾因风格类似公元前1世纪钱币上的马而被认为属于那个时期。"
+            },
+            {
+              "para": "P7",
+              "gist": "1995年牛津考古队用光释光（OSL）检测土层，将建造年代锁定在公元前1400–600年（青铜晚期或铁器早期）。"
+            },
+            {
+              "para": "P8",
+              "gist": "探讨创作动机：既可能是附近堡垒部落的疆域图腾，也可能用于青铜/铁器时代宗教祭祀（排除公元1世纪才传入的凯尔特女神Epona，更可能是威尔士神话等本土马神如Rhiannon）。"
+            },
+            {
+              "para": "P9",
+              "gist": "地画原本易随仪式淡忘而消逝，虽属“临时性表达”，却让我们得以一窥先民的心灵与山水观。"
+            }
+          ],
+          "paragraphs": [
+            {
+              "para": "P1",
+              "paraSummary": "英国山丘地画刻画史逾三千年，56处遗迹多集中在南部白垩丘陵，少数极为古老。",
+              "sentences": [
+                {
+                  "id": "c16-1-1",
+                  "en": "The cutting of huge figures or 'geoglyphs' into the earth of English hillsides has taken place for more than 3,000 years.",
+                  "isHard": false,
+                  "syntaxHtml": "<span class=\"s-main\">The cutting of huge figures or 'geoglyphs' <span class=\"s-mod\">【地点定语】into the earth of English hillsides</span> has taken place for more than 3,000 years.</span>",
+                  "syntaxPlain": "【主干】在英格兰山坡泥土上刻画巨型图案（即“地画”）的做法，已经持续了3000多年。",
+                  "grammarNote": "动名词短语 The cutting of... 作抽象行为主语，表示“……这种切割刻画活动”。",
+                  "oralTip": "英语爱用“The + 动名词 of sth”开头，中文口译变成“在……刻画……（这一做法）已经存在了……”。",
+                  "vocab": [
+                    {
+                      "word": "figure",
+                      "ipa": "/ˈfɪɡə(r)/",
+                      "pos": "n.",
+                      "meaning": "（熟词僻义）图形，人/动物雕像轮廓"
+                    },
+                    {
+                      "word": "geoglyph",
+                      "ipa": "/ˈdʒiːəɡlɪf/",
+                      "pos": "n.",
+                      "meaning": "地画，大地艺术图案"
+                    },
+                    {
+                      "word": "hillside",
+                      "ipa": "/ˈhɪlsaɪd/",
+                      "pos": "n.",
+                      "meaning": "山坡，山腰"
+                    }
+                  ],
+                  "zh": "在英格兰山坡地面上刻画巨型图案（即所谓“地画”）的历史，已经延续了三千多年。"
+                },
+                {
+                  "id": "c16-1-2",
+                  "en": "There are 56 hill figures scattered around England, with the vast majority on the chalk downlands of the country's southern counties.",
+                  "isHard": false,
+                  "syntaxHtml": "<span class=\"s-main\">There are 56 hill figures <span class=\"s-mod\">【分词】scattered around England,</span></span> <span class=\"s-mod\">【with 伴随补充】with the vast majority (located) on the chalk downlands of the country's southern counties.</span>",
+                  "syntaxPlain": "【主干】全英格兰散落着56处山丘地画 ｜ 【分布】其中绝大多数位于南部各郡的白垩丘陵地带。",
+                  "grammarNote": "“with + 名词 + 介词短语”独立结构，表比例分布补充（省略了 being/located）。",
+                  "oralTip": "with 独立结构在句尾，直接口译为“其中绝大多数集中在……”。",
+                  "vocab": [
+                    {
+                      "word": "scatter",
+                      "ipa": "/ˈskætə(r)/",
+                      "pos": "v.",
+                      "meaning": "分散，散落"
+                    },
+                    {
+                      "word": "chalk downlands",
+                      "ipa": "/tʃɔːk ˈdaʊnləndz/",
+                      "pos": "n.",
+                      "meaning": "白垩高地 / 白垩丘陵草原"
+                    }
+                  ],
+                  "zh": "全英格兰各地散布着56处山丘图形，其中绝大多数分布在南部各郡的白垩丘陵地带上。"
+                },
+                {
+                  "id": "c16-1-3",
+                  "en": "The figures include giants, horses, crosses and regimental badges.",
+                  "isHard": false,
+                  "syntaxHtml": "<span class=\"s-main\">The figures include giants, horses, crosses and regimental badges.</span>",
+                  "syntaxPlain": "【主干】这些图案包括巨人、骏马、十字架以及军团徽章。",
+                  "grammarNote": "四项名词并列作宾语。",
+                  "oralTip": "regimental badges 指一战/军队驻防士兵刻在山坡上的团徽纪念图。",
+                  "vocab": [
+                    {
+                      "word": "regimental badge",
+                      "ipa": "/ˌredʒɪˈmentl bædʒ/",
+                      "pos": "n.",
+                      "meaning": "军团徽章"
+                    }
+                  ],
+                  "zh": "这些图案的造型包括巨人、骏马、十字架以及军团徽章。"
+                },
+                {
+                  "id": "c16-1-4",
+                  "en": "Although the majority of these geoglyphs date within the last 300 years or so, there are one or two that are much older.",
+                  "isHard": false,
+                  "syntaxHtml": "<span class=\"s-mod\">【让步】Although the majority of these geoglyphs date within the last 300 years or so,</span> <span class=\"s-main\">there are one or two <span class=\"s-mod\">【定语】that are much older.</span></span>",
+                  "syntaxPlain": "【让步】虽然多数地画可追溯到最近300年左右 ｜ 【主干】但其中仍有一两处年代要古老得多。",
+                  "grammarNote": "date within... 表示“年代属于……之内”；one or two 指少数一两处。",
+                  "oralTip": "先“虽然大部分……”，再“但其中有一两处要古老得多”。",
+                  "vocab": [
+                    {
+                      "word": "date (within)",
+                      "ipa": "/deɪt/",
+                      "pos": "v.",
+                      "meaning": "追溯到……年代，建于……时期"
+                    }
+                  ],
+                  "zh": "尽管大多数地画的历史不过近三百年左右，但仍有一两处远比这古老得多。"
+                }
+              ]
+            },
+            {
+              "para": "P2",
+              "paraSummary": "引出主角厄芬顿白马（测年后发现比以前估算的更古老）及另一争议图形“威明顿长人”。",
+              "sentences": [
+                {
+                  "id": "c16-2-1",
+                  "en": "The most famous of these figures is perhaps also the most mysterious – the Uffington White Horse in Oxfordshire.",
+                  "isHard": false,
+                  "syntaxHtml": "<span class=\"s-main\">The most famous of these figures is perhaps also the most mysterious</span> <span class=\"s-mod\">【破折号同位解释】– the Uffington White Horse in Oxfordshire.</span>",
+                  "syntaxPlain": "【主干】其中最著名也或许最神秘的一处——便是牛津郡的厄芬顿白马。",
+                  "grammarNote": "破折号后面揭晓神秘主角身份。",
+                  "oralTip": "直接接破折号说“那就是牛津郡的厄芬顿白马”。",
+                  "vocab": [
+                    {
+                      "word": "mysterious",
+                      "ipa": "/mɪˈstɪəriəs/",
+                      "pos": "adj.",
+                      "meaning": "神秘的，难以捉摸的"
+                    }
+                  ],
+                  "zh": "这些图案中最负盛名、或许也最为神秘的，便是位于牛津郡的厄芬顿白马。"
+                },
+                {
+                  "id": "c16-2-2",
+                  "en": "The White Horse has recently been re-dated and shown to be even older than its previously assigned ancient pre-Roman Iron Age* date.",
+                  "isHard": true,
+                  "syntaxHtml": "<span class=\"s-main\">The White Horse has recently been re-dated and shown to be even older than</span> <span class=\"s-mod\">【比较对象长定语】its previously assigned ancient pre-Roman Iron Age date.</span>",
+                  "syntaxPlain": "【主干】白马近来被重新测年并证实，比此前认定的“前罗马铁器时代”年代还要更古老。",
+                  "grammarNote": "后半部分把四五个修饰词全叠在 date 前面（previously assigned + ancient + pre-Roman + Iron Age）。has been re-dated and (has been) shown 公用助动词 has been。",
+                  "oralTip": "碰到前面堆一串定语的名词，从左到右按历史感翻：“比人们先前为它划定的、古老的前罗马铁器时代还要早得多”。",
+                  "vocab": [
+                    {
+                      "word": "re-date",
+                      "ipa": "/ˌriː ˈdeɪt/",
+                      "pos": "v.",
+                      "meaning": "重新测定年代"
+                    },
+                    {
+                      "word": "assign",
+                      "ipa": "/əˈsaɪn/",
+                      "pos": "v.",
+                      "meaning": "认定，指定，划归"
+                    }
+                  ],
+                  "zh": "近期重新测定年代后发现，这匹白马甚至比人们先前认定的古老“前罗马铁器时代”还要更早。"
+                },
+                {
+                  "id": "c16-2-3",
+                  "en": "More controversial is the date of the enigmatic Long Man of Wilmington in Sussex.",
+                  "isHard": true,
+                  "syntaxHtml": "<span class=\"s-mod\">【表语前置倒装】More controversial is</span> <span class=\"s-main\">the date of the enigmatic Long Man of Wilmington in Sussex.</span>",
+                  "syntaxPlain": "【倒装主干】更具争议的是苏塞克斯郡神秘的“威明顿长人”的年代。",
+                  "grammarNote": "典型表语倒装：正常语序是 The date of ... is more controversial。将 More controversial 放句首衔接上文“白马刚被测出来”，转入“但长人的年代争议更大”。",
+                  "oralTip": "直接按中文习惯说“更有争议的是……的年代”。",
+                  "vocab": [
+                    {
+                      "word": "controversial",
+                      "ipa": "/ˌkɒntrəˈvɜːʃl/",
+                      "pos": "adj.",
+                      "meaning": "有争议的"
+                    },
+                    {
+                      "word": "enigmatic",
+                      "ipa": "/ˌenɪɡˈmætɪk/",
+                      "pos": "adj.",
+                      "meaning": "神秘莫测的，费解的"
+                    }
+                  ],
+                  "zh": "相比之下，更具争议的则是苏塞克斯郡神秘地画“威明顿长人”的建造年代。"
+                },
+                {
+                  "id": "c16-2-4",
+                  "en": "While many historians are convinced the figure is prehistoric, others believe that it was the work of an artistic monk from a nearby priory and was created between the 11th and 15th centuries.",
+                  "isHard": true,
+                  "syntaxHtml": "<span class=\"s-mod\">【对比让步】While many historians are convinced (that) the figure is prehistoric,</span> <span class=\"s-main\">others believe that it was the work of an artistic monk from a nearby priory and was created between the 11th and 15th centuries.</span>",
+                  "syntaxPlain": "【对比1】虽然不少历史学家确信这处图案属于史前时期， ｜ 【对比2】但另一派学者认为它是附近修道院一位富有艺术气息的修士所作，建于11至15世纪之间。",
+                  "grammarNote": "While 放句首常表“虽然……但是 / 一派认为……另一派认为……”；believe 的宾语从句里并列两个谓语 was the work... and was created...。",
+                  "oralTip": "While A, others B 对照清晰，直接翻成“尽管……，但另一些人认为……”。",
+                  "vocab": [
+                    {
+                      "word": "convinced",
+                      "ipa": "/kənˈvɪnst/",
+                      "pos": "adj.",
+                      "meaning": "确信的，坚信的"
+                    },
+                    {
+                      "word": "prehistoric",
+                      "ipa": "/ˌpriːhɪˈstɒrɪk/",
+                      "pos": "adj.",
+                      "meaning": "史前的"
+                    },
+                    {
+                      "word": "priory",
+                      "ipa": "/ˈpraɪəri/",
+                      "pos": "n.",
+                      "meaning": "小修道院，女修道院"
+                    }
+                  ],
+                  "zh": "虽然许多历史学家坚信这处人像属于史前时期，但也有学者认为它出自附近修道院一位极富艺术天赋的修士之手，创作于11至15世纪之间。"
+                }
+              ]
+            },
+            {
+              "para": "P3",
+              "paraSummary": "地画通过铲草露白垩土形成，需要集体长期维护；不少因传统中断消失或变形，留存者正是民间信仰延续数千年的见证。",
+              "sentences": [
+                {
+                  "id": "c16-3-1",
+                  "en": "The method of cutting these huge figures was simply to remove the overlying grass to reveal the gleaming white chalk below.",
+                  "isHard": false,
+                  "syntaxHtml": "<span class=\"s-main\">The method of cutting these huge figures was simply to remove the overlying grass</span> <span class=\"s-mod\">【目的结果】to reveal the gleaming white chalk below.</span>",
+                  "syntaxPlain": "【主干】刻画这些巨大图案的方法其实很简单：铲掉表面覆盖的草皮，露出下方闪亮的白色白垩土。",
+                  "grammarNote": "to remove... 作表语；to reveal... 作目的/结果状语；below 后置修饰 white chalk。",
+                  "oralTip": "overlying 即“覆盖在上面的”，口译成“表层草皮”最地道。",
+                  "vocab": [
+                    {
+                      "word": "overlying",
+                      "ipa": "/ˌəʊvəˈlaɪɪŋ/",
+                      "pos": "adj.",
+                      "meaning": "覆盖在上层的，表层的"
+                    },
+                    {
+                      "word": "gleaming",
+                      "ipa": "/ˈɡliːmɪŋ/",
+                      "pos": "adj.",
+                      "meaning": "闪亮的，洁白发亮的"
+                    }
+                  ],
+                  "zh": "刻画这些庞大图形的方法其实很简单，就是铲除表面覆盖的草皮，露出下面闪闪发亮的白色白垩层。"
+                },
+                {
+                  "id": "c16-3-2",
+                  "en": "However, the grass would soon grow over the geoglyph again unless it was regularly cleaned or scoured by a fairly large team of people.",
+                  "isHard": false,
+                  "syntaxHtml": "<span class=\"s-mod\">However,</span> <span class=\"s-main\">the grass would soon grow over the geoglyph again</span> <span class=\"s-mod\">【条件】unless it was regularly cleaned or scoured by a fairly large team of people.</span>",
+                  "syntaxPlain": "【主干】然而青草很快会重新盖住地画 ｜ 【条件】除非有相当规模的一队人定期清理或刷除杂草。",
+                  "grammarNote": "unless 相当于 if... not；scour 本义为擦洗、冲刷，在此与 clean 并列指周期性地铲清白垩线槽上的杂草（俗称 scouring the horse）。",
+                  "oralTip": "除非+被动语态，可译成“除非有一大群人定期去清理刷拭”。",
+                  "vocab": [
+                    {
+                      "word": "scour",
+                      "ipa": "/ˈskaʊə(r)/",
+                      "pos": "v.",
+                      "meaning": "擦洗，彻底清理（草皮、污垢）"
+                    }
+                  ],
+                  "zh": "然而，若没有规模可观的一批人定期加以清理和铲刷，青草很快就会再次长满整幅地画。"
+                },
+                {
+                  "id": "c16-3-3",
+                  "en": "One reason that the vast majority of hill figures have disappeared is that when the traditions associated with the figures faded, people no longer bothered or remembered to clear away the grass to expose the chalk outline.",
+                  "isHard": true,
+                  "syntaxHtml": "<span class=\"s-main\">One reason <span class=\"s-mod\">【同位/定语从句】that the vast majority of hill figures have disappeared</span> is that</span> <span class=\"s-mod\">【表语从句中嵌套时间状语】when the traditions <span class=\"s-mod\">(associated with the figures)</span> faded,</span> <span class=\"s-main\">people no longer bothered or remembered to clear away the grass to expose the chalk outline.</span>",
+                  "syntaxPlain": "【主句框架】绝大多数山丘地画之所以消失，原因之一在于： ｜ 【时间条件+具体原因】一旦与这些地画相关的传统消退，人们就不再费心或记得去铲草露白垩轮廓了。",
+                  "grammarNote": "经典“One reason that... is that...”表语从句，加上表语从句内部又先插了一个 when 时间状语（associated with the figures 修饰 traditions），导致视觉跨度长。",
+                  "oralTip": "先用中文一句式挑明“绝大多数地画消失的原因之一在于：”，随后顺着时间“当与之相关的传统逐渐消逝后，人们也就不再……”。",
+                  "vocab": [
+                    {
+                      "word": "fade",
+                      "ipa": "/feɪd/",
+                      "pos": "v.",
+                      "meaning": "逐渐消逝，褪色"
+                    },
+                    {
+                      "word": "bother to do",
+                      "ipa": "/ˈbɒðə(r)/",
+                      "pos": "phrase",
+                      "meaning": "费心去做，嫌麻烦而不去做"
+                    },
+                    {
+                      "word": "expose",
+                      "ipa": "/ɪkˈspəʊz/",
+                      "pos": "v.",
+                      "meaning": "暴露，显露出来"
+                    }
+                  ],
+                  "zh": "绝大多数山丘地画之所以消失，原因之一在于：一旦与这些图形相关的传统渐渐消逝，人们便不再想起、也懒得再去铲除杂草以显露底下的白垩轮廓。"
+                },
+                {
+                  "id": "c16-3-4",
+                  "en": "Furthermore, over hundreds of years the outlines would sometimes change due to people not always cutting in exactly the same place, thus creating a different shape to the original geoglyph.",
+                  "isHard": true,
+                  "syntaxHtml": "<span class=\"s-mod\">Furthermore, over hundreds of years</span> <span class=\"s-main\">the outlines would sometimes change</span> <span class=\"s-mod\">【动名词复合结构表原因】due to people not always cutting in exactly the same place, 【分词表结果】thus creating a different shape to the original geoglyph.</span>",
+                  "syntaxPlain": "【主干】此外几百年来图形轮廓有时会走样 ｜ 【原因】因为人们并非每次都在完全相同的位置修整铲刻， ｜ 【结果】从而逐渐形成与最初地画不同的形状。",
+                  "grammarNote": "due to 后面接“people + 否定动名词（not always cutting...）”作复合宾语，意思是“因为人们没有总是在原位铲刻”；thus creating... 为现在分词表自然而然的结果。",
+                  "oralTip": "注意英式用法 a different shape to...（英式英语常用 different to，等同于美式 different from）。",
+                  "vocab": [
+                    {
+                      "word": "outline",
+                      "ipa": "/ˈaʊtlaɪn/",
+                      "pos": "n.",
+                      "meaning": "轮廓，外框线"
+                    }
+                  ],
+                  "zh": "此外，在数百年的时间里，图案的轮廓有时还会走样，这是因为人们清理时并不总是精准地沿着原位置下铲，久而久之便与最初的地画形状有所偏离。"
+                },
+                {
+                  "id": "c16-3-5",
+                  "en": "The fact that any ancient hill figures survive at all in England today is testament to the strength and continuity of local customs and beliefs which, in one case at least, must stretch back over millennia.",
+                  "isHard": true,
+                  "syntaxHtml": "<span class=\"s-main\">The fact <span class=\"s-mod\">【同位语从句】that any ancient hill figures survive at all in England today</span> is testament to the strength and continuity of local customs and beliefs</span> <span class=\"s-mod\">【定语从句+插入】which, (in one case at least), must stretch back over millennia.</span>",
+                  "syntaxPlain": "【主语事实】今日英格兰居然仍有古代地画留存下来这一事实 ｜ 【谓宾】足以证明当地习俗与信仰的强大生命力和延续性—— ｜ 【定语】至少在其中一个例子里，这种传统必定跨越了数千年。",
+                  "grammarNote": "“The fact that... is testament to...”+ 结尾定语从句内插“in one case at least（至少在一个案例中）”；millennia 为 millennium（千年）的复数形式。",
+                  "oralTip": "碰到 The fact that... is testament to...，口译模板：“今日英格兰竟然还能有古代地画保存下来，这本身就充分证明了当地习俗与信仰之顽强和延续不断——至少就某处案例而言，这一传统已绵延了数千年之久。”",
+                  "vocab": [
+                    {
+                      "word": "testament",
+                      "ipa": "/ˈtestəmənt/",
+                      "pos": "n.",
+                      "meaning": "证明，见证（be testament to）"
+                    },
+                    {
+                      "word": "continuity",
+                      "ipa": "/ˌkɒntɪˈnjuːəti/",
+                      "pos": "n.",
+                      "meaning": "连续性，延续性"
+                    },
+                    {
+                      "word": "stretch back",
+                      "ipa": "/stretʃ bæk/",
+                      "pos": "phrase",
+                      "meaning": "（时间上）追溯到，绵延回溯"
+                    },
+                    {
+                      "word": "millennia",
+                      "ipa": "/mɪˈleniə/",
+                      "pos": "n.",
+                      "meaning": "数千年（millennium 的复数）"
+                    }
+                  ],
+                  "zh": "时至今日，英格兰居然还有古代山丘地画留存下来，这一事实本身就充分证明了当地风俗与信仰强大的生命力和延续性——至少就其中一例来看，这样的习俗必定已绵延了数千年。"
+                }
+              ]
+            },
+            {
+              "para": "P4",
+              "paraSummary": "描摹厄芬顿白马极具风格化的瘦长造型与其精确地理位置（陡坡、山丘堡垒旁、古道下）。",
+              "sentences": [
+                {
+                  "id": "c16-4-1",
+                  "en": "The Uffington White Horse is a unique, stylised representation of a horse consisting of a long, sleek back, thin disjointed legs, a streaming tail, and a bird-like beaked head.",
+                  "isHard": true,
+                  "syntaxHtml": "<span class=\"s-main\">The Uffington White Horse is a unique, stylised representation of a horse</span> <span class=\"s-mod\">【现在分词定语+四特征并列】consisting of (1) a long, sleek back, (2) thin disjointed legs, (3) a streaming tail, and (4) a bird-like beaked head.</span>",
+                  "syntaxPlain": "【主干】厄芬顿白马是一种独特且风格化的骏马造型 ｜ 【构成细节】由修长流畅的背部、纤细脱节般的四肢、飘逸的长尾和鸟喙般的头部组成。",
+                  "grammarNote": "consisting of... 等于 which consists of...（由……组成），用并列四个意象精准写出白马抽离写实的“线条感”。",
+                  "oralTip": "visual 画面词要译出画面美感：sleek（流畅光滑）、disjointed（似断非断、分节感）、streaming（迎风飘逸）、beaked（带尖喙的）。",
+                  "vocab": [
+                    {
+                      "word": "stylised",
+                      "ipa": "/ˈstaɪlaɪzd/",
+                      "pos": "adj.",
+                      "meaning": "风格化的，非写实艺术加工的"
+                    },
+                    {
+                      "word": "sleek",
+                      "ipa": "/sliːk/",
+                      "pos": "adj.",
+                      "meaning": "流线型的，流畅光滑的"
+                    },
+                    {
+                      "word": "disjointed",
+                      "ipa": "/dɪsˈdʒɔɪntɪd/",
+                      "pos": "adj.",
+                      "meaning": "分节断开的，似连非连的"
+                    },
+                    {
+                      "word": "beaked",
+                      "ipa": "/biːkt/",
+                      "pos": "adj.",
+                      "meaning": "有鸟喙状嘴的"
+                    }
+                  ],
+                  "zh": "厄芬顿白马是一种独树一帜、高度风格化的骏马造型，由修长流畅的马背、纤细且呈分段感的四条腿、迎风飘逸的长尾，以及一个犹如鸟喙般的头部构成。"
+                },
+                {
+                  "id": "c16-4-2",
+                  "en": "The elegant creature almost melts into the landscape.",
+                  "isHard": false,
+                  "syntaxHtml": "<span class=\"s-main\">The elegant creature almost melts into the landscape.</span>",
+                  "syntaxPlain": "【主干】这优雅的生灵仿佛几乎融进了周围的风景之中。",
+                  "grammarNote": "melts into 拟物化动词（融化进、消融在）。",
+                  "oralTip": "译为“几乎与周围地形景致融为一体”。",
+                  "vocab": [
+                    {
+                      "word": "melt into",
+                      "ipa": "/melt ˈɪntuː/",
+                      "pos": "phrase",
+                      "meaning": "融入，融化消隐于……之中"
+                    }
+                  ],
+                  "zh": "这尊线条优雅的生灵几乎融进了周围的山水景致之中。"
+                },
+                {
+                  "id": "c16-4-3",
+                  "en": "The horse is situated 2.5 km from Uffington village on a steep slope close to the Late Bronze Age* (c. 7th century BCE) hillfort of Uffington Castle and below the Ridgeway, a long-distance Neolithic** track.",
+                  "isHard": true,
+                  "syntaxHtml": "<span class=\"s-main\">The horse is situated 2.5 km from Uffington village</span> <span class=\"s-mod\">【三重地点状语】on a steep slope close to the Late Bronze Age (c. 7th century BCE) hillfort of Uffington Castle 【并列位置】and below the Ridgeway, <span class=\"s-mod\">【同位语】a long-distance Neolithic track.</span></span>",
+                  "syntaxPlain": "【主干】白马坐落在距厄芬顿村2.5公里处 ｜ 【精准坐标】位于一处紧邻青铜时代晚期（约公元前7世纪）厄芬顿城堡山丘堡垒的陡坡上，且处于新石器时代长途古道“山脊路”下方。",
+                  "grammarNote": "三个空间方位串连：距村 2.5 km → 在陡坡上（紧邻某堡垒）→ 在古道下方，最后用同位语交代 Ridgeway 是新石器时代长途路径。",
+                  "oralTip": "空间定位顺着说最清楚，c. 7th century BCE（circa 约公元前7世纪）自然带过即可。",
+                  "vocab": [
+                    {
+                      "word": "be situated",
+                      "ipa": "/ˈsɪtʃueɪtɪd/",
+                      "pos": "phrase",
+                      "meaning": "坐落于，位于"
+                    },
+                    {
+                      "word": "hillfort",
+                      "ipa": "/ˈhɪlfɔːt/",
+                      "pos": "n.",
+                      "meaning": "山丘堡垒（古代筑于山顶的防御性聚落）"
+                    },
+                    {
+                      "word": "c. (circa)",
+                      "ipa": "/ˈsɜːkə/",
+                      "pos": "prep.",
+                      "meaning": "大约（用于年份前）"
+                    },
+                    {
+                      "word": "track",
+                      "ipa": "/træk/",
+                      "pos": "n.",
+                      "meaning": "（熟词僻义）小道，古道"
+                    }
+                  ],
+                  "zh": "这匹白马坐落在距离厄芬顿村2.5公里的一处陡坡上，紧邻青铜时代晚期（约公元前7世纪）的厄芬顿城堡山丘堡垒，下方不远处则是新石器时代的长途古道“山脊之路”。"
+                }
+              ]
+            },
+            {
+              "para": "P5",
+              "paraSummary": "白马周围遍布古墓群，近观难识庐山真面目，宜航拍，但晴天可在白马谷30公里外望见。",
+              "sentences": [
+                {
+                  "id": "c16-5-1",
+                  "en": "The Uffington Horse is also surrounded by Bronze Age burial mounds.",
+                  "isHard": false,
+                  "syntaxHtml": "<span class=\"s-main\">The Uffington Horse is also surrounded by Bronze Age burial mounds.</span>",
+                  "syntaxPlain": "【主干】厄芬顿白马周围还环绕着青铜时代的墓冢（坟丘）。",
+                  "grammarNote": "简单被动句。",
+                  "oralTip": "burial mound 译作“墓冢 / 古坟丘”。",
+                  "vocab": [
+                    {
+                      "word": "burial mound",
+                      "ipa": "/ˈberiəl maʊnd/",
+                      "pos": "n.",
+                      "meaning": "墓冢，古坟堆"
+                    }
+                  ],
+                  "zh": "厄芬顿白马周围同样环绕着诸多青铜时代的墓冢。"
+                },
+                {
+                  "id": "c16-5-2",
+                  "en": "It is not far from the Bronze Age cemetery of Lambourn Seven Barrows, which consists of more than 30 well-preserved burial mounds.",
+                  "isHard": false,
+                  "syntaxHtml": "<span class=\"s-main\">It is not far from the Bronze Age cemetery of Lambourn Seven Barrows,</span> <span class=\"s-mod\">【非限定定语】which consists of more than 30 well-preserved burial mounds.</span>",
+                  "syntaxPlain": "【主干】它离青铜时代兰伯恩七冢墓地也不远， ｜ 【补充】该墓地由30多座保存完好的墓冢组成。",
+                  "grammarNote": "which 指代前面的整个墓地专名。",
+                  "oralTip": "兰伯恩七冢尽管名字带“Seven（七）”，实际上由30多座组成——这里往往是判断题出题点，精读留意！",
+                  "vocab": [
+                    {
+                      "word": "cemetery",
+                      "ipa": "/ˈsemətri/",
+                      "pos": "n.",
+                      "meaning": "墓地，陵园"
+                    },
+                    {
+                      "word": "well-preserved",
+                      "ipa": "/ˌwel prɪˈzɜːvd/",
+                      "pos": "adj.",
+                      "meaning": "保存完好的"
+                    }
+                  ],
+                  "zh": "它距离青铜时代的兰伯恩七冢墓地也并不遥远，而那片墓地里其实共有三十多座保存完好的古墓冢。"
+                },
+                {
+                  "id": "c16-5-3",
+                  "en": "The carving has been placed in such a way as to make it extremely difficult to see from close quarters, and like many geoglyphs is best appreciated from the air.",
+                  "isHard": true,
+                  "syntaxHtml": "<span class=\"s-main\">The carving has been placed <span class=\"s-mod\">in such a way as to make it extremely difficult to see from close quarters,</span> and <span class=\"s-mod\">【插入比较】like many geoglyphs</span> (it) is best appreciated from the air.</span>",
+                  "syntaxPlain": "【主干1】这处雕刻所处的位置十分特殊，令人近距离极难看清全貌， ｜ 【并列2】和许多地画一样，最好是从空中俯瞰欣赏。",
+                  "grammarNote": "in such a way as to do...（以至于……的方式）；make it difficult to see 中的 it 为形式宾语，真正宾语是后面的不定式；from close quarters 是固定搭配“近距离地”。",
+                  "oralTip": "place 放在这里翻译成“位置选得…… / 刻在这样一个角度……”，appreciated 意为“欣赏、领略”。",
+                  "vocab": [
+                    {
+                      "word": "from close quarters",
+                      "ipa": "/kwɔːtəz/",
+                      "pos": "phrase",
+                      "meaning": "近距离地"
+                    },
+                    {
+                      "word": "appreciate",
+                      "ipa": "/əˈpriːʃieɪt/",
+                      "pos": "v.",
+                      "meaning": "（熟词僻义）欣赏，领略"
+                    }
+                  ],
+                  "zh": "这尊雕刻选址的位置非常特别，让人在近处极难看清它的模样；而且就像许多大地艺术一样，它最适合从空中俯瞰欣赏。"
+                },
+                {
+                  "id": "c16-5-4",
+                  "en": "Nevertheless, there are certain areas of the Vale of the White Horse, the valley containing and named after the enigmatic creature, from which an adequate impression may be gained.",
+                  "isHard": true,
+                  "syntaxHtml": "<span class=\"s-mod\">Nevertheless,</span> <span class=\"s-main\">there are certain areas of the Vale of the White Horse</span> <span class=\"s-mod\">【同位语插入】(, the valley containing and named after the enigmatic creature,) 【介词+which 定语】from which an adequate impression may be gained.</span>",
+                  "syntaxPlain": "【主干】不过在“白马谷”（也就是包含这神秘造物并依其得名的山谷）里仍有某些区域， ｜ 【定语】从那些地方还是能够充分领略到它的神韵轮廓。",
+                  "grammarNote": "经典“同位语横插 + 介词 from which 定语后置”：the Vale of the White Horse 和限定它的定语从句 from which... 被逗号间的同位语强行隔开了！containing and named after 共享宾语 the enigmatic creature。",
+                  "oralTip": "先说出地名“白马谷”，用括号插播法顺说“（即怀抱这神秘生灵并因它得名的那片山谷）”，然后再接“里面还是有几处位置，能让你看清大概全貌”。",
+                  "vocab": [
+                    {
+                      "word": "vale",
+                      "ipa": "/veɪl/",
+                      "pos": "n.",
+                      "meaning": "山谷，谷地（诗意/地名用词）"
+                    },
+                    {
+                      "word": "adequate",
+                      "ipa": "/ˈædɪkwət/",
+                      "pos": "adj.",
+                      "meaning": "充分的，相当不错的"
+                    },
+                    {
+                      "word": "impression",
+                      "ipa": "/ɪmˈpreʃn/",
+                      "pos": "n.",
+                      "meaning": "观感，轮廓印象"
+                    }
+                  ],
+                  "zh": "尽管如此，在“白马谷”（也就是囊括并因这一神秘造物而得名的山谷）中，依然有某些区域能让人清晰领略到白马相当完整的轮廓。"
+                },
+                {
+                  "id": "c16-5-5",
+                  "en": "Indeed on a clear day the carving can be seen from up to 30 km away.",
+                  "isHard": false,
+                  "syntaxHtml": "<span class=\"s-mod\">Indeed on a clear day</span> <span class=\"s-main\">the carving can be seen from up to 30 km away.</span>",
+                  "syntaxPlain": "【主干】事实上，在晴朗的日子里，甚至在远至30公里之外也能看到这幅地画。",
+                  "grammarNote": "up to + 数字 表示“高达、远至”。",
+                  "oralTip": "Indeed 语气递进，译为“事实上 / 甚至”。",
+                  "vocab": [
+                    {
+                      "word": "up to",
+                      "ipa": "/ʌp tuː/",
+                      "pos": "phrase",
+                      "meaning": "多达，远至"
+                    }
+                  ],
+                  "zh": "事实上，在天气晴朗的日子里，人们从远至30公里外的地方就能望见这处雕刻。"
+                }
+              ]
+            },
+            {
+              "para": "P6",
+              "paraSummary": "文献最早见于1070与1190年，学界曾仅凭造型酷似前1世纪钱币而猜测它诞生于彼时。",
+              "sentences": [
+                {
+                  "id": "c16-6-1",
+                  "en": "The earliest evidence of a horse at Uffington is from the 1070s CE when 'White Horse Hill' is mentioned in documents from the nearby Abbey of Abingdon, and the first reference to the horse itself is soon after, in 1190 CE.",
+                  "isHard": true,
+                  "syntaxHtml": "<span class=\"s-main\">The earliest evidence of a horse at Uffington is from the 1070s CE</span> <span class=\"s-mod\">【时间定语】when 'White Horse Hill' is mentioned in documents from the nearby Abbey of Abingdon,</span> <span class=\"s-mod\">and</span> <span class=\"s-main\">the first reference to the horse itself is soon after, in 1190 CE.</span>",
+                  "syntaxPlain": "【主句1】有关厄芬顿白马最早的证据出自公元1070年代——附近阿宾登修道院的文件中提到了“白马山”； ｜ 【并列2】而对这匹马本身的首次直接提及则是紧随其后的公元1190年。",
+                  "grammarNote": "and 连接两个并列分句，前句有 when 定语从句修饰 1070s CE。CE = Common Era（公元）。",
+                  "oralTip": "按时间先后顺译，evidence / reference 均可自然地译作“文献证据 / 文字提及”。",
+                  "vocab": [
+                    {
+                      "word": "abbey",
+                      "ipa": "/ˈæbi/",
+                      "pos": "n.",
+                      "meaning": "大修道院"
+                    },
+                    {
+                      "word": "reference",
+                      "ipa": "/ˈrefrəns/",
+                      "pos": "n.",
+                      "meaning": "提及，记载"
+                    }
+                  ],
+                  "zh": "有关厄芬顿有白马的最早文字证据来自公元1070年代，当时附近阿宾登修道院的文献里提到了“白马山”；而首次直接提及白马本身的记录则紧随其后，出现在公元1190年。"
+                },
+                {
+                  "id": "c16-6-2",
+                  "en": "However, the carving is believed to date back much further than that.",
+                  "isHard": false,
+                  "syntaxHtml": "<span class=\"s-mod\">However,</span> <span class=\"s-main\">the carving is believed to date back much further than that.</span>",
+                  "syntaxPlain": "【主干】然而，人们认为这处地画的年代比那要久远得多。",
+                  "grammarNote": "is believed to... 转成主动句“人们普遍认为……”。that 指代11–12世纪。",
+                  "oralTip": "date back much further = 追溯到更早远的年代。",
+                  "vocab": [
+                    {
+                      "word": "date back",
+                      "ipa": "/deɪt bæk/",
+                      "pos": "phrase",
+                      "meaning": "追溯到"
+                    }
+                  ],
+                  "zh": "然而，人们普遍认为这处地画的历史远比文献记载的要久远得多。"
+                },
+                {
+                  "id": "c16-6-3",
+                  "en": "Due to the similarity of the Uffington White Horse to the stylised depictions of horses on 1st century BCE coins, it had been thought that the creature must also date to that period.",
+                  "isHard": true,
+                  "syntaxHtml": "<span class=\"s-mod\">【原因长短语】Due to the similarity of the Uffington White Horse to the stylised depictions of horses on 1st century BCE coins,</span> <span class=\"s-main\">it had been thought that <span class=\"s-mod\">【主语从句】the creature must also date to that period.</span></span>",
+                  "syntaxPlain": "【原因】由于厄芬顿白马与公元前1世纪钱币上风格化的马匹图案十分相似， ｜ 【过去认知】人们过去一直认为它也必定属于那个时期。",
+                  "grammarNote": "特别留意过去完成时被动语态“had been thought”（站在“过去”的角度曾这么认为），这在雅思阅读里几乎就是“下一段要推翻这个旧观点！”的强烈信号！",
+                  "oralTip": "had been thought 一定要翻译出“曾经被认为 / 过去人们一直以为”的反差感，为下段转折做铺垫。",
+                  "vocab": [
+                    {
+                      "word": "similarity",
+                      "ipa": "/ˌsɪməˈlærəti/",
+                      "pos": "n.",
+                      "meaning": "相似性，类似之处"
+                    },
+                    {
+                      "word": "depiction",
+                      "ipa": "/dɪˈpɪkʃn/",
+                      "pos": "n.",
+                      "meaning": "描绘，刻画，图像"
+                    }
+                  ],
+                  "zh": "由于厄芬顿白马与公元前1世纪硬币上风格化的骏马图案颇为相似，人们过去一度以为这尊白马必定也诞生于那个时代。"
+                }
+              ]
+            },
+            {
+              "para": "P7",
+              "paraSummary": "1995年光释光（OSL）土壤测年给出铁证：白马建于公元前1400至600年之间（青铜晚期/铁器早期）。",
+              "sentences": [
+                {
+                  "id": "c16-7-1",
+                  "en": "However, in 1995 Optically Stimulated Luminescence (OSL) testing was carried out by the Oxford Archaeological Unit on soil from two of the lower layers of the horse's body, and from another cut near the base.",
+                  "isHard": true,
+                  "syntaxHtml": "<span class=\"s-mod\">However, in 1995</span> <span class=\"s-main\">Optically Stimulated Luminescence (OSL) testing was carried out by the Oxford Archaeological Unit</span> <span class=\"s-mod\">【双检测对象并列】on soil (1) from two of the lower layers of the horse's body, and (2) from another cut near the base.</span>",
+                  "syntaxPlain": "【主干】然而1995年牛津考古队开展了“光释光（OSL）”检测， ｜ 【采样部位】检测样本来自白马躯干较低处的两个土层，以及靠近底部另一处切口里的土壤。",
+                  "grammarNote": "核心结构是 A was carried out by B on soil（B 对土壤开展了 A 测试），只是把执行主体（牛津考古队）和两个采样来源（from..., and from...）塞到了末尾，同时被动的被采样对象被并列拆分。",
+                  "oralTip": "口译时把被动变成主动更好听：“然而到了1995年，牛津考古队采用光释光（OSL）测年法，对取自白马身体下方两处较低土层以及靠近底部另一切口的土壤进行了检测。”",
+                  "vocab": [
+                    {
+                      "word": "luminescence",
+                      "ipa": "/ˌluːmɪˈnesns/",
+                      "pos": "n.",
+                      "meaning": "发光（OSL：光释光测年法）"
+                    },
+                    {
+                      "word": "unit",
+                      "ipa": "/ˈjuːnɪt/",
+                      "pos": "n.",
+                      "meaning": "小组，分队，研究机构"
+                    }
+                  ],
+                  "zh": "然而在1995年，牛津考古队利用光释光（OSL）技术，对取自白马身躯下层两处土层以及接近底部另一切口处的土壤展开了测年检测。"
+                },
+                {
+                  "id": "c16-7-2",
+                  "en": "The result was a date for the horse's construction somewhere between 1400 and 600 BCE – in other words, it had a Late Bronze Age or Early Iron Age origin.",
+                  "isHard": false,
+                  "syntaxHtml": "<span class=\"s-main\">The result was a date for the horse's construction somewhere between 1400 and 600 BCE</span> <span class=\"s-mod\">– in other words, it had a Late Bronze Age or Early Iron Age origin.</span>",
+                  "syntaxPlain": "【主干】结果显示白马修筑年代在公元前1400至600年之间——换句话说，它起源于青铜时代晚期或铁器时代早期。",
+                  "grammarNote": "in other words 对年份范围做历史分期转述。",
+                  "oralTip": "somewhere between... 意为“大致在……之间”。",
+                  "vocab": [
+                    {
+                      "word": "origin",
+                      "ipa": "/ˈɒrɪdʒɪn/",
+                      "pos": "n.",
+                      "meaning": "起源，年代由来"
+                    }
+                  ],
+                  "zh": "检测结果将其修建年代锁定在公元前1400年至公元前600年之间——换言之，它起源于青铜时代晚期或铁器时代早期。"
+                }
+              ]
+            },
+            {
+              "para": "P8",
+              "paraSummary": "考证白马功用：或为山丘堡垒部落的疆域图腾，或为祭祀本土神话马神（如威尔士女神 Rhiannon，而非晚至1世纪才传入的凯尔特女神 Epona）。",
+              "sentences": [
+                {
+                  "id": "c16-8-1",
+                  "en": "The latter end of this date range would tie the carving of the horse in with occupation of the nearby Uffington hillfort, indicating that it may represent a tribal emblem marking the land of the inhabitants of the hillfort.",
+                  "isHard": true,
+                  "syntaxHtml": "<span class=\"s-main\">The latter end of this date range would tie the carving of the horse in with occupation of the nearby Uffington hillfort,</span> <span class=\"s-mod\">【分词结果】indicating that it may represent a tribal emblem <span class=\"s-mod\">【分词定语】marking the land of the inhabitants of the hillfort.</span></span>",
+                  "syntaxPlain": "【主干】这一时间区间的偏晚部分（前600年左右）恰好能把刻马与附近厄芬顿山丘堡垒的有人驻守时期联系起来， ｜ 【推论】表明它或许是一个部落徽记，用来标记这座堡垒居民的领地。",
+                  "grammarNote": "记住高频词组 tie A in with B（把 A 与 B 联系/关联起来）；the latter end 指公元前1400–600年区间的较晚一端（即公元前7–6世纪）；indicating that... 为现在分词引导自然推断，内部又带了一个 marking... 的现在分词短语作后置定语。",
+                  "oralTip": "一层一层顺下去翻：“这一年份区间的后半段，正好与附近厄芬顿山丘堡垒的居住时期相吻合，这就表明白马也许是个部落图腾，用来划定堡垒居民的领地。”",
+                  "vocab": [
+                    {
+                      "word": "tie... in with",
+                      "ipa": "/taɪ ɪn wɪð/",
+                      "pos": "phrase",
+                      "meaning": "把……与……联系起来，相吻合"
+                    },
+                    {
+                      "word": "occupation",
+                      "ipa": "/ˌɒkjuˈpeɪʃn/",
+                      "pos": "n.",
+                      "meaning": "（熟词僻义）居住，占领驻守时期"
+                    },
+                    {
+                      "word": "tribal emblem",
+                      "ipa": "/ˈtraɪbl ˈembləm/",
+                      "pos": "n.",
+                      "meaning": "部落图腾，部落徽记"
+                    },
+                    {
+                      "word": "inhabitant",
+                      "ipa": "/ɪnˈhæbɪtənt/",
+                      "pos": "n.",
+                      "meaning": "居民，栖居者"
+                    }
+                  ],
+                  "zh": "这一年代区间的偏晚阶段恰好能与附近厄芬顿山丘堡垒的驻守时期联系起来，这意味着白马或许是一种部落徽记，用来标记这座堡垒居民的领地范围。"
+                },
+                {
+                  "id": "c16-8-2",
+                  "en": "Alternatively, the carving may have been carried out during a Bronze or Iron Age ritual.",
+                  "isHard": false,
+                  "syntaxHtml": "<span class=\"s-mod\">Alternatively,</span> <span class=\"s-main\">the carving may have been carried out during a Bronze or Iron Age ritual.</span>",
+                  "syntaxPlain": "【主干】另一种可能是，这幅地画是在青铜或铁器时代的一次宗教仪式期间雕刻出来的。",
+                  "grammarNote": "may have been carried out：情态动词 + 完成时被动，表对过去可能性的推测。",
+                  "oralTip": "Alternatively 固定开头译为“另一种可能是 / 或者”。",
+                  "vocab": [
+                    {
+                      "word": "ritual",
+                      "ipa": "/ˈrɪtʃuəl/",
+                      "pos": "n.",
+                      "meaning": "仪式，宗教典礼"
+                    }
+                  ],
+                  "zh": "另一种可能是，这尊地画是在青铜时代或铁器时代的某次祭祀仪式期间雕琢而成的。"
+                },
+                {
+                  "id": "c16-8-3",
+                  "en": "Some researchers see the horse as representing the Celtic*** horse goddess Epona, who was worshipped as a protector of horses, and for her associations with fertility.",
+                  "isHard": true,
+                  "syntaxHtml": "<span class=\"s-main\">Some researchers see the horse as representing the Celtic horse goddess Epona,</span> <span class=\"s-mod\">【非限定定语从句】who was worshipped (1) as a protector of horses, and (2) for her associations with fertility.</span>",
+                  "syntaxPlain": "【主干】有些研究者认为白马象征着凯尔特马神艾波娜（Epona）， ｜ 【补充】她作为马匹的守护神以及因与生育/丰产的关联而受人崇拜。",
+                  "grammarNote": "see A as representing B（认为 A 象征 B）；who 从句里出现不对等结构并列：as a protector（作为……）and for her associations（因……而），共享谓语 was worshipped。",
+                  "oralTip": "fertility 在考古和人类学中通常译作“生育力 / 繁衍丰产”。",
+                  "vocab": [
+                    {
+                      "word": "see... as",
+                      "ipa": "/siː æz/",
+                      "pos": "phrase",
+                      "meaning": "将……视为，认为……是"
+                    },
+                    {
+                      "word": "worship",
+                      "ipa": "/ˈwɜːʃɪp/",
+                      "pos": "v.",
+                      "meaning": "崇拜，供奉"
+                    },
+                    {
+                      "word": "fertility",
+                      "ipa": "/fəˈtɪləti/",
+                      "pos": "n.",
+                      "meaning": "生育力，丰饶多产"
+                    }
+                  ],
+                  "zh": "一些研究者认为，这匹白马象征着凯尔特人的马神艾波娜——她既作为马匹的守护神受人供奉，也因与繁衍丰饶相关而备受崇拜。"
+                },
+                {
+                  "id": "c16-8-4",
+                  "en": "However, the cult of Epona was not imported from Gaul (France) until around the first century CE.",
+                  "isHard": false,
+                  "syntaxHtml": "<span class=\"s-mod\">However,</span> <span class=\"s-main\">the cult of Epona was not imported from Gaul (France) until around the first century CE.</span>",
+                  "syntaxPlain": "【主干】然而，对艾波娜的崇拜直到公元1世纪左右才从高卢（今法国）传入英国。",
+                  "grammarNote": "not... until...（直到……才……），直接推翻前一句的假说。",
+                  "oralTip": "cult 在考古与宗教史里并无贬义，译为“崇拜、教派、信仰”；先找时间“直到公元1世纪才传入”。",
+                  "vocab": [
+                    {
+                      "word": "cult",
+                      "ipa": "/kʌlt/",
+                      "pos": "n.",
+                      "meaning": "宗教崇拜，信仰体系"
+                    },
+                    {
+                      "word": "import",
+                      "ipa": "/ɪmˈpɔːt/",
+                      "pos": "v.",
+                      "meaning": "引入，传入"
+                    }
+                  ],
+                  "zh": "然而，对艾波娜的信仰直到公元1世纪前后才从高卢（即如今的法国）传入不列颠。"
+                },
+                {
+                  "id": "c16-8-5",
+                  "en": "This date is at least six centuries after the Uffington Horse was probably carved.",
+                  "isHard": false,
+                  "syntaxHtml": "<span class=\"s-main\">This date is at least six centuries after the Uffington Horse was probably carved.</span>",
+                  "syntaxPlain": "【主干】这一时间比厄芬顿白马大概被刻出来的年代足足晚了至少六个世纪。",
+                  "grammarNote": "时间差对比：前7–6世纪造马 vs 公元1世纪传教，相差 600+ 年。",
+                  "oralTip": "口译时强调“比……晚了至少600年”，逻辑一下就亮了。",
+                  "vocab": [
+                    {
+                      "word": "century",
+                      "ipa": "/ˈsentʃəri/",
+                      "pos": "n.",
+                      "meaning": "世纪，百年"
+                    }
+                  ],
+                  "zh": "这个时间比厄芬顿白马极可能被雕刻出来的年代至少晚了六个世纪。"
+                },
+                {
+                  "id": "c16-8-6",
+                  "en": "Nevertheless, the horse had great ritual and economic significance during the Bronze and Iron Ages, as attested by its depictions on jewellery and other metal objects.",
+                  "isHard": true,
+                  "syntaxHtml": "<span class=\"s-mod\">Nevertheless,</span> <span class=\"s-main\">the horse had great ritual and economic significance during the Bronze and Iron Ages,</span> <span class=\"s-mod\">【as 省略式非限定定语】as (was) attested by its depictions on jewellery and other metal objects.</span>",
+                  "syntaxPlain": "【主干】尽管如此，马在青铜与铁器时代仍具有重大的宗教仪式和经济意义， ｜ 【例证】珠宝及其他金属器物上的马形图案便证实了这一点。",
+                  "grammarNote": "as attested by... 等于 as is/was attested by...（正如……所证实的那样），属于精炼的“as + 过去分词”插入语。",
+                  "oralTip": "as attested by 固定口译：“正如……（文物/图案）所证明的那样”，或反过来说“这一点可以从……上看出”。",
+                  "vocab": [
+                    {
+                      "word": "significance",
+                      "ipa": "/sɪɡˈnɪfɪkəns/",
+                      "pos": "n.",
+                      "meaning": "重要性，意义"
+                    },
+                    {
+                      "word": "attest",
+                      "ipa": "/əˈtest/",
+                      "pos": "v.",
+                      "meaning": "证实，证明"
+                    }
+                  ],
+                  "zh": "尽管如此，马在青铜时代和铁器时代仍具有极其重大的祭祀与经济意义，这一点从当时珠宝和其他金属器物上的马匹图案便可得到证实。"
+                },
+                {
+                  "id": "c16-8-7",
+                  "en": "It is possible that the carving represents a goddess in native mythology, such as Rhiannon, described in later Welsh mythology as a beautiful woman dressed in gold and riding a white horse.",
+                  "isHard": true,
+                  "syntaxHtml": "<span class=\"s-main\">It is possible that the carving represents a goddess in native mythology,</span> <span class=\"s-mod\">such as Rhiannon, 【过去分词定语 + 并列分词】described in later Welsh mythology as a beautiful woman <span class=\"s-mod\">(dressed in gold and riding a white horse).</span></span>",
+                  "syntaxPlain": "【主干】这幅雕刻有可能代表本土神话中的一位女神（例如莉安农）， ｜ 【女神特征】在后世的威尔士神话中，她被描绘成一位身着金衣、骑着白马的美人。",
+                  "grammarNote": "It is possible that... 形式主语开头；结尾 a beautiful woman 后面一并列了两个对称的定语：dressed in gold（穿金衣的）和 riding a white horse（骑白马的）。",
+                  "oralTip": "先主干“这处雕刻也有可能代表着本土神话中的某位女神，比如莉安农”，后接“在后来的威尔士神话里，她被描述为……”。",
+                  "vocab": [
+                    {
+                      "word": "native",
+                      "ipa": "/ˈneɪtɪv/",
+                      "pos": "adj.",
+                      "meaning": "本土的，当地原生的"
+                    },
+                    {
+                      "word": "mythology",
+                      "ipa": "/mɪˈθɒlədʒi/",
+                      "pos": "n.",
+                      "meaning": "神话（体系）"
+                    }
+                  ],
+                  "zh": "这尊地画也有可能代表本土神话中的某位女神，例如莉安农——在后来的威尔士神话里，她被描绘为一位身着华美金衣、骑乘白马的女子。"
+                }
+              ]
+            },
+            {
+              "para": "P9",
+              "paraSummary": "地画本属易消逝的“临时性表达”，但这非但无损其价值，反而让我们得以窥见先民的心智与自然观。",
+              "sentences": [
+                {
+                  "id": "c16-9-1",
+                  "en": "The fact that geoglyphs can disappear easily, along with their associated rituals and meaning, indicates that they were never intended to be anything more than temporary gestures.",
+                  "isHard": true,
+                  "syntaxHtml": "<span class=\"s-main\">The fact <span class=\"s-mod\">【同位语从句】that geoglyphs can disappear easily, (along with their associated rituals and meaning,)</span> indicates that they were never intended to be anything more than temporary gestures.</span>",
+                  "syntaxPlain": "【主语事实】地画及其相关仪式和意义很容易消失这一事实 ｜ 【谓宾推论】表明人们最初本就没打算把它们做成永久事物，而只是某种短暂临时性的表达姿态。",
+                  "grammarNote": "全篇压轴“The fact that... indicates that...”！记住搭配“never intended to be anything more than X”=“从来都无意成为比 X 更永久的东西，只不过是 X 罢了”。",
+                  "oralTip": "along with... 放前面跟“地画”一起译；never... anything more than... 直接痛快译成“本来就不过是……罢了”。",
+                  "vocab": [
+                    {
+                      "word": "associated",
+                      "ipa": "/əˈsəʊsieɪtɪd/",
+                      "pos": "adj.",
+                      "meaning": "相关的，伴随的"
+                    },
+                    {
+                      "word": "temporary gesture",
+                      "ipa": "/ˈtemprəri ˈdʒestʃə(r)/",
+                      "pos": "n.",
+                      "meaning": "临时性的姿态/表达行为"
+                    }
+                  ],
+                  "zh": "地画连同与之相关的仪式和象征意义都极易消失，这一事实表明：创作它们的先民或许本就只打算将其作为一种临时性的表达姿态，而非追求永恒。"
+                },
+                {
+                  "id": "c16-9-2",
+                  "en": "But this does not lessen their importance.",
+                  "isHard": false,
+                  "syntaxHtml": "<span class=\"s-main\">But this does not lessen their importance.</span>",
+                  "syntaxPlain": "【主干】但这丝毫不减损它们的重要性。",
+                  "grammarNote": "简单转折，lessen 作动词“减弱、减损”。",
+                  "oralTip": "短促有力直接口译即可。",
+                  "vocab": [
+                    {
+                      "word": "lessen",
+                      "ipa": "/ˈlesn/",
+                      "pos": "v.",
+                      "meaning": "减少，降低，削弱"
+                    }
+                  ],
+                  "zh": "但这并不减损它们的重要价值。"
+                },
+                {
+                  "id": "c16-9-3",
+                  "en": "These giant carvings are a fascinating glimpse into the minds of their creators and how they viewed the landscape in which they lived.",
+                  "isHard": false,
+                  "syntaxHtml": "<span class=\"s-main\">These giant carvings are a fascinating glimpse into (1) the minds of their creators and (2) how they viewed the landscape <span class=\"s-mod\">【定语】in which they lived.</span></span>",
+                  "syntaxPlain": "【主干】这些巨型雕刻让我们得以一窥迷人图景： ｜ 【双宾语】既洞察创造者的心灵世界，也看清他们如何看待自己赖以生存的那片山水环境。",
+                  "grammarNote": "glimpse into 后并列两个对象：名词短语（the minds...）+ 宾语从句（how they viewed...），其中 landscape 又带了 in which 定语。",
+                  "oralTip": "a fascinating glimpse into... 固定优美口译：“令人着迷地一窥…… / 为我们打开了一扇窥见……的迷人窗口”。",
+                  "vocab": [
+                    {
+                      "word": "glimpse",
+                      "ipa": "/ɡlɪmps/",
+                      "pos": "n.",
+                      "meaning": "一瞥，一窥（a glimpse into...）"
+                    },
+                    {
+                      "word": "creator",
+                      "ipa": "/kriˈeɪtə(r)/",
+                      "pos": "n.",
+                      "meaning": "创造者，创作者"
+                    }
+                  ],
+                  "zh": "这些宏伟的雕刻为我们打开了一扇迷人的窗口，让我们得以一窥先民的精神世界，以及他们是如何看待自己所栖居的那片大地风貌的。"
+                }
+              ]
+            }
+          ],
+          "handout": {
+            "summary": "《厄芬顿白马》属于考古论证型阅读：围绕英国白垩地画的年代争议与文化用途展开，重点训练“同位语套娃”“名词性主语从句（The fact that...）”以及“旧观点（had been thought）vs 新证据（OSL testing）”的对比信号。",
+            "keyPoints": [
+              "主语从句顺译：The fact that so many survive... is testament to... 可先译“有这么多留存下来这一事实，本身就证明了……”。",
+              "时间转折定位：遇到 had been thought / previously assumed 后必跟转折词（however / in fact / later tests），正是判断题高频出题点。",
+              "并列视觉描摹：P4 段用一串名词短语勾勒白马特征（slender body, disjointed legs, streaming tail），口译时逐项点出即可。",
+              "文化专有名词处理：OSL、Bronze Age、Iron Age、Epona 等首次出现保留核心概念即可，不必纠结音译细节。"
+            ],
+            "synonymPairs": [
+              {
+                "en": "testament to",
+                "para": "evidence of / proof of",
+                "zh": "……的证明/佐证"
+              },
+              {
+                "en": "enigma",
+                "para": "mystery / puzzle",
+                "zh": "谜团，难解之谜"
+              },
+              {
+                "en": "continuity",
+                "para": "persistence / unbroken tradition",
+                "zh": "延续性，连贯性"
+              },
+              {
+                "en": "imported",
+                "para": "introduced / brought in",
+                "zh": "传入，引进"
+              },
+              {
+                "en": "tribal territory",
+                "para": "clan boundary / regional border",
+                "zh": "部落疆域"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "hw-2026-12-09-s1",
+      "subject": "speaking",
+      "date": "2026-12-09",
+      "course": "口语1：Part1 基本答题思路和框架",
+      "title": "Part 1 日常问答 3 题口语稿与直播批改",
+      "liveCheckNote": "在网校预约口语批改时间，根据预约时间参加直播口语批改，参加完成后将直播截图或笔记截图上传，即为完成作业。",
+      "framework": [
+        {
+          "step": "1. 直接回应（Direct Answer）",
+          "desc": "第一句开门见山给出明确态度（Yes / No / Well, it depends），别绕弯。"
+        },
+        {
+          "step": "2. 1–2 个理由或小例子（Reason & Example）",
+          "desc": "用日常生活场景撑起细节（如早高峰地铁、周末咖啡馆、出门前照镜子）。"
+        },
+        {
+          "step": "3. 对比或感受收尾（Contrast & Feeling）",
+          "desc": "补一句时间/地点对比或个人感受，整题控制在 25–35 秒（约 55–75 词）。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "s1-q1",
+          "en": "Is the city where you live crowded?",
+          "zh": "你居住的城市拥挤吗？",
+          "angleTips": [
+            "直接切入：先说明城市整体人口比较多，或分时段/区域作答（工作日早晚高峰 vs 周末郊区）。",
+            "具体画面：举一个生活细节，比如早高峰地铁站排队、热门商圈或主干道堵车。",
+            "平衡感受：虽然热闹拥挤，但也正因为如此，生活设施和交通非常便利。"
+          ],
+          "usefulChunks": [
+            {
+              "en": "densely populated",
+              "zh": "人口稠密的"
+            },
+            {
+              "en": "during rush hour",
+              "zh": "在早晚高峰期"
+            },
+            {
+              "en": "packed like sardines",
+              "zh": "像沙丁鱼罐头一样挤（地道习语，适度使用）"
+            },
+            {
+              "en": "vibrant and convenient",
+              "zh": "充满活力且便利的"
+            }
+          ],
+          "sampleEn": "Yes, it can get quite crowded, especially in the city centre during rush hour. On weekday mornings, subway stations are usually packed with commuters heading to work. However, if you move away from the main commercial areas toward the suburbs or parks at weekends, the atmosphere feels much quieter and more spacious.",
+          "sampleZh": "是的，确实挺拥挤的，尤其是市中心在早晚高峰的时候。工作日早上，地铁站通常挤满了赶着上班的通勤族。不过到了周末，只要离开主要商圈去往郊区或公园，氛围就会安静宽敞得多。"
+        },
+        {
+          "id": "s1-q2",
+          "en": "Do you like chatting with friends?",
+          "zh": "你喜欢和朋友聊天吗？",
+          "angleTips": [
+            "明确态度：非常喜欢，这是我平时放松解压最直接的方式。",
+            "聊什么 & 怎么聊：既可以面对面喝杯东西闲聊近况，平时忙的时候也会在微信上发语音分享日常趣事。",
+            "情绪价值：和朋友吐槽压力或互相打气后，心情会瞬间轻松很多。"
+          ],
+          "usefulChunks": [
+            {
+              "en": "catch up with friends",
+              "zh": "和朋友叙旧、聊近况"
+            },
+            {
+              "en": "a great stress reliever",
+              "zh": "很好的解压方式"
+            },
+            {
+              "en": "chat over a cup of coffee",
+              "zh": "喝着咖啡闲聊"
+            },
+            {
+              "en": "share funny moments",
+              "zh": "分享有趣的小事"
+            }
+          ],
+          "sampleEn": "Definitely yes. Chatting with friends is one of my favourite ways to unwind after a busy day of studying. Whenever we have free time, we like to catch up over a cup of coffee and talk about everything from daily routines to recent films. Even a short conversation on the phone helps relieve stress and keeps me in a good mood.",
+          "sampleZh": "当然喜欢。和朋友聊天是我在忙碌学习一天后最喜欢的放松方式之一。只要有空，我们就会喝着咖啡叙旧，从日常琐事聊到最近的电影。哪怕只是打个简短的电话聊几句，也能帮我缓解压力，保持好心情。"
+        },
+        {
+          "id": "s1-q3",
+          "en": "Do you like looking at yourself in the mirror? How often?",
+          "zh": "你喜欢照镜子吗？多久照一次？",
+          "angleTips": [
+            "真实自然定位：谈不上特别“喜欢”，但每天出于整理仪容的习惯肯定会照（避免回答太单一）。",
+            "回答第二问 How often：明确频率——每天早晚洗漱和出门前都会看两眼，一天大约两三次。",
+            "具体目的：主要是确认头发没有乱、衣服搭配得体，这样出门或上课会更有精神和自信。"
+          ],
+          "usefulChunks": [
+            {
+              "en": "check my appearance",
+              "zh": "检查仪容仪表"
+            },
+            {
+              "en": "two or three times a day",
+              "zh": "一天两三次"
+            },
+            {
+              "en": "before heading out",
+              "zh": "出门前"
+            },
+            {
+              "en": "look neat and presentable",
+              "zh": "看起来整洁得体"
+            }
+          ],
+          "sampleEn": "Not really out of vanity, to be honest, but I do look in the mirror fairly regularly as part of my daily routine. Usually, I check myself two or three times a day, mainly in the morning before heading out and once after washing my face at night. It is simply a practical way to make sure my hair and outfit look neat and presentable.",
+          "sampleZh": "老实说谈不上特别爱照，但作为日常习惯我确实会定期照镜子。通常我一天会看两三次，主要是在早上出门前以及晚上洗完脸之后。这只是为了确认自己的发型和穿搭整洁得体，算是一个很实用的习惯。"
+        }
+      ]
+    }
+  ]
+}

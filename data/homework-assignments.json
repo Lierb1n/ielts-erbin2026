@@ -2228,5 +2228,579 @@
         }
       ]
     }
+  ],
+  "speakingDailyLogs": [
+    {
+      "id": "sp-daily-2026-12-09",
+      "date": "2026-12-09",
+      "title": "口语 20 句（#1 Myself · #2 Family）+ 个人话题",
+      "sections": [
+        {
+          "heading": "#1 Myself",
+          "items": [
+            {
+              "num": 1,
+              "en": "My interests are manifold, including fitness, reading and playing computer games.",
+              "underlines": [
+                "manifold"
+              ],
+              "backbone": [
+                [
+                  "主",
+                  "My interests"
+                ],
+                [
+                  "系",
+                  "are"
+                ],
+                [
+                  "表",
+                  "manifold"
+                ]
+              ],
+              "mod": "举例 including...",
+              "vocab": [
+                {
+                  "word": "manifold",
+                  "meaning": "adj. 多种多样的"
+                }
+              ],
+              "phrases": "manifold interests（多种兴趣） / including A, B and C（包括……） / play computer games（玩电脑游戏）"
+            },
+            {
+              "num": 2,
+              "en": "I enjoy playing games in my leisure time.",
+              "underlines": [
+                "leisure"
+              ],
+              "backbone": [
+                [
+                  "主",
+                  "I"
+                ],
+                [
+                  "谓",
+                  "enjoy"
+                ],
+                [
+                  "宾",
+                  "playing games"
+                ]
+              ],
+              "mod": "状语 in my leisure time",
+              "vocab": [
+                {
+                  "word": "leisure",
+                  "meaning": "n./adj. 空闲（的）、闲暇（的）"
+                }
+              ],
+              "phrases": "enjoy doing sth.（喜欢做……） / in my leisure time（在空闲时间）"
+            },
+            {
+              "num": 3,
+              "en": "I’m fond of sports and especially like playing basketball.",
+              "underlines": [
+                "fond"
+              ],
+              "backbone": [
+                [
+                  "主",
+                  "I"
+                ],
+                [
+                  "谓",
+                  "am fond of"
+                ],
+                [
+                  "宾",
+                  "sports"
+                ],
+                [
+                  "并列",
+                  "like playing basketball"
+                ]
+              ],
+              "mod": null,
+              "vocab": [
+                {
+                  "word": "fond",
+                  "meaning": "adj. 喜爱的"
+                }
+              ],
+              "phrases": "be fond of sth./doing（喜爱……） / especially like doing（尤其喜欢……）"
+            },
+            {
+              "num": 4,
+              "en": "My hobby of climbing mountains keeps me fit and close to nature.",
+              "underlines": [],
+              "backbone": [
+                [
+                  "主",
+                  "My hobby"
+                ],
+                [
+                  "谓",
+                  "keeps"
+                ],
+                [
+                  "宾",
+                  "me"
+                ],
+                [
+                  "补",
+                  "fit and close to nature"
+                ]
+              ],
+              "mod": "后置定语 of climbing mountains",
+              "vocab": [],
+              "phrases": "keep sb. fit（保持健康） / close to nature（亲近自然） / hobby of doing（做……的爱好）"
+            },
+            {
+              "num": 5,
+              "en": "Collecting stamps educates me in a variety of ways.",
+              "underlines": [
+                "variety"
+              ],
+              "backbone": [
+                [
+                  "主",
+                  "Collecting stamps"
+                ],
+                [
+                  "谓",
+                  "educates"
+                ],
+                [
+                  "宾",
+                  "me"
+                ]
+              ],
+              "mod": "方式状语 in a variety of ways",
+              "vocab": [
+                {
+                  "word": "variety",
+                  "meaning": "n. 多样化、种种"
+                }
+              ],
+              "phrases": "in a variety of ways（以各种方式） / educate sb.（增长某人见识）"
+            },
+            {
+              "num": 6,
+              "en": "I’m diligent, modest and kind-hearted.",
+              "underlines": [
+                "diligent",
+                "modest",
+                "kind-hearted"
+              ],
+              "backbone": [
+                [
+                  "主",
+                  "I"
+                ],
+                [
+                  "系",
+                  "am"
+                ],
+                [
+                  "表",
+                  "diligent, modest and kind-hearted"
+                ]
+              ],
+              "mod": null,
+              "vocab": [
+                {
+                  "word": "diligent",
+                  "meaning": "adj. 勤奋的"
+                },
+                {
+                  "word": "modest",
+                  "meaning": "adj. 谦虚的"
+                },
+                {
+                  "word": "kind-hearted",
+                  "meaning": "adj. 善良热心的"
+                }
+              ],
+              "phrases": "diligent, modest and kind-hearted（描述个人性格的三联形容词）"
+            },
+            {
+              "num": 7,
+              "en": "I’m always ready to help people in need.",
+              "underlines": [],
+              "backbone": [
+                [
+                  "主",
+                  "I"
+                ],
+                [
+                  "系",
+                  "am"
+                ],
+                [
+                  "表",
+                  "ready to help people"
+                ]
+              ],
+              "mod": "后置定语 in need",
+              "vocab": [],
+              "phrases": "be always ready to do（总是乐于做……） / people in need（有需要的人）"
+            },
+            {
+              "num": 8,
+              "en": "Sensible of my shortcoming, I always try to overcome it.",
+              "underlines": [
+                "Sensible",
+                "shortcoming"
+              ],
+              "backbone": [
+                [
+                  "主",
+                  "I"
+                ],
+                [
+                  "谓",
+                  "try"
+                ],
+                [
+                  "宾",
+                  "to overcome it"
+                ]
+              ],
+              "mod": "原因状语 Sensible of...",
+              "vocab": [
+                {
+                  "word": "sensible",
+                  "meaning": "adj. 意识到的（非明智）"
+                },
+                {
+                  "word": "shortcoming",
+                  "meaning": "n. 缺点、短处"
+                }
+              ],
+              "phrases": "be sensible of sth.（意识到……） / try to overcome sth.（努力克服……）"
+            },
+            {
+              "num": 9,
+              "en": "Being timid is my greatest shortcoming.",
+              "underlines": [
+                "timid"
+              ],
+              "backbone": [
+                [
+                  "主",
+                  "Being timid"
+                ],
+                [
+                  "系",
+                  "is"
+                ],
+                [
+                  "表",
+                  "my greatest shortcoming"
+                ]
+              ],
+              "mod": null,
+              "vocab": [
+                {
+                  "word": "timid",
+                  "meaning": "adj. 胆小的、羞怯的"
+                }
+              ],
+              "phrases": "Being + adj. is my greatest shortcoming（……是我最大的缺点）"
+            },
+            {
+              "num": 10,
+              "en": "I’m an outgoing boy who likes to make friends with people.",
+              "underlines": [],
+              "backbone": [
+                [
+                  "主",
+                  "I"
+                ],
+                [
+                  "系",
+                  "am"
+                ],
+                [
+                  "表",
+                  "an outgoing boy"
+                ]
+              ],
+              "mod": "定语从句 who likes to...",
+              "vocab": [],
+              "phrases": "an outgoing boy（外向的男孩） / make friends with sb.（与某人交朋友）"
+            },
+            {
+              "num": 11,
+              "en": "Being easy-going, I’m able to get along well with most of the people I know.",
+              "underlines": [
+                "easy-going"
+              ],
+              "backbone": [
+                [
+                  "主",
+                  "I"
+                ],
+                [
+                  "谓",
+                  "am able to get along well with"
+                ],
+                [
+                  "宾",
+                  "most of the people"
+                ]
+              ],
+              "mod": "原因状语 Being easy-going；定语从句 (that) I know",
+              "vocab": [
+                {
+                  "word": "easy-going",
+                  "meaning": "adj. 随和的、好相处的"
+                }
+              ],
+              "phrases": "be easy-going（随和） / be able to do（能够做……） / get along well with（相处融洽）"
+            },
+            {
+              "num": 12,
+              "en": "With a strong determination to succeed, I make steady progress in my studies.",
+              "underlines": [
+                "steady"
+              ],
+              "backbone": [
+                [
+                  "主",
+                  "I"
+                ],
+                [
+                  "谓",
+                  "make"
+                ],
+                [
+                  "宾",
+                  "steady progress"
+                ]
+              ],
+              "mod": "状语 With a strong determination... / in my studies",
+              "vocab": [
+                {
+                  "word": "steady",
+                  "meaning": "adj. 稳步的、持续的"
+                }
+              ],
+              "phrases": "a strong determination to succeed（成功决心） / make steady progress in（稳步进步）"
+            }
+          ]
+        },
+        {
+          "heading": "#2 Family",
+          "items": [
+            {
+              "num": 13,
+              "en": "My father is from a working-class background.",
+              "underlines": [
+                "working-class"
+              ],
+              "backbone": [
+                [
+                  "主",
+                  "My father"
+                ],
+                [
+                  "系",
+                  "is"
+                ],
+                [
+                  "表",
+                  "from a working-class background"
+                ]
+              ],
+              "mod": null,
+              "vocab": [
+                {
+                  "word": "working-class",
+                  "meaning": "adj. 工人阶级的、工薪阶层的"
+                }
+              ],
+              "phrases": "be from a ... background（出身于……背景）"
+            },
+            {
+              "num": 14,
+              "en": "My father works hard to support the family.",
+              "underlines": [],
+              "backbone": [
+                [
+                  "主",
+                  "My father"
+                ],
+                [
+                  "谓",
+                  "works"
+                ]
+              ],
+              "mod": "目的状语 to support the family",
+              "vocab": [],
+              "phrases": "work hard to do（努力工作以……） / support the family（养家糊口）"
+            },
+            {
+              "num": 15,
+              "en": "My father is the backbone of my family.",
+              "underlines": [
+                "backbone"
+              ],
+              "backbone": [
+                [
+                  "主",
+                  "My father"
+                ],
+                [
+                  "系",
+                  "is"
+                ],
+                [
+                  "表",
+                  "the backbone"
+                ]
+              ],
+              "mod": "后置定语 of my family",
+              "vocab": [
+                {
+                  "word": "backbone",
+                  "meaning": "n. 支柱、顶梁柱"
+                }
+              ],
+              "phrases": "the backbone of the family（家庭的顶梁柱）"
+            },
+            {
+              "num": 16,
+              "en": "My family is a two-career family with both my parents working.",
+              "underlines": [],
+              "backbone": [
+                [
+                  "主",
+                  "My family"
+                ],
+                [
+                  "系",
+                  "is"
+                ],
+                [
+                  "表",
+                  "a two-career family"
+                ]
+              ],
+              "mod": "伴随结构 with both my parents working",
+              "vocab": [],
+              "phrases": "a two-career family（双职工家庭） / with + sb. + doing（伴随情况）"
+            },
+            {
+              "num": 17,
+              "en": "The decision power of family affairs is in the hands of my mother.",
+              "underlines": [
+                "affairs"
+              ],
+              "backbone": [
+                [
+                  "主",
+                  "The decision power"
+                ],
+                [
+                  "系",
+                  "is"
+                ],
+                [
+                  "表",
+                  "in the hands of my mother"
+                ]
+              ],
+              "mod": "后置定语 of family affairs",
+              "vocab": [
+                {
+                  "word": "affairs",
+                  "meaning": "n. 事务、事情"
+                }
+              ],
+              "phrases": "family affairs（家庭事务） / be in the hands of sb.（掌握在某人手中）"
+            },
+            {
+              "num": 18,
+              "en": "I have no say in family affairs.",
+              "underlines": [],
+              "backbone": [
+                [
+                  "主",
+                  "I"
+                ],
+                [
+                  "谓",
+                  "have"
+                ],
+                [
+                  "宾",
+                  "no say"
+                ]
+              ],
+              "mod": "范围状语 in family affairs",
+              "vocab": [],
+              "phrases": "have no say in sth.（在某事上没有发言权）"
+            },
+            {
+              "num": 19,
+              "en": "My mother queens it over the whole family.",
+              "underlines": [
+                "queens"
+              ],
+              "backbone": [
+                [
+                  "主",
+                  "My mother"
+                ],
+                [
+                  "谓",
+                  "queens it over"
+                ],
+                [
+                  "宾",
+                  "the whole family"
+                ]
+              ],
+              "mod": null,
+              "vocab": [
+                {
+                  "word": "queens",
+                  "meaning": "v. 发号施令、当家作主（原形 queen）"
+                }
+              ],
+              "phrases": "queen it over sb.（对某人发号施令/当家作主） / the whole family（全家人）"
+            },
+            {
+              "num": 20,
+              "en": "We have a family gathering every month.",
+              "underlines": [],
+              "backbone": [
+                [
+                  "主",
+                  "We"
+                ],
+                [
+                  "谓",
+                  "have"
+                ],
+                [
+                  "宾",
+                  "a family gathering"
+                ]
+              ],
+              "mod": "时间状语 every month",
+              "vocab": [],
+              "phrases": "have a family gathering（举办家庭聚会）"
+            }
+          ]
+        }
+      ],
+      "personal": {
+        "heading": "个人话题 · P1: Work or Studies",
+        "question": "What subjects are you studying?",
+        "answer": "Actually, I’m not a university student anymore. I’ve already graduated and worked for a while. Right now, I’m taking a short break between jobs to focus on studying English, especially preparing for the IELTS exam. I want to improve my language skills so I can be more competitive in the job market."
+      }
+    }
   ]
 }
