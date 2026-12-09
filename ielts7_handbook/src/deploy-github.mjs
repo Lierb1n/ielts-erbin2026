@@ -75,34 +75,47 @@ async function gh(endpoint, options = {}) {
 
   let res = null;
   let lastErr = null;
-  for (let attempt = 1; attempt <= 3; attempt++) {
+  let text = '';
+  let json = null;
+  const maxAttempts = 5;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
       res = await fetch(url, {
         method: options.method || 'GET',
         headers,
         body: bodyStr
       });
+      text = await res.text();
+      json = null;
+      try {
+        json = text ? JSON.parse(text) : null;
+      } catch {
+        json = { raw: text };
+      }
+      const isTransientStatus =
+        res.status === 429 ||
+        (res.status >= 500 && res.status <= 504) ||
+        (res.status === 401 && bodyStr && bodyStr.length > 100000 && attempt <= 3);
+      if (isTransientStatus && attempt < maxAttempts) {
+        const waitMs = Math.min(attempt * 1500, 6000);
+        console.warn(`⚠️ [GitHub ${endpoint}] HTTP ${res.status} on attempt ${attempt}/${maxAttempts}; retrying in ${waitMs}ms...`);
+        await sleep(waitMs);
+        continue;
+      }
       lastErr = null;
       break;
     } catch (err) {
       lastErr = err;
       const reason = err?.cause?.code || err?.message || 'network error';
-      if (attempt < 3) {
-        const waitMs = attempt * 1500;
-        console.warn(`⚠️ [GitHub ${endpoint}] attempt ${attempt}/3 failed (${reason}); retrying in ${waitMs}ms...`);
+      if (attempt < maxAttempts) {
+        const waitMs = Math.min(attempt * 1500, 6000);
+        console.warn(`⚠️ [GitHub ${endpoint}] attempt ${attempt}/${maxAttempts} failed (${reason}); retrying in ${waitMs}ms...`);
         await sleep(waitMs);
       }
     }
   }
   if (lastErr) throw lastErr;
 
-  const text = await res.text();
-  let json = null;
-  try {
-    json = text ? JSON.parse(text) : null;
-  } catch {
-    json = { raw: text };
-  }
   return { ok: res.ok, status: res.status, data: json };
 }
 
@@ -212,22 +225,38 @@ async function deploy() {
   console.log(`Reusing ${reusedCount} unchanged blobs; uploading ${toUpload.length} modified files (${uploadPreview}) to ${OWNER}/${REPO}@${BRANCH}...`);
 
   const uploadedShas = new Map();
-  let uploadCursor = 0;
-  const workerCount = Math.min(4, toUpload.length);
-  await Promise.all(Array.from({ length: workerCount }, async () => {
-    while (uploadCursor < toUpload.length) {
-      const f = toUpload[uploadCursor++];
-      const blobRes = await gh(`/repos/${OWNER}/${REPO}/git/blobs`, {
-        method: 'POST',
-        body: {
-          content: f.buf.toString('base64'),
-          encoding: 'base64'
-        }
-      });
-      const blob = assertOk(blobRes, `create blob ${f.name}`);
-      uploadedShas.set(f.name, blob.sha);
+  let uploadedCount = 0;
+  const smallFiles = toUpload.filter(f => f.buf.length <= 512 * 1024);
+  const largeFiles = toUpload.filter(f => f.buf.length > 512 * 1024);
+
+  const uploadOneBlob = async (f) => {
+    const blobRes = await gh(`/repos/${OWNER}/${REPO}/git/blobs`, {
+      method: 'POST',
+      body: {
+        content: f.buf.toString('base64'),
+        encoding: 'base64'
+      }
+    });
+    const blob = assertOk(blobRes, `create blob ${f.name}`);
+    uploadedShas.set(f.name, blob.sha);
+    uploadedCount++;
+    if (f.buf.length > 512 * 1024 || uploadedCount === toUpload.length) {
+      console.log(`  [${uploadedCount}/${toUpload.length}] Uploaded ${f.name} (${Math.round(f.buf.length / 1024)} KB)`);
     }
-  }));
+  };
+
+  if (smallFiles.length) {
+    let cursor = 0;
+    const workerCount = Math.min(2, smallFiles.length);
+    await Promise.all(Array.from({ length: workerCount }, async () => {
+      while (cursor < smallFiles.length) {
+        await uploadOneBlob(smallFiles[cursor++]);
+      }
+    }));
+  }
+  for (const lf of largeFiles) {
+    await uploadOneBlob(lf);
+  }
 
   const treeItems = fileRecords.map(f => ({
     path: f.name,
