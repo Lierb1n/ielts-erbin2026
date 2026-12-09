@@ -8090,7 +8090,9 @@ const CLIENT_SCRIPT = String.raw`
             }
             if (vocabSubMode === 'checkpoint') {
               const cRes = recordCheckpointOutcome(w.id, false, { rollbackPass: true });
-              showToast('🔴 已移入遗忘词（可点「遗忘与重灾区」单独专攻）');
+              showToast(cRes.buffered
+                ? '🛡️ 首次失误缓冲：暂保留 🟢 已掌握（稍后队列复核，连错 2 次才退回遗忘）'
+                : '🔴 已移入遗忘词（可点「遗忘与重灾区」单独专攻）');
               if (cRes.finished) {
                 renderCheckpointUi();
                 return;
@@ -8216,6 +8218,7 @@ const CLIENT_SCRIPT = String.raw`
               recordGroupQuizOutcome(w.id, false);
             } else if (inCheckpoint) {
               const cRes = recordCheckpointOutcome(w.id, false);
+              outcome = cRes.outcome || null;
               if (cRes.finished) {
                 showToast('🏁 5组回炉再测已完成，点击下方查看战报');
               }
@@ -8227,7 +8230,7 @@ const CLIENT_SCRIPT = String.raw`
             renderVocabReveal({
               verdictHtml: buildCompactStatusBanner({
                 tone: 'warn',
-                lead: inCheckpoint ? '👀 已揭晓释义 · 已退回 ⬜ 未学' : ('👀 已揭晓释义 · ' + retryLabel),
+                lead: inCheckpoint ? '👀 已揭晓释义' : ('👀 已揭晓释义 · ' + retryLabel),
                 outcome
               }),
               meaningHtml: esc(w.meaning),
@@ -8247,6 +8250,7 @@ const CLIENT_SCRIPT = String.raw`
           } else if (inCheckpoint) {
             lastAttemptRollback = { wordId: w.id, prevStatus: getWordStatus(w), prevStat: { ...getWordStat(w) } };
             const cRes = recordCheckpointOutcome(w.id, evalRes.hit);
+            outcome = cRes.outcome || null;
             if (cRes.finished) {
               showToast('🏁 5组回炉再测已完成，点击下方查看战报');
             }
@@ -8305,7 +8309,8 @@ const CLIENT_SCRIPT = String.raw`
             recordGroupQuizOutcome(w.id, false);
           } else if (inCheckpoint) {
             lastAttemptRollback = null;
-            recordCheckpointOutcome(w.id, false);
+            const cRes = recordCheckpointOutcome(w.id, false);
+            outcome = cRes.outcome || null;
           } else {
             outcome = applyMasteryOutcome(w, { isCorrect: false, isSpelling: true, usedHint: hintLevel > 0 });
             if (dateRound.active) requeueCurrentRoundWord(w.id);
@@ -8367,6 +8372,7 @@ const CLIENT_SCRIPT = String.raw`
         } else if (inCheckpoint) {
           lastAttemptRollback = { wordId: w.id, prevStatus: getWordStatus(w), prevStat: { ...getWordStat(w) } };
           const cRes = recordCheckpointOutcome(w.id, Boolean(isExact && !usedHintThisTurn));
+          outcome = cRes.outcome || null;
           if (cRes.finished) {
             showToast('🏁 5组回炉再测已完成，点击下方查看战报');
           }
@@ -9366,23 +9372,41 @@ const CLIENT_SCRIPT = String.raw`
       function recordCheckpointOutcome(wordId, isCorrect, opts = {}) {
         const gs = appState.groupSprint || normalizeGroupSprint(appState);
         const w = wordById.get(wordId);
-        if (!w) return { finished: false };
+        if (!w) return { finished: false, buffered: false, demoted: false, outcome: null };
         gs.checkpointQueue = (gs.checkpointQueue || []).filter(id => id !== wordId);
-        gs.checkpointPoolIds = (gs.checkpointPoolIds || []).filter(id => id !== wordId);
+        let buffered = false;
+        let demoted = false;
+        let outcome = null;
         if (isCorrect) {
+          gs.checkpointPoolIds = (gs.checkpointPoolIds || []).filter(id => id !== wordId);
           if (opts.clearDemoted) {
             gs.checkpointDemotedIds = (gs.checkpointDemotedIds || []).filter(id => id !== wordId);
           }
           if (!Array.isArray(gs.checkpointPassedIds)) gs.checkpointPassedIds = [];
           if (!gs.checkpointPassedIds.includes(wordId)) gs.checkpointPassedIds.push(wordId);
           setWordStatus(w, 'mastered', { resetStat: true });
+          outcome = { transitionType: 'recover', nextStatus: 'mastered' };
         } else {
           if (opts.rollbackPass) {
             gs.checkpointPassedIds = (gs.checkpointPassedIds || []).filter(id => id !== wordId);
           }
-          if (!Array.isArray(gs.checkpointDemotedIds)) gs.checkpointDemotedIds = [];
-          if (!gs.checkpointDemotedIds.includes(wordId)) gs.checkpointDemotedIds.push(wordId);
-          setWordStatus(w, 'forgotten', { resetStat: true });
+          const stat = getWordStat(w);
+          stat.wrongStreak = Number(stat.wrongStreak || 0) + 1;
+          stat.totalWrong = Number(stat.totalWrong || 0) + 1;
+          if (getWordStatus(w) === 'mastered' && stat.wrongStreak < 2) {
+            saveWordStat(w, stat);
+            const insertAt = Math.min(3, gs.checkpointQueue.length);
+            gs.checkpointQueue.splice(insertAt, 0, wordId);
+            buffered = true;
+            outcome = { transitionType: 'mastered_warn', nextStatus: 'mastered' };
+          } else {
+            gs.checkpointPoolIds = (gs.checkpointPoolIds || []).filter(id => id !== wordId);
+            if (!Array.isArray(gs.checkpointDemotedIds)) gs.checkpointDemotedIds = [];
+            if (!gs.checkpointDemotedIds.includes(wordId)) gs.checkpointDemotedIds.push(wordId);
+            setWordStatus(w, 'forgotten', { resetStat: true });
+            demoted = true;
+            outcome = { transitionType: 'demote', nextStatus: 'forgotten' };
+          }
         }
         const finished = gs.checkpointQueue.length === 0;
         if (finished) {
@@ -9396,7 +9420,7 @@ const CLIENT_SCRIPT = String.raw`
         updateScopeCounts();
         renderCheckpointSubBadge();
         renderCheckpointHeaderBar();
-        return { finished };
+        return { finished, buffered, demoted, outcome };
       }
 
       function renderCheckpointHeaderBar() {

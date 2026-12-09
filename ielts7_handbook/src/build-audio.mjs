@@ -347,6 +347,13 @@ if (fs.existsSync(CHECKIN_JSON)) {
           }
         }
       }
+      for (const q of (hw.questions || [])) {
+        if (q.en) rawCheckinTexts.push(q.en);
+        if (q.sampleEn) rawCheckinTexts.push(q.sampleEn);
+        for (const c of (q.usefulChunks || [])) {
+          if (c && c.en) rawCheckinTexts.push(c.en);
+        }
+      }
     }
   }
 

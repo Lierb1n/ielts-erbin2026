@@ -928,6 +928,152 @@ const htmlTemplate = `<!DOCTYPE html>
       border-color: var(--emerald);
       color: #ffffff;
     }
+    .hw-subj-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .hw-subj-tab {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--ink-2);
+      border-radius: 12px;
+      padding: 8px 13px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow);
+      transition: all 0.14s ease;
+    }
+    .hw-subj-tab:hover { border-color: var(--cobalt-bd); color: var(--cobalt); }
+    .hw-subj-tab.active {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #ffffff;
+    }
+    .hw-subj-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink-2);
+    }
+    .hw-subj-tab.active .hw-subj-badge {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+    .hw-sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .hw-sub-tab {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .hw-sub-tab.active {
+      background: var(--cobalt-soft);
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+    }
+    .hw-peek-slot:empty { display: none; }
+    .hw-sp-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+    .hw-sp-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .hw-sp-pace {
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink-2);
+    }
+    .hw-sp-pace.is-sweet {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-bd);
+    }
+    .hw-handout-box {
+      background: var(--cobalt-soft);
+      border: 1px solid var(--cobalt-bd);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .hw-syn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .hw-syn-item {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+    }
+    .hw-compare-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #fcfcfd;
+    }
+    .hw-compare-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .hw-compare-box {
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 13px;
+      line-height: 1.55;
+      border: 1px solid var(--border);
+      background: var(--paper);
+    }
+    .hw-compare-box.is-ref {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-bd);
+    }
+    .hw-compare-box.is-masked {
+      filter: blur(5px);
+      user-select: none;
+      cursor: pointer;
+    }
+    @media (max-width: 720px) {
+      .hw-compare-cols { grid-template-columns: 1fr; }
+    }
 
     @media (max-width: 860px) {
       .hw-para-grid { grid-template-columns: 1fr; }
@@ -1148,7 +1294,11 @@ const htmlTemplate = `<!DOCTYPE html>
             completedHomeworks: {},
             notes: {},
             sentTrans: {},
-            capturedWords: {}
+            capturedWords: {},
+            speakingDrafts: {},
+            speakingChecks: {},
+            archivedPassages: {},
+            handoutNotes: {}
           }
         };
       }
@@ -1162,7 +1312,11 @@ const htmlTemplate = `<!DOCTYPE html>
           completedHomeworks: (hw.completedHomeworks && typeof hw.completedHomeworks === 'object') ? hw.completedHomeworks : {},
           notes: (hw.notes && typeof hw.notes === 'object') ? hw.notes : {},
           sentTrans: (hw.sentTrans && typeof hw.sentTrans === 'object') ? hw.sentTrans : {},
-          capturedWords: (hw.capturedWords && typeof hw.capturedWords === 'object') ? hw.capturedWords : {}
+          capturedWords: (hw.capturedWords && typeof hw.capturedWords === 'object') ? hw.capturedWords : {},
+          speakingDrafts: (hw.speakingDrafts && typeof hw.speakingDrafts === 'object') ? hw.speakingDrafts : {},
+          speakingChecks: (hw.speakingChecks && typeof hw.speakingChecks === 'object') ? hw.speakingChecks : {},
+          archivedPassages: (hw.archivedPassages && typeof hw.archivedPassages === 'object') ? hw.archivedPassages : {},
+          handoutNotes: (hw.handoutNotes && typeof hw.handoutNotes === 'object') ? hw.handoutNotes : {}
         };
       }
 
@@ -1424,7 +1578,11 @@ const htmlTemplate = `<!DOCTYPE html>
       let activeDate = getTodayKey();
       const _urlViewParam = typeof URLSearchParams !== 'undefined' ? new URLSearchParams(location.search).get('view') : '';
       let activeView = ['today', 'homework', 'schedule', 'library'].includes(_urlViewParam) ? _urlViewParam : 'today';
-      let hwPassageIdx = 0;
+      let hwSubjectTab = 'reading'; // 'reading' | 'speaking' | 'writing' | 'listening'
+      let hwReadingSubTab = 'active'; // 'active' | 'archive'
+      let hwArchiveKey = '';
+      let hwArchiveMaskRef = false;
+      let hwPassageIdx = -1;
       let hwMode = 'bare'; // 'bare' | 'syntax' | 'full'
       let hwFilterMode = 'all'; // 'all' | 'todo' | 'custom'
       let hwSelectedParas = new Set();
@@ -1433,7 +1591,11 @@ const htmlTemplate = `<!DOCTYPE html>
       let hwSeqRunId = 0;
       let hwActivePeek = null;
       let hwPeekReqSeq = 0;
+      let hwPeekAbortCtrl = null;
       let hwInputTimer = null;
+      let hwSpTimerId = null;
+      let hwSpTimerQid = '';
+      let hwSpTimerLeft = 30;
       let activeLibSubj = 'speaking';
       let maskSpeaking = false;
       let maskReading = false;
@@ -2166,16 +2328,56 @@ const htmlTemplate = `<!DOCTYPE html>
         return hwState;
       }
 
-      function getActiveHomework() {
+      function getActiveHomework(subjectOverride) {
         const list = (HOMEWORK_DATA && Array.isArray(HOMEWORK_DATA.assignments)) ? HOMEWORK_DATA.assignments : [];
         if (!list.length) return null;
         const hwState = getHwState();
-        return list.find(a => a.id === hwState.activeHomeworkId) || list[0];
+        const subj = subjectOverride || hwSubjectTab || 'reading';
+        const filtered = list.filter(a => (a.subject || 'reading') === subj);
+        if (!filtered.length) return null;
+        return filtered.find(a => a.id === hwState.activeHomeworkId) || filtered[0];
+      }
+
+      function getHwArchiveKey(hw, psg) {
+        return String(hw.id || '') + '::' + String(psg.code || '');
+      }
+
+      function isPassageArchived(hw, psg, hwState) {
+        if (!hw || !psg) return false;
+        const st = hwState || getHwState();
+        const key = getHwArchiveKey(hw, psg);
+        const archMap = st.archivedPassages || {};
+        if (archMap[key] && typeof archMap[key] === 'object' && archMap[key].archived !== undefined) {
+          return Boolean(archMap[key].archived);
+        }
+        const doneP = (st.doneParas && st.doneParas[hw.id]) || {};
+        const paras = psg.paragraphs || [];
+        if (paras.length > 0 && paras.every(pr => Boolean(doneP[psg.code + '::' + pr.para]))) {
+          return true;
+        }
+        return Boolean(psg.defaultArchived);
+      }
+
+      function getPassageCompletedDate(hw, psg, hwState) {
+        const st = hwState || getHwState();
+        const key = getHwArchiveKey(hw, psg);
+        const archMap = st.archivedPassages || {};
+        if (archMap[key] && archMap[key].completedAt) return String(archMap[key].completedAt);
+        return String(psg.defaultCompletedDate || hw.date || '');
       }
 
       function getHomeworkProgress(hw) {
-        if (!hw || !Array.isArray(hw.passages)) return { totalParas: 0, doneParas: 0, totalSents: 0, doneSents: 0, isDone: false };
+        if (!hw) return { totalParas: 0, doneParas: 0, totalSents: 0, doneSents: 0, isDone: false };
         const hwState = getHwState();
+        if ((hw.subject || 'reading') === 'speaking') {
+          const qs = Array.isArray(hw.questions) ? hw.questions : [];
+          const drafts = (hwState.speakingDrafts && hwState.speakingDrafts[hw.id]) || {};
+          const checks = (hwState.speakingChecks && hwState.speakingChecks[hw.id]) || {};
+          const doneQs = qs.filter(q => String(drafts[q.id] || '').trim().length > 0).length;
+          const isDone = Boolean(checks.uploadedScreenshot || (hwState.completedHomeworks && hwState.completedHomeworks[hw.id]));
+          return { totalParas: qs.length, doneParas: doneQs, totalSents: qs.length, doneSents: doneQs, isDone };
+        }
+        if (!Array.isArray(hw.passages)) return { totalParas: 0, doneParas: 0, totalSents: 0, doneSents: 0, isDone: false };
         const doneP = hwState.doneParas[hw.id] || {};
         const doneS = hwState.doneSents[hw.id] || {};
         let totalParas = 0, doneParas = 0, totalSents = 0, doneSents = 0;
@@ -2195,7 +2397,7 @@ const htmlTemplate = `<!DOCTYPE html>
 
       function tokenizeTextNodes(raw, isHtml, activeTokIdx = -1) {
         let tokIdx = 0;
-        const wrapText = (txt) => String(txt || '').replace(/(&[a-zA-Z0-9#]+;|[A-Za-z]+(?:[-'][A-Za-z]+)*)/g, (tok) => {
+        const wrapText = (txt) => String(txt || '').replace(/(&[a-zA-Z0-9#]+;|[A-Za-z]+(?:[-'\u2019][A-Za-z]+)*)/g, (tok) => {
           if (tok.startsWith('&')) return tok;
           const idx = tokIdx++;
           const cls = idx === activeTokIdx ? 'hw-word is-active' : 'hw-word';
@@ -2206,26 +2408,61 @@ const htmlTemplate = `<!DOCTYPE html>
       }
 
       function lookupHwWord(rawWord, sentVocab) {
-        const wClean = String(rawWord || '').trim();
+        const wClean = String(rawWord || '').trim().replace(/\u2019/g, "'");
         const lk = wClean.toLowerCase();
         const list = Array.isArray(sentVocab) ? sentVocab : [];
-        const localHit = list.find(v => String(v.word || '').toLowerCase().trim() === lk);
-        if (localHit) return { word: localHit.word || wClean, ipa: localHit.ipa || '', pos: localHit.pos || '', meaning: localHit.meaning || '', fromSent: true };
-        const dictHit = HOMEWORK_DICT && HOMEWORK_DICT[lk];
-        if (dictHit) return { word: wClean, ipa: dictHit.ipa || '', pos: dictHit.pos || '', meaning: dictHit.meaning || '', fromSent: false };
+        const baseCandidates = [lk];
+        if (lk.endsWith("'s") && lk.length > 2) baseCandidates.push(lk.slice(0, -2));
+        else if (lk.endsWith("s'") && lk.length > 2) baseCandidates.push(lk.slice(0, -1));
+        for (const suf of ["n't", "'re", "'ve", "'ll", "'d", "'m"]) {
+          if (lk.endsWith(suf) && lk.length > suf.length + 1) baseCandidates.push(lk.slice(0, -suf.length));
+        }
+
+        for (const cand of baseCandidates) {
+          const localHit = list.find(v => String(v.word || '').toLowerCase().trim() === cand);
+          if (localHit) return { word: localHit.word || cand, ipa: localHit.ipa || '', pos: localHit.pos || '', meaning: localHit.meaning || '', fromSent: true };
+        }
+        for (const cand of baseCandidates) {
+          const dictHit = HOMEWORK_DICT && HOMEWORK_DICT[cand];
+          if (dictHit) return { word: cand, ipa: dictHit.ipa || '', pos: dictHit.pos || '', meaning: dictHit.meaning || '', fromSent: false };
+        }
+
         const stems = [];
-        if (lk.endsWith('ies') && lk.length > 4) stems.push(lk.slice(0, -3) + 'y');
-        if (lk.endsWith('es') && lk.length > 3) stems.push(lk.slice(0, -2));
-        if (lk.endsWith('s') && lk.length > 3) stems.push(lk.slice(0, -1));
-        if (lk.endsWith('ied') && lk.length > 4) stems.push(lk.slice(0, -3) + 'y');
-        if (lk.endsWith('ed') && lk.length > 3) { stems.push(lk.slice(0, -2)); stems.push(lk.slice(0, -1)); }
-        if (lk.endsWith('ing') && lk.length > 4) { stems.push(lk.slice(0, -3)); stems.push(lk.slice(0, -3) + 'e'); }
-        if (lk.endsWith('ly') && lk.length > 4) stems.push(lk.slice(0, -2));
+        for (const b of baseCandidates) {
+          if (b.endsWith('ies') && b.length > 4) stems.push(b.slice(0, -3) + 'y');
+          if (b.endsWith('ves') && b.length > 4) { stems.push(b.slice(0, -3) + 'f'); stems.push(b.slice(0, -3) + 'fe'); }
+          if (b.endsWith('es') && b.length > 3) stems.push(b.slice(0, -2));
+          if (b.endsWith('s') && b.length > 3) stems.push(b.slice(0, -1));
+          if (b.endsWith('ied') && b.length > 4) stems.push(b.slice(0, -3) + 'y');
+          if (b.endsWith('ed') && b.length > 3) {
+            const stem = b.slice(0, -2);
+            stems.push(stem, b.slice(0, -1));
+            if (stem.length >= 4 && stem[stem.length - 1] === stem[stem.length - 2]) stems.push(stem.slice(0, -1));
+          }
+          if (b.endsWith('ing') && b.length > 4) {
+            const stem = b.slice(0, -3);
+            stems.push(stem, stem + 'e');
+            if (stem.length >= 4 && stem[stem.length - 1] === stem[stem.length - 2]) stems.push(stem.slice(0, -1));
+          }
+          if (b.endsWith('ier') && b.length > 4) stems.push(b.slice(0, -3) + 'y');
+          if (b.endsWith('iest') && b.length > 5) stems.push(b.slice(0, -4) + 'y');
+          if (b.endsWith('er') && b.length > 3) stems.push(b.slice(0, -2), b.slice(0, -1));
+          if (b.endsWith('est') && b.length > 4) stems.push(b.slice(0, -3), b.slice(0, -2));
+          if (b.endsWith('ily') && b.length > 4) stems.push(b.slice(0, -3) + 'y');
+          if (b.endsWith('ly') && b.length > 4) stems.push(b.slice(0, -2));
+          if (b.includes('-')) {
+            for (const part of b.split('-')) {
+              if (part.length > 2) stems.push(part);
+            }
+          }
+        }
         for (const st of stems) {
+          const localStem = list.find(v => String(v.word || '').toLowerCase().trim() === st);
+          if (localStem) return { word: localStem.word || st, ipa: localStem.ipa || '', pos: localStem.pos || '', meaning: localStem.meaning || '', fromSent: true };
           const hit = HOMEWORK_DICT && HOMEWORK_DICT[st];
           if (hit) return { word: st, ipa: hit.ipa || '', pos: hit.pos || '', meaning: hit.meaning || '', fromSent: false };
         }
-        return { word: wClean, ipa: '', pos: '', meaning: '', fromSent: false };
+        return { word: baseCandidates[baseCandidates.length - 1] || wClean, ipa: '', pos: '', meaning: '', fromSent: false };
       }
 
       function addWordToReadingVocabFromHw(entry, sourceLabel) {
@@ -2326,7 +2563,11 @@ const htmlTemplate = `<!DOCTYPE html>
       function closeHwPeek() {
         hwActivePeek = null;
         hwPeekReqSeq++;
-        renderKeepScroll(() => renderHomeworkView());
+        if (hwPeekAbortCtrl) {
+          try { hwPeekAbortCtrl.abort(); } catch (e) {}
+          hwPeekAbortCtrl = null;
+        }
+        patchHwPeekDom();
       }
 
       function getHwAiCfg() {
@@ -2361,10 +2602,14 @@ const htmlTemplate = `<!DOCTYPE html>
       async function fetchHwAiExplain(word, sentEn, psgTitle) {
         const cfg = getHwAiCfg();
         if (!cfg || !cfg.apiKey) return null;
+        if (hwPeekAbortCtrl) {
+          try { hwPeekAbortCtrl.abort(); } catch (e) {}
+        }
         let url = String(cfg.baseUrl || 'https://api.siliconflow.cn/v1').trim().replace(/\\/+$/, '');
         if (!/\\/chat\\/completions$/i.test(url)) url += '/chat/completions';
         const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const timer = ctrl ? setTimeout(() => ctrl.abort(), 22000) : null;
+        hwPeekAbortCtrl = ctrl;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 15000) : null;
         try {
           const res = await fetch(url, {
             method: 'POST',
@@ -2375,16 +2620,16 @@ const htmlTemplate = `<!DOCTYPE html>
             signal: ctrl ? ctrl.signal : undefined,
             body: JSON.stringify({
               model: cfg.model || 'deepseek-ai/DeepSeek-V3',
-              temperature: 0.2,
-              max_tokens: 600,
+              temperature: 0.1,
+              max_tokens: 240,
               messages: [
                 {
                   role: 'system',
-                  content: 'You are an expert IELTS English-Chinese dictionary tutor. Return ONLY valid JSON: {"lemma":"base form","ipa":"/uk_ipa/","pos":"n./v./adj./adv./prep./conj.","meaning":"该词在当前句词性下的精准中文释义","contextExplain":"1句自然中文解释该词在本句中的具体含义、语法作用与所指","commonMeanings":"其他2-3个常见词义","collocation":"2个雅思高频搭配（含中文）","memoryTip":"1句简洁词根或用法提示"}.'
+                  content: 'IELTS EN-ZH dict. Return ONLY compact JSON (each Chinese field <=18 chars): {"lemma":"base","ipa":"/uk/","pos":"n./v./adj.","meaning":"本句精准义","contextExplain":"1句点明句中含义","commonMeanings":"另1-2个常见义","collocation":"1-2个搭配含中文","memoryTip":"简短提示"}'
                 },
                 {
                   role: 'user',
-                  content: (psgTitle ? 'Passage: "' + psgTitle + '"\\n' : '') + 'Word: "' + word + '"\\nSentence: "' + sentEn + '"'
+                  content: (psgTitle ? psgTitle + '\\n' : '') + 'W: ' + word + '\\nS: ' + sentEn
                 }
               ]
             })
@@ -2411,6 +2656,7 @@ const htmlTemplate = `<!DOCTYPE html>
           return null;
         } finally {
           if (timer) clearTimeout(timer);
+          if (hwPeekAbortCtrl === ctrl) hwPeekAbortCtrl = null;
         }
       }
 
@@ -2443,8 +2689,82 @@ const htmlTemplate = `<!DOCTYPE html>
         return true;
       }
 
+      function findHwSentenceById(hw, sentId) {
+        if (!hw || !Array.isArray(hw.passages)) return null;
+        for (const psg of hw.passages) {
+          for (const para of (psg.paragraphs || [])) {
+            for (const s of (para.sentences || [])) {
+              if (s.id === sentId) return { psg, para, sent: s, paraKey: psg.code + '::' + para.para };
+            }
+          }
+        }
+        return null;
+      }
+
+      function patchHwPeekDom() {
+        const body = document.getElementById('homeworkBody');
+        if (!body) return;
+        body.querySelectorAll('.hw-word.is-active').forEach(el => el.classList.remove('is-active'));
+        const hw = getActiveHomework('reading');
+        const activeSentId = hwActivePeek ? hwActivePeek.sentId : '';
+        body.querySelectorAll('.hw-peek-slot[data-hwpeekslot]').forEach(slot => {
+          const sid = slot.getAttribute('data-hwpeekslot');
+          if (!hwActivePeek || sid !== activeSentId || !hw) {
+            if (slot.innerHTML) slot.innerHTML = '';
+            return;
+          }
+          const found = findHwSentenceById(hw, sid);
+          if (!found) {
+            slot.innerHTML = '';
+            return;
+          }
+          const cardEl = slot.closest('.hw-sent-card');
+          if (cardEl && Number.isFinite(hwActivePeek.tokenIdx) && hwActivePeek.tokenIdx >= 0) {
+            const wEl = cardEl.querySelector('.hw-word[data-hwidx="' + hwActivePeek.tokenIdx + '"]');
+            if (wEl) wEl.classList.add('is-active');
+          }
+          slot.innerHTML = renderHwInlinePeekCard(hw.id, hwActivePeek.paraKey, found.sent);
+        });
+      }
+
+      function renderHwParaCapListHtml(paraKey, capList) {
+        if (!Array.isArray(capList) || !capList.length) {
+          return '<div style="font-size:12px;color:var(--muted);padding:4px 0;">暂未收录生词</div>';
+        }
+        return capList.map((cw, ci) => (
+          '<div class="hw-cap-item">' +
+            '<div style="min-width:0;">' +
+              '<strong>' + esc(cw.word) + '</strong> ' +
+              (cw.ipa ? '<span style="font-size:11px;color:var(--muted);">' + esc(cw.ipa) + '</span> ' : '') +
+              '<button type="button" class="btn btn-sm" style="padding:1px 6px;font-size:11px;" data-speak="' + esc(cw.word) + '">🔊</button>' +
+              '<div style="font-size:12px;color:var(--ink-2);">' + esc(cw.meaning || '') + '</div>' +
+            '</div>' +
+            '<button type="button" class="btn btn-sm" style="padding:2px 6px;" data-hwdelcap="' + esc(paraKey) + '|' + ci + '">×</button>' +
+          '</div>'
+        )).join('');
+      }
+
+      function patchHwParaSideDom(hwId, paraKey) {
+        const hwState = getHwState();
+        const capList = (hwState.capturedWords[hwId] && hwState.capturedWords[hwId][paraKey]) || [];
+        document.querySelectorAll('.hw-side-cap-list').forEach(el => {
+          if (el.getAttribute('data-hwside') === paraKey) {
+            el.innerHTML = renderHwParaCapListHtml(paraKey, capList);
+          }
+        });
+        const hw = getActiveHomework('reading');
+        const psg = hw && hw.passages ? (hw.passages[hwPassageIdx] || hw.passages[0]) : null;
+        if (hw && psg) {
+          const cnt = countPassageStagedWords(hw, psg);
+          const btnTop = document.getElementById('btnHwBatchEnrollRv');
+          if (btnTop) btnTop.textContent = '📗 整篇生词录入阅读生词本 ' + cnt;
+          const btnFoot = document.getElementById('btnHwBatchEnrollRvFooter');
+          if (btnFoot) btnFoot.textContent = '📗 整篇生词录入阅读生词本 (' + cnt + ')';
+        }
+      }
+
       function openHwInlinePeek(rawWord, paraKey, sentIdx, opts = {}) {
-        const hw = getActiveHomework();
+        const hw = getActiveHomework('reading');
         if (!hw) return;
         const psg = hw.passages[hwPassageIdx] || hw.passages[0];
         if (!psg) return;
@@ -2458,7 +2778,8 @@ const htmlTemplate = `<!DOCTYPE html>
         const cachedAi = (!opts.forceRefresh && cache[cacheKey]) ? cache[cacheKey] : null;
         const mySeq = ++hwPeekReqSeq;
         const aiCfg = getHwAiCfg();
-        const canFetchAi = Boolean(aiCfg && aiCfg.apiKey && (!cachedAi || opts.forceRefresh));
+        const needAi = (!baseInfo.fromSent || opts.forceRefresh) && (!cachedAi || opts.forceRefresh);
+        const canFetchAi = Boolean(aiCfg && aiCfg.apiKey && needAi);
 
         const mergedInfo = cachedAi ? {
           ...baseInfo,
@@ -2481,7 +2802,7 @@ const htmlTemplate = `<!DOCTYPE html>
           info: mergedInfo,
           loadingAi: canFetchAi
         };
-        renderKeepScroll(() => renderHomeworkView());
+        patchHwPeekDom();
 
         if (canFetchAi) {
           fetchHwAiExplain(rawWord, sent.en, psg.code + ' ' + psg.title).then(aiRes => {
@@ -2498,7 +2819,7 @@ const htmlTemplate = `<!DOCTYPE html>
                 pos: aiRes.pos || baseInfo.pos
               };
             }
-            renderKeepScroll(() => renderHomeworkView());
+            patchHwPeekDom();
           });
         }
       }
@@ -2753,22 +3074,320 @@ const htmlTemplate = `<!DOCTYPE html>
         return seen.size;
       }
 
-      function renderHomeworkView() {
-        const container = document.getElementById('homeworkBody');
-        if (!container) return;
+      function countSpWordsAndPace(txt) {
+        const words = String(txt || '').trim().split(/\\s+/).filter(Boolean);
+        const wc = words.length;
+        const sec = wc ? Math.max(1, Math.round(wc / 2.2)) : 0;
+        const isSweet = sec >= 22 && sec <= 38;
+        return { wc, sec, isSweet };
+      }
+
+      function buildSpeakingDocxBlob(hw) {
+        const hwState = getHwState();
+        const drafts = (hwState.speakingDrafts && hwState.speakingDrafts[hw.id]) || {};
+        const headerLine = hw.course + '——' + hw.title;
+        const parasXml = [
+          '<w:p><w:pPr><w:spacing w:after="240"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="32"/></w:rPr><w:t xml:space="preserve">' +
+          xmlEsc(headerLine) + '</w:t></w:r></w:p>'
+        ];
+        (hw.questions || []).forEach((q, idx) => {
+          parasXml.push(
+            '<w:p><w:pPr><w:spacing w:before="140" w:after="60"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="24"/></w:rPr><w:t xml:space="preserve">' +
+            xmlEsc((idx + 1) + '. ' + q.en) + '</w:t></w:r></w:p>'
+          );
+          const ans = String(drafts[q.id] || '').trim() || '（暂未填写口语稿）';
+          for (const line of ans.split(/\\r?\\n/)) {
+            parasXml.push(
+              '<w:p><w:pPr><w:spacing w:after="100"/></w:pPr><w:r><w:rPr><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">' +
+              xmlEsc(line) + '</w:t></w:r></w:p>'
+            );
+          }
+        });
+        const docXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' +
+          parasXml.join('') +
+          '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr>' +
+          '</w:body></w:document>';
+        const ctXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+          '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+          '<Default Extension="xml" ContentType="application/xml"/>' +
+          '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+          '</Types>';
+        const relsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+          '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+          '</Relationships>';
+        return buildStoreZipBlob([
+          { name: '[Content_Types].xml', text: ctXml },
+          { name: '_rels/.rels', text: relsXml },
+          { name: 'word/document.xml', text: docXml }
+        ], 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+      }
+
+      function openSpeakingPdfPrint(hw) {
+        const hwState = getHwState();
+        const drafts = (hwState.speakingDrafts && hwState.speakingDrafts[hw.id]) || {};
+        const headerLine = hw.course + '——' + hw.title;
+        const blocks = (hw.questions || []).map((q, idx) => {
+          const ans = String(drafts[q.id] || '').trim();
+          return '<div class="item"><p class="q">' + esc((idx + 1) + '. ' + q.en) + '</p>' +
+            (ans ? '<p class="a">' + esc(ans).replace(/\\n/g, '<br/>') + '</p>' : '<p class="a muted">（暂未填写口语稿）</p>') +
+            '</div>';
+        }).join('');
+        const win = window.open('', '_blank');
+        if (!win) { showToast('请允许弹出窗口以导出 PDF'); return; }
+        win.document.write(
+          '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"/><title>' + esc(headerLine) + '<\\/title>' +
+          '<style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:760px;margin:28px auto;padding:0 20px;color:#111;line-height:1.65;}' +
+          'h1{font-size:19px;margin:0 0 18px;border-bottom:1px solid #ddd;padding-bottom:8px;}' +
+          '.item{margin-bottom:16px;page-break-inside:avoid;}' +
+          '.q{font-family:Georgia,serif;font-size:15px;font-weight:700;margin:0 0 5px;}' +
+          '.a{font-size:14px;color:#222;margin:0;}.muted{color:#888;}<\\/style><\\/head><body>' +
+          '<h1>' + esc(headerLine) + '</h1>' + blocks + '<\\/body><\\/html>'
+        );
+        win.document.close();
+        setTimeout(() => { win.focus(); win.print(); }, 250);
+      }
+
+      function getArchivedReadingPassages() {
         const list = (HOMEWORK_DATA && Array.isArray(HOMEWORK_DATA.assignments)) ? HOMEWORK_DATA.assignments : [];
-        if (!list.length) {
-          container.innerHTML = '<div class="card"><div style="color:var(--muted);">正在加载课后作业数据...</div></div>';
-          return;
+        const hwState = getHwState();
+        const out = [];
+        for (const hw of list) {
+          if ((hw.subject || 'reading') !== 'reading') continue;
+          for (const psg of (hw.passages || [])) {
+            if (isPassageArchived(hw, psg, hwState)) {
+              out.push({
+                hw,
+                psg,
+                key: getHwArchiveKey(hw, psg),
+                completedAt: getPassageCompletedDate(hw, psg, hwState)
+              });
+            }
+          }
         }
-        const hw = getActiveHomework();
+        return out;
+      }
+
+      function renderHwSubjectTabsHtml() {
+        const list = (HOMEWORK_DATA && Array.isArray(HOMEWORK_DATA.assignments)) ? HOMEWORK_DATA.assignments : [];
+        const hwState = getHwState();
+        const readingHws = list.filter(a => (a.subject || 'reading') === 'reading');
+        let rdTotalP = 0, rdArchP = 0;
+        for (const a of readingHws) {
+          for (const p of (a.passages || [])) {
+            rdTotalP++;
+            if (isPassageArchived(a, p, hwState)) rdArchP++;
+          }
+        }
+        const spHw = list.find(a => a.subject === 'speaking');
+        const spProg = spHw ? getHomeworkProgress(spHw) : { doneParas: 0, totalParas: 0, isDone: false };
+        const wrCnt = list.filter(a => a.subject === 'writing').length;
+        const liCnt = list.filter(a => a.subject === 'listening').length;
+
+        const tabs = [
+          { key: 'reading', label: '📖 阅读', badge: rdArchP + '/' + rdTotalP + ' 篇' },
+          { key: 'speaking', label: '🎙️ 口语', badge: spHw ? (spProg.isDone ? '✓ 已完成' : (spProg.doneParas + '/' + spProg.totalParas + ' 题')) : '待发布' },
+          { key: 'writing', label: '✍️ 写作', badge: wrCnt ? (wrCnt + ' 份') : '12/10 开课' },
+          { key: 'listening', label: '🎧 听力', badge: liCnt ? (liCnt + ' 份') : '12/11 开课' }
+        ];
+        return '<div class="hw-subj-tabs">' +
+          tabs.map(t => (
+            '<button type="button" class="hw-subj-tab' + (hwSubjectTab === t.key ? ' active' : '') + '" data-hwsubj="' + t.key + '">' +
+              '<span>' + t.label + '</span>' +
+              '<span class="hw-subj-badge">' + esc(t.badge) + '</span>' +
+            '</button>'
+          )).join('') +
+        '</div>';
+      }
+
+      function renderReadingArchiveView(archivedList) {
+        if (!archivedList.length) {
+          return '<div class="card" style="text-align:center;padding:24px;">' +
+            '<div style="font-size:15px;font-weight:800;color:var(--ink);">📚 暂无已读完归档的阅读文章</div>' +
+            '<div style="font-size:13px;color:var(--muted);margin-top:6px;">在「📝 精读作业」中完成段落或点击「标为已读完」后，文章会自动沉淀到这里供随时复习。</div>' +
+          '</div>';
+        }
+        let item = archivedList.find(x => x.key === hwArchiveKey) || archivedList[0];
+        hwArchiveKey = item.key;
+        const { hw, psg, key, completedAt } = item;
+        const hwState = getHwState();
+        const transMap = hwState.sentTrans[hw.id] || {};
+        const capsMap = hwState.capturedWords[hw.id] || {};
+        const handoutNote = String((hwState.handoutNotes && hwState.handoutNotes[key]) || '');
+        const handout = psg.handout || {};
+        const stagedCnt = countPassageStagedWords(hw, psg);
+
+        const hardSents = [];
+        const allCaps = [];
+        const seenCap = new Set();
+        for (const para of (psg.paragraphs || [])) {
+          const pk = psg.code + '::' + para.para;
+          for (const cw of (capsMap[pk] || [])) {
+            const lk = String(cw.word || '').toLowerCase().trim();
+            if (lk && !seenCap.has(lk)) {
+              seenCap.add(lk);
+              allCaps.push({ ...cw, para: para.para });
+            }
+          }
+          (para.sentences || []).forEach((s, idx) => {
+            if (s.isHard) hardSents.push({ para: para.para, idx: idx + 1, s });
+          });
+        }
+
+        let html = '<div class="card">' +
+          '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">' +
+            archivedList.map(x => (
+              '<button type="button" class="chip' + (x.key === hwArchiveKey ? ' active' : '') + '" data-hwarchpick="' + esc(x.key) + '">' +
+                '✅ ' + esc(x.psg.code + ' · ' + x.psg.title) +
+              '</button>'
+            )).join('') +
+          '</div>' +
+          '<div class="sec-head">' +
+            '<div>' +
+              '<span class="pill pill-emerald">已精读归档 · ' + esc(completedAt || hw.date) + '</span>' +
+              '<h2 class="sec-title" style="margin-top:6px;">' + esc(psg.code + ' · ' + psg.title) + '</h2>' +
+              (psg.zhTitle ? '<div style="font-size:13px;color:var(--muted);margin-top:2px;">' + esc(psg.zhTitle) + ' · ' + esc(hw.course) + '</div>' : '') +
+            '</div>' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+              '<button type="button" class="btn btn-sm" id="btnHwArchExportDocx">📄 导出 Word</button>' +
+              '<button type="button" class="btn btn-sm" id="btnHwArchExportPdf">🖨️ 导出 PDF</button>' +
+              '<button type="button" class="btn btn-sm" data-hwunarchive="' + esc(key) + '">↩️ 移回待做</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+        // 1. Handout & Hard Sentences Review
+        html += '<div class="card">' +
+          '<div class="sec-head">' +
+            '<h3 class="sec-title">📖 课程讲义 & 长难句复盘</h3>' +
+            '<span class="pill pill-cobalt">' + hardSents.length + ' 个长难句</span>' +
+          '</div>' +
+          (handout.summary ? '<div class="hw-handout-box"><div style="font-size:13.5px;line-height:1.65;color:var(--ink);"><strong>📌 核心导读：</strong>' + esc(handout.summary) + '</div></div>' : '') +
+          (Array.isArray(handout.keyPoints) && handout.keyPoints.length
+            ? '<div style="margin-top:10px;"><div style="font-size:13px;font-weight:800;margin-bottom:6px;">🎯 讲义方法要点</div>' +
+              handout.keyPoints.map(kp => '<div style="font-size:13px;line-height:1.6;color:var(--ink-2);padding:4px 0 4px 10px;border-left:3px solid var(--cobalt-bd);margin-bottom:4px;">' + esc(kp) + '</div>').join('') +
+              '</div>'
+            : '') +
+          (Array.isArray(psg.readingStrategy) && psg.readingStrategy.length
+            ? '<div style="margin-top:10px;"><div style="font-size:13px;font-weight:800;margin-bottom:6px;">🧭 阅读结构攻略</div>' +
+              psg.readingStrategy.map(rs => '<div style="font-size:12.5px;line-height:1.55;color:var(--ink-2);background:var(--surface);border-radius:8px;padding:6px 10px;margin-bottom:5px;">' + esc(rs) + '</div>').join('') +
+              '</div>'
+            : '') +
+          (Array.isArray(handout.synonymPairs) && handout.synonymPairs.length
+            ? '<div style="margin-top:10px;"><div style="font-size:13px;font-weight:800;">🔁 高频同义替换</div>' +
+              '<div class="hw-syn-grid">' +
+                handout.synonymPairs.map(sp => (
+                  '<div class="hw-syn-item">' +
+                    '<div style="font-weight:800;color:var(--cobalt);">' + esc(sp.en) + ' ⇄ ' + esc(sp.para) + '</div>' +
+                    '<div style="color:var(--ink-2);margin-top:2px;">' + esc(sp.zh) + '</div>' +
+                  '</div>'
+                )).join('') +
+              '</div></div>'
+            : '') +
+          (hardSents.length
+            ? '<details style="margin-top:10px;" open><summary style="font-size:13px;font-weight:800;cursor:pointer;color:var(--ink);">🔬 本篇长难句精讲（' + hardSents.length + ' 句）</summary>' +
+              '<div style="margin-top:8px;">' +
+                hardSents.map(({ para, idx, s }) => (
+                  '<div class="hw-compare-item">' +
+                    '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                      '<span class="pill pill-amber" style="font-size:11px;">' + esc(para) + idx + '</span>' +
+                      '<button type="button" class="btn btn-sm" data-speak="' + esc(s.en) + '">🔊 朗读</button>' +
+                    '</div>' +
+                    '<div style="font-family:var(--font-serif);font-size:14.5px;line-height:1.65;margin-top:5px;">' + (s.syntaxHtml || esc(s.en)) + '</div>' +
+                    (s.syntaxPlain ? '<div class="hw-syntax-plain">🔎 ' + esc(s.syntaxPlain) + '</div>' : '') +
+                    (s.grammarNote ? '<div class="hw-grammar-note">📐 ' + esc(s.grammarNote) + '</div>' : '') +
+                    (s.oralTip ? '<div class="hw-oral-tip">🗣️ ' + esc(s.oralTip) + '</div>' : '') +
+                  '</div>'
+                )).join('') +
+              '</div></details>'
+            : '') +
+          '<div style="margin-top:12px;">' +
+            '<div style="font-size:12.5px;font-weight:800;margin-bottom:4px;">📝 我的讲义补充笔记（可随时记录课堂心得）</div>' +
+            '<textarea class="hw-textarea" data-hwhandoutnote="' + esc(key) + '" placeholder="记录老师讲义重点、易错点或二刷心得...">' + esc(handoutNote) + '</textarea>' +
+          '</div>' +
+        '</div>';
+
+        // 2. My Translation vs Reference Translation
+        html += '<div class="card">' +
+          '<div class="sec-head">' +
+            '<h3 class="sec-title">🆚 我的译文 vs 参考译文</h3>' +
+            '<button type="button" class="btn btn-sm" id="btnHwToggleArchiveMask">' + (hwArchiveMaskRef ? '👀 显示参考译文' : '🙈 遮挡译文（二刷口译）') + '</button>' +
+          '</div>';
+        for (const para of (psg.paragraphs || [])) {
+          html += '<div style="font-size:12.5px;font-weight:800;color:var(--cobalt);margin:10px 0 6px;">第 ' + esc(para.para) + ' 段' + (para.paraSummary ? ' · ' + esc(para.paraSummary) : '') + '</div>';
+          (para.sentences || []).forEach((s, idx) => {
+            const myT = String(transMap[s.id] || '').trim();
+            html += '<div class="hw-compare-item">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
+                '<span class="pill" style="font-size:11px;">' + esc(para.para) + (idx + 1) + '</span>' +
+                '<div style="display:flex;gap:5px;">' +
+                  '<button type="button" class="btn btn-sm" data-speak="' + esc(s.en) + '">🔊</button>' +
+                  '<button type="button" class="btn btn-sm" data-hwslow="' + esc(s.en) + '">🐢 0.85x</button>' +
+                '</div>' +
+              '</div>' +
+              '<div style="font-family:var(--font-serif);font-size:14.5px;line-height:1.6;margin-top:5px;">' + esc(s.en) + '</div>' +
+              '<div class="hw-compare-cols">' +
+                '<div class="hw-compare-box"><strong>✍️ 我的译文：</strong>' + (myT ? esc(myT) : '<span style="color:var(--muted);">（未录入文字译文）</span>') + '</div>' +
+                '<div class="hw-compare-box is-ref' + (hwArchiveMaskRef ? ' is-masked' : '') + '" data-hwarchreveal="1"><strong>🇨🇳 参考译文：</strong>' + esc(s.zh || '') + '</div>' +
+              '</div>' +
+            '</div>';
+          });
+        }
+        html += '</div>';
+
+        // 3. Staged Vocab Recap
+        html += '<div class="card">' +
+          '<div class="sec-head">' +
+            '<h3 class="sec-title">📓 本篇生词速览（' + allCaps.length + ' 词）</h3>' +
+            (stagedCnt > 0 ? '<button type="button" class="btn btn-sm btn-emerald" id="btnHwArchBatchEnroll">📗 录入阅读生词本 ' + stagedCnt + '</button>' : '') +
+          '</div>' +
+          (allCaps.length
+            ? '<div class="hw-syn-grid">' + allCaps.map(cw => (
+                '<div class="hw-syn-item">' +
+                  '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
+                    '<strong>' + esc(cw.word) + '</strong>' +
+                    '<button type="button" class="btn btn-sm" style="padding:1px 6px;font-size:11px;" data-speak="' + esc(cw.word) + '">🔊</button>' +
+                  '</div>' +
+                  (cw.ipa ? '<div style="font-size:11px;color:var(--muted);">' + esc(cw.ipa) + '</div>' : '') +
+                  '<div style="font-size:12.5px;color:var(--ink-2);margin-top:2px;">' + esc(cw.meaning || '') + ' <span style="color:var(--muted);font-size:11px;">(' + esc(cw.para) + '段)</span></div>' +
+                '</div>'
+              )).join('') + '</div>'
+            : '<div style="font-size:13px;color:var(--muted);">本篇暂未在右侧生词本记录生词。</div>') +
+        '</div>';
+
+        return html;
+      }
+
+      function renderReadingHomeworkView(hw) {
+        const archivedList = getArchivedReadingPassages();
+        let html = '<div class="hw-sub-tabs">' +
+          '<button type="button" class="hw-sub-tab' + (hwReadingSubTab === 'active' ? ' active' : '') + '" data-hwrdsub="active">📝 精读作业</button>' +
+          '<button type="button" class="hw-sub-tab' + (hwReadingSubTab === 'archive' ? ' active' : '') + '" data-hwrdsub="archive">📚 已读精读库 (' + archivedList.length + ')</button>' +
+        '</div>';
+
+        if (hwReadingSubTab === 'archive') {
+          return html + renderReadingArchiveView(archivedList);
+        }
+
+        if (!hw || !Array.isArray(hw.passages) || !hw.passages.length) {
+          return html + '<div class="card"><div style="color:var(--muted);">暂无阅读作业</div></div>';
+        }
+        const list = (HOMEWORK_DATA && Array.isArray(HOMEWORK_DATA.assignments))
+          ? HOMEWORK_DATA.assignments.filter(a => (a.subject || 'reading') === 'reading')
+          : [];
         const hwState = getHwState();
         const prog = getHomeworkProgress(hw);
         const isLocked = prog.totalParas > 0 && prog.doneParas < prog.totalParas;
         const pct = prog.totalParas ? Math.round((prog.doneParas / prog.totalParas) * 100) : 0;
 
-        if (hwPassageIdx >= (hw.passages || []).length) hwPassageIdx = 0;
+        if (hwPassageIdx < 0 || hwPassageIdx >= hw.passages.length) {
+          const unarchIdx = hw.passages.findIndex(p => !isPassageArchived(hw, p, hwState));
+          hwPassageIdx = unarchIdx >= 0 ? unarchIdx : 0;
+        }
         const psg = hw.passages[hwPassageIdx];
+        const isPsgArch = isPassageArchived(hw, psg, hwState);
         const donePMap = hwState.doneParas[hw.id] || {};
         const doneSMap = hwState.doneSents[hw.id] || {};
         const notesMap = hwState.notes[hw.id] || {};
@@ -2776,7 +3395,6 @@ const htmlTemplate = `<!DOCTYPE html>
         const capsMap = hwState.capturedWords[hw.id] || {};
         const stagedCnt = countPassageStagedWords(hw, psg);
 
-        let html = '';
         html += '<div class="card">' +
           '<div class="sec-head">' +
             '<div>' +
@@ -2791,8 +3409,8 @@ const htmlTemplate = `<!DOCTYPE html>
           '<div class="hw-lock-bar' + (isLocked ? '' : ' unlocked') + '">' +
             '<div style="font-size:12.5px;font-weight:800;color:' + (isLocked ? 'var(--amber)' : 'var(--emerald)') + ';">' +
               (isLocked
-                ? '🔒 未完成 ' + prog.doneParas + '/' + prog.totalParas + ' 段，完成前不可更换作业'
-                : '✅ 本次作业已通关，可切换下一份作业') +
+                ? '🔒 未完成 ' + prog.doneParas + '/' + prog.totalParas + ' 段，完成前不可更换阅读作业'
+                : '✅ 本次阅读作业已通关，可切换下一份') +
             '</div>' +
             '<select id="hwSelect" class="hw-select"' + (isLocked ? ' disabled' : '') + '>' +
               list.map(a => '<option value="' + esc(a.id) + '"' + (a.id === hw.id ? ' selected' : '') + '>' + esc(a.date + ' · ' + a.course) + '</option>').join('') +
@@ -2805,15 +3423,16 @@ const htmlTemplate = `<!DOCTYPE html>
           '<div class="hw-prog-track"><div class="hw-prog-fill" style="width:' + pct + '%;"></div></div>' +
         '</div>';
 
-        // Passage tabs + Paragraph selection + Reading mode + Batch Enroll
+        // Passage tabs + Paragraph selection + Reading mode + Archive toggle + Batch Enroll
         html += '<div class="card">' +
           '<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;">' +
             '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
               hw.passages.map((p, idx) => {
                 const pDone = (p.paragraphs || []).filter(pr => donePMap[p.code + '::' + pr.para]).length;
                 const pTot = (p.paragraphs || []).length;
+                const pArch = isPassageArchived(hw, p, hwState);
                 return '<button type="button" class="chip' + (idx === hwPassageIdx ? ' active' : '') + '" data-hwpassage="' + idx + '">' +
-                  esc(p.code) + ' · ' + esc(p.title) + ' ' + pDone + '/' + pTot + '</button>';
+                  (pArch ? '✅ ' : '') + esc(p.code) + ' · ' + esc(p.title) + ' ' + pDone + '/' + pTot + '</button>';
               }).join('') +
             '</div>' +
             '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
@@ -2822,6 +3441,9 @@ const htmlTemplate = `<!DOCTYPE html>
                 ['syntax', '🔬 主干拆解'],
                 ['full', '📖 全显对照']
               ].map(([mKey, mLbl]) => '<button type="button" class="chip' + (hwMode === mKey ? ' active' : '') + '" data-hwmode="' + mKey + '">' + mLbl + '</button>').join('') +
+              '<button type="button" class="btn btn-sm ' + (isPsgArch ? 'btn-emerald' : '') + '" data-hwtogglearchive="' + esc(getHwArchiveKey(hw, psg)) + '">' +
+                (isPsgArch ? '📚 已入复习库' : '📚 标为已读完') +
+              '</button>' +
               '<button type="button" class="btn btn-sm btn-emerald" id="btnHwBatchEnrollRv">📗 整篇生词录入阅读生词本 ' + stagedCnt + '</button>' +
             '</div>' +
           '</div>' +
@@ -2883,6 +3505,7 @@ const htmlTemplate = `<!DOCTYPE html>
               ? tokenizeTextNodes(s.syntaxHtml, true, activeTokIdx)
               : tokenizeTextNodes(s.en, false, activeTokIdx);
 
+            // Typing-first order: English sentence -> Typing box -> Peek slot -> Syntax/Grammar -> Ref translation
             html += '<div class="hw-sent-card' + (sDone ? ' is-done' : '') + '" data-hwpk="' + esc(pk) + '" data-hwsidx="' + sIdx + '">' +
               '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">' +
                 '<div style="display:flex;gap:5px;align-items:center;">' +
@@ -2896,7 +3519,11 @@ const htmlTemplate = `<!DOCTYPE html>
                 '</div>' +
               '</div>' +
               '<div class="hw-sent-en">' + enMarkup + '</div>' +
-              renderHwInlinePeekCard(hw.id, pk, s);
+              '<div style="margin-top:8px;">' +
+                '<div style="font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:4px;">✍️ 翻译记录</div>' +
+                '<textarea class="hw-textarea hw-sent-trans" data-hwsenttrans="' + esc(s.id) + '" placeholder="输入本句翻译...">' + esc(sentTransVal) + '</textarea>' +
+              '</div>' +
+              '<div class="hw-peek-slot" data-hwpeekslot="' + esc(s.id) + '">' + renderHwInlinePeekCard(hw.id, pk, s) + '</div>';
 
             if (showSyntax && s.syntaxPlain) {
               html += '<div class="hw-syntax-plain">🔎 ' + esc(s.syntaxPlain) + '</div>';
@@ -2907,11 +3534,6 @@ const htmlTemplate = `<!DOCTYPE html>
             if ((showSyntax || hwMode === 'full') && s.oralTip) {
               html += '<div class="hw-oral-tip">🗣️ ' + esc(s.oralTip) + '</div>';
             }
-
-            html += '<div style="margin-top:8px;">' +
-              '<div style="font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:4px;">✍️ 翻译记录</div>' +
-              '<textarea class="hw-textarea hw-sent-trans" data-hwsenttrans="' + esc(s.id) + '" placeholder="输入本句翻译...">' + esc(sentTransVal) + '</textarea>' +
-            '</div>';
 
             if (showZh) {
               html += '<div class="hw-zh-box" data-hwzh="' + esc(s.id) + '" style="cursor:pointer;">🇨🇳 ' + esc(s.zh || '') + '</div>';
@@ -2928,40 +3550,148 @@ const htmlTemplate = `<!DOCTYPE html>
                 '<input type="text" class="input-sm" id="hwManWord_' + esc(pk) + '" placeholder="单词" style="flex:1 1 85px;min-width:0;" />' +
                 '<input type="text" class="input-sm" id="hwManZh_' + esc(pk) + '" placeholder="中文释义" style="flex:1 1 100px;min-width:0;" />' +
                 '<button type="button" class="btn btn-sm btn-primary" data-hwaddman="' + esc(pk) + '">+</button>' +
-              '</div>';
-
-          if (capList.length) {
-            html += capList.map((cw, ci) => (
-              '<div class="hw-cap-item">' +
-                '<div style="min-width:0;">' +
-                  '<strong>' + esc(cw.word) + '</strong> ' +
-                  (cw.ipa ? '<span style="font-size:11px;color:var(--muted);">' + esc(cw.ipa) + '</span> ' : '') +
-                  '<button type="button" class="btn btn-sm" style="padding:1px 6px;font-size:11px;" data-speak="' + esc(cw.word) + '">🔊</button>' +
-                  '<div style="font-size:12px;color:var(--ink-2);">' + esc(cw.meaning || '') + '</div>' +
-                '</div>' +
-                '<button type="button" class="btn btn-sm" style="padding:2px 6px;" data-hwdelcap="' + esc(pk) + '|' + ci + '">×</button>' +
-              '</div>'
-            )).join('');
-          } else {
-            html += '<div style="font-size:12px;color:var(--muted);padding:4px 0;">暂未收录生词</div>';
-          }
-
-          html += '<div style="margin-top:8px;">' +
-            '<div style="font-size:12px;font-weight:700;margin-bottom:4px;">✍️ 段落备忘</div>' +
-            '<textarea class="hw-textarea" data-hwnote="' + esc(pk) + '" placeholder="记录重点或卡壳处...">' + esc(noteVal) + '</textarea>' +
-          '</div>' +
-          '</aside>' +
-          '</div>' +
+              '</div>' +
+              '<div class="hw-side-cap-list" data-hwside="' + esc(pk) + '">' +
+                renderHwParaCapListHtml(pk, capList) +
+              '</div>' +
+              '<div style="margin-top:8px;">' +
+                '<div style="font-size:12px;font-weight:700;margin-bottom:4px;">✍️ 段落备忘</div>' +
+                '<textarea class="hw-textarea" data-hwnote="' + esc(pk) + '" placeholder="记录重点或卡壳处...">' + esc(noteVal) + '</textarea>' +
+              '</div>' +
+            '</aside>' +
+            '</div>' +
           '</div>';
         }
 
         if (stagedCnt > 0) {
-          html += '<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">' +
+          html += '<div class="card" id="hwBatchFooterBar" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">' +
             '<span style="font-size:13px;font-weight:700;color:var(--ink);">本篇已暂存 ' + stagedCnt + ' 个生词</span>' +
-            '<button type="button" class="btn btn-emerald" id="btnHwBatchEnrollRvFooter">📗 整篇生词录入阅读生词本</button>' +
+            '<button type="button" class="btn btn-emerald" id="btnHwBatchEnrollRvFooter">📗 整篇生词录入阅读生词本 (' + stagedCnt + ')</button>' +
           '</div>';
         }
+        return html;
+      }
 
+      function renderSpeakingHomeworkView(hw) {
+        if (!hw) {
+          return '<div class="card"><div style="color:var(--muted);">暂无口语作业</div></div>';
+        }
+        const hwState = getHwState();
+        const drafts = (hwState.speakingDrafts && hwState.speakingDrafts[hw.id]) || {};
+        const checks = (hwState.speakingChecks && hwState.speakingChecks[hw.id]) || {};
+        const bookedLive = Boolean(checks.bookedLive);
+        const uploadedScreenshot = Boolean(checks.uploadedScreenshot);
+
+        let html = '<div class="card">' +
+          '<div class="sec-head">' +
+            '<div>' +
+              '<span class="pill pill-crimson">' + esc(hw.course) + ' · ' + esc(hw.date) + '</span>' +
+              '<h2 class="sec-title" style="margin-top:6px;">' + esc(hw.title) + '</h2>' +
+            '</div>' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+              '<button type="button" class="btn btn-sm" id="btnHwSpExportDocx">📄 导出 Word</button>' +
+              '<button type="button" class="btn btn-sm" id="btnHwSpExportPdf">🖨️ 导出 PDF</button>' +
+            '</div>' +
+          '</div>' +
+          (hw.liveCheckNote ? '<div style="font-size:13px;color:var(--ink-2);background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:9px 12px;margin-top:8px;line-height:1.55;">📌 <strong>网校打卡要求：</strong>' + esc(hw.liveCheckNote) + '</div>' : '') +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">' +
+            '<button type="button" class="btn btn-sm ' + (bookedLive ? 'btn-emerald' : '') + '" data-hwspcheck="' + esc(hw.id) + '|bookedLive">' + (bookedLive ? '✅ 已预约直播批改' : '☐ 1. 预约直播口语批改') + '</button>' +
+            '<button type="button" class="btn btn-sm ' + (uploadedScreenshot ? 'btn-emerald' : 'btn-primary') + '" data-hwspcheck="' + esc(hw.id) + '|uploadedScreenshot">' + (uploadedScreenshot ? '🎉 已完成并上传截图' : '☐ 2. 已参加并上传截图') + '</button>' +
+          '</div>' +
+          (Array.isArray(hw.framework) && hw.framework.length
+            ? '<details style="margin-top:10px;" open><summary style="font-size:13px;font-weight:800;cursor:pointer;color:var(--cobalt);">🧩 Part 1 通用 3 步答题框架（目标 25–35 秒）</summary>' +
+              '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:8px;">' +
+                hw.framework.map(f => (
+                  '<div style="background:var(--cobalt-soft);border:1px solid var(--cobalt-bd);border-radius:10px;padding:8px 10px;">' +
+                    '<div style="font-size:12.5px;font-weight:800;color:var(--cobalt);">' + esc(f.step) + '</div>' +
+                    '<div style="font-size:12.5px;color:var(--ink-2);margin-top:3px;line-height:1.5;">' + esc(f.desc) + '</div>' +
+                  '</div>'
+                )).join('') +
+              '</div></details>'
+            : '') +
+        '</div>';
+
+        (hw.questions || []).forEach((q, idx) => {
+          const draft = String(drafts[q.id] || '');
+          const pace = countSpWordsAndPace(draft);
+          const isTiming = hwSpTimerQid === q.id && hwSpTimerId !== null;
+          html += '<div class="hw-sp-card">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+              '<span class="pill pill-crimson">Question ' + (idx + 1) + '</span>' +
+              '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
+                '<button type="button" class="btn btn-sm" data-speak="' + esc(q.en) + '">🔊 考官提问</button>' +
+                '<button type="button" class="btn btn-sm" data-hwslow="' + esc(q.en) + '">🐢 0.85x</button>' +
+                '<button type="button" class="btn btn-sm ' + (isTiming ? 'btn-primary' : '') + '" data-hwsptimer="' + esc(q.id) + '">' + (isTiming ? ('⏹ ' + hwSpTimerLeft + 's') : '⏱️ 30s 自测') + '</button>' +
+              '</div>' +
+            '</div>' +
+            '<div style="font-family:var(--font-serif);font-size:17px;font-weight:700;color:var(--ink);margin-top:8px;line-height:1.5;">' + esc(q.en) + '</div>' +
+            '<div style="font-size:13px;color:var(--muted);margin-top:2px;">' + esc(q.zh || '') + '</div>' +
+            '<div style="margin-top:10px;">' +
+              '<div style="font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:4px;">✍️ 我的口语稿 / 关键词</div>' +
+              '<textarea class="hw-textarea" style="min-height:84px;font-size:13.5px;" data-hwspdraft="' + esc(q.id) + '" placeholder="写下你的 Part 1 回答要点或完整口语稿（建议 55–75 词，约 25–35 秒）...">' + esc(draft) + '</textarea>' +
+              '<div class="hw-sp-meta">' +
+                '<span class="hw-sp-pace' + (pace.isSweet ? ' is-sweet' : '') + '" data-hwspmeta="' + esc(q.id) + '">' +
+                  (pace.wc ? ('约 ' + pace.wc + ' 词 · 预计 ' + pace.sec + ' 秒' + (pace.isSweet ? '（黄金时长）' : '')) : '建议 55–75 词（25–35 秒）') +
+                '</span>' +
+                (draft ? '<button type="button" class="btn btn-sm" data-speak="' + esc(draft) + '">🔊 试听我的稿</button>' : '') +
+              '</div>' +
+            '</div>' +
+            '<details style="margin-top:10px;">' +
+              '<summary style="font-size:12.5px;font-weight:800;cursor:pointer;color:var(--cobalt);">🧭 答题思路 & 高分词块</summary>' +
+              '<div style="margin-top:7px;">' +
+                (q.angleTips || []).map(t => '<div style="font-size:12.5px;color:var(--ink-2);margin-bottom:3px;">• ' + esc(t) + '</div>').join('') +
+                '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;">' +
+                  (q.usefulChunks || []).map(c => (
+                    '<button type="button" class="btn btn-sm" data-speak="' + esc(c.en) + '" title="' + esc(c.zh) + '">' +
+                      '🔊 ' + esc(c.en) + ' <span style="color:var(--muted);font-weight:400;">' + esc(c.zh) + '</span>' +
+                    '</button>'
+                  )).join('') +
+                '</div>' +
+              '</div>' +
+            '</details>' +
+            '<details style="margin-top:8px;">' +
+              '<summary style="font-size:12.5px;font-weight:800;cursor:pointer;color:var(--emerald);">✨ Band 7.0 参考范例</summary>' +
+              '<div style="margin-top:7px;background:var(--emerald-soft);border:1px solid var(--emerald-bd);border-radius:10px;padding:9px 11px;">' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;">' +
+                  '<span style="font-size:11.5px;font-weight:800;color:var(--emerald);">地道口语表达参考</span>' +
+                  '<button type="button" class="btn btn-sm" data-speak="' + esc(q.sampleEn) + '">🔊 朗读范例</button>' +
+                '</div>' +
+                '<div style="font-family:var(--font-serif);font-size:14px;line-height:1.6;color:var(--ink);">' + esc(q.sampleEn) + '</div>' +
+                '<div style="font-size:12.5px;color:var(--ink-2);margin-top:5px;">🇨🇳 ' + esc(q.sampleZh) + '</div>' +
+              '</div>' +
+            '</details>' +
+          '</div>';
+        });
+        return html;
+      }
+
+      function renderUpcomingSubjectView(subj) {
+        const meta = subj === 'writing'
+          ? { icon: '✍️', name: '写作作业区', date: '2026-12-10 周四', lesson: '写作1：议论文写作基础', tip: '明天写作课后将在这里上线审题拆解、论点拓展与范文改写训练台。' }
+          : { icon: '🎧', name: '听力作业区', date: '2026-12-11 周五', lesson: '听力1：考题重难点 + 数字字母基本功', tip: '本周五听力课后将在这里上线精听听写与数字字母速记练习台（也可先在「今日打卡 → 王陆语料库」刷第3章）。' };
+        return '<div class="card" style="padding:20px;">' +
+          '<span class="pill pill-cobalt">' + meta.icon + ' ' + meta.date + '</span>' +
+          '<h2 class="sec-title" style="margin-top:8px;">' + esc(meta.lesson) + '</h2>' +
+          '<div style="font-size:13.5px;color:var(--ink-2);line-height:1.65;margin-top:8px;">' + esc(meta.tip) + '</div>' +
+        '</div>';
+      }
+
+      function renderHomeworkView() {
+        const container = document.getElementById('homeworkBody');
+        if (!container) return;
+        const list = (HOMEWORK_DATA && Array.isArray(HOMEWORK_DATA.assignments)) ? HOMEWORK_DATA.assignments : [];
+        if (!list.length) {
+          container.innerHTML = '<div class="card"><div style="color:var(--muted);">正在加载课后作业数据...</div></div>';
+          return;
+        }
+        let html = renderHwSubjectTabsHtml();
+        if (hwSubjectTab === 'reading') {
+          html += renderReadingHomeworkView(getActiveHomework('reading'));
+        } else if (hwSubjectTab === 'speaking') {
+          html += renderSpeakingHomeworkView(getActiveHomework('speaking'));
+        } else {
+          html += renderUpcomingSubjectView(hwSubjectTab);
+        }
         container.innerHTML = html;
       }
 
@@ -3049,9 +3779,172 @@ const htmlTemplate = `<!DOCTYPE html>
         const viewBtn = e.target.closest('.view-tab[data-view]');
         if (viewBtn) {
           stopAudioPlayback();
+          if (hwSpTimerId) { clearInterval(hwSpTimerId); hwSpTimerId = null; hwSpTimerQid = ''; }
           hwActivePeek = null;
           activeView = viewBtn.getAttribute('data-view');
           renderAll();
+          return;
+        }
+        const hwSubjBtn = e.target.closest('[data-hwsubj]');
+        if (hwSubjBtn) {
+          stopAudioPlayback();
+          if (hwSpTimerId) { clearInterval(hwSpTimerId); hwSpTimerId = null; hwSpTimerQid = ''; }
+          hwActivePeek = null;
+          hwSubjectTab = hwSubjBtn.getAttribute('data-hwsubj') || 'reading';
+          renderHomeworkView();
+          return;
+        }
+        const hwRdSubBtn = e.target.closest('[data-hwrdsub]');
+        if (hwRdSubBtn) {
+          stopAudioPlayback();
+          hwActivePeek = null;
+          hwReadingSubTab = hwRdSubBtn.getAttribute('data-hwrdsub') || 'active';
+          renderHomeworkView();
+          return;
+        }
+        const hwArchPickBtn = e.target.closest('[data-hwarchpick]');
+        if (hwArchPickBtn) {
+          stopAudioPlayback();
+          hwArchiveKey = hwArchPickBtn.getAttribute('data-hwarchpick') || '';
+          renderHomeworkView();
+          return;
+        }
+        const hwToggleArchBtn = e.target.closest('[data-hwtogglearchive]') || e.target.closest('[data-hwunarchive]');
+        if (hwToggleArchBtn) {
+          const key = hwToggleArchBtn.getAttribute('data-hwtogglearchive') || hwToggleArchBtn.getAttribute('data-hwunarchive');
+          const hw = getActiveHomework('reading');
+          const hwState = getHwState();
+          if (hw && key) {
+            const code = key.split('::').pop();
+            const psg = (hw.passages || []).find(p => p.code === code);
+            const cur = psg ? isPassageArchived(hw, psg, hwState) : false;
+            if (!hwState.archivedPassages || typeof hwState.archivedPassages !== 'object') hwState.archivedPassages = {};
+            hwState.archivedPassages[key] = { archived: !cur, completedAt: !cur ? getTodayKey() : '' };
+            saveAndSync();
+            renderKeepScroll(() => renderHomeworkView());
+            showToast(!cur ? '📚 已移入「已读精读库」供复习' : '↩️ 已移回精读作业');
+          }
+          return;
+        }
+        if (e.target.closest('#btnHwToggleArchiveMask')) {
+          hwArchiveMaskRef = !hwArchiveMaskRef;
+          renderKeepScroll(() => renderHomeworkView());
+          return;
+        }
+        const archRevEl = e.target.closest('[data-hwarchreveal]');
+        if (archRevEl && archRevEl.classList.contains('is-masked')) {
+          archRevEl.classList.remove('is-masked');
+          return;
+        }
+        if (e.target.closest('#btnHwArchExportDocx') || e.target.closest('#btnHwArchExportPdf')) {
+          const archivedList = getArchivedReadingPassages();
+          const item = archivedList.find(x => x.key === hwArchiveKey) || archivedList[0];
+          if (!item) return;
+          if (e.target.closest('#btnHwArchExportDocx')) {
+            const blob = buildPassageDocxBlob(item.hw, item.psg);
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = item.psg.code + '——' + item.psg.title + '.docx';
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 100);
+            showToast('📄 已导出 Word');
+          } else {
+            openPassagePdfPrint(item.hw, item.psg);
+          }
+          return;
+        }
+        if (e.target.closest('#btnHwArchBatchEnroll')) {
+          const archivedList = getArchivedReadingPassages();
+          const item = archivedList.find(x => x.key === hwArchiveKey) || archivedList[0];
+          if (!item) return;
+          const hwState = getHwState();
+          const caps = hwState.capturedWords[item.hw.id] || {};
+          let newCnt = 0;
+          for (const para of (item.psg.paragraphs || [])) {
+            const pk = item.psg.code + '::' + para.para;
+            for (const cw of (caps[pk] || [])) {
+              if (addWordToReadingVocabFromHw(cw, item.psg.code + ' ' + para.para + '段')) newCnt++;
+            }
+          }
+          saveAndSync({ readingVocab: true });
+          showToast(newCnt > 0 ? ('📗 已录入 ' + newCnt + ' 个新词到阅读生词本') : '本篇生词均已在阅读生词本中');
+          return;
+        }
+        const hwSpCheckBtn = e.target.closest('[data-hwspcheck]');
+        if (hwSpCheckBtn) {
+          const [hwId, ck] = hwSpCheckBtn.getAttribute('data-hwspcheck').split('|');
+          const hwState = getHwState();
+          if (!hwState.speakingChecks || typeof hwState.speakingChecks !== 'object') hwState.speakingChecks = {};
+          if (!hwState.speakingChecks[hwId] || typeof hwState.speakingChecks[hwId] !== 'object') hwState.speakingChecks[hwId] = {};
+          hwState.speakingChecks[hwId][ck] = !hwState.speakingChecks[hwId][ck];
+          if (ck === 'uploadedScreenshot') {
+            const hw = getActiveHomework('speaking');
+            if (hwState.speakingChecks[hwId][ck]) {
+              hwState.completedHomeworks[hwId] = true;
+              if (hw && hw.date) getLog(hw.date).hwDone = true;
+              showToast('🎉 口语作业已完成并自动勾选今日打卡');
+            }
+          }
+          saveAndSync();
+          renderKeepScroll(() => renderHomeworkView());
+          return;
+        }
+        const hwSpTimerBtn = e.target.closest('[data-hwsptimer]');
+        if (hwSpTimerBtn) {
+          const qid = hwSpTimerBtn.getAttribute('data-hwsptimer');
+          const wasSame = hwSpTimerId !== null && hwSpTimerQid === qid;
+          if (hwSpTimerId) {
+            clearInterval(hwSpTimerId);
+            hwSpTimerId = null;
+          }
+          document.querySelectorAll('[data-hwsptimer]').forEach(b => {
+            b.classList.remove('btn-primary');
+            b.textContent = '⏱️ 30s 自测';
+          });
+          if (wasSame) {
+            hwSpTimerQid = '';
+            return;
+          }
+          hwSpTimerQid = qid;
+          hwSpTimerLeft = 30;
+          hwSpTimerBtn.classList.add('btn-primary');
+          hwSpTimerBtn.textContent = '⏹ 30s';
+          hwSpTimerId = setInterval(() => {
+            hwSpTimerLeft--;
+            const btnNow = document.querySelector('[data-hwsptimer="' + qid + '"]');
+            if (hwSpTimerLeft <= 0) {
+              clearInterval(hwSpTimerId);
+              hwSpTimerId = null;
+              hwSpTimerQid = '';
+              if (btnNow) {
+                btnNow.classList.remove('btn-primary');
+                btnNow.textContent = '⏱️ 30s 自测';
+              }
+              showToast('⏱️ 30 秒答题时间到！');
+            } else if (btnNow) {
+              btnNow.textContent = '⏹ ' + hwSpTimerLeft + 's';
+            }
+          }, 1000);
+          return;
+        }
+        if (e.target.closest('#btnHwSpExportDocx')) {
+          const hw = getActiveHomework('speaking');
+          if (!hw) return;
+          const blob = buildSpeakingDocxBlob(hw);
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = hw.course + '——口语稿.docx';
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 100);
+          showToast('📄 已导出 Word');
+          return;
+        }
+        if (e.target.closest('#btnHwSpExportPdf')) {
+          const hw = getActiveHomework('speaking');
+          if (!hw) return;
+          openSpeakingPdfPrint(hw);
           return;
         }
         // Homework inline word lookup card & controls
@@ -3067,7 +3960,7 @@ const htmlTemplate = `<!DOCTYPE html>
         }
         if (e.target.closest('#btnHwPeekStage')) {
           if (!hwActivePeek) return;
-          const hw = getActiveHomework();
+          const hw = getActiveHomework('reading');
           if (!hw) return;
           const info = hwActivePeek.info || {};
           const wSave = String(info.lemma || info.word || hwActivePeek.displayWord || '').trim();
@@ -3078,7 +3971,12 @@ const htmlTemplate = `<!DOCTYPE html>
             meaning: info.meaning || ''
           });
           saveAndSync();
-          renderKeepScroll(() => renderHomeworkView());
+          const stageBtn = document.getElementById('btnHwPeekStage');
+          if (stageBtn) {
+            stageBtn.classList.toggle('active-nb', added);
+            stageBtn.textContent = added ? '✓ 已存右侧' : '📓 暂存右侧';
+          }
+          patchHwParaSideDom(hw.id, hwActivePeek.paraKey);
           showToast(added ? '📓 已暂存到右侧段落生词' : '已从右侧段落生词移除');
           return;
         }
@@ -3154,7 +4052,7 @@ const htmlTemplate = `<!DOCTYPE html>
         }
         const hwDoneSentBtn = e.target.closest('[data-hwdonesent]');
         if (hwDoneSentBtn) {
-          const hw = getActiveHomework();
+          const hw = getActiveHomework('reading');
           if (!hw) return;
           const sid = hwDoneSentBtn.getAttribute('data-hwdonesent');
           const hwState = getHwState();
@@ -3166,12 +4064,21 @@ const htmlTemplate = `<!DOCTYPE html>
         }
         const hwDoneParaBtn = e.target.closest('[data-hwdonepara]');
         if (hwDoneParaBtn) {
-          const hw = getActiveHomework();
+          const hw = getActiveHomework('reading');
           if (!hw) return;
           const pk = hwDoneParaBtn.getAttribute('data-hwdonepara');
           const hwState = getHwState();
           if (!hwState.doneParas[hw.id]) hwState.doneParas[hw.id] = {};
           hwState.doneParas[hw.id][pk] = !hwState.doneParas[hw.id][pk];
+          const code = pk.split('::')[0];
+          const psg = (hw.passages || []).find(p => p.code === code);
+          const allParaDone = psg && (psg.paragraphs || []).length > 0 && (psg.paragraphs || []).every(pr => Boolean(hwState.doneParas[hw.id][psg.code + '::' + pr.para]));
+          if (allParaDone && psg) {
+            if (!hwState.archivedPassages || typeof hwState.archivedPassages !== 'object') hwState.archivedPassages = {};
+            const aKey = getHwArchiveKey(hw, psg);
+            hwState.archivedPassages[aKey] = { archived: true, completedAt: getTodayKey() };
+            showToast('🎉 本篇已全部完成，已自动归入「📚 已读精读库」');
+          }
           const prog = getHomeworkProgress(hw);
           if (prog.isDone) {
             hwState.completedHomeworks[hw.id] = true;
@@ -3185,7 +4092,7 @@ const htmlTemplate = `<!DOCTYPE html>
         const hwPlayParaBtn = e.target.closest('[data-hwplaypara]');
         if (hwPlayParaBtn) {
           const pk = hwPlayParaBtn.getAttribute('data-hwplaypara');
-          const hw = getActiveHomework();
+          const hw = getActiveHomework('reading');
           const psg = hw && hw.passages ? hw.passages[hwPassageIdx] : null;
           const para = psg && psg.paragraphs ? psg.paragraphs.find(p => (psg.code + '::' + p.para) === pk) : null;
           if (para) playHomeworkParagraph(pk, para.sentences || [], hwPlayParaBtn);
@@ -3194,7 +4101,7 @@ const htmlTemplate = `<!DOCTYPE html>
         const hwAddManBtn = e.target.closest('[data-hwaddman]');
         if (hwAddManBtn) {
           const pk = hwAddManBtn.getAttribute('data-hwaddman');
-          const hw = getActiveHomework();
+          const hw = getActiveHomework('reading');
           if (!hw) return;
           const wInp = document.getElementById('hwManWord_' + pk);
           const zInp = document.getElementById('hwManZh_' + pk);
@@ -3211,13 +4118,15 @@ const htmlTemplate = `<!DOCTYPE html>
           if (!isWordInParaNotebook(hw.id, pk, wVal)) {
             toggleWordInParaNotebook(hw.id, pk, entry);
           }
+          if (wInp) wInp.value = '';
+          if (zInp) zInp.value = '';
           saveAndSync();
-          renderKeepScroll(() => renderHomeworkView());
+          patchHwParaSideDom(hw.id, pk);
           showToast('📓 已暂存「' + wVal + '」到右侧生词');
           return;
         }
         if (e.target.closest('#btnHwBatchEnrollRv') || e.target.closest('#btnHwBatchEnrollRvFooter')) {
-          const hw = getActiveHomework();
+          const hw = getActiveHomework('reading');
           const psg = hw && hw.passages ? hw.passages[hwPassageIdx] : null;
           if (!hw || !psg) return;
           const hwState = getHwState();
@@ -3244,19 +4153,19 @@ const htmlTemplate = `<!DOCTYPE html>
         const hwDelCapBtn = e.target.closest('[data-hwdelcap]');
         if (hwDelCapBtn) {
           const [pk, idxStr] = hwDelCapBtn.getAttribute('data-hwdelcap').split('|');
-          const hw = getActiveHomework();
+          const hw = getActiveHomework('reading');
           const hwState = getHwState();
           const list = hw && hwState.capturedWords[hw.id] && hwState.capturedWords[hw.id][pk];
           if (Array.isArray(list)) {
             list.splice(Number(idxStr), 1);
             saveAndSync();
-            renderKeepScroll(() => renderHomeworkView());
+            patchHwParaSideDom(hw.id, pk);
             showToast('已删除该生词');
           }
           return;
         }
         if (e.target.closest('#btnHwExportDocx')) {
-          const hw = getActiveHomework();
+          const hw = getActiveHomework('reading');
           const psg = hw && hw.passages ? hw.passages[hwPassageIdx] : null;
           if (!hw || !psg) return;
           const blob = buildPassageDocxBlob(hw, psg);
@@ -3270,7 +4179,7 @@ const htmlTemplate = `<!DOCTYPE html>
           return;
         }
         if (e.target.closest('#btnHwExportPdf')) {
-          const hw = getActiveHomework();
+          const hw = getActiveHomework('reading');
           const psg = hw && hw.passages ? hw.passages[hwPassageIdx] : null;
           if (!hw || !psg) return;
           openPassagePdfPrint(hw, psg);
@@ -3565,7 +4474,7 @@ const htmlTemplate = `<!DOCTYPE html>
 
       document.addEventListener('change', e => {
         if (e.target && e.target.id === 'hwSelect') {
-          const curHw = getActiveHomework();
+          const curHw = getActiveHomework('reading');
           const prog = getHomeworkProgress(curHw);
           if (curHw && prog.totalParas > 0 && prog.doneParas < prog.totalParas) {
             e.target.value = curHw.id;
@@ -3573,7 +4482,7 @@ const htmlTemplate = `<!DOCTYPE html>
             return;
           }
           getHwState().activeHomeworkId = e.target.value;
-          hwPassageIdx = 0;
+          hwPassageIdx = -1;
           hwFilterMode = 'all';
           hwSelectedParas.clear();
           saveAndSync();
@@ -3581,7 +4490,7 @@ const htmlTemplate = `<!DOCTYPE html>
           return;
         }
         if (e.target && e.target.matches('textarea[data-hwnote]')) {
-          const hw = getActiveHomework();
+          const hw = getActiveHomework('reading');
           if (!hw) return;
           const pk = e.target.getAttribute('data-hwnote');
           const hwState = getHwState();
@@ -3590,7 +4499,7 @@ const htmlTemplate = `<!DOCTYPE html>
           saveAndSync();
         }
         if (e.target && e.target.matches('textarea[data-hwsenttrans]')) {
-          const hw = getActiveHomework();
+          const hw = getActiveHomework('reading');
           if (!hw) return;
           const sid = e.target.getAttribute('data-hwsenttrans');
           const hwState = getHwState();
@@ -3598,11 +4507,28 @@ const htmlTemplate = `<!DOCTYPE html>
           hwState.sentTrans[hw.id][sid] = e.target.value;
           saveAndSync();
         }
+        if (e.target && e.target.matches('textarea[data-hwspdraft]')) {
+          const hw = getActiveHomework('speaking');
+          if (!hw) return;
+          const qid = e.target.getAttribute('data-hwspdraft');
+          const hwState = getHwState();
+          if (!hwState.speakingDrafts || typeof hwState.speakingDrafts !== 'object') hwState.speakingDrafts = {};
+          if (!hwState.speakingDrafts[hw.id] || typeof hwState.speakingDrafts[hw.id] !== 'object') hwState.speakingDrafts[hw.id] = {};
+          hwState.speakingDrafts[hw.id][qid] = e.target.value;
+          saveAndSync();
+        }
+        if (e.target && e.target.matches('textarea[data-hwhandoutnote]')) {
+          const key = e.target.getAttribute('data-hwhandoutnote');
+          const hwState = getHwState();
+          if (!hwState.handoutNotes || typeof hwState.handoutNotes !== 'object') hwState.handoutNotes = {};
+          hwState.handoutNotes[key] = e.target.value;
+          saveAndSync();
+        }
       });
 
       document.addEventListener('input', e => {
         if (e.target && e.target.matches('textarea[data-hwsenttrans]')) {
-          const hw = getActiveHomework();
+          const hw = getActiveHomework('reading');
           if (!hw) return;
           const sid = e.target.getAttribute('data-hwsenttrans');
           const hwState = getHwState();
@@ -3611,12 +4537,37 @@ const htmlTemplate = `<!DOCTYPE html>
           clearTimeout(hwInputTimer);
           hwInputTimer = setTimeout(() => saveAndSync(), 400);
         } else if (e.target && e.target.matches('textarea[data-hwnote]')) {
-          const hw = getActiveHomework();
+          const hw = getActiveHomework('reading');
           if (!hw) return;
           const pk = e.target.getAttribute('data-hwnote');
           const hwState = getHwState();
           if (!hwState.notes[hw.id] || typeof hwState.notes[hw.id] !== 'object') hwState.notes[hw.id] = {};
           hwState.notes[hw.id][pk] = e.target.value;
+          clearTimeout(hwInputTimer);
+          hwInputTimer = setTimeout(() => saveAndSync(), 400);
+        } else if (e.target && e.target.matches('textarea[data-hwspdraft]')) {
+          const hw = getActiveHomework('speaking');
+          if (!hw) return;
+          const qid = e.target.getAttribute('data-hwspdraft');
+          const hwState = getHwState();
+          if (!hwState.speakingDrafts || typeof hwState.speakingDrafts !== 'object') hwState.speakingDrafts = {};
+          if (!hwState.speakingDrafts[hw.id] || typeof hwState.speakingDrafts[hw.id] !== 'object') hwState.speakingDrafts[hw.id] = {};
+          hwState.speakingDrafts[hw.id][qid] = e.target.value;
+          const pace = countSpWordsAndPace(e.target.value);
+          const metaEl = document.querySelector('[data-hwspmeta="' + qid + '"]');
+          if (metaEl) {
+            metaEl.className = 'hw-sp-pace' + (pace.isSweet ? ' is-sweet' : '');
+            metaEl.textContent = pace.wc
+              ? ('约 ' + pace.wc + ' 词 · 预计 ' + pace.sec + ' 秒' + (pace.isSweet ? '（黄金时长）' : ''))
+              : '建议 55–75 词（25–35 秒）';
+          }
+          clearTimeout(hwInputTimer);
+          hwInputTimer = setTimeout(() => saveAndSync(), 400);
+        } else if (e.target && e.target.matches('textarea[data-hwhandoutnote]')) {
+          const key = e.target.getAttribute('data-hwhandoutnote');
+          const hwState = getHwState();
+          if (!hwState.handoutNotes || typeof hwState.handoutNotes !== 'object') hwState.handoutNotes = {};
+          hwState.handoutNotes[key] = e.target.value;
           clearTimeout(hwInputTimer);
           hwInputTimer = setTimeout(() => saveAndSync(), 400);
         }
