@@ -1021,6 +1021,38 @@ const htmlTemplate = `<!DOCTYPE html>
       color: var(--emerald);
       border: 1px solid var(--emerald-bd);
     }
+    .hw-sp-daily-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+    .hw-sp-daily-row:last-child { border-bottom: none; }
+    .hw-sp-daily-right {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+    .hw-sp-u {
+      color: var(--cobalt);
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .hw-sp-mask-blur {
+      filter: blur(5px);
+      cursor: pointer;
+      user-select: none;
+      transition: filter .15s;
+    }
+    @media (max-width: 720px) {
+      .hw-sp-daily-row { grid-template-columns: 1fr; }
+    }
     .hw-handout-box {
       background: var(--cobalt-soft);
       border: 1px solid var(--cobalt-bd);
@@ -1580,6 +1612,9 @@ const htmlTemplate = `<!DOCTYPE html>
       let activeView = ['today', 'homework', 'schedule', 'library'].includes(_urlViewParam) ? _urlViewParam : 'today';
       let hwSubjectTab = 'reading'; // 'reading' | 'speaking' | 'writing' | 'listening'
       let hwReadingSubTab = 'active'; // 'active' | 'archive'
+      let hwSpeakingSubTab = 'live'; // 'live' | 'daily'
+      let hwSpDailyDate = '';
+      let hwSpDailyMask = false;
       let hwArchiveKey = '';
       let hwArchiveMaskRef = false;
       let hwPassageIdx = -1;
@@ -3572,9 +3607,127 @@ const htmlTemplate = `<!DOCTYPE html>
         return html;
       }
 
+      function formatSpUnderlined(en, underlines) {
+        const set = new Set((Array.isArray(underlines) ? underlines : []).filter(Boolean).map(x => String(x)));
+        if (!set.size) return esc(en || '');
+        return String(en || '').split(/([A-Za-z]+(?:[-'\u2019][A-Za-z]+)*)/g).map(seg => {
+          return set.has(seg) ? ('<span class="hw-sp-u">' + esc(seg) + '</span>') : esc(seg);
+        }).join('');
+      }
+
+      function renderSpeakingDailyView() {
+        const logs = (HOMEWORK_DATA && Array.isArray(HOMEWORK_DATA.speakingDailyLogs)) ? HOMEWORK_DATA.speakingDailyLogs : [];
+        if (!logs.length) {
+          return '<div class="card"><div style="color:var(--muted);">暂无每日口语精讲记录</div></div>';
+        }
+        let log = logs.find(x => x.date === hwSpDailyDate) || logs[0];
+        hwSpDailyDate = log.date;
+        const hwState = getHwState();
+        const checks = (hwState.speakingChecks && hwState.speakingChecks[log.id]) || {};
+        let totalItems = 0;
+        let doneItems = 0;
+        for (const sec of (log.sections || [])) {
+          for (const it of (sec.items || [])) {
+            totalItems++;
+            if (checks['s' + it.num]) doneItems++;
+          }
+        }
+
+        let html = '<div class="card">' +
+          '<div class="sec-head">' +
+            '<div>' +
+              '<span class="pill pill-cobalt">📅 ' + esc(log.date) + '</span>' +
+              '<h2 class="sec-title" style="margin-top:6px;">' + esc(log.title || '每日口语精讲') + '</h2>' +
+            '</div>' +
+            '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">' +
+              '<span class="pill pill-emerald">' + doneItems + '/' + totalItems + ' 句已背</span>' +
+              '<button type="button" class="btn btn-sm' + (hwSpDailyMask ? ' btn-primary' : '') + '" id="btnHwSpDailyMask">' + (hwSpDailyMask ? '👀 显示英文' : '👀 遮罩默背') + '</button>' +
+            '</div>' +
+          '</div>' +
+          (logs.length > 1
+            ? '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">' +
+                logs.map(l => '<button type="button" class="chip' + (l.date === log.date ? ' active' : '') + '" data-hwspdate="' + esc(l.date) + '">' + esc(l.date) + '</button>').join('') +
+              '</div>'
+            : '') +
+        '</div>';
+
+        for (const sec of (log.sections || [])) {
+          html += '<div class="card">' +
+            '<h3 style="margin:0 0 6px;font-size:15px;font-weight:800;color:var(--cobalt);border-bottom:1px solid var(--border);padding-bottom:6px;">' + esc(sec.heading) + '</h3>';
+          for (const it of (sec.items || [])) {
+            const isDone = Boolean(checks['s' + it.num]);
+            const bbHtml = (it.backbone || []).map((pair, idx) => (
+              (idx > 0 ? '<span style="color:var(--muted);"> · </span>' : '') +
+              '<strong style="color:var(--emerald);">' + esc(pair[0]) + '</strong> ' +
+              '<span style="color:var(--ink-2);">' + esc(pair[1]) + '</span>'
+            )).join('') + (it.mod ? '<span style="color:var(--muted);">（' + esc(it.mod) + '）</span>' : '');
+            const vocabHtml = (it.vocab && it.vocab.length)
+              ? '<div style="margin-bottom:4px;">' +
+                  it.vocab.map(v => '<strong style="color:var(--crimson);">' + esc(v.word) + '</strong> <span style="color:var(--ink);">' + esc(v.meaning) + '</span>').join('<span style="color:var(--muted);">；</span>') +
+                '</div>'
+              : '';
+            html += '<div class="hw-sp-daily-row">' +
+              '<div>' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">' +
+                  '<span class="pill" style="font-size:11px;font-weight:800;color:var(--cobalt);">' + it.num + '.</span>' +
+                  '<div style="display:flex;gap:4px;flex-wrap:wrap;">' +
+                    '<button type="button" class="btn btn-sm" data-speak="' + esc(it.en) + '">🔊</button>' +
+                    '<button type="button" class="btn btn-sm" data-hwslow="' + esc(it.en) + '">🐢 0.85x</button>' +
+                    '<button type="button" class="btn btn-sm ' + (isDone ? 'btn-emerald' : '') + '" data-hwspcheck="' + esc(log.id) + '|s' + it.num + '">' + (isDone ? '✓ 已背' : '标为已背') + '</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="' + (hwSpDailyMask ? 'hw-sp-mask-blur' : '') + '"' + (hwSpDailyMask ? ' data-hwspdailyreveal="1"' : '') + ' style="font-family:var(--font-serif);font-size:15.5px;line-height:1.55;color:var(--ink);">' +
+                  formatSpUnderlined(it.en, it.underlines) +
+                '</div>' +
+                '<div style="font-size:12.5px;line-height:1.5;margin-top:4px;">' + bbHtml + '</div>' +
+              '</div>' +
+              '<div class="hw-sp-daily-right">' +
+                vocabHtml +
+                '<div><strong style="color:var(--amber);">短语</strong> <span style="color:var(--ink-2);">' + esc(it.phrases || '') + '</span></div>' +
+              '</div>' +
+            '</div>';
+          }
+          html += '</div>';
+        }
+
+        if (log.personal) {
+          const pers = log.personal;
+          const pace = countSpWordsAndPace(pers.answer || '');
+          html += '<div class="hw-sp-card">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:8px;">' +
+              '<h3 style="margin:0;font-size:15px;font-weight:800;color:var(--cobalt);">' + esc(pers.heading || '个人话题与回答') + '</h3>' +
+              '<span class="hw-sp-pace' + (pace.isSweet ? ' is-sweet' : '') + '">' + (pace.wc ? ('约 ' + pace.wc + ' 词 · 预计 ' + pace.sec + ' 秒') : '') + '</span>' +
+            '</div>' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;">' +
+              '<div style="font-family:var(--font-serif);font-size:16px;font-weight:700;color:var(--ink);"><span style="color:var(--cobalt);">Q: </span>' + esc(pers.question || '') + '</div>' +
+              '<button type="button" class="btn btn-sm" data-speak="' + esc(pers.question || '') + '">🔊 朗读问题</button>' +
+            '</div>' +
+            '<div style="margin-top:10px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">' +
+                '<span style="font-size:12px;font-weight:800;color:var(--ink-2);">我的回答</span>' +
+                '<div style="display:flex;gap:5px;">' +
+                  '<button type="button" class="btn btn-sm" data-speak="' + esc(pers.answer || '') + '">🔊 朗读回答</button>' +
+                  '<button type="button" class="btn btn-sm" data-hwslow="' + esc(pers.answer || '') + '">🐢 0.85x</button>' +
+                '</div>' +
+              '</div>' +
+              '<div style="font-family:var(--font-serif);font-size:15.5px;line-height:1.65;color:var(--ink);">' + esc(pers.answer || '') + '</div>' +
+            '</div>' +
+          '</div>';
+        }
+        return html;
+      }
+
       function renderSpeakingHomeworkView(hw) {
+        const dailyLogs = (HOMEWORK_DATA && Array.isArray(HOMEWORK_DATA.speakingDailyLogs)) ? HOMEWORK_DATA.speakingDailyLogs : [];
+        let subTabsHtml = '<div class="hw-sub-tabs">' +
+          '<button type="button" class="hw-sub-tab' + (hwSpeakingSubTab === 'live' ? ' active' : '') + '" data-hwspsub="live">🎙️ Part 1 直播批改作业</button>' +
+          '<button type="button" class="hw-sub-tab' + (hwSpeakingSubTab === 'daily' ? ' active' : '') + '" data-hwspsub="daily">🗣️ 每日口语精讲 &amp; 个人话题 (' + dailyLogs.length + ')</button>' +
+        '</div>';
+        if (hwSpeakingSubTab === 'daily') {
+          return subTabsHtml + renderSpeakingDailyView();
+        }
         if (!hw) {
-          return '<div class="card"><div style="color:var(--muted);">暂无口语作业</div></div>';
+          return subTabsHtml + '<div class="card"><div style="color:var(--muted);">暂无口语作业</div></div>';
         }
         const hwState = getHwState();
         const drafts = (hwState.speakingDrafts && hwState.speakingDrafts[hw.id]) || {};
@@ -3582,7 +3735,7 @@ const htmlTemplate = `<!DOCTYPE html>
         const bookedLive = Boolean(checks.bookedLive);
         const uploadedScreenshot = Boolean(checks.uploadedScreenshot);
 
-        let html = '<div class="card">' +
+        let html = subTabsHtml + '<div class="card">' +
           '<div class="sec-head">' +
             '<div>' +
               '<span class="pill pill-crimson">' + esc(hw.course) + ' · ' + esc(hw.date) + '</span>' +
@@ -3800,6 +3953,31 @@ const htmlTemplate = `<!DOCTYPE html>
           hwActivePeek = null;
           hwReadingSubTab = hwRdSubBtn.getAttribute('data-hwrdsub') || 'active';
           renderHomeworkView();
+          return;
+        }
+        const hwSpSubBtn = e.target.closest('[data-hwspsub]');
+        if (hwSpSubBtn) {
+          stopAudioPlayback();
+          if (hwSpTimerId) { clearInterval(hwSpTimerId); hwSpTimerId = null; hwSpTimerQid = ''; }
+          hwSpeakingSubTab = hwSpSubBtn.getAttribute('data-hwspsub') || 'live';
+          renderHomeworkView();
+          return;
+        }
+        const hwSpDateBtn = e.target.closest('[data-hwspdate]');
+        if (hwSpDateBtn) {
+          stopAudioPlayback();
+          hwSpDailyDate = hwSpDateBtn.getAttribute('data-hwspdate') || '';
+          renderHomeworkView();
+          return;
+        }
+        if (e.target.closest('#btnHwSpDailyMask')) {
+          hwSpDailyMask = !hwSpDailyMask;
+          renderKeepScroll(() => renderHomeworkView());
+          return;
+        }
+        const hwSpRevealEl = e.target.closest('[data-hwspdailyreveal]');
+        if (hwSpRevealEl && hwSpRevealEl.classList.contains('hw-sp-mask-blur')) {
+          hwSpRevealEl.classList.remove('hw-sp-mask-blur');
           return;
         }
         const hwArchPickBtn = e.target.closest('[data-hwarchpick]');

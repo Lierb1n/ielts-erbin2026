@@ -355,6 +355,20 @@ if (fs.existsSync(CHECKIN_JSON)) {
         }
       }
     }
+    for (const log of (hwData.speakingDailyLogs || [])) {
+      for (const sec of (log.sections || [])) {
+        for (const it of (sec.items || [])) {
+          if (it.en) rawCheckinTexts.push(it.en);
+          for (const v of (it.vocab || [])) {
+            if (v && v.word) rawCheckinTexts.push(v.word);
+          }
+        }
+      }
+      if (log.personal) {
+        if (log.personal.question) rawCheckinTexts.push(log.personal.question);
+        if (log.personal.answer) rawCheckinTexts.push(log.personal.answer);
+      }
+    }
   }
 
   const desiredCheckin = new Map();
