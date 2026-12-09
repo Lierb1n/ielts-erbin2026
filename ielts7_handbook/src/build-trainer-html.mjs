@@ -3169,7 +3169,7 @@ const htmlTemplate = `<!DOCTYPE html>
       <div class="submode-bar" id="vocabSubBar">
         <button type="button" class="submode-btn active" data-vsub="group">🎯 20词分组学新词</button>
         <button type="button" class="submode-btn" data-vsub="checkpoint">🔥 5组回炉再测 <span class="cp-sub-badge" id="checkpointSubBadge">0/5 · 0词</span></button>
-        <button type="button" class="submode-btn" data-vsub="drill">🔄 已掌握随机刷词</button>
+        <button type="button" class="submode-btn" data-vsub="drill">🔄 已学词随机刷词</button>
       </div>
 
       <div class="gs-bar" id="vocabGroupBar"></div>
@@ -3183,14 +3183,14 @@ const htmlTemplate = `<!DOCTYPE html>
       <div id="vocabDrillPane" class="hidden">
       <div id="vocabFilterWrap">
       <div class="filter-summary-bar" id="vocabFilterBar">
-        <span class="filter-summary-text" id="vocabFilterSummary">🎛️ 刷词范围：已掌握复习池 · 待测 0 词</span>
+        <span class="filter-summary-text" id="vocabFilterSummary">🎛️ 刷词范围：已学词复习池 · 待测 0 词</span>
         <button type="button" class="filter-toggle-btn" id="btnToggleVocabFilter" aria-expanded="false" aria-controls="vocabFilterPanel">展开设置 ▾</button>
       </div>
       <div class="panel hidden" id="vocabFilterPanel">
         <div class="ctrl-group">
           <div class="ctrl-row" id="scopeRow">
             <span class="ctrl-label">排课范围</span>
-            <button type="button" class="chip-btn violet active" data-scope="learned" id="btnScopeLearned">🟢 已掌握复习池 (<span id="learnedGroupScopeCount">0</span>)</button>
+            <button type="button" class="chip-btn violet active" data-scope="learned" id="btnScopeLearned">📚 已学词复习池 (<span id="learnedGroupScopeCount">0</span>)</button>
             <button type="button" class="chip-btn" data-scope="weak">🔴 遗忘与重灾区</button>
             <button type="button" class="chip-btn" data-scope="notebook" id="btnScopeNotebook">📌 阅读生词本 (<span id="notebookScopeCount">0</span>)</button>
             <button type="button" class="chip-btn violet" data-scope="confused" id="btnScopeConfused">🧩 易混词对 (<span id="confusedScopeCount">0</span>)</button>
@@ -7133,7 +7133,7 @@ const CLIENT_SCRIPT = String.raw`
       }
 
       const SCOPE_LABELS = {
-        learned: '已掌握复习池',
+        learned: '已学词复习池',
         weak: '遗忘与重灾区',
         notebook: '阅读生词本',
         confused: '易混词对'
@@ -7151,7 +7151,7 @@ const CLIENT_SCRIPT = String.raw`
       function updateVocabFilterSummary(poolCount) {
         const sumEl = document.getElementById('vocabFilterSummary');
         if (!sumEl) return;
-        const scopePart = SCOPE_LABELS[appState.scope] || '已掌握复习池';
+        const scopePart = SCOPE_LABELS[appState.scope] || '已学词复习池';
         const countVal = typeof poolCount === 'number' ? poolCount : getDateFilteredPool().length;
         sumEl.textContent = '🎛️ 刷词范围：' + scopePart + ' · 待测 ' + countVal + ' 词';
       }
@@ -7232,11 +7232,11 @@ const CLIENT_SCRIPT = String.raw`
         document.getElementById('retryBadge').classList.add('hidden');
         document.getElementById('streakBadge').classList.add('hidden');
         if (appState.scope === 'learned' && appState.dateFilter.mode === 'all') {
-          document.getElementById('wordDateBadge').textContent = '🟢 已掌握复习池';
-          document.getElementById('queueInfo').textContent = '已掌握 0 词';
+          document.getElementById('wordDateBadge').textContent = '📚 已学词复习池';
+          document.getElementById('queueInfo').textContent = '已学 0 词';
           document.getElementById('promptStage').innerHTML =
             '<div class="round-complete-box" style="background:var(--surface);border-color:var(--border);">' +
-              '<div class="round-complete-title" style="color:var(--ink);">🟢 还没有已掌握的单词</div>' +
+              '<div class="round-complete-title" style="color:var(--ink);">📚 还没有已学的单词</div>' +
               '<div style="font-size:13.5px;color:var(--ink-2);">先在「🎯 20词分组学新词」完成 1 组（或在速览里直接斩掉已熟词），这些词会自动进入你的复习池。</div>' +
               '<div class="btn-row">' +
                 '<button type="button" class="btn btn-primary btn-sm" id="btnGoGroupSprint">🎯 去 20 词分组学新词</button>' +
@@ -7624,7 +7624,7 @@ const CLIENT_SCRIPT = String.raw`
           const demotedCnt = (gs.checkpointDemotedIds || []).length;
           const remCnt = (gs.checkpointQueue || []).length;
           const totalBatch = passedCnt + demotedCnt + remCnt + 1;
-          retryBadgeEl.textContent = '🔥 5组回炉再测（一击定级）';
+          retryBadgeEl.textContent = '🔥 5组回炉再测（连错2次移入遗忘）';
           retryBadgeEl.classList.remove('hidden');
           document.getElementById('queueInfo').textContent =
             '🔥 回炉再测 · 已测 ' + (passedCnt + demotedCnt) + '/' + totalBatch + ' · 队列余 ' + (remCnt + 1) + ' 词';
@@ -7738,7 +7738,7 @@ const CLIENT_SCRIPT = String.raw`
             stat.retryStep = 0;
             transitionType = 'promote';
             transitionMsg = '🎉 连对 2 次！已移出 ☆重灾区 → 🔴 高频遗忘';
-          } else if (prevStatus === 'forgotten' && (stat.streak >= 2 || (isSpelling && !usedHint && stat.streak >= 1))) {
+          } else if (prevStatus === 'forgotten' && !usedHint && stat.streak >= 1) {
             nextStatus = 'mastered';
             stat.streak = 0;
             stat.spellStreak = 0;
@@ -7747,7 +7747,7 @@ const CLIENT_SCRIPT = String.raw`
             stat.retryStep = 0;
             stat.totalWrong = 0;
             transitionType = 'promote';
-            transitionMsg = '🏆 复习过关，重新回到 🟢 已掌握！';
+            transitionMsg = '🏆 回答正确，已移入 🟢 已掌握！';
           } else if (prevStatus === 'new' && stat.streak >= 1) {
             nextStatus = 'mastered';
             stat.streak = 0;
@@ -8199,9 +8199,10 @@ const CLIENT_SCRIPT = String.raw`
         const userVal = inp ? inp.value : '';
         const inGroupQuiz = isGroupQuizActive();
         const inCheckpoint = isCheckpointTestActive();
-        const retryLabel = inCheckpoint
-          ? '已退回 ⬜ 未学（后续新词组重学）'
-          : ((inGroupQuiz || dateRound.active) ? '本组稍后重测' : '3题后重测');
+        const defaultRetryLabel = (inGroupQuiz || dateRound.active) ? '本组稍后重测' : '3题后重测';
+        const getRetryLabel = (out) => inCheckpoint
+          ? ((out && out.transitionType === 'mastered_warn') ? '3题后复核' : '可去「遗忘与重灾区」专攻')
+          : defaultRetryLabel;
 
         if (currentQType === 'en2zh') {
           if (synBar) { synBar.textContent = ''; synBar.classList.add('hidden'); }
@@ -8230,8 +8231,10 @@ const CLIENT_SCRIPT = String.raw`
             renderVocabReveal({
               verdictHtml: buildCompactStatusBanner({
                 tone: 'warn',
-                lead: inCheckpoint ? '👀 已揭晓释义' : ('👀 已揭晓释义 · ' + retryLabel),
-                outcome
+                lead: inCheckpoint ? '👀 已揭晓释义' : ('👀 已揭晓释义 · ' + defaultRetryLabel),
+                outcome,
+                retryLabel: inCheckpoint ? getRetryLabel(outcome) : '',
+                showRetry: inCheckpoint
               }),
               meaningHtml: esc(w.meaning),
               isCorrect: false,
@@ -8273,7 +8276,7 @@ const CLIENT_SCRIPT = String.raw`
                 statusText: formatStatusSummary({
                   lead: inCheckpoint ? '↩ 回炉再次失误' : '❌ 未命中核心释义',
                   outcome,
-                  retryLabel,
+                  retryLabel: getRetryLabel(outcome),
                   showRetry: true
                 }),
                 userText: userVal.trim(),
@@ -8321,7 +8324,7 @@ const CLIENT_SCRIPT = String.raw`
               statusText: formatStatusSummary({
                 lead: '👀 已揭晓',
                 outcome,
-                retryLabel,
+                retryLabel: getRetryLabel(outcome),
                 showRetry: true
               })
             }),
@@ -8402,7 +8405,7 @@ const CLIENT_SCRIPT = String.raw`
           topFeedbackHtml = buildCompactStatusBanner({
             tone: 'info',
             lead: '💡 拼写正确（用了提示）',
-            retryLabel,
+            retryLabel: getRetryLabel(outcome),
             showRetry: true
           });
         } else if (isExact) {
@@ -8432,7 +8435,7 @@ const CLIENT_SCRIPT = String.raw`
             statusText: formatStatusSummary({
               lead,
               outcome,
-              retryLabel,
+              retryLabel: getRetryLabel(outcome),
               showRetry: true
             }),
             reasonText,
@@ -9225,7 +9228,7 @@ const CLIENT_SCRIPT = String.raw`
               '</div>' +
               '<div class="cp-banner' + (cpDue ? ' is-due' : '') + '">' +
                 (cpDue
-                  ? ('🔥 已完成 ' + cpCount + '/5 组！回炉池已累积 ' + cpPoolLen + ' 个卡壳词，建议立刻进行一次「5组回炉再测」（再错退回未学，没错才算过）')
+                  ? ('🔥 已完成 ' + cpCount + '/5 组！回炉池已累积 ' + cpPoolLen + ' 个卡壳词，建议立刻进行一次「5组回炉再测」（没错留在 🟢 已掌握，连错2次移入 🔴 遗忘，不回未学）')
                   : (missedWords.length
                       ? ('🔥 本组 ' + missedWords.length + ' 个卡壳词已自动收入「5组回炉池」（累计 ' + cpPoolLen + ' 词 · 当前进度 ' + cpCount + '/5 组）')
                       : ('✨ 本组无卡壳词！5组回炉进度：' + cpCount + '/5 组（回炉池累计 ' + cpPoolLen + ' 词）'))) +
@@ -9436,7 +9439,7 @@ const CLIENT_SCRIPT = String.raw`
         bar.innerHTML =
           '<div class="gs-bar-top">' +
             '<div class="gs-title">' +
-              '<span>🔥 5组回炉再测（每词一击定级：没错通过，再错移入 🔴 遗忘）</span>' +
+              '<span>🔥 5组回炉再测（没错通过，首错3题后复核，连错2次移入 🔴 遗忘）</span>' +
               '<span class="date-badge">✅ 通过 ' + passedCnt + ' · 🔴 移入遗忘 ' + demotedCnt + '</span>' +
             '</div>' +
             '<div class="gs-steps">' +
@@ -9485,7 +9488,7 @@ const CLIENT_SCRIPT = String.raw`
               '<span class="gs-progress-text">' + cpCount + ' / 5 组</span>' +
             '</div>' +
             '<div style="font-size:13px;color:var(--ink-2);line-height:1.6;margin-bottom:10px;">' +
-              '规则：每组 20 词通关后，该组曾卡壳回炉的词会自动进入这里。回炉再测采用<strong>随机混合（看英写中 / 看中写英）</strong>，<strong>没错即通过（稳固在 🟢 已掌握）</strong>，<strong>再错自动移入 🔴 遗忘词</strong>（日常复习仍随机抽取，想专攻时点击「🔴 遗忘与重灾区」即可）。' +
+              '规则：每组 20 词通关后，该组曾卡壳回炉的词会自动进入这里。回炉再测采用<strong>随机混合（看英写中 / 看中写英）</strong>，<strong>没错即通过（稳固在 🟢 已掌握）</strong>，<strong>首次错3题后复核，连错2次移入 🔴 遗忘词（不退回未学）</strong>（日常复习仍随机抽取，想专攻时点击「🔴 遗忘与重灾区」即可）。' +
             '</div>' +
             (poolWords.length
               ? '<div class="gs-word-chips" style="justify-content:flex-start;">' +
