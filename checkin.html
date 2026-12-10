@@ -4161,7 +4161,7 @@
             '<div><strong>✍️ 一百句翻译（每次 5 句）</strong> · 第 ' + (b.start + 1) + '–' + b.end + ' / ' + b.total + ' 句</div>' +
             '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
               '<button type="button" class="btn btn-sm btn-primary" id="btnWTransAiBatch"' + (wTransBatchChecking ? ' disabled' : '') + '>' + (wTransBatchChecking ? '⏳ 检查中...' : '✨ 检查本批') + '</button>' +
-              '<button type="button" class="btn btn-sm" onclick="var l=document.querySelectorAll('details.ai-res-details');if(!l.length)return;var o=Array.from(l).some(function(d){return d.open});l.forEach(function(d){d.open=!o});this.textContent=o?'🔽 展开全部检查':'🔼 收起全部检查';">🔼 收起全部检查</button>' + '<button type="button" class="btn btn-sm" id="btnWTransExportBatchDocx">📄 导出本批 Word</button>' +
+              '<button type="button" class="btn btn-sm" data-t="details.ai-res-details" data-o="🔼 收起全部检查" data-c="🔽 展开全部检查" onclick="var d=document.querySelectorAll(this.dataset.t);if(!d.length)return;var o=Array.from(d).some(function(x){return x.open});d.forEach(function(x){x.open=!o});this.textContent=o?this.dataset.c:this.dataset.o;">🔼 收起全部检查</button>' + '<button type="button" class="btn btn-sm" id="btnWTransExportBatchDocx">📄 导出本批 Word</button>' +
               '<button type="button" class="btn btn-sm" id="btnWTransExportBatchPdf">🖨️ 导出本批 PDF</button>' +
               '<button type="button" class="btn btn-sm" id="btnWTransExportAllDocx">📦 导出全部已写</button>' +
             '</div>' +
