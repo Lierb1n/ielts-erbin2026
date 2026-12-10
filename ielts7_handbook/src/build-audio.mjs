@@ -354,6 +354,14 @@ if (fs.existsSync(CHECKIN_JSON)) {
           if (c && c.en) rawCheckinTexts.push(c.en);
         }
       }
+      for (const m of (hw.matching || [])) if (m.fullEn) rawCheckinTexts.push(m.fullEn);
+      for (const f of (hw.fillBlanks || [])) if (f.fullEn) rawCheckinTexts.push(f.fullEn);
+      for (const t of (hw.translations || [])) {
+        if (t.sampleEn) rawCheckinTexts.push(t.sampleEn);
+        for (const c of (t.chunks || [])) {
+          if (c && c.en) rawCheckinTexts.push(c.en);
+        }
+      }
     }
     for (const log of (hwData.speakingDailyLogs || [])) {
       for (const sec of (log.sections || [])) {

@@ -2227,6 +2227,249 @@
           "sampleZh": "老实说谈不上特别爱照，但作为日常习惯我确实会定期照镜子。通常我一天会看两三次，主要是在早上出门前以及晚上洗完脸之后。这只是为了确认自己的发型和穿搭整洁得体，算是一个很实用的习惯。"
         }
       ]
+    },
+    {
+      "id": "hw-2026-12-10-w1",
+      "subject": "writing",
+      "date": "2026-12-10",
+      "course": "写作1：议论文写作基础",
+      "title": "复杂句连词配对、填空与翻译实战",
+      "matchingOptions": [
+        {
+          "key": "A",
+          "text": "while"
+        },
+        {
+          "key": "B",
+          "text": "which"
+        },
+        {
+          "key": "C",
+          "text": "thereby"
+        },
+        {
+          "key": "D",
+          "text": "even though"
+        },
+        {
+          "key": "E",
+          "text": "consequently"
+        }
+      ],
+      "matching": [
+        {
+          "id": "m1",
+          "main": "Workers today still face serious physical and psychological stress at work,",
+          "clause": "working conditions for most people have been improved greatly.",
+          "answer": "D",
+          "fullEn": "Workers today still face serious physical and psychological stress at work, even though working conditions for most people have been improved greatly.",
+          "explain": "让步逻辑：工作条件大幅改善，但员工仍面临身心压力 → even though。"
+        },
+        {
+          "id": "m2",
+          "main": "Computers help teachers explain their ideas more clearly,",
+          "clause": "can effectively enhance students' efficiency in their study.",
+          "answer": "B",
+          "fullEn": "Computers help teachers explain their ideas more clearly, which can effectively enhance students' efficiency in their study.",
+          "explain": "非限制性定语从句：which 指代前面整件事并在从句中作主语。"
+        },
+        {
+          "id": "m3",
+          "main": "Many lesser-known languages are dying out",
+          "clause": "English is gaining in popularity in today's world.",
+          "answer": "A",
+          "fullEn": "Many lesser-known languages are dying out while English is gaining in popularity in today's world.",
+          "explain": "对比逻辑：小语种濒危 vs 英语日益流行 → while（而）。"
+        },
+        {
+          "id": "m4",
+          "main": "Tourism has left numerous tourist spots serious polluted,",
+          "clause": "many local governments have enforced laws to control tourists' behavior.",
+          "answer": "E",
+          "fullEn": "Tourism has left numerous tourist spots seriously polluted; consequently, many local governments have enforced laws to control tourists' behavior.",
+          "explain": "因果逻辑：景点受污染 → 因此政府立法约束（consequently）。提示：原讲义 serious polluted 写作中应改为副词 seriously polluted；正式写作中 consequently 连接两完整句建议用分号 ; consequently,。"
+        },
+        {
+          "id": "m5",
+          "main": "Motorised flight has greatly enhanced travelers' efficiency,",
+          "clause": "turning this vast world into a small village.",
+          "answer": "C",
+          "fullEn": "Motorised flight has greatly enhanced travelers' efficiency, thereby turning this vast world into a small village.",
+          "explain": "结果副词 + 现在分词：, thereby doing 是雅思写作 7.0+ 高分结果状语结构。"
+        }
+      ],
+      "fillBlanks": [
+        {
+          "id": "f1",
+          "before": "Today the media are often filled with violence and pornography. ",
+          "after": ", many people argue that the government should take measure to censor (审查) the media.",
+          "answers": [
+            "therefore",
+            "consequently",
+            "hence",
+            "thus",
+            "as a result"
+          ],
+          "recommended": "Therefore / Consequently",
+          "fullEn": "Today the media are often filled with violence and pornography. Therefore, many people argue that the government should take measures to censor the media.",
+          "explain": "因果逻辑（句首 + 逗号）：Therefore / Consequently / Hence / As a result。提示：take measure 在地道写作中建议用复数 take measures。"
+        },
+        {
+          "id": "f2",
+          "before": "The standard of living in many Asian countries has been raised markedly (显著的). ",
+          "after": ", in China today, nearly 80% of the urban population own a mobile phone.",
+          "answers": [
+            "for example",
+            "for instance"
+          ],
+          "recommended": "For example / For instance",
+          "fullEn": "The standard of living in many Asian countries has been raised markedly. For example, in China today, nearly 80% of the urban population owns a mobile phone.",
+          "explain": "举例逻辑：后句以中国城镇手机普及率作为前句亚洲生活水平提高的例证 → For example / For instance。"
+        },
+        {
+          "id": "f3",
+          "before": "The government should control the number of private cars in cities, ",
+          "after": " improving the air quality in the urban area.",
+          "answers": [
+            "thereby",
+            "thus"
+          ],
+          "recommended": "thereby",
+          "fullEn": "The government should control the number of private cars in cities, thereby improving the air quality in the urban area.",
+          "explain": "结果 + 现在分词结构：, thereby improving...（从而改善空气质量），也可填 thus。"
+        },
+        {
+          "id": "f4",
+          "before": "These days, ",
+          "after": " many parents face heavy workload and serious pressure at work, they should try their best to ensure that their children can grow up healthily and they have a good parent-child relationship with their children.",
+          "answers": [
+            "although",
+            "even though",
+            "though",
+            "while"
+          ],
+          "recommended": "although / even though",
+          "fullEn": "These days, although many parents face a heavy workload and serious pressure at work, they should try their best to ensure that their children can grow up healthily and have a good parent-child relationship.",
+          "explain": "让步逻辑：虽然工作压力大，但仍应确保孩子健康成长 → although / even though / while。提示：heavy workload 前通常加冠词 a（a heavy workload）。"
+        },
+        {
+          "id": "f5",
+          "before": "The pollution problem in cities can be effectively solved ",
+          "after": " the government, the organizations and the citizens all make a concerted effort to combat it.",
+          "answers": [
+            "if",
+            "as long as",
+            "provided that",
+            "providing that",
+            "only if",
+            "when"
+          ],
+          "recommended": "if / as long as",
+          "fullEn": "The pollution problem in cities can be effectively solved if the government, organizations and citizens all make a concerted effort to combat it.",
+          "explain": "条件逻辑：如果/只要三方共同努力，污染问题就能有效解决 → if / as long as / provided that。"
+        },
+        {
+          "id": "f6",
+          "before": "Some people believe individuals should save money for their lives after retirement ",
+          "after": " some others are more optimistic and think there is no need to plan for retirement.",
+          "answers": [
+            "while",
+            "whereas"
+          ],
+          "recommended": "while / whereas",
+          "fullEn": "Some people believe individuals should save money for their lives after retirement, while some others are more optimistic and think there is no need to plan for retirement.",
+          "explain": "对比逻辑：一部分人主张存钱养老，而另一部分人更乐观 → while / whereas。"
+        },
+        {
+          "id": "f7",
+          "before": "Currently, CDs and video tapes are replacing the books in many libraries, ",
+          "after": " is disturbing to many readers.",
+          "answers": [
+            "which"
+          ],
+          "recommended": "which",
+          "fullEn": "Currently, CDs and video tapes are replacing the books in many libraries, which is disturbing to many readers.",
+          "explain": "非限制性定语从句：逗号后指代前面整件事并在从句中作主语 → which（绝不能填 that）。"
+        }
+      ],
+      "translations": [
+        {
+          "id": "t1",
+          "zh": "(1) 家长应该鼓励孩子独自去旅行，因为旅行可以让孩子学着自己处理问题。",
+          "logicTip": "因果逻辑（because / since / as）；“学着自己处理问题”可用 learn to handle/deal with problems independently。",
+          "chunks": [
+            {
+              "en": "encourage children to travel alone",
+              "zh": "鼓励孩子独自旅行"
+            },
+            {
+              "en": "handle problems independently",
+              "zh": "独立处理问题"
+            }
+          ],
+          "sampleEn": "Parents should encourage their children to travel alone, because travelling allows them to learn how to handle problems independently."
+        },
+        {
+          "id": "t2",
+          "zh": "(2) 非洲是非常贫困的地区，所有富有的国家更应给他们资金援助来帮助他们解决基本生活问题。",
+          "logicTip": "因果递进（; therefore, / , so / Since...）；注：原讲义“所有”疑为“所以”笔误，可写 therefore, affluent countries 或 all wealthy nations 均通顺。",
+          "chunks": [
+            {
+              "en": "an extremely impoverished region",
+              "zh": "极度贫困的地区"
+            },
+            {
+              "en": "provide financial aid",
+              "zh": "提供资金援助"
+            },
+            {
+              "en": "address basic living needs",
+              "zh": "解决基本生活需求"
+            }
+          ],
+          "sampleEn": "Africa is an extremely impoverished region; therefore, affluent countries should provide financial aid to help local people address their basic living needs."
+        },
+        {
+          "id": "t3",
+          "zh": "(3) 只要人们能注意自己的日常用水习惯，水资源短缺的问题就能解决。",
+          "logicTip": "条件逻辑（As long as / Provided that）；“水资源短缺问题”可用 the problem of water shortage / water scarcity。",
+          "chunks": [
+            {
+              "en": "as long as",
+              "zh": "只要"
+            },
+            {
+              "en": "daily water-use habits",
+              "zh": "日常用水习惯"
+            },
+            {
+              "en": "the problem of water shortage",
+              "zh": "水资源短缺问题"
+            }
+          ],
+          "sampleEn": "As long as people pay attention to their daily water-use habits, the problem of water shortage can be effectively resolved."
+        },
+        {
+          "id": "t4",
+          "zh": "(4) 尽管政府给那些采用节能设备的公司提供了减税待遇，但效果也不是很显著。",
+          "logicTip": "让步逻辑（Although / Even though）；⚠️ 英语中 although 与 but 绝不能同时出现！“减税待遇”可用 tax reductions / tax incentives。",
+          "chunks": [
+            {
+              "en": "offer tax reductions to",
+              "zh": "向……提供减税待遇"
+            },
+            {
+              "en": "adopt energy-saving equipment",
+              "zh": "采用节能设备"
+            },
+            {
+              "en": "not very significant",
+              "zh": "不是很显著"
+            }
+          ],
+          "sampleEn": "Although the government has offered tax reductions to companies that adopt energy-saving equipment, the effect has not been very significant."
+        }
+      ]
     }
   ],
   "speakingDailyLogs": [

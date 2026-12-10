@@ -234,6 +234,7 @@ export function createSharedSyncMergeScript() {
     var hwNotes = mergeNestedStringMap(pHw.notes, oHw.notes);
     var hwSentTrans = mergeNestedStringMap(pHw.sentTrans, oHw.sentTrans);
     var hwSpeakingDrafts = mergeNestedStringMap(pHw.speakingDrafts, oHw.speakingDrafts);
+    var hwWritingAnswers = mergeNestedStringMap(pHw.writingAnswers, oHw.writingAnswers);
     var hwSpeakingChecks = mergeNestedBoolMap(lHw.speakingChecks, rHw.speakingChecks);
 
     var hwArchivedPassages = {};
@@ -307,6 +308,7 @@ export function createSharedSyncMergeScript() {
         sentTrans: hwSentTrans,
         capturedWords: hwCaptured,
         speakingDrafts: hwSpeakingDrafts,
+        writingAnswers: hwWritingAnswers,
         speakingChecks: hwSpeakingChecks,
         archivedPassages: hwArchivedPassages,
         handoutNotes: hwHandoutNotes
