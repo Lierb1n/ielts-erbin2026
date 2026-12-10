@@ -3907,32 +3907,47 @@ const htmlTemplate = `<!DOCTYPE html>
         if (!opts.skipRender) renderKeepScroll();
         let url = String(cfg.baseUrl || 'https://api.siliconflow.cn/v1').trim().replace(/\\/+$/, '');
         if (!/\\/chat\\/completions$/i.test(url)) url += '/chat/completions';
+        const modelName = cfg.model || 'deepseek-ai/DeepSeek-V3';
         try {
-          const res = await fetch(url, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              Authorization: 'Bearer ' + cfg.apiKey
-            },
-            body: JSON.stringify({
-              model: cfg.model || 'deepseek-ai/DeepSeek-V3',
-              temperature: 0.2,
-              max_tokens: 900,
-              messages: [
-                {
-                  role: 'system',
-                  content: '你是严苛但鼓励型的雅思写作6.5-7.0考官。请用详细清晰的中文按以下3部分批改学生翻译（不要直接照抄给出参考答案全文，但每个错误都必须讲清具体原因）：\\n1. 评级：✅ 达到6.5-7 / ⚠️ 需微调 / ❌ 有语法硬伤\\n2. 逐条纠错（若无错误写“无明显语法硬伤”；若有错误，每个错误单独换行，严格使用格式：• [错误类型] 原文 → 改正 ｜ 具体原因；错误类型从“拼写/主谓一致/冠词/单复数/词性/介词搭配/从句结构/中式表达”中选，原因要讲透）\\n3. 6.5-7分提升建议：给1-2条具体改写思路，并说明为什么这样改更地道。'
-                },
-                {
-                  role: 'user',
-                  content: '中文：' + item.zh + '\\n学生翻译：' + ans
-                }
-              ]
-            })
-          });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          const data = await res.json();
-          const txt = data && data.choices && data.choices[0] && data.choices[0].message ? String(data.choices[0].message.content || '').trim() : '';
+          let txt = '';
+          let lastFinish = '';
+          let lastHasReasoning = false;
+          const budgets = [2048, 2800];
+          for (let attempt = 0; attempt < budgets.length; attempt++) {
+            const res = await fetch(url, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: 'Bearer ' + cfg.apiKey
+              },
+              body: JSON.stringify({
+                model: modelName,
+                temperature: 0.2,
+                max_tokens: budgets[attempt],
+                messages: [
+                  {
+                    role: 'system',
+                    content: '你是严苛但鼓励型的雅思写作6.5-7.0考官。请用详细清晰的中文按以下3部分批改学生翻译（不要直接照抄给出参考答案全文，但每个错误都必须讲清具体原因）：\\n1. 评级：✅ 达到6.5-7 / ⚠️ 需微调 / ❌ 有语法硬伤\\n2. 逐条纠错（若无错误写“无明显语法硬伤”；若有错误，每个错误单独换行，严格使用格式：• [错误类型] 原文 → 改正 ｜ 具体原因；错误类型从“拼写/主谓一致/冠词/单复数/词性/介词搭配/从句结构/中式表达”中选，原因要讲透）\\n3. 6.5-7分提升建议：给1-2条具体改写思路，并说明为什么这样改更地道。'
+                  },
+                  {
+                    role: 'user',
+                    content: '中文：' + item.zh + '\\n学生翻译：' + ans
+                  }
+                ]
+              })
+            });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const data = await res.json();
+            const choice = data && data.choices && data.choices[0];
+            const msg = choice && choice.message;
+            lastFinish = choice && choice.finish_reason ? String(choice.finish_reason) : '';
+            lastHasReasoning = Boolean(msg && msg.reasoning_content && String(msg.reasoning_content).trim());
+            const raw = msg && Array.isArray(msg.content)
+              ? msg.content.map(p => (p && p.text ? String(p.text) : '')).join('')
+              : (msg ? String(msg.content || '') : '');
+            txt = raw.replace(/<think>[\\s\\S]*?<\\/think>/gi, '').trim();
+            if (txt) break;
+          }
           if (txt) {
             if (!fullState.dailyCheckin.writingTransAiFeedback || typeof fullState.dailyCheckin.writingTransAiFeedback !== 'object') {
               fullState.dailyCheckin.writingTransAiFeedback = {};
@@ -3941,7 +3956,7 @@ const htmlTemplate = `<!DOCTYPE html>
             wTransAiFeedback[idKey] = txt;
             saveAndSync();
           } else {
-            wTransAiFeedback[idKey] = '⚠️ AI 未返回有效意见，请稍后重试。';
+            wTransAiFeedback[idKey] = '⚠️ AI 未返回有效意见（模型: ' + modelName + '，状态: ' + (lastFinish || 'unknown') + (lastHasReasoning ? '，思考耗尽额度' : '') + '），请重试或切换模型。';
           }
         } catch (err) {
           wTransAiFeedback[idKey] = '⚠️ 检查失败：' + (err && err.message ? err.message : '网络异常');
