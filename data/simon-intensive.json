@@ -1,0 +1,155 @@
+{
+  "t2-1": {
+    "paragraphs": [
+      {
+        "role": "引言段 · 引出话题与立场",
+        "sentences": [
+          {
+            "en": "It is true that foreign films are more popular in many countries than domestically produced films.",
+            "backbone": "It [形式主语] + is [系] + true [表] + that... [主语从句：foreign films are more popular than domestically produced films]",
+            "zh": "诚然，在许多国家，外国电影比本土制作的电影更受欢迎。"
+          },
+          {
+            "en": "There could be several reasons why this is the case, and I believe that governments should promote local film-making by subsidising the industry.",
+            "backbone": "There could be [存现] + several reasons [主] + and + I [主] + believe [谓] + that... [宾语从句：governments should promote local film-making]",
+            "zh": "造成这一现象的原因可能有几点，我认为政府应当通过补贴该行业来推动本土电影制作。"
+          }
+        ]
+      },
+      {
+        "role": "主体段 1 · 分析外国电影更受欢迎的原因",
+        "sentences": [
+          {
+            "en": "There are various reasons why many people find foreign films more enjoyable than the films produced in their own countries.",
+            "backbone": "There are [存现] + various reasons [主]（why 引导定语从句，其中 many people find foreign films more enjoyable）",
+            "zh": "许多人认为外国电影比本国电影更有看头，原因有多种。"
+          },
+          {
+            "en": "Firstly, the established film industries in certain countries have huge budgets for action, special effects and to shoot scenes in spectacular locations.",
+            "backbone": "the established film industries [主] + have [谓] + huge budgets [宾]（for... / to shoot... 作目的定语）",
+            "zh": "首先，某些国家成熟的电影产业拥有巨额预算，用于动作场面、特效制作以及在壮观的场地实景拍摄。"
+          },
+          {
+            "en": "Hollywood blockbusters like ‘Avatar’ or the James Bond films are examples of such productions and the global appeal that they have.",
+            "backbone": "Hollywood blockbusters [主] + are [系] + examples [表]（of such productions and the global appeal...）",
+            "zh": "像《阿凡达》或詹姆斯·邦德系列这样的好莱坞大片，正是此类高投入作品及其全球吸引力的典型代表。"
+          },
+          {
+            "en": "Another reason why these big-budget films are so successful is that they often star the most famous actors and actresses, and they are made by the most accomplished producers and directors.",
+            "backbone": "Another reason [主] + is [系] + that... [并列表语从句：they star actors... and they are made by...]",
+            "zh": "这些大制作电影之所以如此成功的另一个原因，在于它们往往由最知名的演员主演，并由最杰出的制片人与导演打造。"
+          },
+          {
+            "en": "The poor quality, low-budget filmmaking in many countries suffers in comparison.",
+            "backbone": "The poor quality, low-budget filmmaking [主] + suffers [谓]（in comparison 作状语）",
+            "zh": "相比之下，许多国家质量欠佳、预算低廉的本土电影制作便相形见绌。"
+          }
+        ]
+      },
+      {
+        "role": "主体段 2 · 论证政府应当资助本土电影",
+        "sentences": [
+          {
+            "en": "In my view, governments should support local film industries financially.",
+            "backbone": "governments [主] + should support [谓] + local film industries [宾]（financially 方式状语）",
+            "zh": "在我看来，政府应当在财政上支持本土电影产业。"
+          },
+          {
+            "en": "In every country, there may be talented amateur film-makers who just need to be given the opportunity to prove themselves.",
+            "backbone": "there may be [存现] + talented amateur film-makers [主]（who... 定语从句修饰 film-makers）",
+            "zh": "每个国家都可能有才华横溢的业余电影人，他们只是需要一个证明自己的机会。"
+          },
+          {
+            "en": "To compete with big-budget productions from overseas, these people need money to pay for film crews, actors and a host of other costs related to producing high-quality films.",
+            "backbone": "these people [主] + need [谓] + money [宾]（句首 To compete... 目的状语，句尾 to pay for... 作目的定语）",
+            "zh": "为了与海外的大制作影片竞争，这些人需要资金来支付剧组人员、演员片酬以及制作高质量电影所需的诸多其他费用。"
+          },
+          {
+            "en": "If governments did help with these costs, they would see an increase in employment in the film industry, income from film sales, and perhaps even a rise in tourist numbers.",
+            "backbone": "they [主] + would see [谓] + an increase..., income..., and a rise... [并列宾语]（If... 虚拟条件从句）",
+            "zh": "如果政府确实分担了这些成本，就能看到电影行业就业率的提升、电影销售收入的增长，甚至可能带来游客数量的增加。"
+          },
+          {
+            "en": "New Zealand, for example, has seen an increase in tourism related to the 'Lord of the Rings' films, which were partly funded by government subsidies.",
+            "backbone": "New Zealand [主] + has seen [谓] + an increase [宾]（which... 非限制性定语从句修饰 films）",
+            "zh": "例如，新西兰就曾因部分由政府补贴资助的《指环王》系列电影而迎来了旅游业的增长。"
+          }
+        ]
+      },
+      {
+        "role": "结论段 · 重申立场",
+        "sentences": [
+          {
+            "en": "In conclusion, I believe that increased financial support could help to raise the quality of locally made films and allow them to compete with the foreign productions that currently dominate the market.",
+            "backbone": "I [主] + believe [谓] + that... [宾语从句：increased financial support could help to raise... and allow them to compete...]",
+            "zh": "总之，我相信加大财政支持有助于提升本土电影的质量，并使其能够与目前主导市场的外国影片展开竞争。"
+          }
+        ]
+      }
+    ]
+  },
+  "t1-1": {
+    "paragraphs": [
+      {
+        "role": "改写题目 · 交代图表主题与时间",
+        "sentences": [
+          {
+            "en": "The line graph compares average yearly spending by Americans on mobile and landline phone services from 2001 to 2010.",
+            "backbone": "The line graph [主] + compares [谓] + average yearly spending [宾]（by Americans / on... / from 2001 to 2010 作定语和状语）",
+            "zh": "该折线图比较了2001年至2010年间美国人在移动电话和固定电话服务上的年均消费支出。"
+          }
+        ]
+      },
+      {
+        "role": "总体趋势 Overview · 点明升降与交叉节点",
+        "sentences": [
+          {
+            "en": "It is clear that spending on landline phones fell steadily over the 10-year period, while mobile phone expenditure rose quickly.",
+            "backbone": "It [形式主语] + is [系] + clear [表] + that... [主语从句：spending fell steadily, while expenditure rose quickly]",
+            "zh": "显而易见，在这10年间，固定电话支出稳步下降，而移动电话支出则迅速上升。"
+          },
+          {
+            "en": "The year 2006 marks the point at which expenditure on mobile services overtook that for residential phone services.",
+            "backbone": "The year 2006 [主] + marks [谓] + the point [宾]（at which... 定语从句修饰 point；that 指代 expenditure）",
+            "zh": "2006年标志着移动服务支出超过家庭固定电话支出的转折点。"
+          }
+        ]
+      },
+      {
+        "role": "细节段 1 · 2001–2006 年起点与变化幅度",
+        "sentences": [
+          {
+            "en": "In 2001, US consumers spent an average of nearly $700 on residential phone services, compared to only around $200 on cell phone services.",
+            "backbone": "US consumers [主] + spent [谓] + an average of nearly $700 [宾]（compared to... 作对比状语）",
+            "zh": "2001年，美国消费者在家庭固话服务上的平均支出接近700美元，而相比之下在手机服务上仅约200美元。"
+          },
+          {
+            "en": "Over the following five years, average yearly spending on landlines dropped by nearly $200.",
+            "backbone": "average yearly spending on landlines [主] + dropped [谓]（by nearly $200 降幅状语）",
+            "zh": "在随后的五年里，固话年均支出下降了近200美元。"
+          },
+          {
+            "en": "By contrast, expenditure on mobiles rose by approximately $300.",
+            "backbone": "expenditure on mobiles [主] + rose [谓]（by approximately $300 增幅状语）",
+            "zh": "相比之下，移动电话支出增长了大约300美元。"
+          }
+        ]
+      },
+      {
+        "role": "细节段 2 · 2006 年持平与 2010 年终点对比",
+        "sentences": [
+          {
+            "en": "In the year 2006, the average American paid out the same amount of money on both types of phone service, spending just over $500 on each.",
+            "backbone": "the average American [主] + paid out [谓] + the same amount of money [宾]（spending... 现在分词作补充说明）",
+            "zh": "在2006年，美国人平均在两种电话服务上花费了相同的金额，每项均略高于500美元。"
+          },
+          {
+            "en": "By 2010, expenditure on mobile phones had reached around $750, while the figure for spending on residential services had fallen to just over half this amount.",
+            "backbone": "expenditure [主] + had reached [谓] + around $750 [宾] + while + the figure [主] + had fallen [谓]（to...）",
+            "zh": "到2010年，手机支出已达到约750美元，而家庭固话支出的数值则跌至略高于该金额一半的水平。"
+          }
+        ]
+      }
+    ]
+  }
+}

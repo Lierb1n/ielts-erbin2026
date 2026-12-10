@@ -4723,6 +4723,36 @@
       hwCaptured[chid] = mergedC;
     }
 
+    var writingTransDrafts = {};
+    var pWt = isObj(pref.writingTransDrafts) ? pref.writingTransDrafts : {};
+    var oWt = isObj(other.writingTransDrafts) ? other.writingTransDrafts : {};
+    var wtKeys = unionStrings(Object.keys(pWt), Object.keys(oWt));
+    for (var wti = 0; wti < wtKeys.length; wti++) {
+      var wtk = wtKeys[wti];
+      var wtVal = pWt[wtk] !== undefined ? String(pWt[wtk] || '') : String(oWt[wtk] || '');
+      if (wtVal) writingTransDrafts[wtk] = wtVal;
+    }
+
+    var simonNotes = {};
+    var pSn = isObj(pref.simonNotes) ? pref.simonNotes : {};
+    var oSn = isObj(other.simonNotes) ? other.simonNotes : {};
+    var snKeys = unionStrings(Object.keys(pSn), Object.keys(oSn));
+    for (var sni = 0; sni < snKeys.length; sni++) {
+      var snk = snKeys[sni];
+      var snVal = pSn[snk] !== undefined ? String(pSn[snk] || '') : String(oSn[snk] || '');
+      if (snVal) simonNotes[snk] = snVal;
+    }
+
+    var simonAiCache = {};
+    var pSac = isObj(pref.simonAiCache) ? pref.simonAiCache : {};
+    var oSac = isObj(other.simonAiCache) ? other.simonAiCache : {};
+    var sacKeys = unionStrings(Object.keys(pSac), Object.keys(oSac));
+    for (var saci = 0; saci < sacKeys.length; saci++) {
+      var sack = sacKeys[saci];
+      var chosenSac = isObj(pSac[sack]) ? pSac[sack] : (isObj(oSac[sack]) ? oSac[sack] : null);
+      if (chosenSac) simonAiCache[sack] = cloneJson(chosenSac);
+    }
+
     return {
       logs: logs,
       cursors: cursors,
@@ -4733,6 +4763,9 @@
       wangluStage: String(pref.wangluStage || other.wangluStage || '1.0'),
       wanglu: wanglu,
       wangluMistakes: mistakesOut,
+      writingTransDrafts: writingTransDrafts,
+      simonNotes: simonNotes,
+      simonAiCache: simonAiCache,
       homework: {
         activeHomeworkId: String(pHw.activeHomeworkId || oHw.activeHomeworkId || ''),
         doneParas: hwDoneParas,
