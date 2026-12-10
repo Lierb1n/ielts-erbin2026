@@ -3903,6 +3903,9 @@ const htmlTemplate = `<!DOCTYPE html>
           if (!opts.silent) showToast('请先输入英文翻译再检查');
           return;
         }
+        if (String(wTransAiFeedback[idKey] || '').startsWith('⚠️')) {
+          delete wTransAiFeedback[idKey];
+        }
         wTransAiLoading[idKey] = true;
         if (!opts.skipRender) renderKeepScroll();
         let url = String(cfg.baseUrl || 'https://api.siliconflow.cn/v1').trim().replace(/\\/+$/, '');
@@ -3914,28 +3917,36 @@ const htmlTemplate = `<!DOCTYPE html>
           let lastHasReasoning = false;
           const budgets = [2048, 2800];
           for (let attempt = 0; attempt < budgets.length; attempt++) {
-            const res = await fetch(url, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                Authorization: 'Bearer ' + cfg.apiKey
-              },
-              body: JSON.stringify({
-                model: modelName,
-                temperature: 0.2,
-                max_tokens: budgets[attempt],
-                messages: [
-                  {
-                    role: 'system',
-                    content: '你是严苛但鼓励型的雅思写作6.5-7.0考官。请用详细清晰的中文按以下3部分批改学生翻译（不要直接照抄给出参考答案全文，但每个错误都必须讲清具体原因）：\\n1. 评级：✅ 达到6.5-7 / ⚠️ 需微调 / ❌ 有语法硬伤\\n2. 逐条纠错（若无错误写“无明显语法硬伤”；若有错误，每个错误单独换行，严格使用格式：• [错误类型] 原文 → 改正 ｜ 具体原因；错误类型从“拼写/主谓一致/冠词/单复数/词性/介词搭配/从句结构/中式表达”中选，原因要讲透）\\n3. 6.5-7分提升建议：给1-2条具体改写思路，并说明为什么这样改更地道。'
-                  },
-                  {
-                    role: 'user',
-                    content: '中文：' + item.zh + '\\n学生翻译：' + ans
-                  }
-                ]
-              })
-            });
+            const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            const timer = ctrl ? setTimeout(() => ctrl.abort(), 35000) : null;
+            let res;
+            try {
+              res = await fetch(url, {
+                method: 'POST',
+                signal: ctrl ? ctrl.signal : undefined,
+                headers: {
+                  'Content-Type': 'application/json',
+                  Authorization: 'Bearer ' + cfg.apiKey
+                },
+                body: JSON.stringify({
+                  model: modelName,
+                  temperature: 0.2,
+                  max_tokens: budgets[attempt],
+                  messages: [
+                    {
+                      role: 'system',
+                      content: '你是严苛但鼓励型的雅思写作6.5-7.0考官。请用详细清晰的中文按以下3部分批改学生翻译（不要直接照抄给出参考答案全文，但每个错误都必须讲清具体原因）：\\n1. 评级：✅ 达到6.5-7 / ⚠️ 需微调 / ❌ 有语法硬伤\\n2. 逐条纠错（若无错误写“无明显语法硬伤”；若有错误，每个错误单独换行，严格使用格式：• [错误类型] 原文 → 改正 ｜ 具体原因；错误类型从“拼写/主谓一致/冠词/单复数/词性/介词搭配/从句结构/中式表达”中选，原因要讲透）\\n3. 6.5-7分提升建议：给1-2条具体改写思路，并说明为什么这样改更地道。'
+                    },
+                    {
+                      role: 'user',
+                      content: '中文：' + item.zh + '\\n学生翻译：' + ans
+                    }
+                  ]
+                })
+              });
+            } finally {
+              if (timer) clearTimeout(timer);
+            }
             if (!res.ok) throw new Error('HTTP ' + res.status);
             const data = await res.json();
             const choice = data && data.choices && data.choices[0];
@@ -3959,7 +3970,9 @@ const htmlTemplate = `<!DOCTYPE html>
             wTransAiFeedback[idKey] = '⚠️ AI 未返回有效意见（模型: ' + modelName + '，状态: ' + (lastFinish || 'unknown') + (lastHasReasoning ? '，思考耗尽额度' : '') + '），请重试或切换模型。';
           }
         } catch (err) {
-          wTransAiFeedback[idKey] = '⚠️ 检查失败：' + (err && err.message ? err.message : '网络异常');
+          wTransAiFeedback[idKey] = (err && err.name === 'AbortError')
+            ? '⚠️ 请求超时（35s），请点击重试。'
+            : ('⚠️ 检查失败：' + (err && err.message ? err.message : '网络异常'));
         } finally {
           wTransAiLoading[idKey] = false;
           if (!opts.skipRender) renderKeepScroll();
@@ -3983,7 +3996,9 @@ const htmlTemplate = `<!DOCTYPE html>
         wTransBatchChecking = true;
         renderKeepScroll();
         try {
-          await Promise.all(filled.map(it => checkWTransWithAi(it, { silent: true })));
+          for (let i = 0; i < filled.length; i++) {
+            await checkWTransWithAi(filled[i], { silent: true });
+          }
         } finally {
           wTransBatchChecking = false;
           renderKeepScroll();
