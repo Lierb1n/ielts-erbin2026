@@ -2749,6 +2749,16 @@
       if (wtVal) writingTransDrafts[wtk] = wtVal;
     }
 
+    var writingTransAiFeedback = {};
+    var pWtaf = isObj(pref.writingTransAiFeedback) ? pref.writingTransAiFeedback : {};
+    var oWtaf = isObj(other.writingTransAiFeedback) ? other.writingTransAiFeedback : {};
+    var wtafKeys = unionStrings(Object.keys(pWtaf), Object.keys(oWtaf));
+    for (var wtafi = 0; wtafi < wtafKeys.length; wtafi++) {
+      var wtafk = wtafKeys[wtafi];
+      var wtafVal = pWtaf[wtafk] !== undefined ? String(pWtaf[wtafk] || '') : String(oWtaf[wtafk] || '');
+      if (wtafVal) writingTransAiFeedback[wtafk] = wtafVal;
+    }
+
     var simonNotes = {};
     var pSn = isObj(pref.simonNotes) ? pref.simonNotes : {};
     var oSn = isObj(other.simonNotes) ? other.simonNotes : {};
@@ -2780,6 +2790,7 @@
       wanglu: wanglu,
       wangluMistakes: mistakesOut,
       writingTransDrafts: writingTransDrafts,
+      writingTransAiFeedback: writingTransAiFeedback,
       simonNotes: simonNotes,
       simonAiCache: simonAiCache,
       homework: {
@@ -3464,6 +3475,7 @@
           wanglu: {},
           wangluMistakes: [],
           writingTransDrafts: {},
+          writingTransAiFeedback: {},
           simonNotes: {},
           simonAiCache: {},
           homework: {
@@ -3521,6 +3533,7 @@
             wanglu: st.dailyCheckin.wanglu && typeof st.dailyCheckin.wanglu === 'object' ? st.dailyCheckin.wanglu : {},
             wangluMistakes: Array.isArray(st.dailyCheckin.wangluMistakes) ? st.dailyCheckin.wangluMistakes : [],
             writingTransDrafts: st.dailyCheckin.writingTransDrafts && typeof st.dailyCheckin.writingTransDrafts === 'object' ? st.dailyCheckin.writingTransDrafts : {},
+            writingTransAiFeedback: st.dailyCheckin.writingTransAiFeedback && typeof st.dailyCheckin.writingTransAiFeedback === 'object' ? st.dailyCheckin.writingTransAiFeedback : {},
             simonNotes: st.dailyCheckin.simonNotes && typeof st.dailyCheckin.simonNotes === 'object' ? st.dailyCheckin.simonNotes : {},
             simonAiCache: st.dailyCheckin.simonAiCache && typeof st.dailyCheckin.simonAiCache === 'object' ? st.dailyCheckin.simonAiCache : {},
             homework: normalizeHomeworkObj(st.dailyCheckin.homework)
@@ -3557,6 +3570,7 @@
           wanglu: dc.wanglu && typeof dc.wanglu === 'object' ? dc.wanglu : {},
           wangluMistakes: Array.isArray(dc.wangluMistakes) ? dc.wangluMistakes : [],
           writingTransDrafts: dc.writingTransDrafts && typeof dc.writingTransDrafts === 'object' ? dc.writingTransDrafts : {},
+          writingTransAiFeedback: dc.writingTransAiFeedback && typeof dc.writingTransAiFeedback === 'object' ? dc.writingTransAiFeedback : {},
           simonNotes: dc.simonNotes && typeof dc.simonNotes === 'object' ? dc.simonNotes : {},
           simonAiCache: dc.simonAiCache && typeof dc.simonAiCache === 'object' ? dc.simonAiCache : {},
           homework: normalizeHomeworkObj(dc.homework)
@@ -4142,6 +4156,7 @@
           const all = MATERIALS.writingTrans100 || [];
           const b = sliceBatch(all, 'writingTrans', 5);
           const drafts = (ck.writingTransDrafts && typeof ck.writingTransDrafts === 'object') ? ck.writingTransDrafts : {};
+          const aiFeedbackMap = (ck.writingTransAiFeedback && typeof ck.writingTransAiFeedback === 'object') ? ck.writingTransAiFeedback : {};
           html += '<div class="toolbar-row">' +
             '<div><strong>✍️ 一百句翻译（每次 5 句）</strong> · 第 ' + (b.start + 1) + '–' + b.end + ' / ' + b.total + ' 句</div>' +
             '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
@@ -4155,7 +4170,7 @@
             const idKey = String(it.id);
             const draftVal = String(drafts[idKey] || '');
             const aiBusy = Boolean(wTransAiLoading[idKey]);
-            const aiRes = wTransAiFeedback[idKey] || '';
+            const aiRes = String(aiFeedbackMap[idKey] || wTransAiFeedback[idKey] || '');
             return '<div class="study-item">' +
               '<div style="font-size:14px;font-weight:800;color:var(--ink);">#' + it.id + ' · ' + esc(it.zh) + '</div>' +
               '<textarea class="input-sm" rows="2" style="margin-top:7px;" data-wtransdraft="' + esc(it.id) + '" placeholder="先自己写一遍英文翻译，再点下方核对答案...">' + esc(draftVal) + '</textarea>' +
@@ -5689,20 +5704,45 @@
 
       function buildWTransDocxBlob(items, title) {
         const drafts = (fullState.dailyCheckin && fullState.dailyCheckin.writingTransDrafts) || {};
+        const aiMap = (fullState.dailyCheckin && fullState.dailyCheckin.writingTransAiFeedback) || {};
         const parasXml = [
           '<w:p><w:pPr><w:spacing w:after="220"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="30"/></w:rPr><w:t xml:space="preserve">' +
           xmlEsc(title) + '</w:t></w:r></w:p>'
         ];
         items.forEach(it => {
-          const ans = String(drafts[String(it.id)] || '').trim() || '（暂未作答）';
+          const idKey = String(it.id);
+          const ans = String(drafts[idKey] || '').trim() || '（暂未作答）';
+          const aiTxt = String(aiMap[idKey] || wTransAiFeedback[idKey] || '').trim();
           parasXml.push(
-            '<w:p><w:pPr><w:spacing w:before="120" w:after="50"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">' +
+            '<w:p><w:pPr><w:spacing w:before="140" w:after="50"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">' +
             xmlEsc('#' + it.id + ' · ' + it.zh) + '</w:t></w:r></w:p>'
           );
           parasXml.push(
-            '<w:p><w:pPr><w:spacing w:after="100"/></w:pPr><w:r><w:rPr><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">' +
+            '<w:p><w:pPr><w:spacing w:after="50"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="20"/></w:rPr><w:t xml:space="preserve">我的翻译：</w:t></w:r><w:r><w:rPr><w:sz w:val="20"/></w:rPr><w:t xml:space="preserve">' +
             xmlEsc(ans) + '</w:t></w:r></w:p>'
           );
+          if (aiTxt && !aiTxt.startsWith('⚠️')) {
+            const lines = aiTxt.split(/\r?\n/).filter(Boolean);
+            lines.forEach((ln, li) => {
+              parasXml.push(
+                '<w:p><w:pPr><w:spacing w:after="35"/></w:pPr>' +
+                (li === 0 ? '<w:r><w:rPr><w:b/><w:sz w:val="20"/></w:rPr><w:t xml:space="preserve">AI 批改意见：</w:t></w:r>' : '') +
+                '<w:r><w:rPr><w:sz w:val="20"/></w:rPr><w:t xml:space="preserve">' + xmlEsc(ln) + '</w:t></w:r></w:p>'
+              );
+            });
+          }
+          if (it.correct) {
+            parasXml.push(
+              '<w:p><w:pPr><w:spacing w:after="45"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="20"/></w:rPr><w:t xml:space="preserve">参考答案：</w:t></w:r><w:r><w:rPr><w:sz w:val="20"/></w:rPr><w:t xml:space="preserve">' +
+              xmlEsc(it.correct) + '</w:t></w:r></w:p>'
+            );
+          }
+          if (it.expanded) {
+            parasXml.push(
+              '<w:p><w:pPr><w:spacing w:after="100"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="20"/></w:rPr><w:t xml:space="preserve">7分扩充句：</w:t></w:r><w:r><w:rPr><w:sz w:val="20"/></w:rPr><w:t xml:space="preserve">' +
+              xmlEsc(it.expanded) + '</w:t></w:r></w:p>'
+            );
+          }
         });
         const docXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
           '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' +
@@ -5728,20 +5768,30 @@
 
       function openWTransPdfPrint(items, title) {
         const drafts = (fullState.dailyCheckin && fullState.dailyCheckin.writingTransDrafts) || {};
+        const aiMap = (fullState.dailyCheckin && fullState.dailyCheckin.writingTransAiFeedback) || {};
         const blocks = items.map(it => {
-          const ans = String(drafts[String(it.id)] || '').trim();
-          return '<div class="item"><p class="zh">' + esc('#' + it.id + ' · ' + it.zh) + '</p>' +
-            '<p class="en">' + (ans ? esc(ans) : '<span style="color:#888;">（暂未作答）</span>') + '</p></div>';
+          const idKey = String(it.id);
+          const ans = String(drafts[idKey] || '').trim();
+          const aiTxt = String(aiMap[idKey] || wTransAiFeedback[idKey] || '').trim();
+          return '<div class="item">' +
+            '<p class="zh">' + esc('#' + it.id + ' · ' + it.zh) + '</p>' +
+            '<p class="en"><strong>我的翻译：</strong>' + (ans ? esc(ans) : '<span style="color:#888;">（暂未作答）</span>') + '</p>' +
+            (aiTxt && !aiTxt.startsWith('⚠️') ? '<div class="ai"><strong>AI 批改意见：</strong><br/>' + esc(aiTxt).replace(/\n/g, '<br/>') + '</div>' : '') +
+            (it.correct ? '<p class="ref"><strong>参考答案：</strong>' + esc(it.correct) + '</p>' : '') +
+            (it.expanded ? '<p class="exp"><strong>7分扩充句：</strong>' + esc(it.expanded) + '</p>' : '') +
+          '</div>';
         }).join('');
         const win = window.open('', '_blank');
         if (!win) { showToast('请允许弹出窗口以导出 PDF'); return; }
         win.document.write(
           '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"/><title>' + esc(title) + '<\/title>' +
-          '<style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:760px;margin:28px auto;padding:0 20px;color:#111;line-height:1.65;}' +
+          '<style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:760px;margin:28px auto;padding:0 20px;color:#111;line-height:1.6;}' +
           'h1{font-size:19px;margin:0 0 16px;border-bottom:1px solid #ddd;padding-bottom:8px;}' +
-          '.item{margin-bottom:12px;page-break-inside:avoid;}' +
-          '.zh{font-size:14px;font-weight:700;margin:0 0 3px;}' +
-          '.en{font-family:Georgia,serif;font-size:14.5px;margin:0;}<\/style><\/head><body>' +
+          '.item{margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #eee;page-break-inside:avoid;}' +
+          '.zh{font-size:14px;font-weight:700;margin:0 0 4px;}' +
+          '.en,.ref,.exp{font-family:Georgia,"PingFang SC","Microsoft YaHei",serif;font-size:13.5px;margin:3px 0;}' +
+          '.ref{color:#15803d;}.exp{color:#1d4ed8;}' +
+          '.ai{font-size:12.5px;color:#333;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:6px 9px;margin:5px 0;}<\/style><\/head><body>' +
           '<h1>' + esc(title) + '</h1>' + blocks + '<\/body><\/html>'
         );
         win.document.close();
@@ -5926,11 +5976,11 @@
             body: JSON.stringify({
               model: cfg.model || 'deepseek-ai/DeepSeek-V3',
               temperature: 0.2,
-              max_tokens: 320,
+              max_tokens: 900,
               messages: [
                 {
                   role: 'system',
-                  content: '你是严苛但鼓励型的雅思写作6.5-7.0考官。请用简洁中文分3点检查学生翻译（总字数不超过150字，不要直接照抄给出参考答案）：1. 评级（✅ 达到6.5-7 / ⚠️ 需微调 / ❌ 有语法硬伤）；2. 拼写与语法纠错（检查拼写、冠词、单复数、时态、词性、主谓一致）；3. 按雅思6.5-7分标准给1-2条地道用词或句式改进意见。'
+                  content: '你是严苛但鼓励型的雅思写作6.5-7.0考官。请用详细清晰的中文按以下3部分批改学生翻译（不要直接照抄给出参考答案全文，但每个错误都必须讲清具体原因）：\n1. 评级：✅ 达到6.5-7 / ⚠️ 需微调 / ❌ 有语法硬伤\n2. 逐条纠错（若无错误写“无明显语法硬伤”；若有错误，每个错误单独换行，严格使用格式：• [错误类型] 原文 → 改正 ｜ 具体原因；错误类型从“拼写/主谓一致/冠词/单复数/词性/介词搭配/从句结构/中式表达”中选，原因要讲透）\n3. 6.5-7分提升建议：给1-2条具体改写思路，并说明为什么这样改更地道。'
                 },
                 {
                   role: 'user',
@@ -5942,7 +5992,16 @@
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const data = await res.json();
           const txt = data && data.choices && data.choices[0] && data.choices[0].message ? String(data.choices[0].message.content || '').trim() : '';
-          wTransAiFeedback[idKey] = txt || 'AI 未返回有效意见，请稍后重试。';
+          if (txt) {
+            if (!fullState.dailyCheckin.writingTransAiFeedback || typeof fullState.dailyCheckin.writingTransAiFeedback !== 'object') {
+              fullState.dailyCheckin.writingTransAiFeedback = {};
+            }
+            fullState.dailyCheckin.writingTransAiFeedback[idKey] = txt;
+            wTransAiFeedback[idKey] = txt;
+            saveAndSync();
+          } else {
+            wTransAiFeedback[idKey] = '⚠️ AI 未返回有效意见，请稍后重试。';
+          }
         } catch (err) {
           wTransAiFeedback[idKey] = '⚠️ 检查失败：' + (err && err.message ? err.message : '网络异常');
         } finally {
