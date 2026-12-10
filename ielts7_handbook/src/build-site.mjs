@@ -1580,6 +1580,7 @@ const CORE_ASSETS = [
   './data/homework-assignments.json',
   './data/homework-word-dict.json',
   './data/reading-topic-vocab.json',
+  './data/simon-intensive.json',
   './manifest.json',
   './favicon.png',
   './apple-touch-icon.png',
@@ -1685,7 +1686,8 @@ const icon512MaskablePng = generateAppIconPng(512, { maskable: true });
 const checkinHtmlExternalized = decoratePage('04_雅思每日打卡与课表.html', 'checkin')
   .replace(/\/\*__MATERIALS_START__\*\/[\s\S]*?\/\*__MATERIALS_END__\*\//, 'null')
   .replace(/\/\*__HOMEWORK_START__\*\/[\s\S]*?\/\*__HOMEWORK_END__\*\//, 'null')
-  .replace(/\/\*__HWDICT_START__\*\/[\s\S]*?\/\*__HWDICT_END__\*\//, 'null');
+  .replace(/\/\*__HWDICT_START__\*\/[\s\S]*?\/\*__HWDICT_END__\*\//, 'null')
+  .replace(/\/\*__SIMON_INT_START__\*\/[\s\S]*?\/\*__SIMON_INT_END__\*\//, 'null');
 const trainerHtmlExternalized = decoratePage('03_雅思综合实战训练台.html', 'trainer')
   .replace(/\/\*__RTVOCAB_START__\*\/[\s\S]*?\/\*__RTVOCAB_END__\*\//, 'null');
 const vocabHtmlExternalized = decoratePage('02_雅思动态词汇本.html', 'vocab')
@@ -1695,6 +1697,7 @@ const checkinMaterialsBuf = fs.readFileSync(path.join(ROOT, 'data', 'checkin-mat
 const homeworkAssignmentsBuf = fs.readFileSync(path.join(ROOT, 'data', 'homework-assignments.json'));
 const homeworkWordDictBuf = fs.readFileSync(path.join(ROOT, 'data', 'homework-word-dict.json'));
 const readingTopicVocabBuf = fs.readFileSync(path.join(ROOT, 'data', 'reading-topic-vocab.json'));
+const simonIntensiveBuf = fs.readFileSync(path.join(ROOT, 'data', 'simon-intensive.json'));
 
 const coreFiles = [
   { name: 'index.html', data: Buffer.from(INDEX_HTML, 'utf8') },
@@ -1706,6 +1709,7 @@ const coreFiles = [
   { name: 'data/homework-assignments.json', data: homeworkAssignmentsBuf },
   { name: 'data/homework-word-dict.json', data: homeworkWordDictBuf },
   { name: 'data/reading-topic-vocab.json', data: readingTopicVocabBuf },
+  { name: 'data/simon-intensive.json', data: simonIntensiveBuf },
   { name: 'manifest.json', data: Buffer.from(MANIFEST_JSON, 'utf8') },
   { name: 'favicon.png', data: faviconPng },
   { name: 'apple-touch-icon.png', data: appleTouchIconPng },

@@ -63,3 +63,10 @@
 2. **Instant Bottom-Dock Navigation**:
    - `sw.js` in `ielts7_handbook/src/build-site.mjs` **MUST** serve versioned core HTML & static JSON datasets **Cache-First** (`CACHE_NAME` keyed by `buildHash`), and heavy datasets (like `checkin-materials.json`) **MUST** stay externalized under `site/data/` rather than inline inside `site/*.html`.
 
+## 7. Cross-Device Draft Sync & Submission Export Standard
+1. **Mandatory 3-Device Real-Time Draft Sync (PC1 / PC2 / Mobile)**:
+   - Every free-writing `<textarea>` or `<input>` anywhere in the app (daily check-in, homework, sentence translations, speaking drafts, intensive reading notes) **MUST** persist to `fullState`, merge cleanly in `ielts7_handbook/src/sync-client.mjs`, auto-save with ~400ms debounce on `input` + immediate save on `change`, and flush via `keepalive` on tab hide/close so users can stop mid-sentence on one device and seamlessly resume on another.
+2. **Mandatory Submission Export (Word & PDF)**:
+   - Every free-writing daily check-in or homework module **MUST** include **📄 导出 Word (`.docx`)** and **🖨️ 导出 PDF** buttons exporting clean prompts and user answers for submission.
+
+
