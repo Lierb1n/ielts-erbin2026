@@ -2102,11 +2102,12 @@ const htmlTemplate = `<!DOCTYPE html>
             '<div><strong>✍️ 一百句翻译（每次 5 句）</strong> · 第 ' + (b.start + 1) + '–' + b.end + ' / ' + b.total + ' 句</div>' +
             '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
               '<button type="button" class="btn btn-sm btn-primary" id="btnWTransAiBatch"' + (wTransBatchChecking ? ' disabled' : '') + '>' + (wTransBatchChecking ? '⏳ 检查中...' : '✨ 检查本批') + '</button>' +
-              '<button type="button" class="btn btn-sm" id="btnWTransExportBatchDocx">📄 导出本批 Word</button>' +
+              '<button type="button" class="btn btn-sm" onclick="var l=document.querySelectorAll(\'details.ai-res-details\');if(!l.length)return;var o=Array.from(l).some(function(d){return d.open});l.forEach(function(d){d.open=!o});this.textContent=o?\'🔽 展开全部检查\':\'🔼 收起全部检查\';">🔼 收起全部检查</button>' + '<button type="button" class="btn btn-sm" id="btnWTransExportBatchDocx">📄 导出本批 Word</button>' +
               '<button type="button" class="btn btn-sm" id="btnWTransExportBatchPdf">🖨️ 导出本批 PDF</button>' +
               '<button type="button" class="btn btn-sm" id="btnWTransExportAllDocx">📦 导出全部已写</button>' +
             '</div>' +
           '</div>';
+          html += '<style>details.ai-res-details[open]>summary .ai-lbl-closed{display:none}details.ai-res-details:not([open])>summary .ai-lbl-open{display:none}</style>';
           html += '<div class="item-list">' + b.items.map(it => {
             const idKey = String(it.id);
             const draftVal = String(drafts[idKey] || '');
@@ -2119,7 +2120,7 @@ const htmlTemplate = `<!DOCTYPE html>
                 '<button type="button" class="btn btn-sm" data-wtransai="' + esc(it.id) + '"' + (aiBusy ? ' disabled' : '') + '>' + (aiBusy ? '⏳ 检查中...' : '✨ AI 检查') + '</button>' +
                 (draftVal ? '<button type="button" class="btn btn-sm" data-speak="' + esc(draftVal) + '">🔊</button>' : '') +
               '</div>' +
-              (aiRes ? '<div class="hw-wr-ai-box">' + esc(aiRes) + '</div>' : '') +
+              (aiRes ? '<details open class="ai-res-details" style="margin-top:7px;"><summary class="btn btn-sm" style="cursor:pointer;user-select:none;display:inline-flex;align-items:center;gap:4px;"><span class="ai-lbl-open">🔼 收起 AI 检查结果</span><span class="ai-lbl-closed">🔽 展开 AI 检查结果</span></summary><div class="hw-wr-ai-box" style="margin-top:6px;">' + esc(aiRes) + '</div></details>' : '') +
               '<details style="margin-top:7px;">' +
                 '<summary style="cursor:pointer;font-size:12.5px;font-weight:700;color:var(--cobalt);">👀 查看参考答案与7分扩充句</summary>' +
                 '<div style="margin-top:6px;font-size:13px;line-height:1.6;">' +
