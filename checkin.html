@@ -4151,7 +4151,7 @@
             const draftVal = String(drafts[String(it.id)] || '');
             return '<div class="study-item">' +
               '<div style="font-size:14px;font-weight:800;color:var(--ink);">#' + it.id + ' · ' + esc(it.zh) + '</div>' +
-              '<textarea class="input-sm" rows="2" style="margin-top:7px;" data-wtransdraft="' + esc(it.id) + '" placeholder="先自己写一遍英文翻译，再点下方核对答案（自动三端同步）...">' + esc(draftVal) + '</textarea>' +
+              '<textarea class="input-sm" rows="2" style="margin-top:7px;" data-wtransdraft="' + esc(it.id) + '" placeholder="先自己写一遍英文翻译，再点下方核对答案...">' + esc(draftVal) + '</textarea>' +
               '<details style="margin-top:7px;">' +
                 '<summary style="cursor:pointer;font-size:12.5px;font-weight:700;color:var(--cobalt);">👀 查看参考答案与7分扩充句</summary>' +
                 '<div style="margin-top:6px;font-size:13px;line-height:1.6;">' +
@@ -4271,7 +4271,7 @@
               const rawParas = String(item.essay || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
               let sCounter = 0;
               bodyHtml = '<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--cobalt-soft);border:1px solid var(--cobalt-bd);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
-                '<span style="font-size:12.5px;color:var(--ink-2);">点击句中英文单词即可查意；也可一键用你的 AI Key 生成本篇逐句翻译与主干（生成后自动云端缓存）。</span>' +
+                '<span style="font-size:12.5px;color:var(--ink-2);">点击句中英文单词即可查意；也可一键用你的 AI Key 生成本篇逐句翻译与主干。</span>' +
                 '<button type="button" class="btn btn-sm btn-primary" data-simonai="' + esc(sKey) + '"' + (isAiBusy ? ' disabled' : '') + '>' + (isAiBusy ? '⏳ AI 精读生成中...' : '✨ AI 一键精读本篇') + '</button>' +
               '</div>' +
               rawParas.map((pTxt, pIdx) => {
@@ -4312,7 +4312,7 @@
               '</div>' +
               bodyHtml +
               '<div style="margin-top:10px;">' +
-                '<div style="font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:4px;">✍️ 精读笔记 / 仿写（自动三端同步）</div>' +
+                '<div style="font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:4px;">✍️ 精读笔记 / 仿写</div>' +
                 '<textarea class="input-sm" rows="3" data-simonnote="' + esc(sKey) + '" placeholder="记录本篇好词好句、主干结构或自己仿写 1–2 句...">' + esc(noteVal) + '</textarea>' +
               '</div>' +
             '</div>';
