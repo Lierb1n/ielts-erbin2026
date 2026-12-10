@@ -743,14 +743,14 @@
       color: var(--ink);
       margin-top: 6px;
     }
-    .hw-word {
+    .hw-word, .hw-wr-word {
       cursor: pointer;
       border-bottom: 1px dotted transparent;
       border-radius: 3px;
       padding: 0 1px;
       transition: background 0.12s, border-color 0.12s;
     }
-    .hw-word:hover {
+    .hw-word:hover, .hw-wr-word:hover {
       background: var(--cobalt-soft);
       border-bottom-color: var(--cobalt);
     }
@@ -852,7 +852,7 @@
       font-size: 13px;
       line-height: 1.55;
     }
-    .hw-word.is-active {
+    .hw-word.is-active, .hw-wr-word.is-active {
       background: #dbeafe;
       border-bottom-color: var(--cobalt);
       color: #1e40af;
@@ -1018,6 +1018,90 @@
     }
     @media (max-width: 720px) {
       .hw-sp-daily-row { grid-template-columns: 1fr; }
+    }
+    .hw-wr-opt {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .hw-wr-opt.active {
+      background: var(--cobalt-soft);
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+    }
+    .hw-wr-opt.is-right {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+    .hw-wr-opt.is-wrong {
+      background: var(--crimson-soft);
+      border-color: var(--crimson);
+      color: var(--crimson);
+    }
+    .hw-wr-sent {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: var(--ink);
+      margin-top: 6px;
+    }
+    .hw-wr-blank-inp {
+      display: inline-block;
+      width: 148px;
+      max-width: 60vw;
+      padding: 2px 8px;
+      margin: 0 4px;
+      border: 1.5px solid var(--cobalt-bd);
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--cobalt);
+      background: var(--paper);
+      vertical-align: baseline;
+    }
+    .hw-wr-blank-inp:focus {
+      outline: none;
+      border-color: var(--cobalt);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+    }
+    .hw-wr-blank-inp.is-right {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+    .hw-wr-blank-inp.is-wrong {
+      border-color: var(--crimson);
+      background: var(--crimson-soft);
+      color: var(--crimson);
+    }
+    .hw-wr-explain {
+      margin-top: 7px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink-2);
+    }
+    .hw-wr-ai-box {
+      margin-top: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.6;
+      background: var(--cobalt-soft);
+      border: 1px solid var(--cobalt-bd);
+      color: var(--ink);
+      white-space: pre-wrap;
     }
     .hw-handout-box {
       background: var(--cobalt-soft);
@@ -2600,6 +2684,7 @@
     var hwNotes = mergeNestedStringMap(pHw.notes, oHw.notes);
     var hwSentTrans = mergeNestedStringMap(pHw.sentTrans, oHw.sentTrans);
     var hwSpeakingDrafts = mergeNestedStringMap(pHw.speakingDrafts, oHw.speakingDrafts);
+    var hwWritingAnswers = mergeNestedStringMap(pHw.writingAnswers, oHw.writingAnswers);
     var hwSpeakingChecks = mergeNestedBoolMap(lHw.speakingChecks, rHw.speakingChecks);
 
     var hwArchivedPassages = {};
@@ -2673,6 +2758,7 @@
         sentTrans: hwSentTrans,
         capturedWords: hwCaptured,
         speakingDrafts: hwSpeakingDrafts,
+        writingAnswers: hwWritingAnswers,
         speakingChecks: hwSpeakingChecks,
         archivedPassages: hwArchivedPassages,
         handoutNotes: hwHandoutNotes
@@ -3345,6 +3431,7 @@
             sentTrans: {},
             capturedWords: {},
             speakingDrafts: {},
+            writingAnswers: {},
             speakingChecks: {},
             archivedPassages: {},
             handoutNotes: {}
@@ -3363,6 +3450,7 @@
           sentTrans: (hw.sentTrans && typeof hw.sentTrans === 'object') ? hw.sentTrans : {},
           capturedWords: (hw.capturedWords && typeof hw.capturedWords === 'object') ? hw.capturedWords : {},
           speakingDrafts: (hw.speakingDrafts && typeof hw.speakingDrafts === 'object') ? hw.speakingDrafts : {},
+          writingAnswers: (hw.writingAnswers && typeof hw.writingAnswers === 'object') ? hw.writingAnswers : {},
           speakingChecks: (hw.speakingChecks && typeof hw.speakingChecks === 'object') ? hw.speakingChecks : {},
           archivedPassages: (hw.archivedPassages && typeof hw.archivedPassages === 'object') ? hw.archivedPassages : {},
           handoutNotes: (hw.handoutNotes && typeof hw.handoutNotes === 'object') ? hw.handoutNotes : {}
@@ -3648,6 +3736,9 @@
       let hwSpTimerId = null;
       let hwSpTimerQid = '';
       let hwSpTimerLeft = 30;
+      let hwWritingChecked = false;
+      let hwWritingAiFeedback = {};
+      let hwWritingAiLoading = {};
       let activeLibSubj = 'speaking';
       let maskSpeaking = false;
       let maskReading = false;
@@ -4429,6 +4520,13 @@
           const isDone = Boolean(checks.uploadedScreenshot || (hwState.completedHomeworks && hwState.completedHomeworks[hw.id]));
           return { totalParas: qs.length, doneParas: doneQs, totalSents: qs.length, doneSents: doneQs, isDone };
         }
+        if ((hw.subject || 'reading') === 'writing') {
+          const totalItems = (hw.matching || []).length + (hw.fillBlanks || []).length + (hw.translations || []).length;
+          const ansMap = (hwState.writingAnswers && hwState.writingAnswers[hw.id]) || {};
+          const doneItems = Object.values(ansMap).filter(v => String(v || '').trim().length > 0).length;
+          const isDone = Boolean(hwState.completedHomeworks && hwState.completedHomeworks[hw.id]);
+          return { totalParas: totalItems, doneParas: doneItems, totalSents: totalItems, doneSents: doneItems, isDone };
+        }
         if (!Array.isArray(hw.passages)) return { totalParas: 0, doneParas: 0, totalSents: 0, doneSents: 0, isDone: false };
         const doneP = hwState.doneParas[hw.id] || {};
         const doneS = hwState.doneSents[hw.id] || {};
@@ -4445,6 +4543,22 @@
           }
         }
         return { totalParas, doneParas, totalSents, doneSents, isDone: totalParas > 0 && doneParas >= totalParas };
+      }
+
+      function tokenizeWrText(raw, startIdx = 0) {
+        let tokIdx = startIdx;
+        const html = String(raw || '').split(/([A-Za-z]+(?:[-'’][A-Za-z]+)*)/g).map(seg => {
+          if (/^[A-Za-z]+(?:[-'’][A-Za-z]+)*$/.test(seg)) {
+            const idx = tokIdx++;
+            return '<span class="hw-wr-word" data-hwword="' + esc(seg) + '" data-hwidx="' + idx + '">' + esc(seg) + '</span>';
+          }
+          return esc(seg);
+        }).join('');
+        return { html, nextIdx: tokIdx };
+      }
+
+      function normalizeWrAns(str) {
+        return String(str || '').toLowerCase().trim().replace(/\s+/g, ' ');
       }
 
       function tokenizeTextNodes(raw, isHtml, activeTokIdx = -1) {
@@ -4756,9 +4870,26 @@
       function patchHwPeekDom() {
         const body = document.getElementById('homeworkBody');
         if (!body) return;
-        body.querySelectorAll('.hw-word.is-active').forEach(el => el.classList.remove('is-active'));
-        const hw = getActiveHomework('reading');
+        body.querySelectorAll('.hw-word.is-active, .hw-wr-word.is-active').forEach(el => el.classList.remove('is-active'));
         const activeSentId = hwActivePeek ? hwActivePeek.sentId : '';
+        if (hwActivePeek && hwActivePeek.isWriting) {
+          const hwWr = getActiveHomework('writing');
+          body.querySelectorAll('.hw-peek-slot[data-hwpeekslot]').forEach(slot => {
+            const sid = slot.getAttribute('data-hwpeekslot');
+            if (sid !== activeSentId || !hwWr) {
+              if (slot.innerHTML) slot.innerHTML = '';
+              return;
+            }
+            const sentEl = body.querySelector('.hw-wr-sent[data-hwwrsid="' + sid + '"]');
+            if (sentEl && Number.isFinite(hwActivePeek.tokenIdx) && hwActivePeek.tokenIdx >= 0) {
+              const wEl = sentEl.querySelector('.hw-wr-word[data-hwidx="' + hwActivePeek.tokenIdx + '"]');
+              if (wEl) wEl.classList.add('is-active');
+            }
+            slot.innerHTML = renderHwInlinePeekCard(hwWr.id, '', { id: sid });
+          });
+          return;
+        }
+        const hw = getActiveHomework('reading');
         body.querySelectorAll('.hw-peek-slot[data-hwpeekslot]').forEach(slot => {
           const sid = slot.getAttribute('data-hwpeekslot');
           if (!hwActivePeek || sid !== activeSentId || !hw) {
@@ -4876,6 +5007,62 @@
         }
       }
 
+      function openHwSimplePeek(rawWord, sentId, sentEn, title, tokenIdx, opts = {}) {
+        const baseInfo = lookupHwWord(rawWord, []);
+        const cacheKey = makeHwExtKey(rawWord, sentEn);
+        const cache = getHwExtCache();
+        const cachedAi = (!opts.forceRefresh && cache[cacheKey]) ? cache[cacheKey] : null;
+        const mySeq = ++hwPeekReqSeq;
+        const aiCfg = getHwAiCfg();
+        const needAi = !cachedAi || opts.forceRefresh;
+        const canFetchAi = Boolean(aiCfg && aiCfg.apiKey && needAi);
+
+        const mergedInfo = cachedAi ? {
+          ...baseInfo,
+          ...cachedAi,
+          ipa: cachedAi.ipa || baseInfo.ipa,
+          pos: cachedAi.pos || baseInfo.pos,
+          meaning: cachedAi.meaning || baseInfo.meaning
+        } : {
+          ...baseInfo,
+          contextExplain: '',
+          source: baseInfo.meaning ? '离线词库' : '外链速查'
+        };
+
+        hwActivePeek = {
+          isWriting: true,
+          sentId,
+          sentEn,
+          title,
+          paraKey: '',
+          sentIdx: -1,
+          tokenIdx: Number.isFinite(tokenIdx) ? tokenIdx : -1,
+          displayWord: rawWord,
+          info: mergedInfo,
+          loadingAi: canFetchAi
+        };
+        patchHwPeekDom();
+
+        if (canFetchAi) {
+          fetchHwAiExplain(rawWord, sentEn, title).then(aiRes => {
+            if (mySeq !== hwPeekReqSeq || !hwActivePeek || !hwActivePeek.isWriting || hwActivePeek.sentId !== sentId) return;
+            hwActivePeek.loadingAi = false;
+            if (aiRes) {
+              const nextCache = getHwExtCache();
+              nextCache[cacheKey] = aiRes;
+              setHwExtCache(nextCache);
+              hwActivePeek.info = {
+                ...baseInfo,
+                ...aiRes,
+                ipa: aiRes.ipa || baseInfo.ipa,
+                pos: aiRes.pos || baseInfo.pos
+              };
+            }
+            patchHwPeekDom();
+          });
+        }
+      }
+
       function renderHwInlinePeekCard(hwId, paraKey, sent) {
         if (!hwActivePeek || hwActivePeek.sentId !== sent.id) return '';
         const info = hwActivePeek.info || {};
@@ -4901,7 +5088,7 @@
             '<div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">' +
               '<span style="font-size:11.5px;color:var(--muted);font-weight:700;">' + esc(hwActivePeek.loadingAi ? '⏳ AI 语境解析中...' : (info.source || '词典释义')) + '</span>' +
               '<button type="button" class="rd-act-btn" id="btnHwPeekRetry">🔄 重查</button>' +
-              '<button type="button" class="qs-btn' + (staged ? ' active-nb' : '') + '" id="btnHwPeekStage">' + (staged ? '✓ 已存右侧' : '📓 暂存右侧') + '</button>' +
+              (paraKey ? ('<button type="button" class="qs-btn' + (staged ? ' active-nb' : '') + '" id="btnHwPeekStage">' + (staged ? '✓ 已存右侧' : '📓 暂存右侧') + '</button>') : '') +
               '<button type="button" class="rd-act-btn" id="btnHwPeekClose">×</button>' +
             '</div>' +
           '</div>' +
@@ -5202,6 +5389,157 @@
         setTimeout(() => { win.focus(); win.print(); }, 250);
       }
 
+      function buildWritingDocxBlob(hw) {
+        const hwState = getHwState();
+        const ansMap = (hwState.writingAnswers && hwState.writingAnswers[hw.id]) || {};
+        const optMap = {};
+        for (const o of (hw.matchingOptions || [])) optMap[o.key] = o.text;
+        const headerLine = hw.course + '——' + hw.title;
+        const parasXml = [
+          '<w:p><w:pPr><w:spacing w:after="240"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="32"/></w:rPr><w:t xml:space="preserve">' +
+          xmlEsc(headerLine) + '</w:t></w:r></w:p>',
+          '<w:p><w:pPr><w:spacing w:before="140" w:after="80"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="26"/></w:rPr><w:t xml:space="preserve">一、配对练习</w:t></w:r></w:p>'
+        ];
+        (hw.matching || []).forEach((m, idx) => {
+          const picked = String(ansMap[m.id] || '').trim().toUpperCase();
+          const conn = picked ? (picked + '. ' + (optMap[picked] || '')) : '______';
+          parasXml.push(
+            '<w:p><w:pPr><w:spacing w:after="80"/></w:pPr><w:r><w:rPr><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">' +
+            xmlEsc((idx + 1) + '. ' + m.main + ' [' + conn + '] ' + m.clause) + '</w:t></w:r></w:p>'
+          );
+        });
+        parasXml.push('<w:p><w:pPr><w:spacing w:before="160" w:after="80"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="26"/></w:rPr><w:t xml:space="preserve">二、填空练习</w:t></w:r></w:p>');
+        (hw.fillBlanks || []).forEach((f, idx) => {
+          const val = String(ansMap[f.id] || '').trim() || '______';
+          parasXml.push(
+            '<w:p><w:pPr><w:spacing w:after="80"/></w:pPr><w:r><w:rPr><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">' +
+            xmlEsc((idx + 1) + '. ' + f.before + '[' + val + ']' + f.after) + '</w:t></w:r></w:p>'
+          );
+        });
+        parasXml.push('<w:p><w:pPr><w:spacing w:before="160" w:after="80"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="26"/></w:rPr><w:t xml:space="preserve">三、翻译句子练习</w:t></w:r></w:p>');
+        (hw.translations || []).forEach(t => {
+          const val = String(ansMap[t.id] || '').trim() || '（暂未作答）';
+          parasXml.push(
+            '<w:p><w:pPr><w:spacing w:before="80" w:after="40"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">' +
+            xmlEsc(t.zh) + '</w:t></w:r></w:p>'
+          );
+          parasXml.push(
+            '<w:p><w:pPr><w:spacing w:after="100"/></w:pPr><w:r><w:rPr><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">' +
+            xmlEsc(val) + '</w:t></w:r></w:p>'
+          );
+        });
+        const docXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' +
+          parasXml.join('') +
+          '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr>' +
+          '</w:body></w:document>';
+        const ctXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+          '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+          '<Default Extension="xml" ContentType="application/xml"/>' +
+          '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+          '</Types>';
+        const relsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+          '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+          '</Relationships>';
+        return buildStoreZipBlob([
+          { name: '[Content_Types].xml', text: ctXml },
+          { name: '_rels/.rels', text: relsXml },
+          { name: 'word/document.xml', text: docXml }
+        ], 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+      }
+
+      function openWritingPdfPrint(hw) {
+        const hwState = getHwState();
+        const ansMap = (hwState.writingAnswers && hwState.writingAnswers[hw.id]) || {};
+        const optMap = {};
+        for (const o of (hw.matchingOptions || [])) optMap[o.key] = o.text;
+        const headerLine = hw.course + '——' + hw.title;
+        const sec1 = (hw.matching || []).map((m, idx) => {
+          const picked = String(ansMap[m.id] || '').trim().toUpperCase();
+          const conn = picked ? (picked + '. ' + (optMap[picked] || '')) : '______';
+          return '<div class="item"><p class="en">' + esc((idx + 1) + '. ' + m.main + ' [' + conn + '] ' + m.clause) + '</p></div>';
+        }).join('');
+        const sec2 = (hw.fillBlanks || []).map((f, idx) => {
+          const val = String(ansMap[f.id] || '').trim() || '______';
+          return '<div class="item"><p class="en">' + esc((idx + 1) + '. ' + f.before + '[' + val + ']' + f.after) + '</p></div>';
+        }).join('');
+        const sec3 = (hw.translations || []).map(t => {
+          const val = String(ansMap[t.id] || '').trim();
+          return '<div class="item"><p class="zh">' + esc(t.zh) + '</p><p class="en">' +
+            (val ? esc(val) : '<span style="color:#888;">（暂未作答）</span>') + '</p></div>';
+        }).join('');
+        const win = window.open('', '_blank');
+        if (!win) { showToast('请允许弹出窗口以导出 PDF'); return; }
+        win.document.write(
+          '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"/><title>' + esc(headerLine) + '<\/title>' +
+          '<style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:760px;margin:28px auto;padding:0 20px;color:#111;line-height:1.65;}' +
+          'h1{font-size:19px;margin:0 0 16px;border-bottom:1px solid #ddd;padding-bottom:8px;}' +
+          'h2{font-size:15.5px;margin:18px 0 8px;color:#1d4ed8;}' +
+          '.item{margin-bottom:10px;page-break-inside:avoid;}' +
+          '.en{font-family:Georgia,serif;font-size:14.5px;margin:2px 0;}' +
+          '.zh{font-size:14px;font-weight:700;margin:0 0 3px;}<\/style><\/head><body>' +
+          '<h1>' + esc(headerLine) + '</h1><h2>一、配对练习</h2>' + sec1 +
+          '<h2>二、填空练习</h2>' + sec2 + '<h2>三、翻译句子练习</h2>' + sec3 + '<\/body><\/html>'
+        );
+        win.document.close();
+        setTimeout(() => { win.focus(); win.print(); }, 250);
+      }
+
+      async function gradeHwWritingTrans(hw, tid) {
+        const cfg = getHwAiCfg();
+        if (!cfg || !cfg.apiKey) {
+          showToast('请先在训练台配置 AI Key，或先对照参考译文自查');
+          return;
+        }
+        const tItem = (hw.translations || []).find(t => t.id === tid);
+        if (!tItem) return;
+        const hwState = getHwState();
+        const ans = String((hwState.writingAnswers && hwState.writingAnswers[hw.id] && hwState.writingAnswers[hw.id][tid]) || '').trim();
+        if (!ans) {
+          showToast('请先输入你的英文翻译再点击批改');
+          return;
+        }
+        hwWritingAiLoading[tid] = true;
+        renderKeepScroll(() => renderHomeworkView());
+        let url = String(cfg.baseUrl || 'https://api.siliconflow.cn/v1').trim().replace(/\/+$/, '');
+        if (!/\/chat\/completions$/i.test(url)) url += '/chat/completions';
+        try {
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: 'Bearer ' + cfg.apiKey
+            },
+            body: JSON.stringify({
+              model: cfg.model || 'deepseek-ai/DeepSeek-V3',
+              temperature: 0.2,
+              max_tokens: 450,
+              messages: [
+                {
+                  role: 'system',
+                  content: '你是雅思写作 7.5+ 名师。请用简洁中文分3点批改学生翻译（总字数不超过160字）：1. 逻辑连词与结构点评（特别排查 although...but 等中式语法错误）；2. 语法与用词纠错；3. 给出1句自然地道的 Band 7.5 升级表达。'
+                },
+                {
+                  role: 'user',
+                  content: '中文原句：' + tItem.zh + '\n学生翻译：' + ans + '\n参考提示：' + (tItem.logicTip || '')
+                }
+              ]
+            })
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          const txt = data && data.choices && data.choices[0] && data.choices[0].message ? String(data.choices[0].message.content || '').trim() : '';
+          hwWritingAiFeedback[tid] = txt || 'AI 未返回有效内容，请稍后重试。';
+        } catch (err) {
+          hwWritingAiFeedback[tid] = '⚠️ AI 批改失败：' + (err && err.message ? err.message : '网络异常');
+        } finally {
+          hwWritingAiLoading[tid] = false;
+          renderKeepScroll(() => renderHomeworkView());
+        }
+      }
+
       function getArchivedReadingPassages() {
         const list = (HOMEWORK_DATA && Array.isArray(HOMEWORK_DATA.assignments)) ? HOMEWORK_DATA.assignments : [];
         const hwState = getHwState();
@@ -5235,13 +5573,14 @@
         }
         const spHw = list.find(a => a.subject === 'speaking');
         const spProg = spHw ? getHomeworkProgress(spHw) : { doneParas: 0, totalParas: 0, isDone: false };
-        const wrCnt = list.filter(a => a.subject === 'writing').length;
+        const wrHw = list.find(a => a.subject === 'writing');
+        const wrProg = wrHw ? getHomeworkProgress(wrHw) : { doneParas: 0, totalParas: 0, isDone: false };
         const liCnt = list.filter(a => a.subject === 'listening').length;
 
         const tabs = [
           { key: 'reading', label: '📖 阅读', badge: rdArchP + '/' + rdTotalP + ' 篇' },
           { key: 'speaking', label: '🎙️ 口语', badge: spHw ? (spProg.isDone ? '✓ 已完成' : (spProg.doneParas + '/' + spProg.totalParas + ' 题')) : '待发布' },
-          { key: 'writing', label: '✍️ 写作', badge: wrCnt ? (wrCnt + ' 份') : '12/10 开课' },
+          { key: 'writing', label: '✍️ 写作', badge: wrHw ? (wrProg.isDone ? '✓ 已完成' : (wrProg.doneParas + '/' + wrProg.totalParas + ' 题')) : '12/10 开课' },
           { key: 'listening', label: '🎧 听力', badge: liCnt ? (liCnt + ' 份') : '12/11 开课' }
         ];
         return '<div class="hw-subj-tabs">' +
@@ -5846,6 +6185,155 @@
         '</div>';
       }
 
+      function renderWritingHomeworkView(hw) {
+        if (!hw) {
+          return renderUpcomingSubjectView('writing');
+        }
+        const hwState = getHwState();
+        const ansMap = (hwState.writingAnswers && hwState.writingAnswers[hw.id]) || {};
+        const prog = getHomeworkProgress(hw);
+        const optMap = {};
+        for (const o of (hw.matchingOptions || [])) optMap[o.key] = o.text;
+
+        let gradeSummary = '';
+        if (hwWritingChecked) {
+          const mRight = (hw.matching || []).filter(m => String(ansMap[m.id] || '').trim().toUpperCase() === m.answer).length;
+          const fRight = (hw.fillBlanks || []).filter(f => {
+            const u = normalizeWrAns(ansMap[f.id] || '');
+            return Boolean(u && (f.answers || []).some(a => normalizeWrAns(a) === u));
+          }).length;
+          const objTotal = (hw.matching || []).length + (hw.fillBlanks || []).length;
+          gradeSummary = '<span class="pill pill-emerald">客观题得分 ' + (mRight + fRight) + ' / ' + objTotal + '</span>';
+        }
+
+        let html = '<div class="card">' +
+          '<div class="sec-head">' +
+            '<div>' +
+              '<span class="pill pill-cobalt">' + esc(hw.course) + ' · ' + esc(hw.date) + '</span>' +
+              '<h2 class="sec-title" style="margin-top:6px;">' + esc(hw.title) + '</h2>' +
+            '</div>' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
+              '<span class="pill" id="hwWrProgPill">' + prog.doneParas + '/' + prog.totalParas + ' 题已填</span>' +
+              gradeSummary +
+            '</div>' +
+          '</div>' +
+          '<div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;">' +
+            '<button type="button" class="btn btn-sm btn-primary" id="btnHwWrGrade">' + (hwWritingChecked ? '🔄 重新判分（配对+填空）' : '✅ 一键判分（配对+填空）') + '</button>' +
+            '<button type="button" class="btn btn-sm ' + (prog.isDone ? 'btn-emerald' : '') + '" data-hwwrdone="' + esc(hw.id) + '">' + (prog.isDone ? '✅ 已完成打卡' : '🎉 标为已完成') + '</button>' +
+            '<button type="button" class="btn btn-sm" id="btnHwWrExportDocx">📄 导出 Word</button>' +
+            '<button type="button" class="btn btn-sm" id="btnHwWrExportPdf">🖨️ 导出 PDF</button>' +
+          '</div>' +
+        '</div>';
+
+        // 1. Matching section
+        html += '<div class="card">' +
+          '<h3 style="margin:0 0 6px;font-size:15px;font-weight:800;color:var(--cobalt);">一、配对练习（5 题）</h3>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">' +
+            (hw.matchingOptions || []).map(o => '<span class="pill" style="font-size:12px;"><strong>' + esc(o.key) + '.</strong> ' + esc(o.text) + '</span>').join('') +
+          '</div>';
+        (hw.matching || []).forEach((m, idx) => {
+          const picked = String(ansMap[m.id] || '').trim().toUpperCase();
+          const isCorrect = picked === m.answer;
+          const connText = picked ? (picked + '. ' + (optMap[picked] || '')) : '____';
+          html += '<div style="padding:10px 0;border-top:1px solid var(--border);">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">' +
+              '<span class="pill" style="font-size:11px;font-weight:800;">' + (idx + 1) + '</span>' +
+              '<div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">' +
+                (hwWritingChecked ? ('<span class="pill ' + (isCorrect ? 'pill-emerald' : 'pill-crimson') + '" style="font-size:11.5px;">' + (isCorrect ? '✓ 正确' : ('✗ 答案：' + m.answer + '. ' + (optMap[m.answer] || ''))) + '</span>') : '') +
+                '<button type="button" class="btn btn-sm" data-speak="' + esc(m.fullEn || '') + '">🔊</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="hw-wr-sent">' +
+              esc(m.main) + ' ' +
+              '<span style="display:inline-block;padding:1px 8px;border-radius:7px;font-family:var(--font-sans);font-size:13px;font-weight:800;border:1px solid var(--cobalt-bd);background:var(--cobalt-soft);color:var(--cobalt);">' + esc(connText) + '</span> ' +
+              esc(m.clause) +
+            '</div>' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">' +
+              (hw.matchingOptions || []).map(o => {
+                let cls = 'hw-wr-opt';
+                if (picked === o.key) cls += ' active';
+                if (hwWritingChecked) {
+                  if (o.key === m.answer) cls += ' is-right';
+                  else if (picked === o.key) cls += ' is-wrong';
+                }
+                return '<button type="button" class="' + cls + '" data-hwwrmatch="' + esc(m.id + '|' + o.key) + '">' + esc(o.key + '. ' + o.text) + '</button>';
+              }).join('') +
+            '</div>' +
+            (hwWritingChecked ? '<div class="hw-wr-explain">💡 ' + esc(m.explain || '') + '</div>' : '') +
+          '</div>';
+        });
+        html += '</div>';
+
+        // 2. Fill-in-the-blank section (with click-to-lookup word parity)
+        html += '<div class="card">' +
+          '<h3 style="margin:0 0 6px;font-size:15px;font-weight:800;color:var(--cobalt);">二、填空练习（7 题 · 点击句中单词可查意）</h3>';
+        (hw.fillBlanks || []).forEach((f, idx) => {
+          const val = String(ansMap[f.id] || '');
+          const normU = normalizeWrAns(val);
+          const isCorrect = Boolean(normU && (f.answers || []).some(a => normalizeWrAns(a) === normU));
+          const tokBefore = tokenizeWrText(f.before || '', 0);
+          const tokAfter = tokenizeWrText(f.after || '', tokBefore.nextIdx);
+          const inpCls = 'hw-wr-blank-inp' + (hwWritingChecked ? (isCorrect ? ' is-right' : ' is-wrong') : '');
+          html += '<div style="padding:11px 0;border-top:1px solid var(--border);">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">' +
+              '<span class="pill" style="font-size:11px;font-weight:800;">' + (idx + 1) + '</span>' +
+              '<div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">' +
+                (hwWritingChecked ? ('<span class="pill ' + (isCorrect ? 'pill-emerald' : 'pill-crimson') + '" style="font-size:11.5px;">' + (isCorrect ? '✓ 正确' : ('✗ 参考：' + (f.recommended || ''))) + '</span>') : '') +
+                '<button type="button" class="btn btn-sm" data-speak="' + esc(f.fullEn || '') + '">🔊</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="hw-wr-sent" data-hwwrsid="' + esc(f.id) + '" data-hwwrsent="' + esc(f.fullEn || '') + '">' +
+              tokBefore.html +
+              '<input type="text" class="' + inpCls + '" data-hwwrinput="' + esc(f.id) + '" value="' + esc(val) + '" placeholder="填连词..."/>' +
+              tokAfter.html +
+            '</div>' +
+            '<div class="hw-peek-slot" data-hwpeekslot="' + esc(f.id) + '"></div>' +
+            (hwWritingChecked
+              ? ('<div class="hw-wr-explain"><strong>参考答案：</strong>' + esc(f.recommended || '') + '<br/>💡 ' + esc(f.explain || '') + '</div>')
+              : ('<details style="margin-top:6px;"><summary style="font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;">查看参考答案与解析</summary><div class="hw-wr-explain"><strong>参考答案：</strong>' + esc(f.recommended || '') + '<br/>💡 ' + esc(f.explain || '') + '</div></details>')) +
+          '</div>';
+        });
+        html += '</div>';
+
+        // 3. Sentence translations section
+        html += '<div class="card">' +
+          '<h3 style="margin:0 0 6px;font-size:15px;font-weight:800;color:var(--cobalt);">三、翻译句子练习（4 题）</h3>';
+        (hw.translations || []).forEach(t => {
+          const val = String(ansMap[t.id] || '');
+          const aiTxt = hwWritingAiFeedback[t.id] || '';
+          const isAiLoading = Boolean(hwWritingAiLoading[t.id]);
+          html += '<div style="padding:12px 0;border-top:1px solid var(--border);">' +
+            '<div style="font-size:15px;font-weight:800;color:var(--ink);line-height:1.6;">' + esc(t.zh) + '</div>' +
+            (t.logicTip ? '<div style="font-size:12.5px;color:var(--ink-2);margin-top:4px;">🧭 ' + esc(t.logicTip) + '</div>' : '') +
+            ((t.chunks && t.chunks.length)
+              ? '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;">' +
+                  t.chunks.map(c => (
+                    '<button type="button" class="btn btn-sm" data-speak="' + esc(c.en) + '" title="' + esc(c.zh) + '">🔊 ' + esc(c.en) + ' <span style="color:var(--muted);font-weight:400;">' + esc(c.zh) + '</span></button>'
+                  )).join('') +
+                '</div>'
+              : '') +
+            '<textarea class="hw-textarea" style="min-height:74px;font-size:13.5px;margin-top:8px;" data-hwwrinput="' + esc(t.id) + '" placeholder="输入你的英文翻译...">' + esc(val) + '</textarea>' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:7px;align-items:center;">' +
+              '<button type="button" class="btn btn-sm btn-primary" data-hwwrai="' + esc(t.id) + '"' + (isAiLoading ? ' disabled' : '') + '>' + (isAiLoading ? '⏳ AI 批改中...' : '✨ AI 批改我的翻译') + '</button>' +
+              (val ? '<button type="button" class="btn btn-sm" data-speak="' + esc(val) + '">🔊 朗读我的翻译</button>' : '') +
+            '</div>' +
+            (aiTxt ? '<div class="hw-wr-ai-box">' + esc(aiTxt) + '</div>' : '') +
+            '<details style="margin-top:8px;">' +
+              '<summary style="font-size:12.5px;font-weight:800;cursor:pointer;color:var(--emerald);">✨ Band 7.0 参考译文</summary>' +
+              '<div style="margin-top:6px;background:var(--emerald-soft);border:1px solid var(--emerald-bd);border-radius:10px;padding:9px 11px;">' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">' +
+                  '<span style="font-size:11.5px;font-weight:800;color:var(--emerald);">高分参考表达</span>' +
+                  '<button type="button" class="btn btn-sm" data-speak="' + esc(t.sampleEn || '') + '">🔊 朗读范句</button>' +
+                '</div>' +
+                '<div style="font-family:var(--font-serif);font-size:14.5px;line-height:1.6;color:var(--ink);">' + esc(t.sampleEn || '') + '</div>' +
+              '</div>' +
+            '</details>' +
+          '</div>';
+        });
+        html += '</div>';
+        return html;
+      }
+
       function renderHomeworkView() {
         const container = document.getElementById('homeworkBody');
         if (!container) return;
@@ -5859,6 +6347,8 @@
           html += renderReadingHomeworkView(getActiveHomework('reading'));
         } else if (hwSubjectTab === 'speaking') {
           html += renderSpeakingHomeworkView(getActiveHomework('speaking'));
+        } else if (hwSubjectTab === 'writing') {
+          html += renderWritingHomeworkView(getActiveHomework('writing'));
         } else {
           html += renderUpcomingSubjectView(hwSubjectTab);
         }
@@ -6142,6 +6632,64 @@
           openSpeakingPdfPrint(hw);
           return;
         }
+        const hwWrMatchBtn = e.target.closest('[data-hwwrmatch]');
+        if (hwWrMatchBtn) {
+          const hw = getActiveHomework('writing');
+          if (!hw) return;
+          const [mid, optKey] = hwWrMatchBtn.getAttribute('data-hwwrmatch').split('|');
+          const hwState = getHwState();
+          if (!hwState.writingAnswers || typeof hwState.writingAnswers !== 'object') hwState.writingAnswers = {};
+          if (!hwState.writingAnswers[hw.id] || typeof hwState.writingAnswers[hw.id] !== 'object') hwState.writingAnswers[hw.id] = {};
+          hwState.writingAnswers[hw.id][mid] = hwState.writingAnswers[hw.id][mid] === optKey ? '' : optKey;
+          saveAndSync();
+          renderKeepScroll(() => renderHomeworkView());
+          return;
+        }
+        if (e.target.closest('#btnHwWrGrade')) {
+          hwWritingChecked = true;
+          renderKeepScroll(() => renderHomeworkView());
+          showToast('✅ 已完成配对与填空判分');
+          return;
+        }
+        const hwWrDoneBtn = e.target.closest('[data-hwwrdone]');
+        if (hwWrDoneBtn) {
+          const hwId = hwWrDoneBtn.getAttribute('data-hwwrdone');
+          const hw = getActiveHomework('writing');
+          const hwState = getHwState();
+          const cur = Boolean(hwState.completedHomeworks && hwState.completedHomeworks[hwId]);
+          if (!hwState.completedHomeworks || typeof hwState.completedHomeworks !== 'object') hwState.completedHomeworks = {};
+          hwState.completedHomeworks[hwId] = !cur;
+          if (!cur && hw && hw.date) getLog(hw.date).hwDone = true;
+          saveAndSync();
+          renderKeepScroll(() => renderHomeworkView());
+          showToast(!cur ? '🎉 写作作业已完成并自动勾选今日打卡' : '↩️ 已取消完成状态');
+          return;
+        }
+        if (e.target.closest('#btnHwWrExportDocx')) {
+          const hw = getActiveHomework('writing');
+          if (!hw) return;
+          const blob = buildWritingDocxBlob(hw);
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = hw.course + '——课后作业.docx';
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 100);
+          showToast('📄 已导出 Word');
+          return;
+        }
+        if (e.target.closest('#btnHwWrExportPdf')) {
+          const hw = getActiveHomework('writing');
+          if (!hw) return;
+          openWritingPdfPrint(hw);
+          return;
+        }
+        const hwWrAiBtn = e.target.closest('[data-hwwrai]');
+        if (hwWrAiBtn) {
+          const hw = getActiveHomework('writing');
+          if (hw) gradeHwWritingTrans(hw, hwWrAiBtn.getAttribute('data-hwwrai'));
+          return;
+        }
         // Homework inline word lookup card & controls
         if (e.target.closest('#btnHwPeekClose')) {
           closeHwPeek();
@@ -6149,7 +6697,11 @@
         }
         if (e.target.closest('#btnHwPeekRetry')) {
           if (hwActivePeek) {
-            openHwInlinePeek(hwActivePeek.displayWord, hwActivePeek.paraKey, hwActivePeek.sentIdx, { forceRefresh: true, tokenIdx: hwActivePeek.tokenIdx });
+            if (hwActivePeek.isWriting) {
+              openHwSimplePeek(hwActivePeek.displayWord, hwActivePeek.sentId, hwActivePeek.sentEn, hwActivePeek.title, hwActivePeek.tokenIdx, { forceRefresh: true });
+            } else {
+              openHwInlinePeek(hwActivePeek.displayWord, hwActivePeek.paraKey, hwActivePeek.sentIdx, { forceRefresh: true, tokenIdx: hwActivePeek.tokenIdx });
+            }
           }
           return;
         }
@@ -6173,6 +6725,33 @@
           }
           patchHwParaSideDom(hw.id, hwActivePeek.paraKey);
           showToast(added ? '📓 已暂存到右侧段落生词' : '已从右侧段落生词移除');
+          return;
+        }
+        const hwWrWordEl = e.target.closest('.hw-wr-word[data-hwword]');
+        if (hwWrWordEl) {
+          e.stopPropagation();
+          const sentEl = hwWrWordEl.closest('.hw-wr-sent[data-hwwrsid]');
+          const hw = getActiveHomework('writing');
+          if (sentEl && hw) {
+            const sid = sentEl.getAttribute('data-hwwrsid');
+            const sentEn = sentEl.getAttribute('data-hwwrsent') || '';
+            const tIdx = Number(hwWrWordEl.getAttribute('data-hwidx'));
+            if (hwActivePeek && hwActivePeek.isWriting && hwActivePeek.sentId === sid && hwActivePeek.tokenIdx === tIdx) {
+              closeHwPeek();
+              return;
+            }
+            openHwSimplePeek(
+              hwWrWordEl.getAttribute('data-hwword'),
+              sid,
+              sentEn,
+              hw.course + ' ' + hw.title,
+              Number.isFinite(tIdx) ? tIdx : -1
+            );
+          }
+          return;
+        }
+        if (hwActivePeek && hwActivePeek.isWriting && e.target.closest('.hw-wr-sent') && !e.target.closest('input')) {
+          closeHwPeek();
           return;
         }
         const hwWordEl = e.target.closest('.hw-word[data-hwword]');
@@ -6712,6 +7291,16 @@
           hwState.speakingDrafts[hw.id][qid] = e.target.value;
           saveAndSync();
         }
+        if (e.target && e.target.matches('[data-hwwrinput]')) {
+          const hw = getActiveHomework('writing');
+          if (!hw) return;
+          const qid = e.target.getAttribute('data-hwwrinput');
+          const hwState = getHwState();
+          if (!hwState.writingAnswers || typeof hwState.writingAnswers !== 'object') hwState.writingAnswers = {};
+          if (!hwState.writingAnswers[hw.id] || typeof hwState.writingAnswers[hw.id] !== 'object') hwState.writingAnswers[hw.id] = {};
+          hwState.writingAnswers[hw.id][qid] = e.target.value;
+          saveAndSync();
+        }
         if (e.target && e.target.matches('textarea[data-hwhandoutnote]')) {
           const key = e.target.getAttribute('data-hwhandoutnote');
           const hwState = getHwState();
@@ -6755,6 +7344,21 @@
             metaEl.textContent = pace.wc
               ? ('约 ' + pace.wc + ' 词 · 预计 ' + pace.sec + ' 秒' + (pace.isSweet ? '（黄金时长）' : ''))
               : '建议 55–75 词（25–35 秒）';
+          }
+          clearTimeout(hwInputTimer);
+          hwInputTimer = setTimeout(() => saveAndSync(), 400);
+        } else if (e.target && e.target.matches('[data-hwwrinput]')) {
+          const hw = getActiveHomework('writing');
+          if (!hw) return;
+          const qid = e.target.getAttribute('data-hwwrinput');
+          const hwState = getHwState();
+          if (!hwState.writingAnswers || typeof hwState.writingAnswers !== 'object') hwState.writingAnswers = {};
+          if (!hwState.writingAnswers[hw.id] || typeof hwState.writingAnswers[hw.id] !== 'object') hwState.writingAnswers[hw.id] = {};
+          hwState.writingAnswers[hw.id][qid] = e.target.value;
+          const pillEl = document.getElementById('hwWrProgPill');
+          if (pillEl) {
+            const prog = getHomeworkProgress(hw);
+            pillEl.textContent = prog.doneParas + '/' + prog.totalParas + ' 题已填';
           }
           clearTimeout(hwInputTimer);
           hwInputTimer = setTimeout(() => saveAndSync(), 400);
