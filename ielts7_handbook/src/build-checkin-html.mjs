@@ -1345,6 +1345,9 @@ const htmlTemplate = `<!DOCTYPE html>
       let simonIntensiveLoaded = Boolean(SIMON_INTENSIVE_INLINE);
       let simonReadMode = 'full'; // 'bare' | 'syntax' | 'full'
       let simonAiLoadingKey = '';
+      let wTransAiFeedback = {};
+      let wTransAiLoading = {};
+      let wTransBatchChecking = false;
       const VOCAB_WORD_IDS = __VOCAB_WORD_IDS__;
       const VOCAB_WORD_ID_SET = new Set(VOCAB_WORD_IDS);
 
@@ -2094,16 +2097,25 @@ const htmlTemplate = `<!DOCTYPE html>
           html += '<div class="toolbar-row">' +
             '<div><strong>✍️ 一百句翻译（每次 5 句）</strong> · 第 ' + (b.start + 1) + '–' + b.end + ' / ' + b.total + ' 句</div>' +
             '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
+              '<button type="button" class="btn btn-sm btn-primary" id="btnWTransAiBatch"' + (wTransBatchChecking ? ' disabled' : '') + '>' + (wTransBatchChecking ? '⏳ 检查中...' : '✨ 检查本批') + '</button>' +
               '<button type="button" class="btn btn-sm" id="btnWTransExportBatchDocx">📄 导出本批 Word</button>' +
               '<button type="button" class="btn btn-sm" id="btnWTransExportBatchPdf">🖨️ 导出本批 PDF</button>' +
               '<button type="button" class="btn btn-sm" id="btnWTransExportAllDocx">📦 导出全部已写</button>' +
             '</div>' +
           '</div>';
           html += '<div class="item-list">' + b.items.map(it => {
-            const draftVal = String(drafts[String(it.id)] || '');
+            const idKey = String(it.id);
+            const draftVal = String(drafts[idKey] || '');
+            const aiBusy = Boolean(wTransAiLoading[idKey]);
+            const aiRes = wTransAiFeedback[idKey] || '';
             return '<div class="study-item">' +
               '<div style="font-size:14px;font-weight:800;color:var(--ink);">#' + it.id + ' · ' + esc(it.zh) + '</div>' +
               '<textarea class="input-sm" rows="2" style="margin-top:7px;" data-wtransdraft="' + esc(it.id) + '" placeholder="先自己写一遍英文翻译，再点下方核对答案...">' + esc(draftVal) + '</textarea>' +
+              '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:7px;">' +
+                '<button type="button" class="btn btn-sm" data-wtransai="' + esc(it.id) + '"' + (aiBusy ? ' disabled' : '') + '>' + (aiBusy ? '⏳ 检查中...' : '✨ AI 检查') + '</button>' +
+                (draftVal ? '<button type="button" class="btn btn-sm" data-speak="' + esc(draftVal) + '">🔊</button>' : '') +
+              '</div>' +
+              (aiRes ? '<div class="hw-wr-ai-box">' + esc(aiRes) + '</div>' : '') +
               '<details style="margin-top:7px;">' +
                 '<summary style="cursor:pointer;font-size:12.5px;font-weight:700;color:var(--cobalt);">👀 查看参考答案与7分扩充句</summary>' +
                 '<div style="margin-top:6px;font-size:13px;line-height:1.6;">' +
@@ -3839,6 +3851,82 @@ const htmlTemplate = `<!DOCTYPE html>
         }
       }
 
+      async function checkWTransWithAi(item, opts = {}) {
+        const cfg = getHwAiCfg();
+        if (!cfg || !cfg.apiKey) {
+          if (!opts.silent) showToast('请先在训练台右上角配置 AI Key');
+          return;
+        }
+        const idKey = String(item.id);
+        const drafts = (fullState.dailyCheckin && fullState.dailyCheckin.writingTransDrafts) || {};
+        const ans = String(drafts[idKey] || '').trim();
+        if (!ans) {
+          if (!opts.silent) showToast('请先输入英文翻译再检查');
+          return;
+        }
+        wTransAiLoading[idKey] = true;
+        if (!opts.skipRender) renderKeepScroll();
+        let url = String(cfg.baseUrl || 'https://api.siliconflow.cn/v1').trim().replace(/\\/+$/, '');
+        if (!/\\/chat\\/completions$/i.test(url)) url += '/chat/completions';
+        try {
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: 'Bearer ' + cfg.apiKey
+            },
+            body: JSON.stringify({
+              model: cfg.model || 'deepseek-ai/DeepSeek-V3',
+              temperature: 0.2,
+              max_tokens: 320,
+              messages: [
+                {
+                  role: 'system',
+                  content: '你是严苛但鼓励型的雅思写作6.5-7.0考官。请用简洁中文分3点检查学生翻译（总字数不超过150字，不要直接照抄给出参考答案）：1. 评级（✅ 达到6.5-7 / ⚠️ 需微调 / ❌ 有语法硬伤）；2. 拼写与语法纠错（检查拼写、冠词、单复数、时态、词性、主谓一致）；3. 按雅思6.5-7分标准给1-2条地道用词或句式改进意见。'
+                },
+                {
+                  role: 'user',
+                  content: '中文：' + item.zh + '\\n学生翻译：' + ans
+                }
+              ]
+            })
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          const txt = data && data.choices && data.choices[0] && data.choices[0].message ? String(data.choices[0].message.content || '').trim() : '';
+          wTransAiFeedback[idKey] = txt || 'AI 未返回有效意见，请稍后重试。';
+        } catch (err) {
+          wTransAiFeedback[idKey] = '⚠️ 检查失败：' + (err && err.message ? err.message : '网络异常');
+        } finally {
+          wTransAiLoading[idKey] = false;
+          if (!opts.skipRender) renderKeepScroll();
+        }
+      }
+
+      async function checkWTransBatch() {
+        const cfg = getHwAiCfg();
+        if (!cfg || !cfg.apiKey) {
+          showToast('请先在训练台右上角配置 AI Key');
+          return;
+        }
+        const all = MATERIALS.writingTrans100 || [];
+        const b = sliceBatch(all, 'writingTrans', 5);
+        const drafts = (fullState.dailyCheckin && fullState.dailyCheckin.writingTransDrafts) || {};
+        const filled = b.items.filter(it => String(drafts[String(it.id)] || '').trim().length > 0);
+        if (!filled.length) {
+          showToast('本批暂无已填写的翻译句子');
+          return;
+        }
+        wTransBatchChecking = true;
+        renderKeepScroll();
+        try {
+          await Promise.all(filled.map(it => checkWTransWithAi(it, { silent: true })));
+        } finally {
+          wTransBatchChecking = false;
+          renderKeepScroll();
+        }
+      }
+
       function getArchivedReadingPassages() {
         const list = (HOMEWORK_DATA && Array.isArray(HOMEWORK_DATA.assignments)) ? HOMEWORK_DATA.assignments : [];
         const hwState = getHwState();
@@ -5477,6 +5565,18 @@ const htmlTemplate = `<!DOCTYPE html>
           } else {
             openSimonPdfPrint(ctx);
           }
+          return;
+        }
+        const wTransAiBtn = e.target.closest('[data-wtransai]');
+        if (wTransAiBtn) {
+          const id = wTransAiBtn.getAttribute('data-wtransai');
+          const all = MATERIALS.writingTrans100 || [];
+          const item = all.find(x => String(x.id) === String(id));
+          if (item) checkWTransWithAi(item);
+          return;
+        }
+        if (e.target.closest('#btnWTransAiBatch')) {
+          checkWTransBatch();
           return;
         }
         if (e.target.closest('#btnWTransExportBatchDocx') || e.target.closest('#btnWTransExportBatchPdf') || e.target.closest('#btnWTransExportAllDocx')) {
