@@ -299,6 +299,16 @@ export function createSharedSyncMergeScript() {
       if (wtVal) writingTransDrafts[wtk] = wtVal;
     }
 
+    var writingTransAiFeedback = {};
+    var pWtaf = isObj(pref.writingTransAiFeedback) ? pref.writingTransAiFeedback : {};
+    var oWtaf = isObj(other.writingTransAiFeedback) ? other.writingTransAiFeedback : {};
+    var wtafKeys = unionStrings(Object.keys(pWtaf), Object.keys(oWtaf));
+    for (var wtafi = 0; wtafi < wtafKeys.length; wtafi++) {
+      var wtafk = wtafKeys[wtafi];
+      var wtafVal = pWtaf[wtafk] !== undefined ? String(pWtaf[wtafk] || '') : String(oWtaf[wtafk] || '');
+      if (wtafVal) writingTransAiFeedback[wtafk] = wtafVal;
+    }
+
     var simonNotes = {};
     var pSn = isObj(pref.simonNotes) ? pref.simonNotes : {};
     var oSn = isObj(other.simonNotes) ? other.simonNotes : {};
@@ -330,6 +340,7 @@ export function createSharedSyncMergeScript() {
       wanglu: wanglu,
       wangluMistakes: mistakesOut,
       writingTransDrafts: writingTransDrafts,
+      writingTransAiFeedback: writingTransAiFeedback,
       simonNotes: simonNotes,
       simonAiCache: simonAiCache,
       homework: {
