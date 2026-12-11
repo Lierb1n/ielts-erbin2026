@@ -3792,6 +3792,10 @@
       let hwSelectedParas = new Set();
       let hwRevealedZh = new Set();
       let hwPlayingParaKey = '';
+        if (wlDictTimer) { clearTimeout(wlDictTimer); wlDictTimer = null; }
+        wlDictPlaying = false;
+        const wlAud = document.getElementById('wlLocalAudioEl');
+        if (wlAud) { try { wlAud.pause(); } catch (e) {} }
       let hwSeqRunId = 0;
       let hwActivePeek = null;
       let hwPeekReqSeq = 0;
@@ -3820,6 +3824,12 @@
       let wlOpenChapters = new Set();
       let wlGuideOpen = false;
       let wlSynOpen = false;
+      let wlDictTestId = '';
+      let wlDictGapSec = 3;
+      let wlDictPlaying = false;
+      let wlDictTimer = null;
+      let wlLocalAudioUrl = '';
+      let wlLocalAudioName = '';
 
       function renderKeepScroll(fn) {
         const y = window.scrollY;
@@ -4431,6 +4441,7 @@
                   ? '<button type="button" class="btn btn-sm" style="background:var(--amber-soft);border-color:var(--amber-bd);color:var(--amber);" data-wlpass="' + esc(t.id) + '" data-wllabel="' + esc(ch.id.toUpperCase() + ' · ' + shortTestLabel(t)) + '">确认过关？</button>' +
                     '<button type="button" class="btn btn-sm" data-wlcancelpass>取消</button>'
                   : '<button type="button" class="btn btn-sm btn-emerald" data-wlpass="' + esc(t.id) + '" data-wllabel="' + esc(ch.id.toUpperCase() + ' · ' + shortTestLabel(t)) + '">✅ 达90%</button>' +
+                    '<button type="button" class="btn btn-sm btn-primary" data-wldict="' + esc(t.id) + '">' + (wlDictTestId === t.id ? '收起听写' : '🎧 听写') + '</button>' +
                     '<button type="button" class="btn btn-sm" data-wledit="' + esc(t.id) + '">' + (isEditing ? '收起' : '填分') + '</button>') +
               '</div>' +
               (isEditing
@@ -4441,6 +4452,7 @@
                     '<button type="button" class="btn btn-sm" data-wlclear="' + esc(t.id) + '">清除</button>' +
                   '</div>'
                 : '') +
+              (wlDictTestId === t.id ? renderWlDictPanel(ch, t, stage) : '') +
             '</div>';
           }
           if (stageQueue.length > 5) {
@@ -4492,11 +4504,12 @@
             if (selObj) {
               html += '<div style="padding:8px 12px;border-top:1px solid #eceef2;background:#fafafa;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;">' +
                 '<strong>' + esc(selObj.group + ' · ' + shortTestLabel(selObj)) + '</strong>' +
+                '<button type="button" class="btn btn-sm btn-primary" data-wldict="' + esc(selObj.id) + '">' + (wlDictTestId === selObj.id ? '收起听写' : '🎧 听写') + '</button>' +
                 '<button type="button" class="btn btn-sm btn-emerald" data-wlpass-direct="' + esc(selObj.id) + '" data-wllabel="' + esc(ch.id.toUpperCase() + ' · ' + shortTestLabel(selObj)) + '">✅ 达90%</button>' +
                 '<input type="number" min="0" max="100" class="input-sm" id="inpWlTileScore" style="width:74px;padding:4px 7px;font-size:12px;" placeholder="%" value="' + esc(selScore != null ? selScore : '') + '" />' +
                 '<button type="button" class="btn btn-sm btn-primary" data-wltilesave="' + esc(selObj.id) + '">保存</button>' +
                 '<button type="button" class="btn btn-sm" data-wlclear="' + esc(selObj.id) + '">重置</button>' +
-              '</div>';
+              '</div>' + (wlDictTestId === selObj.id ? renderWlDictPanel(ch, selObj, stage) : '');
             }
           }
           html += '</details>';
@@ -6902,6 +6915,103 @@
         }
       }
 
+      const WL_VARIANTS = [['organise','organize'],['organisation','organization'],['colour','color'],['licence','license'],['practise','practice'],['defence','defense'],['offence','offense'],['labour','labor'],['behaviour','behavior'],['favourite','favorite'],['neighbour','neighbor'],['honour','honor'],['recognise','recognize'],['specialise','specialize'],['analyse','analyze'],['travelled','traveled'],['travelling','traveling'],['catalogue','catalog'],['programme','program']];
+      function normWlStr(s) { return String(s || '').trim().toLowerCase().split(' ').filter(Boolean).join(' '); }
+      function isWlSpellingOk(inp, ans) {
+        const a = normWlStr(inp), b = normWlStr(ans);
+        if (!a || !b) return false;
+        if (a === b) return true;
+        for (const p of WL_VARIANTS) { if ((a === p[0] && b === p[1]) || (a === p[1] && b === p[0])) return true; }
+        return false;
+      }
+      function getWlWords(tid) { return (MATERIALS.wangluWords && MATERIALS.wangluWords[tid]) || []; }
+      function startWlDictAutoPlay(tid, speed) {
+        const words = getWlWords(tid);
+        if (!words.length) return;
+        stopAudioPlayback();
+        wlDictPlaying = true;
+        const btn = document.getElementById('btnWlDictAutoPlay');
+        if (btn) btn.textContent = '⏸ 连播中...';
+        function step(idx) {
+          if (!wlDictPlaying || wlDictTestId !== tid || idx >= words.length) {
+            wlDictPlaying = false;
+            const b2 = document.getElementById('btnWlDictAutoPlay');
+            if (b2) b2.textContent = '▶ 自动连播';
+            return;
+          }
+          document.querySelectorAll('.wl-dict-inp').forEach((el, k) => {
+            el.style.borderColor = k === idx ? 'var(--cobalt)' : '';
+            el.style.background = k === idx ? '#eff6ff' : '';
+          });
+          const curInp = document.querySelector('.wl-dict-inp[data-idx="' + idx + '"]');
+          if (curInp && idx > 0) { try { curInp.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }
+          const w = words[idx][0];
+          speakEn(w, Number(speed) || 1.0, null);
+          const waitMs = Math.round((Math.max(1.1, w.length * 0.11 / (Number(speed) || 1.0)) + wlDictGapSec) * 1000);
+          wlDictTimer = setTimeout(() => step(idx + 1), waitMs);
+        }
+        step(0);
+      }
+      function renderWlDictPanel(ch, t, stage) {
+        const words = getWlWords(t.id);
+        const label = ch.id.toUpperCase() + ' · ' + shortTestLabel(t);
+        const audioBar = '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;padding:7px 9px;background:#f8fafc;border:1px solid var(--border);border-radius:8px;font-size:12px;">' +
+          '<label class="btn btn-sm" style="cursor:pointer;margin:0;">📂 ' + (wlLocalAudioName ? '更换原声MP3' : '挂载原声MP3(支持iCloud)') +
+            '<input type="file" id="inpWlLocalAudio" accept="audio/*" style="display:none;" />' +
+          '</label>' +
+          (wlLocalAudioName ? '<span style="color:var(--cobalt);font-weight:700;">' + esc(wlLocalAudioName) + ' (' + stage + 'x)</span>' : '<span style="color:var(--muted);">可选：选本地或iPhone iCloud里的王陆MP3</span>') +
+          (wlLocalAudioUrl ? '<audio id="wlLocalAudioEl" controls src="' + esc(wlLocalAudioUrl) + '" onloadedmetadata="this.playbackRate=Number(fullState.dailyCheckin.wangluStage||1)||1" style="width:100%;height:34px;margin-top:4px;"></audio>' : '') +
+        '</div>';
+        if (!words.length) {
+          return '<div style="width:100%;margin-top:8px;padding:10px;background:#ffffff;border:1px solid var(--cobalt-bd);border-radius:10px;">' +
+            audioBar +
+            '<div style="font-size:12px;color:var(--ink-2);margin-bottom:8px;">第8章为数字/字母/钱数/日期原声专项：上方选MP3按 <strong>' + stage + 'x</strong> 边听边在下方草稿区盲写，听完输入总题数与错题数自动算分：</div>' +
+            '<textarea class="input-sm" rows="3" style="width:100%;margin-bottom:8px;font-family:monospace;" placeholder="草稿盲写区（按序号记录数字/代码/日期，不卡顿）..."></textarea>' +
+            '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;">' +
+              '<span>总题数</span><input type="number" id="inpWlCh8Total" class="input-sm" style="width:68px;" value="40" min="1" />' +
+              '<span>错题数</span><input type="number" id="inpWlCh8Wrong" class="input-sm" style="width:68px;" value="0" min="0" />' +
+              '<button type="button" class="btn btn-sm btn-emerald" id="btnWlCh8Calc" data-tid="' + esc(t.id) + '" data-label="' + esc(label) + '">自动算分并保存</button>' +
+            '</div></div>';
+        }
+        let rows = '';
+        for (let k = 0; k < words.length; k++) {
+          rows += '<div style="display:flex;align-items:center;gap:4px;"><span style="width:26px;font-size:11px;color:var(--muted);text-align:right;">' + (k + 1) + '.</span>' +
+            '<input type="text" class="input-sm wl-dict-inp" data-idx="' + k + '" style="flex:1;min-width:0;padding:4px 7px;font-size:13px;" placeholder="Enter下一词" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" /></div>';
+        }
+        return '<div style="width:100%;margin-top:8px;padding:10px;background:#ffffff;border:1px solid var(--cobalt-bd);border-radius:10px;">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:8px;">' +
+            '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+              '<button type="button" class="btn btn-sm btn-primary" id="btnWlDictAutoPlay" data-tid="' + esc(t.id) + '" data-speed="' + esc(stage) + '">' + (wlDictPlaying ? '⏸ 连播中...' : '▶ 自动连播') + '</button>' +
+              '<button type="button" class="btn btn-sm" id="btnWlDictStop">⏹ 停止</button>' +
+              '<select id="selWlDictGap" class="input-sm" style="padding:3px 6px;font-size:12px;">' +
+                [2, 3, 4, 5].map(sec => '<option value="' + sec + '"' + (wlDictGapSec === sec ? ' selected' : '') + '>间隔 ' + sec + '秒</option>').join('') +
+              '</select>' +
+            '</div>' +
+            '<span style="font-size:12px;color:var(--muted);">共 ' + words.length + ' 词 · 达90%自动过关</span>' +
+          '</div>' + audioBar +
+          '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:6px;max-height:280px;overflow-y:auto;padding:4px;border:1px solid #eef2f6;border-radius:8px;margin-bottom:8px;">' + rows + '</div>' +
+          '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+            '<button type="button" class="btn btn-sm btn-emerald" id="btnWlDictGrade" data-tid="' + esc(t.id) + '" data-label="' + esc(label) + '">✅ 提交自动批改</button>' +
+            '<button type="button" class="btn btn-sm" id="btnWlDictReset">清空重填</button>' +
+          '</div><div id="wlDictGradeBox" style="margin-top:8px;"></div></div>';
+      }
+      document.addEventListener('change', e => {
+        if (e.target && e.target.id === 'selWlDictGap') wlDictGapSec = Number(e.target.value) || 3;
+        if (e.target && e.target.id === 'inpWlLocalAudio' && e.target.files && e.target.files[0]) {
+          if (wlLocalAudioUrl) { try { URL.revokeObjectURL(wlLocalAudioUrl); } catch (err) {} }
+          wlLocalAudioUrl = URL.createObjectURL(e.target.files[0]);
+          wlLocalAudioName = e.target.files[0].name;
+          renderKeepScroll();
+        }
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && e.target && e.target.classList && e.target.classList.contains('wl-dict-inp')) {
+          e.preventDefault();
+          const idx = Number(e.target.getAttribute('data-idx'));
+          const next = document.querySelector('.wl-dict-inp[data-idx="' + (idx + 1) + '"]');
+          if (next) next.focus(); else { const g = document.getElementById('btnWlDictGrade'); if (g) g.focus(); }
+        }
+      });
       function applyWlPassWithUndo(tid, label) {
         const sp = fullState.dailyCheckin.wangluStage || '1.0';
         if (!fullState.dailyCheckin.wanglu[tid]) fullState.dailyCheckin.wanglu[tid] = {};
@@ -7520,6 +7630,71 @@
           wlConfirmPassId = '';
           saveAndSync();
           renderKeepScroll();
+          return;
+        }
+        const wlDictBtn = e.target.closest('[data-wldict]');
+        if (wlDictBtn) {
+          const tid = wlDictBtn.getAttribute('data-wldict');
+          stopAudioPlayback();
+          wlDictTestId = (wlDictTestId === tid) ? '' : tid;
+          wlEditingTestId = '';
+          renderKeepScroll();
+          setTimeout(() => { const f = document.querySelector('.wl-dict-inp[data-idx="0"]'); if (f) f.focus(); }, 30);
+          return;
+        }
+        const wlAutoBtn = e.target.closest('#btnWlDictAutoPlay');
+        if (wlAutoBtn) { startWlDictAutoPlay(wlAutoBtn.getAttribute('data-tid'), wlAutoBtn.getAttribute('data-speed')); return; }
+        if (e.target.closest('#btnWlDictStop')) { stopAudioPlayback(); const b2 = document.getElementById('btnWlDictAutoPlay'); if (b2) b2.textContent = '▶ 自动连播'; return; }
+        if (e.target.closest('#btnWlDictReset')) {
+          stopAudioPlayback();
+          document.querySelectorAll('.wl-dict-inp').forEach(el => { el.value = ''; el.style.borderColor = ''; el.style.background = ''; });
+          const box = document.getElementById('wlDictGradeBox'); if (box) box.innerHTML = '';
+          return;
+        }
+        const wlGradeBtn = e.target.closest('#btnWlDictGrade');
+        if (wlGradeBtn) {
+          stopAudioPlayback();
+          const tid = wlGradeBtn.getAttribute('data-tid'), label = wlGradeBtn.getAttribute('data-label'), words = getWlWords(tid);
+          const inputs = Array.from(document.querySelectorAll('.wl-dict-inp'));
+          let correct = 0; const wrongItems = [];
+          inputs.forEach((inp, idx) => {
+            const item = words[idx]; if (!item) return;
+            if (isWlSpellingOk(inp.value, item[0])) { correct++; inp.style.borderColor = '#10b981'; inp.style.background = '#ecfdf5'; }
+            else { inp.style.borderColor = '#ef4444'; inp.style.background = '#fef2f2'; wrongItems.push({ idx: idx + 1, user: inp.value.trim(), word: item[0], phon: item[1], zh: item[2] }); }
+          });
+          const pct = words.length ? Math.round((correct / words.length) * 100) : 0;
+          const sp = fullState.dailyCheckin.wangluStage || '1.0';
+          if (!fullState.dailyCheckin.wanglu[tid]) fullState.dailyCheckin.wanglu[tid] = {};
+          fullState.dailyCheckin.wanglu[tid][sp] = pct;
+          const mList = fullState.dailyCheckin.wangluMistakes, existSet = new Set(mList.map(x => x.word.toLowerCase()));
+          let addedM = 0;
+          for (const wi of wrongItems) { if (!existSet.has(wi.word.toLowerCase())) { mList.push({ word: wi.word, mastered: false, addedAt: Date.now() }); existSet.add(wi.word.toLowerCase()); addedM++; } }
+          const box = document.getElementById('wlDictGradeBox');
+          if (box) {
+            box.innerHTML = '<div style="padding:9px;border-radius:8px;background:' + (pct >= 90 ? '#ecfdf5;border:1px solid #a7f3d0;' : '#fffbeb;border:1px solid #fde68a;') + 'font-size:12.5px;">' +
+              '<div style="font-weight:800;margin-bottom:6px;">批改结果：正确 ' + correct + ' / ' + words.length + '（正确率 <span style="color:' + (pct >= 90 ? '#059669' : '#d97706') + ';font-size:14px;">' + pct + '%</span>）' +
+              (addedM ? ' · 已自动收入 ' + addedM + ' 个错词到下方错词本' : '') + '</div>' +
+              (wrongItems.length ? '<div style="display:flex;flex-direction:column;gap:4px;max-height:180px;overflow-y:auto;">' +
+                wrongItems.map(wi => '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;"><span style="color:var(--muted);">#' + wi.idx + '</span><span style="text-decoration:line-through;color:#dc2626;">' + esc(wi.user || '(空)') + '</span><span>→</span><strong style="color:#059669;cursor:pointer;" data-speak="' + esc(wi.word) + '">🔊 ' + esc(wi.word) + '</strong>' + (wi.phon ? '<span style="color:var(--muted);">/' + esc(wi.phon) + '/</span>' : '') + '<span style="color:var(--ink-2);">' + esc(wi.zh) + '</span></div>').join('') +
+              '</div>' : '<div style="color:#059669;font-weight:700;">全对通关！</div>') + '</div>';
+          }
+          saveAndSync();
+          if (pct >= 90) { wlDictTestId = ''; applyWlPassWithUndo(tid, label); }
+          else { showToast('正确率 ' + pct + '%（未达90%，错词已自动入错词本）'); }
+          return;
+        }
+        const ch8Btn = e.target.closest('#btnWlCh8Calc');
+        if (ch8Btn) {
+          const tid = ch8Btn.getAttribute('data-tid'), label = ch8Btn.getAttribute('data-label');
+          const tot = Math.max(1, Number((document.getElementById('inpWlCh8Total') || {}).value) || 40);
+          const wrg = Math.max(0, Number((document.getElementById('inpWlCh8Wrong') || {}).value) || 0);
+          const pct = Math.max(0, Math.min(100, Math.round(((tot - wrg) / tot) * 100)));
+          const sp = fullState.dailyCheckin.wangluStage || '1.0';
+          if (!fullState.dailyCheckin.wanglu[tid]) fullState.dailyCheckin.wanglu[tid] = {};
+          fullState.dailyCheckin.wanglu[tid][sp] = pct;
+          saveAndSync();
+          if (pct >= 90) { wlDictTestId = ''; applyWlPassWithUndo(tid, label); }
+          else { renderKeepScroll(); showToast('第8章得分 ' + pct + '%（未达90%，请改错后再测）'); }
           return;
         }
         if (e.target.closest('[data-wlcancelpass]')) {
