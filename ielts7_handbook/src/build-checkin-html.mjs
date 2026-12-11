@@ -1765,12 +1765,12 @@ const htmlTemplate = `<!DOCTYPE html>
       let wlOpenChapters = new Set();
       let wlGuideOpen = false;
       let wlSynOpen = false;
-      let wlDictTestId = '';
-      let wlDictGapSec = 3;
-      let wlDictPlaying = false;
-      let wlDictTimer = null;
-      let wlLocalAudioUrl = '';
-      let wlLocalAudioName = '';
+      var wlDictTestId = '';
+      var wlDictGapSec = 3;
+      var wlDictPlaying = false;
+      var wlDictTimer = null;
+      var wlLocalAudioUrl = '';
+      var wlLocalAudioName = '';
 
       function renderKeepScroll(fn) {
         const y = window.scrollY;
