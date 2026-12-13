@@ -3189,7 +3189,6 @@ const htmlTemplate = `<!DOCTYPE html>
               '<strong style="font-family:var(--font-serif);font-size:19px;color:var(--ink);">' + esc(hwActivePeek.displayWord) + '</strong>' +
               lemmaTag +
               (info.ipa ? '<span style="font-size:12.5px;color:var(--muted);">' + esc(info.ipa) + '</span>' : '') +
-              (info.pos ? '<span class="pill pill-cobalt" style="padding:1px 7px;font-size:11px;">' + esc(info.pos) + '</span>' : '') +
               '<button type="button" class="btn btn-sm" data-speak="' + esc(hwActivePeek.displayWord) + '" style="min-height:26px;padding:2px 8px;font-size:12px;">🔊</button>' +
             '</div>' +
             '<div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">' +
@@ -3200,6 +3199,7 @@ const htmlTemplate = `<!DOCTYPE html>
             '</div>' +
           '</div>' +
           '<div style="font-size:15px;font-weight:800;color:var(--ink);margin-bottom:5px;">' +
+            (info.pos && info.meaning && !/^(?:v|n|adj|adv|prep|conj|pron|phr)\./i.test(String(info.meaning).trim()) ? ('<span class="pill pill-cobalt" style="padding:1px 6px;font-size:11px;margin-right:5px;">' + esc(info.pos) + '</span>') : '') +
             esc(info.meaning || '暂无离线释义，可点下方词典直查或右侧手动记录') +
           '</div>' +
           (info.contextExplain ? '<div style="font-size:13px;line-height:1.55;color:#1d1d1f;background:var(--cobalt-soft);border:1px solid var(--cobalt-bd);border-radius:10px;padding:7px 10px;margin:6px 0 7px;"><strong style="color:var(--cobalt);">📍 在本句中：</strong>' + esc(info.contextExplain) + '</div>' : '') +
