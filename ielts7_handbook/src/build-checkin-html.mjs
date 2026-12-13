@@ -3173,6 +3173,9 @@ const htmlTemplate = `<!DOCTYPE html>
         const saveWord = String(info.lemma || info.word || hwActivePeek.displayWord || '').trim();
         const staged = isWordInParaNotebook(hwId, paraKey, saveWord) || isWordInParaNotebook(hwId, paraKey, hwActivePeek.displayWord);
         const qWord = encodeURIComponent(saveWord.toLowerCase());
+        const qSlug = encodeURIComponent(saveWord.toLowerCase().replace(/\\s+/g, '-'));
+        const collinsUrl = 'https://www.collinsdictionary.com/dictionary/english/' + qSlug;
+        const cambridgeUrl = 'https://dictionary.cambridge.org/dictionary/english-chinese-simplified/' + qSlug;
         const youdaoUrl = 'https://dict.youdao.com/result?word=' + qWord + '&lang=en';
         const eudicUrl = 'https://dict.eudic.net/dicts/en/' + qWord;
         const bingUrl = 'https://cn.bing.com/dict/search?q=' + qWord;
@@ -3204,6 +3207,8 @@ const htmlTemplate = `<!DOCTYPE html>
           (info.collocation ? '<div style="font-size:13px;color:var(--cobalt);font-weight:700;margin-bottom:4px;">🔗 <strong>雅思搭配：</strong>' + esc(info.collocation) + '</div>' : '') +
           (info.memoryTip ? '<div style="font-size:12.5px;color:var(--ink-2);margin-bottom:5px;">💡 ' + esc(info.memoryTip) + '</div>' : '') +
           '<div style="margin-top:6px;display:flex;gap:12px;flex-wrap:wrap;font-size:12px;font-weight:700;">' +
+            '<a href="' + collinsUrl + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">柯林斯词典 ↗</a>' +
+            '<a href="' + cambridgeUrl + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">剑桥词典 ↗</a>' +
             '<a href="' + youdaoUrl + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">有道词典 ↗</a>' +
             '<a href="' + eudicUrl + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">欧路词典 ↗</a>' +
             '<a href="' + bingUrl + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">必应词典 ↗</a>' +

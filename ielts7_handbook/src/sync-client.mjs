@@ -90,7 +90,8 @@ export function createSharedSyncMergeScript() {
     var quiz = Array.isArray(gs.quizPassedIds) ? gs.quizPassedIds.length : 0;
     var ckptStage = gs.checkpointStage && gs.checkpointStage !== 'idle' ? 5 : 0;
     var ckptPass = Array.isArray(gs.checkpointPassedIds) ? gs.checkpointPassedIds.length : 0;
-    return comp * 10000 + gnum * 200 + stageScore + slashed * 2 + recog + quiz * 2 + ckptStage + ckptPass;
+    var rerollTie = gs.stage === 'preview' ? Math.min(9, Number(gs.rerollCount || 0)) * 0.1 : 0;
+    return comp * 10000 + gnum * 200 + stageScore + slashed * 2 + recog + quiz * 2 + ckptStage + ckptPass + rerollTie;
   }
 
   function mergeCheckin(lDc, rDc, rCheckNewer) {

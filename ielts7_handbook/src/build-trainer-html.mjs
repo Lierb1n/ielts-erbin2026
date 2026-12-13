@@ -4128,6 +4128,7 @@ const CLIENT_SCRIPT = String.raw`
       const defaultGroupSprint = () => ({
         groupNum: 1,
         cycle: 1,
+        rerollCount: 0,
         stage: 'preview', // 'preview' | 'recognize' | 'quiz' | 'done'
         wordIds: [],
         slashedIds: [],
@@ -4237,7 +4238,17 @@ const CLIENT_SCRIPT = String.raw`
         }
       })();
 
-      function drawFreshGroupWords(count = 20, statusSource = null) {
+      function makeSeededRandom(seedInt) {
+        let a = (Number(seedInt) || 1) >>> 0;
+        return () => {
+          a = (a + 0x6D2B79F5) >>> 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function drawFreshGroupWords(count = 20, statusSource = null, seedVal = null) {
         const unlearned = VOCAB_DATA
           .filter(w => (((statusSource && statusSource[w.id]) || w.defaultStatus) === 'new'))
           .map(w => w.id);
@@ -4255,9 +4266,10 @@ const CLIENT_SCRIPT = String.raw`
             const wb = (wordById.get(b)?.word || '').toLowerCase();
             return wa.length - wb.length || wa.localeCompare(wb);
           });
-        });
+        }).sort((a, b) => String(a[0] || '').localeCompare(String(b[0] || '')));
+        const rng = seedVal !== null ? makeSeededRandom(seedVal + unlearned.length * 17) : Math.random;
         for (let i = clusters.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
+          const j = Math.floor(rng() * (i + 1));
           [clusters[i], clusters[j]] = [clusters[j], clusters[i]];
         }
 
@@ -4324,6 +4336,7 @@ const CLIENT_SCRIPT = String.raw`
           ...cur,
           groupNum: Math.max(1, Number(cur.groupNum) || 1),
           cycle: Math.max(1, Number(cur.cycle) || 1),
+          rerollCount: Math.max(0, Number(cur.rerollCount) || 0),
           stage: ['preview', 'recognize', 'quiz', 'done'].includes(cur.stage) ? cur.stage : 'preview',
           completedGroupCount: Math.max(0, Number(cur.completedGroupCount) || 0)
         };
@@ -4390,7 +4403,8 @@ const CLIENT_SCRIPT = String.raw`
         }
 
         if (!gs.wordIds.length) {
-          const drawn = drawFreshGroupWords(20, statusSource);
+          const seed = gs.groupNum * 100003 + gs.cycle * 997 + (gs.rerollCount || 0) * 131;
+          const drawn = drawFreshGroupWords(20, statusSource, seed);
           gs.wordIds = drawn.wordIds;
           gs.slashedIds = [];
           gs.recogQueue = [];
@@ -4522,11 +4536,13 @@ const CLIENT_SCRIPT = String.raw`
           if (baseMetaTs > 0) st.statusMeta[id] = baseMetaTs;
         }
 
-        const drawn = drawFreshGroupWords(20, st.statuses);
+        const nextCycle = Math.max(1, Number(oldGs.cycle) || 1);
+        const drawn = drawFreshGroupWords(20, st.statuses, nextGroupNum * 100003 + nextCycle * 997);
         st.groupSprint = {
           ...defaultGroupSprint(),
           groupNum: nextGroupNum,
-          cycle: Math.max(1, Number(oldGs.cycle) || 1),
+          cycle: nextCycle,
+          rerollCount: 0,
           stage: 'preview',
           wordIds: drawn.wordIds,
           completedGroupCount: nextCompletedCount
@@ -8865,7 +8881,8 @@ const CLIENT_SCRIPT = String.raw`
           gs.completedGroupCount = (gs.completedGroupCount || 0) + 1;
         }
         gs.groupNum = (gs.groupNum || 1) + 1;
-        const drawn = drawFreshGroupWords(20, appState.statuses);
+        gs.rerollCount = 0;
+        const drawn = drawFreshGroupWords(20, appState.statuses, gs.groupNum * 100003 + (gs.cycle || 1) * 997);
         gs.wordIds = drawn.wordIds;
         gs.slashedIds = [];
         gs.recogQueue = [];
@@ -9015,7 +9032,6 @@ const CLIENT_SCRIPT = String.raw`
                       '<span style="font-size:11.5px;font-weight:800;color:var(--muted);">' + String(idx + 1).padStart(2, '0') + '</span>' +
                       '<strong class="gs-preview-word" style="font-family:var(--font-serif);font-size:17px;color:var(--ink);">' + esc(w.word) + '</strong>' +
                       '<span style="font-family:var(--font-mono);font-size:11.5px;color:var(--muted);">' + esc(w.ipa) + '</span>' +
-                      '<span class="prompt-pos" style="margin:0;">' + esc(w.pos) + '</span>' +
                       (isFamily ? '<span class="gs-family-badge">🔗 同根连记</span>' : '') +
                     '</div>' +
                     '<div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">' +
@@ -9069,7 +9085,8 @@ const CLIENT_SCRIPT = String.raw`
         document.getElementById('btnGsStartRecog').addEventListener('click', startFn);
         document.getElementById('btnGsStartRecogBottom').addEventListener('click', startFn);
         document.getElementById('btnGsReroll').addEventListener('click', () => {
-          const drawn = drawFreshGroupWords(20, appState.statuses);
+          gs.rerollCount = (gs.rerollCount || 0) + 1;
+          const drawn = drawFreshGroupWords(20, appState.statuses, (gs.groupNum || 1) * 100003 + (gs.cycle || 1) * 997 + gs.rerollCount * 131);
           gs.wordIds = drawn.wordIds;
           gs.slashedIds = [];
           gs.recogQueue = [];
@@ -9207,6 +9224,10 @@ const CLIENT_SCRIPT = String.raw`
                           (w.example_en ? '<div class="det-line"><span class="det-tag tag-ex">📝 例句</span><div><div>' + highlightExampleTarget(w.example_en, w.word) + '</div><div style="color:var(--muted);font-size:13px;">' + esc(w.example_zh) + '</div></div></div>' : '') +
                           antonymHtml +
                           (w.related ? '<div class="det-line"><span class="det-tag tag-rel">🔀 关联对比</span><span>' + esc(w.related) + '</span></div>' : '') +
+                          '<div class="det-line"><span class="det-tag tag-rel">📖 权威词典</span><span style="display:inline-flex;gap:12px;flex-wrap:wrap;font-size:12.5px;font-weight:700;">' +
+                            '<a href="https://www.collinsdictionary.com/dictionary/english/' + encodeURIComponent(w.word.toLowerCase().replace(/\\s+/g, '-')) + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">柯林斯 ↗</a>' +
+                            '<a href="https://dictionary.cambridge.org/dictionary/english-chinese-simplified/' + encodeURIComponent(w.word.toLowerCase().replace(/\\s+/g, '-')) + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">剑桥词典 ↗</a>' +
+                          '</span></div>' +
                         '</div>'
                       : '') +
                   '</div>' +
@@ -11521,6 +11542,9 @@ const CLIENT_SCRIPT = String.raw`
           ? ('<span style="font-size:12px;color:var(--muted);">（原形：' + esc(info.lemma) + '）</span>')
           : '';
         const qWord = encodeURIComponent(saveWord.toLowerCase());
+        const qSlug = encodeURIComponent(saveWord.toLowerCase().replace(/\\s+/g, '-'));
+        const collinsUrl = 'https://www.collinsdictionary.com/dictionary/english/' + qSlug;
+        const cambridgeUrl = 'https://dictionary.cambridge.org/dictionary/english-chinese-simplified/' + qSlug;
         const youdaoUrl = 'https://dict.youdao.com/result?word=' + qWord + '&lang=en';
         const eudicUrl = 'https://dict.eudic.net/dicts/en/' + qWord;
         const bingUrl = 'https://cn.bing.com/dict/search?q=' + qWord;
@@ -11549,6 +11573,8 @@ const CLIENT_SCRIPT = String.raw`
               (info.collocation ? '<div style="font-size:13px;color:var(--cobalt);font-weight:700;margin-bottom:4px;">🔗 <strong>雅思搭配：</strong>' + esc(info.collocation) + '</div>' : '') +
               (info.memoryTip ? '<div style="font-size:12.5px;color:var(--ink-2);margin-bottom:5px;">💡 ' + esc(info.memoryTip) + '</div>' : '') +
               '<div style="margin-top:6px;display:flex;gap:12px;flex-wrap:wrap;font-size:12px;font-weight:700;">' +
+                '<a href="' + collinsUrl + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">柯林斯词典 ↗</a>' +
+                '<a href="' + cambridgeUrl + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">剑桥词典 ↗</a>' +
                 '<a href="' + youdaoUrl + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">有道词典 ↗</a>' +
                 '<a href="' + eudicUrl + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">欧路词典 ↗</a>' +
                 '<a href="' + bingUrl + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">必应词典 ↗</a>' +
