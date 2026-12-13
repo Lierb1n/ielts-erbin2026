@@ -2896,7 +2896,7 @@ const htmlTemplate = `<!DOCTYPE html>
               messages: [
                 {
                   role: 'system',
-                  content: 'IELTS EN-ZH dict. Return ONLY compact JSON (each Chinese field <=18 chars): {"lemma":"base","ipa":"/uk/","pos":"n./v./adj.","meaning":"本句精准义","contextExplain":"1句点明句中含义","commonMeanings":"另1-2个常见义","collocation":"1-2个搭配含中文","memoryTip":"简短提示"}'
+                  content: 'Collins COBUILD EN-ZH & IELTS dict. Return ONLY compact JSON (each Chinese field <=18 chars): {"lemma":"base","ipa":"/uk/","pos":"n./v./adj.","meaning":"柯林斯本句精准义","contextExplain":"1句点明句中含义","commonMeanings":"另1-2个柯林斯高频义","collocation":"1-2个搭配含中文","memoryTip":"简短提示"}'
                 },
                 {
                   role: 'user',
