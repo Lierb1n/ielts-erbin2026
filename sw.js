@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ielts7-pwa-4e176e590a42';
+const CACHE_NAME = 'ielts7-pwa-c8abb48bf797';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -11,6 +11,7 @@ const CORE_ASSETS = [
   './data/homework-word-dict.json',
   './data/reading-topic-vocab.json',
   './data/simon-intensive.json',
+  './data/cam-listening.json',
   './manifest.json',
   './favicon.png',
   './apple-touch-icon.png',
