@@ -113,6 +113,11 @@ export function createSharedSyncMergeScript() {
       var oLog = rCheckNewer ? a : b;
       logs[dk] = {
         vocabDone: Boolean(a.vocabDone || b.vocabDone),
+        listeningDone: Boolean(a.listeningDone || b.listeningDone),
+        listeningPartCode: String(pLog.listeningPartCode || oLog.listeningPartCode || ''),
+        readingMicroDone: Boolean(a.readingMicroDone || b.readingMicroDone),
+        speakingMicroDone: Boolean(a.speakingMicroDone || b.speakingMicroDone),
+        writingMicroDone: Boolean(a.writingMicroDone || b.writingMicroDone),
         classDone: Boolean(a.classDone || b.classDone),
         hwDone: Boolean(a.hwDone || b.hwDone),
         extraDone: Boolean(a.extraDone || b.extraDone),
@@ -330,6 +335,42 @@ export function createSharedSyncMergeScript() {
       if (chosenSac) simonAiCache[sack] = cloneJson(chosenSac);
     }
 
+    var lLi = isObj(lDc.listeningIntensive) ? lDc.listeningIntensive : {};
+    var rLi = isObj(rDc.listeningIntensive) ? rDc.listeningIntensive : {};
+    var pLi = rCheckNewer ? rLi : lLi;
+    var oLi = rCheckNewer ? lLi : rLi;
+    var lLiRecs = isObj(lLi.records) ? lLi.records : {};
+    var rLiRecs = isObj(rLi.records) ? rLi.records : {};
+    var liCodes = unionStrings(Object.keys(lLiRecs), Object.keys(rLiRecs));
+    var mergedLiRecs = {};
+    for (var liIdx = 0; liIdx < liCodes.length; liIdx++) {
+      var lCode = liCodes[liIdx];
+      var lRec = isObj(lLiRecs[lCode]) ? lLiRecs[lCode] : null;
+      var rRec = isObj(rLiRecs[lCode]) ? rLiRecs[lCode] : null;
+      if (!lRec && rRec) {
+        mergedLiRecs[lCode] = cloneJson(rRec);
+      } else if (lRec && !rRec) {
+        mergedLiRecs[lCode] = cloneJson(lRec);
+      } else if (lRec && rRec) {
+        var lRecTs = Number(lRec.updatedAt || 0);
+        var rRecTs = Number(rRec.updatedAt || 0);
+        var pickR = rRecTs > lRecTs || (rRecTs === lRecTs && rCheckNewer);
+        var pRec = pickR ? rRec : lRec;
+        var oRec = pickR ? lRec : rRec;
+        var recFields = ['wrongNums', 'guessedNums', 'dictation', 'translation', 'errRed', 'errGreen', 'errPurple'];
+        var mRec = {
+          completed: (lRecTs !== rRecTs) ? Boolean(pRec.completed) : Boolean(lRec.completed || rRec.completed),
+          completedAt: String(pRec.completedAt || oRec.completedAt || ''),
+          updatedAt: Math.max(lRecTs, rRecTs)
+        };
+        for (var rf = 0; rf < recFields.length; rf++) {
+          var fk = recFields[rf];
+          mRec[fk] = pRec[fk] !== undefined ? String(pRec[fk] || '') : String(oRec[fk] || '');
+        }
+        mergedLiRecs[lCode] = mRec;
+      }
+    }
+
     return {
       logs: logs,
       cursors: cursors,
@@ -344,6 +385,11 @@ export function createSharedSyncMergeScript() {
       writingTransAiFeedback: writingTransAiFeedback,
       simonNotes: simonNotes,
       simonAiCache: simonAiCache,
+      listeningIntensive: {
+        activeCode: String(pLi.activeCode || oLi.activeCode || 'C13T1P1'),
+        orderMode: String(pLi.orderMode || oLi.orderMode || 'part-first'),
+        records: mergedLiRecs
+      },
       homework: {
         activeHomeworkId: String(pHw.activeHomeworkId || oHw.activeHomeworkId || ''),
         doneParas: hwDoneParas,

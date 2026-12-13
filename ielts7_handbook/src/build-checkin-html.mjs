@@ -11,6 +11,7 @@ const DATA_JSON = path.join(ROOT, 'data', 'checkin-materials.json');
 const HOMEWORK_JSON = path.join(ROOT, 'data', 'homework-assignments.json');
 const HOMEWORK_DICT_JSON = path.join(ROOT, 'data', 'homework-word-dict.json');
 const SIMON_INTENSIVE_JSON = path.join(ROOT, 'data', 'simon-intensive.json');
+const CAM_LISTENING_JSON = path.join(ROOT, 'data', 'cam-listening.json');
 const DIST_OUT = path.join(ROOT, 'dist', '04_雅思每日打卡与课表.html');
 const ROOT_OUT = path.join(WORKSPACE_ROOT, '04_雅思每日打卡与课表.html');
 
@@ -29,6 +30,9 @@ const HOMEWORK_WORD_DICT = fs.existsSync(HOMEWORK_DICT_JSON)
 const SIMON_INTENSIVE_DATA = fs.existsSync(SIMON_INTENSIVE_JSON)
   ? JSON.parse(fs.readFileSync(SIMON_INTENSIVE_JSON, 'utf8'))
   : {};
+const CAM_LISTENING_DATA = fs.existsSync(CAM_LISTENING_JSON)
+  ? JSON.parse(fs.readFileSync(CAM_LISTENING_JSON, 'utf8'))
+  : { version: 1, parts: {} };
 const VOCAB_ENTRIES = await buildUnifiedVocabEntries();
 const VOCAB_WORD_IDS = VOCAB_ENTRIES.map(e => e.id);
 
@@ -1191,6 +1195,206 @@ const htmlTemplate = `<!DOCTYPE html>
       user-select: none;
       cursor: pointer;
     }
+
+    /* Cambridge Listening Intensive Workbench */
+    .cam-nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .cam-select-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .cam-select {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cam-tip-banner {
+      padding: 9px 12px;
+      border-radius: 11px;
+      background: var(--cobalt-soft);
+      border: 1px solid var(--cobalt-bd);
+      color: #1e3a8a;
+      font-size: 12.5px;
+      line-height: 1.55;
+      margin-bottom: 10px;
+    }
+    .cam-audio-box {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      margin-bottom: 10px;
+    }
+    .cam-audio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .cam-material-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .cam-material-pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink);
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    .cam-ans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 6px;
+    }
+    .cam-ans-pill {
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-bd);
+      color: var(--emerald);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .cam-form-row2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .cam-field-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink-2);
+      margin-bottom: 5px;
+    }
+    .cam-input, .cam-textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: #ffffff;
+    }
+    .cam-textarea { resize: vertical; min-height: 76px; }
+    .cam-err-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .cam-err-card {
+      border-radius: 12px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+    }
+    .cam-err-card.is-red {
+      background: var(--crimson-soft);
+      border-color: var(--crimson-bd);
+    }
+    .cam-err-card.is-red .cam-field-label { color: var(--crimson); }
+    .cam-err-card.is-green {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-bd);
+    }
+    .cam-err-card.is-green .cam-field-label { color: var(--emerald); }
+    .cam-err-card.is-purple {
+      background: var(--violet-soft);
+      border-color: var(--violet-bd);
+    }
+    .cam-err-card.is-purple .cam-field-label { color: var(--violet); }
+    .cam-grid-panel {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: #fcfcfd;
+      margin-bottom: 10px;
+    }
+    .cam-grid-group-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      margin: 8px 0 5px;
+    }
+    .cam-grid-group-title:first-child { margin-top: 0; }
+    .cam-grid-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .cam-cell {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink-2);
+      border-radius: 7px;
+      padding: 3px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cam-cell.is-done {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-bd);
+      color: var(--emerald);
+    }
+    .cam-cell.is-edited {
+      background: var(--amber-soft);
+      border-color: var(--amber-bd);
+      color: var(--amber);
+    }
+    .cam-cell.is-active {
+      border-color: var(--cobalt);
+      box-shadow: 0 0 0 2px rgba(0, 113, 227, 0.22);
+      color: var(--cobalt);
+    }
+    .cam-summary-panel {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fcfcfd;
+      margin-top: 10px;
+    }
+    .check-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    @media (max-width: 720px) {
+      .cam-err-grid { grid-template-columns: 1fr; }
+      .cam-form-row2 { grid-template-columns: 1fr; }
+    }
     @media (max-width: 720px) {
       .hw-compare-cols { grid-template-columns: 1fr; }
     }
@@ -1343,6 +1547,9 @@ const htmlTemplate = `<!DOCTYPE html>
       const SIMON_INTENSIVE_INLINE = /*__SIMON_INT_START__*/__SIMON_INT__/*__SIMON_INT_END__*/;
       let SIMON_INTENSIVE = SIMON_INTENSIVE_INLINE || {};
       let simonIntensiveLoaded = Boolean(SIMON_INTENSIVE_INLINE);
+      const CAM_LISTENING_INLINE = /*__CAM_LISTEN_START__*/__CAM_LISTENING__/*__CAM_LISTEN_END__*/;
+      let CAM_LISTENING = CAM_LISTENING_INLINE || { version: 1, parts: {} };
+      let camListeningLoaded = Boolean(CAM_LISTENING_INLINE);
       let simonReadMode = 'full'; // 'bare' | 'syntax' | 'full'
       let simonAiLoadingKey = '';
       let wTransAiFeedback = {};
@@ -1419,6 +1626,11 @@ const htmlTemplate = `<!DOCTYPE html>
           writingTransAiFeedback: {},
           simonNotes: {},
           simonAiCache: {},
+          listeningIntensive: {
+            activeCode: 'C13T1P1',
+            orderMode: 'part-first',
+            records: {}
+          },
           homework: {
             activeHomeworkId: '',
             doneParas: {},
@@ -1454,6 +1666,16 @@ const htmlTemplate = `<!DOCTYPE html>
         };
       }
 
+      function normalizeListeningIntensive(rawLi) {
+        const li = (rawLi && typeof rawLi === 'object') ? rawLi : {};
+        const orderMode = li.orderMode === 'test-first' ? 'test-first' : 'part-first';
+        const activeCode = /^C(13|14|16|17|18|19|20)T[1-4]P[1-4]$/.test(String(li.activeCode || ''))
+          ? String(li.activeCode)
+          : 'C13T1P1';
+        const records = (li.records && typeof li.records === 'object') ? li.records : {};
+        return { activeCode, orderMode, records };
+      }
+
       function loadFullState() {
         let st = {};
         try {
@@ -1477,6 +1699,7 @@ const htmlTemplate = `<!DOCTYPE html>
             writingTransAiFeedback: st.dailyCheckin.writingTransAiFeedback && typeof st.dailyCheckin.writingTransAiFeedback === 'object' ? st.dailyCheckin.writingTransAiFeedback : {},
             simonNotes: st.dailyCheckin.simonNotes && typeof st.dailyCheckin.simonNotes === 'object' ? st.dailyCheckin.simonNotes : {},
             simonAiCache: st.dailyCheckin.simonAiCache && typeof st.dailyCheckin.simonAiCache === 'object' ? st.dailyCheckin.simonAiCache : {},
+            listeningIntensive: normalizeListeningIntensive(st.dailyCheckin.listeningIntensive),
             homework: normalizeHomeworkObj(st.dailyCheckin.homework)
           };
         }
@@ -1514,6 +1737,7 @@ const htmlTemplate = `<!DOCTYPE html>
           writingTransAiFeedback: dc.writingTransAiFeedback && typeof dc.writingTransAiFeedback === 'object' ? dc.writingTransAiFeedback : {},
           simonNotes: dc.simonNotes && typeof dc.simonNotes === 'object' ? dc.simonNotes : {},
           simonAiCache: dc.simonAiCache && typeof dc.simonAiCache === 'object' ? dc.simonAiCache : {},
+          listeningIntensive: normalizeListeningIntensive(dc.listeningIntensive),
           homework: normalizeHomeworkObj(dc.homework)
         };
         return st;
@@ -1696,6 +1920,11 @@ const htmlTemplate = `<!DOCTYPE html>
         if (!logs[dateStr]) {
           logs[dateStr] = {
             vocabDone: false,
+            listeningDone: false,
+            listeningPartCode: '',
+            readingMicroDone: false,
+            speakingMicroDone: false,
+            writingMicroDone: false,
             classDone: false,
             hwDone: false,
             extraDone: false,
@@ -1761,6 +1990,11 @@ const htmlTemplate = `<!DOCTYPE html>
       let wlOpenChapters = new Set();
       let wlGuideOpen = false;
       let wlSynOpen = false;
+      let camMatTab = 'questions';
+      let camAudioRate = 1.0;
+      let camGridOpen = false;
+      let camSummaryOpen = false;
+      let camInputTimer = null;
 
       function renderKeepScroll(fn) {
         const y = window.scrollY;
@@ -1808,67 +2042,76 @@ const htmlTemplate = `<!DOCTYPE html>
         badge.className = 'pill pill-' + (meta.color === 'slate' ? 'cobalt' : meta.color);
         badge.textContent = meta.badge;
 
-        const needsPicker = !['listening', 'speaking', 'reading', 'writing'].includes(info.subject);
         const pickerWrap = document.getElementById('extraSubjPickerWrap');
-        pickerWrap.classList.toggle('hidden', !needsPicker);
-        if (needsPicker) {
-          const chosen = getActiveSubjectForDate(activeDate);
-          pickerWrap.querySelectorAll('[data-subj]').forEach(btn => {
-            const s = btn.getAttribute('data-subj');
-            const allowed = info.subject === 'mock' && info.mockSubjects ? info.mockSubjects.includes(s) : true;
-            btn.classList.toggle('hidden', !allowed);
-            btn.classList.toggle('active', s === chosen);
-          });
-        }
+        if (pickerWrap) pickerWrap.classList.add('hidden');
       }
 
       function renderChecklist() {
         const info = getDayInfo(activeDate);
         const log = getLog(activeDate);
-        const subj = getActiveSubjectForDate(activeDate);
         const vStats = getVocabStats();
         const isToday = activeDate === getTodayKey();
-        const autoVocabOk = isToday && vStats.todayDone >= 30;
+        const autoVocabOk = isToday && vStats.todayDone >= 100;
         const vocabChecked = Boolean(log.vocabDone || autoVocabOk);
         const pctPool = vStats.total ? Math.round((vStats.mastered / vStats.total) * 100) : 0;
         const remainPool = Math.max(0, vStats.total - vStats.mastered);
+        const liState = getListeningState();
+        const activeLiCode = liState.activeCode || 'C13T1P1';
 
         const hasClass = ['listening', 'speaking', 'reading', 'writing', 'overview', 'mock'].includes(info.subject);
-        const extraLabelMap = {
-          listening: '王陆语料库（5-10 个 Test，达 90% 提速）',
-          speaking: '雅思口语必备 900 句（20-30 句）+ 羊驼 APP 机经 1 话题',
-          reading: '阅读同义替换 20 个 + 阅读考点词真经一类 20 个',
-          writing: '100句翻译 5句 + 大作文10 + 小作文10 + 范文精读1篇 + 词汇替换10个'
-        };
 
         const rows = [
           {
             key: 'vocabDone',
             done: vocabChecked,
-            title: '1. 背单词：每日至少 30 个雅思单词' + (isToday ? '（今日已刷 ' + vStats.todayDone + ' / 30）' : ''),
-            desc: '已有词库进度：已掌握 ' + vStats.mastered + ' / ' + vStats.total + ' 词（剩余 ' + remainPool + ' 词刷完后可从扇贝导入下一批）',
-            progress: pctPool
+            title: '1. 背单词：每日 100 词' + (isToday ? '（今日已刷 ' + vStats.todayDone + ' / 100）' : ''),
+            desc: '看-听-跟读-理解例句（建议新词 30 + 复习 70）· 总词库已掌握 ' + vStats.mastered + ' / ' + vStats.total + ' 词（剩余 ' + remainPool + ' 词）',
+            progress: pctPool,
+            actionsHtml: '<a class="btn btn-sm btn-primary" href="./trainer.html">🧠 去刷词</a>'
+          },
+          {
+            key: 'listeningDone',
+            done: Boolean(log.listeningDone),
+            title: '2. 剑雅听力精听：每日 1 Part（' + (log.listeningDone && log.listeningPartCode ? ('已完成 ' + log.listeningPartCode) : ('当前目标 ' + activeLiCode)) + '）',
+            desc: 'C13–C20（跳 C15/C21）P1 优先：先做题对答案 → 精听标红/绿/紫三色错 → 修复后脱稿盲听复做',
+            actionsHtml: '<button type="button" class="btn btn-sm" data-scroll-li="1">🎧 去下方精听台</button>'
           }
         ];
+        let stepNo = 3;
         if (hasClass) {
           rows.push({
             key: 'classDone',
             done: Boolean(log.classDone),
-            title: '2. 完成今日直播课：' + info.title,
+            title: (stepNo++) + '. 完成今日直播课：' + info.title,
             desc: '跟完直播并整理核心笔记'
           });
           rows.push({
             key: 'hwDone',
             done: Boolean(log.hwDone),
-            title: '3. 完成课后作业',
+            title: (stepNo++) + '. 完成课后作业',
             desc: '巩固当日直播课方法论与配套练习'
           });
         }
         rows.push({
-          key: 'extraDone',
-          done: Boolean(log.extraDone),
-          title: (hasClass ? '4. ' : '2. ') + '课外积累打卡：' + (extraLabelMap[subj] || ''),
-          desc: '可在下方「今日定量学习台」直接完成并自动推进下一组'
+          key: 'readingMicroDone',
+          done: Boolean(log.readingMicroDone),
+          title: (stepNo++) + '. 阅读微任务：1 篇 Passage 做题 + 错题定位段精读 / 同义替换',
+          desc: '精读错题定位句与 3 句长难句，随手录入同义替换',
+          actionsHtml: '<button type="button" class="btn btn-sm" data-jump-hw="reading">📝 阅读作业</button><button type="button" class="btn btn-sm" data-jump-lib="reading">📚 阅读资料库</button>'
+        });
+        rows.push({
+          key: 'speakingMicroDone',
+          done: Boolean(log.speakingMicroDone),
+          title: (stepNo++) + '. 口语微任务：每日开口 15 分钟（Part 1 录音 / Part 2 串题）',
+          desc: '套用课上答题框架录音复述 1 个话题到不卡壳',
+          actionsHtml: '<button type="button" class="btn btn-sm" data-jump-hw="speaking">🎙️ 口语作业</button><button type="button" class="btn btn-sm" data-jump-lib="speaking">📚 口语资料库</button>'
+        });
+        rows.push({
+          key: 'writingMicroDone',
+          done: Boolean(log.writingMicroDone),
+          title: (stepNo++) + '. 写作微任务：3–5 句中译英 / 拆 1 段范文逻辑',
+          desc: '消灭主谓一致/时态/中式表达，与听力英译中形成双向闭环',
+          actionsHtml: '<button type="button" class="btn btn-sm" data-jump-lib="writing">✍️ 写作 100 句</button><button type="button" class="btn btn-sm" data-jump-hw="writing">📝 写作作业</button>'
         });
 
         const doneCnt = rows.filter(r => r.done).length;
@@ -1883,6 +2126,7 @@ const htmlTemplate = `<!DOCTYPE html>
               (typeof r.progress === 'number'
                 ? '<div class="prog-track"><div class="prog-fill" style="width:' + r.progress + '%"></div></div>'
                 : '') +
+              (r.actionsHtml ? '<div class="check-actions">' + r.actionsHtml + '</div>' : '') +
             '</div>' +
           '</div>'
         )).join('');
@@ -2517,12 +2761,348 @@ const htmlTemplate = `<!DOCTYPE html>
         else renderListeningWorkbench(container);
       }
 
+      const CAM_BOOKS = [13, 14, 16, 17, 18, 19, 20];
+
+      function buildCamSequence(orderMode) {
+        const list = [];
+        if (orderMode === 'test-first') {
+          for (const b of CAM_BOOKS) {
+            for (let t = 1; t <= 4; t++) {
+              for (let p = 1; p <= 4; p++) list.push('C' + b + 'T' + t + 'P' + p);
+            }
+          }
+        } else {
+          for (let p = 1; p <= 4; p++) {
+            for (const b of CAM_BOOKS) {
+              for (let t = 1; t <= 4; t++) list.push('C' + b + 'T' + t + 'P' + p);
+            }
+          }
+        }
+        return list;
+      }
+
+      function parseCamCode(code) {
+        const m = /^C(\d+)T(\d+)P(\d+)$/.exec(String(code || ''));
+        if (!m) return { book: 13, test: 1, part: 1, code: 'C13T1P1' };
+        return { book: Number(m[1]), test: Number(m[2]), part: Number(m[3]), code: String(code) };
+      }
+
+      function getListeningState() {
+        if (!fullState.dailyCheckin.listeningIntensive || typeof fullState.dailyCheckin.listeningIntensive !== 'object') {
+          fullState.dailyCheckin.listeningIntensive = { activeCode: 'C13T1P1', orderMode: 'part-first', records: {} };
+        }
+        const li = fullState.dailyCheckin.listeningIntensive;
+        if (!li.records || typeof li.records !== 'object') li.records = {};
+        if (!/^C(13|14|16|17|18|19|20)T[1-4]P[1-4]$/.test(String(li.activeCode || ''))) li.activeCode = 'C13T1P1';
+        if (li.orderMode !== 'test-first') li.orderMode = 'part-first';
+        return li;
+      }
+
+      function getListeningRecord(code) {
+        const li = getListeningState();
+        const r = li.records[code];
+        return {
+          wrongNums: r && r.wrongNums ? String(r.wrongNums) : '',
+          guessedNums: r && r.guessedNums ? String(r.guessedNums) : '',
+          dictation: r && r.dictation ? String(r.dictation) : '',
+          translation: r && r.translation ? String(r.translation) : '',
+          errRed: r && r.errRed ? String(r.errRed) : '',
+          errGreen: r && r.errGreen ? String(r.errGreen) : '',
+          errPurple: r && r.errPurple ? String(r.errPurple) : '',
+          completed: Boolean(r && r.completed),
+          completedAt: r && r.completedAt ? String(r.completedAt) : '',
+          updatedAt: r ? Number(r.updatedAt || 0) : 0
+        };
+      }
+
+      function ensureListeningRecord(code) {
+        const li = getListeningState();
+        if (!li.records[code] || typeof li.records[code] !== 'object') {
+          li.records[code] = getListeningRecord(code);
+        }
+        return li.records[code];
+      }
+
+      function hasAnyRecordContent(rec) {
+        if (!rec) return false;
+        return Boolean(
+          String(rec.wrongNums || '').trim() ||
+          String(rec.guessedNums || '').trim() ||
+          String(rec.dictation || '').trim() ||
+          String(rec.translation || '').trim() ||
+          String(rec.errRed || '').trim() ||
+          String(rec.errGreen || '').trim() ||
+          String(rec.errPurple || '').trim()
+        );
+      }
+
+      function buildListeningDocxBlob(code, rec, partData) {
+        const parsed = parseCamCode(code);
+        const headerLine = code + (partData && partData.title ? (' —— ' + partData.title) : '') + ' · 听力精听与三色错误修复';
+        const parasXml = [
+          '<w:p><w:pPr><w:spacing w:after="200"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="30"/></w:rPr><w:t xml:space="preserve">' +
+          xmlEsc(headerLine) + '</w:t></w:r></w:p>',
+          '<w:p><w:pPr><w:spacing w:after="120"/></w:pPr><w:r><w:rPr><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">' +
+          xmlEsc('剑雅 C' + parsed.book + ' Test ' + parsed.test + ' Part ' + parsed.part +
+            ' | 错题题号：' + (rec.wrongNums || '未填') +
+            ' | 蒙对题号：' + (rec.guessedNums || '未填')) + '</w:t></w:r></w:p>'
+        ];
+        const sections = [
+          ['🔴 红色 · 听错 / 拼错的', rec.errRed],
+          ['🟢 绿色 · 漏听的（听不出来，但看见认识）', rec.errGreen],
+          ['🟣 紫色 · 完全 / 部分不认识的', rec.errPurple],
+          ['🎧 精听听写记录', rec.dictation],
+          ['🌏 句子翻译（听力原文关键句）', rec.translation]
+        ];
+        for (const [label, val] of sections) {
+          parasXml.push(
+            '<w:p><w:pPr><w:spacing w:before="140" w:after="60"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="24"/></w:rPr><w:t xml:space="preserve">' +
+            xmlEsc(label) + '</w:t></w:r></w:p>'
+          );
+          const text = String(val || '').trim() || '（暂无记录）';
+          for (const line of text.split(/\\r?\\n/)) {
+            parasXml.push(
+              '<w:p><w:pPr><w:spacing w:after="40"/></w:pPr><w:r><w:rPr><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">' +
+              xmlEsc(line) + '</w:t></w:r></w:p>'
+            );
+          }
+        }
+        const docXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' +
+          parasXml.join('') +
+          '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr>' +
+          '</w:body></w:document>';
+        const ctXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+          '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+          '<Default Extension="xml" ContentType="application/xml"/>' +
+          '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+          '</Types>';
+        const relsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+          '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+          '</Relationships>';
+        return buildStoreZipBlob([
+          { name: '[Content_Types].xml', text: ctXml },
+          { name: '_rels/.rels', text: relsXml },
+          { name: 'word/document.xml', text: docXml }
+        ], 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+      }
+
+      function openListeningPdfPrint(code, rec, partData) {
+        const parsed = parseCamCode(code);
+        const headerLine = code + (partData && partData.title ? (' —— ' + partData.title) : '') + ' · 听力精听与三色错误修复';
+        const sections = [
+          ['🔴 红色 · 听错 / 拼错的', rec.errRed, '#dc2626', '#fef2f2'],
+          ['🟢 绿色 · 漏听的（听不出来，但看见认识）', rec.errGreen, '#15803d', '#ecfdf3'],
+          ['🟣 紫色 · 完全 / 部分不认识的', rec.errPurple, '#6d28d9', '#f5f3ff'],
+          ['🎧 精听听写记录', rec.dictation, '#1d1d1f', '#f8fafc'],
+          ['🌏 句子翻译（听力原文关键句）', rec.translation, '#1d1d1f', '#f8fafc']
+        ];
+        const blocksHtml = sections.map(([label, val, fg, bg]) => (
+          '<div class="sec" style="border-left:4px solid ' + fg + ';background:' + bg + ';padding:10px 12px;border-radius:8px;margin-bottom:12px;">' +
+            '<div style="font-weight:800;color:' + fg + ';margin-bottom:4px;">' + esc(label) + '</div>' +
+            '<div style="white-space:pre-wrap;font-size:13.5px;">' + esc(String(val || '').trim() || '（暂无记录）') + '</div>' +
+          '</div>'
+        )).join('');
+        const win = window.open('', '_blank');
+        if (!win) { showToast('请允许弹出窗口以导出 PDF'); return; }
+        win.document.write(
+          '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"/><title>' + esc(headerLine) + '<\\/title>' +
+          '<style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:760px;margin:28px auto;padding:0 20px;color:#111;line-height:1.6;}' +
+          'h1{font-size:19px;margin:0 0 8px;border-bottom:1px solid #ddd;padding-bottom:8px;}' +
+          '.meta{font-size:13px;color:#555;margin-bottom:16px;}' +
+          '.sec{page-break-inside:avoid;}<\\/style><\\/head><body>' +
+          '<h1>' + esc(headerLine) + '</h1>' +
+          '<div class="meta">剑雅 C' + parsed.book + ' Test ' + parsed.test + ' Part ' + parsed.part +
+          ' · 错题题号：' + esc(rec.wrongNums || '未填') +
+          ' · 蒙对题号：' + esc(rec.guessedNums || '未填') + '</div>' +
+          blocksHtml + '<\\/body><\\/html>'
+        );
+        win.document.close();
+        setTimeout(() => { win.focus(); win.print(); }, 250);
+      }
+
+      function renderListeningIntensiveWorkbench(container) {
+        const li = getListeningState();
+        const code = li.activeCode || 'C13T1P1';
+        const parsed = parseCamCode(code);
+        const seq = buildCamSequence(li.orderMode);
+        const rec = getListeningRecord(code);
+        const partData = (CAM_LISTENING && CAM_LISTENING.parts && CAM_LISTENING.parts[code]) || null;
+        const doneTotal = seq.filter(c => Boolean(li.records[c] && li.records[c].completed)).length;
+
+        let html = '<div class="cam-nav-bar">' +
+          '<div class="cam-select-group">' +
+            '<span class="pill ' + (rec.completed ? 'pill-emerald' : 'pill-cobalt') + '" id="camStatusPill">' +
+              (rec.completed ? '✅ 已修复完成' : '🎧 进行中') +
+            '</span>' +
+            '<select class="cam-select" id="selCamBook" aria-label="选择真题册">' +
+              CAM_BOOKS.map(b => '<option value="' + b + '"' + (b === parsed.book ? ' selected' : '') + '>剑雅 C' + b + '</option>').join('') +
+            '</select>' +
+            '<select class="cam-select" id="selCamTest" aria-label="选择Test">' +
+              [1, 2, 3, 4].map(t => '<option value="' + t + '"' + (t === parsed.test ? ' selected' : '') + '>Test ' + t + '</option>').join('') +
+            '</select>' +
+            '<select class="cam-select" id="selCamPart" aria-label="选择Part">' +
+              [1, 2, 3, 4].map(p => '<option value="' + p + '"' + (p === parsed.part ? ' selected' : '') + '>Part ' + p + '</option>').join('') +
+            '</select>' +
+            (partData && partData.title ? '<span style="font-size:12.5px;font-weight:800;color:var(--ink-2);">· ' + esc(partData.title) + '</span>' : '') +
+          '</div>' +
+          '<div class="cam-select-group">' +
+            '<button type="button" class="btn btn-sm" id="btnCamOrderMode">' + (li.orderMode === 'part-first' ? '🔀 按 Part 优先' : '🔀 按套推进') + '</button>' +
+            '<button type="button" class="btn btn-sm" id="btnCamPrev">◀ 上一个</button>' +
+            '<button type="button" class="btn btn-sm" id="btnCamNext">下一个 ▶</button>' +
+            '<button type="button" class="btn btn-sm" id="btnToggleCamGrid">📊 进度 ' + doneTotal + ' / ' + seq.length + '</button>' +
+          '</div>' +
+        '</div>';
+
+        if (camGridOpen) {
+          html += '<div class="cam-grid-panel">' +
+            '<div style="font-size:12px;color:var(--muted);margin-bottom:6px;">已跳过 C15 与 C21；绿色 = 已修复，琥珀 = 有草稿记录，点击任意格直达：</div>';
+          for (let p = 1; p <= 4; p++) {
+            html += '<div class="cam-grid-group-title">Part ' + p + '（C13–C20 共 28 篇）</div><div class="cam-grid-cells">';
+            for (const b of CAM_BOOKS) {
+              for (let t = 1; t <= 4; t++) {
+                const c = 'C' + b + 'T' + t + 'P' + p;
+                const r = li.records[c];
+                const isDone = Boolean(r && r.completed);
+                const isEdited = !isDone && hasAnyRecordContent(r);
+                const isCur = c === code;
+                const hasPack = Boolean(CAM_LISTENING && CAM_LISTENING.parts && CAM_LISTENING.parts[c]);
+                html += '<button type="button" class="cam-cell' +
+                  (isDone ? ' is-done' : (isEdited ? ' is-edited' : '')) +
+                  (isCur ? ' is-active' : '') + '" data-camjump="' + c + '">' +
+                  (hasPack ? '🎧 ' : '') + 'C' + b + 'T' + t +
+                '</button>';
+              }
+            }
+            html += '</div>';
+          }
+          html += '</div>';
+        }
+
+        html += '<div class="cam-tip-banner">' +
+          '<strong>💡 精听标准流程：</strong>先做题对答案 → 刚起步可整篇精听、稳定后只听写<strong>错题 &amp; 蒙对题定位句</strong>（每句最多 3 遍，听不出用 <code>--</code> 占位）→ 回原文标<strong>🔴听错/拼错 · 🟢漏听 · 🟣不认识</strong>并修复 → <strong>脱稿盲听复做 1 遍</strong>。' +
+        '</div>';
+
+        if (partData) {
+          html += '<div class="cam-audio-box">' +
+            '<audio id="camAudioPlayer" controls preload="metadata" style="width:100%;" src="' + esc(partData.audioUrl || '') + '"></audio>' +
+            '<div class="cam-audio-controls">' +
+              '<button type="button" class="btn btn-sm" id="camAudioBack5">⏪ -5s</button>' +
+              '<button type="button" class="btn btn-sm" id="camAudioFwd5">⏩ +5s</button>' +
+              '<span style="font-size:12px;color:var(--muted);margin-left:4px;">倍速：</span>' +
+              [0.75, 0.85, 1.0, 1.25].map(sp => (
+                '<button type="button" class="chip' + (camAudioRate === sp ? ' active' : '') + '" data-camrate="' + sp + '">' + sp + 'x</button>'
+              )).join('') +
+            '</div>' +
+          '</div>';
+
+          html += '<div class="cam-material-box">' +
+            '<div class="sub-tabs" style="margin-bottom:8px;">' +
+              '<button type="button" class="chip' + (camMatTab === 'questions' ? ' active' : '') + '" data-camtab="questions">📝 真题题目</button>' +
+              '<button type="button" class="chip' + (camMatTab === 'answers' ? ' active' : '') + '" data-camtab="answers">✅ 参考答案</button>' +
+              '<button type="button" class="chip' + (camMatTab === 'transcript' ? ' active' : '') + '" data-camtab="transcript">📜 听力原文</button>' +
+            '</div>';
+          if (camMatTab === 'questions') {
+            html += '<pre class="cam-material-pre">' + esc(partData.questions || '') + '</pre>';
+          } else if (camMatTab === 'answers') {
+            const ansArr = Array.isArray(partData.answers) ? partData.answers : [];
+            html += '<div class="cam-ans-grid">' +
+              ansArr.map(a => '<div class="cam-ans-pill">' + esc(a) + '</div>').join('') +
+            '</div>';
+          } else {
+            html += '<pre class="cam-material-pre">' + esc(partData.transcript || '') + '</pre>';
+          }
+          html += '</div>';
+        } else {
+          html += '<div class="cam-tip-banner" style="background:var(--amber-soft);border-color:var(--amber-bd);color:var(--amber);">' +
+            '📦 当前已内置 <strong>C13 P1 全 4 篇（C13T1P1–C13T4P1）</strong>完整音频、题目、答案与原文；<strong>' + esc(code) + '</strong> 音频与原文尚未打包进 App，你可以配合本地真题完成做题后，直接在下方记录精听与三色错词。' +
+          '</div>';
+        }
+
+        html += '<div class="cam-form-row2">' +
+          '<div>' +
+            '<label class="cam-field-label" for="inpCamWrong">❌ 错题题号（如：Q3, Q7）</label>' +
+            '<input type="text" class="cam-input" id="inpCamWrong" data-lifield="wrongNums" value="' + esc(rec.wrongNums) + '" placeholder="记录做错的题号，如 Q1, Q4, Q9" />' +
+          '</div>' +
+          '<div>' +
+            '<label class="cam-field-label" for="inpCamGuessed">🎲 蒙对题号（如：Q5）</label>' +
+            '<input type="text" class="cam-input" id="inpCamGuessed" data-lifield="guessedNums" value="' + esc(rec.guessedNums) + '" placeholder="记录蒙对的题号，同样纳入精听" />' +
+          '</div>' +
+        '</div>';
+
+        html += '<div class="cam-err-grid">' +
+          '<div class="cam-err-card is-red">' +
+            '<label class="cam-field-label" for="txtCamRed">🔴 红色 · 听错 / 拼错的</label>' +
+            '<textarea class="cam-textarea" id="txtCamRed" data-lifield="errRed" placeholder="如：snacks 错拼成 snakes；find out 听成 find that">' + esc(rec.errRed) + '</textarea>' +
+          '</div>' +
+          '<div class="cam-err-card is-green">' +
+            '<label class="cam-field-label" for="txtCamGreen">🟢 绿色 · 漏听的（看见认识但没听出）</label>' +
+            '<textarea class="cam-textarea" id="txtCamGreen" data-lifield="errGreen" placeholder="连读/吞音/语速快漏听，如：seasonal products / we provide">' + esc(rec.errGreen) + '</textarea>' +
+          '</div>' +
+          '<div class="cam-err-card is-purple">' +
+            '<label class="cam-field-label" for="txtCamPurple">🟣 紫色 · 完全 / 部分不认识的</label>' +
+            '<textarea class="cam-textarea" id="txtCamPurple" data-lifield="errPurple" placeholder="生词+释义，如：wetsuits 潜水服 / toiletries 洗漱用品">' + esc(rec.errPurple) + '</textarea>' +
+          '</div>' +
+        '</div>';
+
+        html += '<div style="margin-bottom:10px;">' +
+          '<label class="cam-field-label" for="txtCamDictation">🎧 精听听写记录（整篇或错题定位句，听不出用 -- 占位）</label>' +
+          '<textarea class="cam-textarea" id="txtCamDictation" data-lifield="dictation" rows="5" placeholder="每句最多听 3 遍，没听出来的词先用 -- 占位，回原文对照后再按红/绿/紫分类修复...">' + esc(rec.dictation) + '</textarea>' +
+        '</div>';
+
+        html += '<div style="margin-bottom:12px;">' +
+          '<label class="cam-field-label" for="txtCamTrans">🌏 句子翻译（直接翻译听力原文关键句）</label>' +
+          '<textarea class="cam-textarea" id="txtCamTrans" data-lifield="translation" rows="3" placeholder="把听力错题定位句或难句直接英译中，顺带练理解与语法...">' + esc(rec.translation) + '</textarea>' +
+        '</div>';
+
+        html += '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">' +
+          '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+            '<button type="button" class="btn btn-sm" id="btnCamExportDocx">📄 导出 Word</button>' +
+            '<button type="button" class="btn btn-sm" id="btnCamExportPdf">🖨️ 导出 PDF</button>' +
+            '<button type="button" class="btn btn-sm" id="btnToggleCamSummary">📋 历史三色错词总览</button>' +
+          '</div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+            (rec.completed
+              ? '<button type="button" class="btn btn-sm" id="btnCamUncomplete">↩ 取消已完成</button><button type="button" class="btn btn-primary btn-sm" id="btnCamJumpNextTodo">➡ 跳下一未完成 ▶</button>'
+              : '<button type="button" class="btn btn-emerald" id="btnCamCompleteNext">✅ 标记本 Part 已修复并推进 ▶</button>') +
+          '</div>' +
+        '</div>';
+
+        if (camSummaryOpen) {
+          const allRecs = Object.keys(li.records || {}).sort().map(c => ({ code: c, rec: li.records[c] }))
+            .filter(x => x.rec && (String(x.rec.errRed || '').trim() || String(x.rec.errGreen || '').trim() || String(x.rec.errPurple || '').trim()));
+          html += '<div class="cam-summary-panel">' +
+            '<div style="font-size:13px;font-weight:800;margin-bottom:8px;">📋 已记录的红 / 绿 / 紫三色错词汇总（共 ' + allRecs.length + ' 篇）</div>';
+          if (!allRecs.length) {
+            html += '<div style="font-size:12.5px;color:var(--muted);">暂无三色错词记录，完成精听标错后会自动汇总在这里。</div>';
+          } else {
+            html += allRecs.map(x => (
+              '<div style="border-top:1px solid var(--border);padding:8px 0;">' +
+                '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">' +
+                  '<strong style="font-size:12.5px;">' + esc(x.code) + '</strong>' +
+                  '<button type="button" class="btn btn-sm" data-camjump="' + esc(x.code) + '">打开</button>' +
+                '</div>' +
+                (String(x.rec.errRed || '').trim() ? '<div style="font-size:12.5px;color:var(--crimson);margin-bottom:2px;">🔴 ' + esc(x.rec.errRed) + '</div>' : '') +
+                (String(x.rec.errGreen || '').trim() ? '<div style="font-size:12.5px;color:var(--emerald);margin-bottom:2px;">🟢 ' + esc(x.rec.errGreen) + '</div>' : '') +
+                (String(x.rec.errPurple || '').trim() ? '<div style="font-size:12.5px;color:var(--violet);">🟣 ' + esc(x.rec.errPurple) + '</div>' : '') +
+              '</div>'
+            )).join('');
+          }
+          html += '</div>';
+        }
+
+        container.innerHTML = html;
+        const audioEl = document.getElementById('camAudioPlayer');
+        if (audioEl) audioEl.playbackRate = camAudioRate;
+      }
+
       function renderTodayWorkbench() {
-        const subj = getActiveSubjectForDate(activeDate);
-        const meta = SUBJECT_META[subj] || SUBJECT_META.speaking;
-        document.getElementById('workbenchTitle').textContent = meta.icon + ' 今日定量学习台 · ' + meta.label;
-        document.getElementById('workbenchBadge').textContent = '自动按课表推送';
-        renderWorkbench(subj, document.getElementById('workbenchBody'), true);
+        const li = getListeningState();
+        document.getElementById('workbenchTitle').textContent = '🎧 剑雅听力精听与三色错误修复台';
+        document.getElementById('workbenchBadge').textContent = (li.activeCode || 'C13T1P1') + ' · C13–C20（跳 C15/C21）';
+        renderListeningIntensiveWorkbench(document.getElementById('workbenchBody'));
       }
 
       function renderScheduleView() {
@@ -2534,7 +3114,7 @@ const htmlTemplate = `<!DOCTYPE html>
           if (!weeks.has(item.week)) weeks.set(item.week, []);
           weeks.get(item.week).push(item);
           const l = logs[item.date];
-          if (l && (l.vocabDone || l.extraDone || l.classDone)) checkedDays++;
+          if (l && (l.vocabDone || l.listeningDone || l.readingMicroDone || l.speakingMicroDone || l.writingMicroDone || l.extraDone || l.classDone || l.hwDone)) checkedDays++;
         }
         document.getElementById('schedDoneCount').textContent = '已打卡 ' + checkedDays + ' / ' + SCHEDULE.length + ' 天';
 
@@ -2545,7 +3125,7 @@ const htmlTemplate = `<!DOCTYPE html>
             '<div class="week-grid">' +
               days.map(d => {
                 const l = logs[d.date];
-                const isDone = Boolean(l && (l.vocabDone || l.extraDone || l.classDone));
+                const isDone = Boolean(l && (l.vocabDone || l.listeningDone || l.readingMicroDone || l.speakingMicroDone || l.writingMicroDone || l.extraDone || l.classDone || l.hwDone));
                 const meta = SUBJECT_META[d.subject] || SUBJECT_META.review;
                 return '<button type="button" class="day-cell' + (d.date === today ? ' is-today' : '') + (isDone ? ' is-checked' : '') + '" data-jumpdate="' + d.date + '">' +
                   '<div class="day-cell-date"><span>' + d.date.slice(5) + ' ' + d.weekday + '</span><span>' + (isDone ? '✅' : meta.icon) + '</span></div>' +
@@ -5779,6 +6359,177 @@ const htmlTemplate = `<!DOCTYPE html>
           }
           return;
         }
+        const jumpHwBtn = e.target.closest('[data-jump-hw]');
+        if (jumpHwBtn) {
+          stopAudioPlayback();
+          hwSubjectTab = jumpHwBtn.getAttribute('data-jump-hw') || 'reading';
+          activeView = 'homework';
+          renderAll();
+          return;
+        }
+        const jumpLibBtn = e.target.closest('[data-jump-lib]');
+        if (jumpLibBtn) {
+          stopAudioPlayback();
+          activeLibSubj = jumpLibBtn.getAttribute('data-jump-lib') || 'speaking';
+          activeView = 'library';
+          renderAll();
+          return;
+        }
+        if (e.target.closest('[data-scroll-li]')) {
+          const wb = document.getElementById('workbenchCard');
+          if (wb) wb.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+        if (e.target.closest('#btnCamOrderMode')) {
+          const li = getListeningState();
+          li.orderMode = li.orderMode === 'part-first' ? 'test-first' : 'part-first';
+          saveAndSync();
+          renderKeepScroll(() => renderTodayWorkbench());
+          showToast(li.orderMode === 'part-first' ? '🔀 已切为「按 Part 优先」' : '🔀 已切为「按套推进」');
+          return;
+        }
+        if (e.target.closest('#btnCamPrev') || e.target.closest('#btnCamNext')) {
+          const li = getListeningState();
+          const seq = buildCamSequence(li.orderMode);
+          const idx = Math.max(0, seq.indexOf(li.activeCode));
+          const delta = e.target.closest('#btnCamPrev') ? -1 : 1;
+          const nextIdx = (idx + delta + seq.length) % seq.length;
+          li.activeCode = seq[nextIdx];
+          saveAndSync();
+          renderKeepScroll(() => { renderChecklist(); renderTodayWorkbench(); });
+          return;
+        }
+        if (e.target.closest('#btnToggleCamGrid')) {
+          camGridOpen = !camGridOpen;
+          renderKeepScroll(() => renderTodayWorkbench());
+          return;
+        }
+        if (e.target.closest('#btnToggleCamSummary')) {
+          camSummaryOpen = !camSummaryOpen;
+          renderKeepScroll(() => renderTodayWorkbench());
+          return;
+        }
+        const camJumpBtn = e.target.closest('[data-camjump]');
+        if (camJumpBtn) {
+          const li = getListeningState();
+          li.activeCode = camJumpBtn.getAttribute('data-camjump') || 'C13T1P1';
+          saveAndSync();
+          renderKeepScroll(() => { renderChecklist(); renderTodayWorkbench(); });
+          return;
+        }
+        const camTabBtn = e.target.closest('[data-camtab]');
+        if (camTabBtn) {
+          camMatTab = camTabBtn.getAttribute('data-camtab') || 'questions';
+          renderKeepScroll(() => renderTodayWorkbench());
+          return;
+        }
+        const camRateBtn = e.target.closest('[data-camrate]');
+        if (camRateBtn) {
+          camAudioRate = Number(camRateBtn.getAttribute('data-camrate') || 1.0);
+          const audioEl = document.getElementById('camAudioPlayer');
+          if (audioEl) audioEl.playbackRate = camAudioRate;
+          document.querySelectorAll('[data-camrate]').forEach(b => {
+            b.classList.toggle('active', Number(b.getAttribute('data-camrate')) === camAudioRate);
+          });
+          return;
+        }
+        if (e.target.closest('#camAudioBack5') || e.target.closest('#camAudioFwd5')) {
+          const audioEl = document.getElementById('camAudioPlayer');
+          if (audioEl) {
+            const delta = e.target.closest('#camAudioBack5') ? -5 : 5;
+            audioEl.currentTime = Math.max(0, Math.min(audioEl.duration || 9999, (audioEl.currentTime || 0) + delta));
+          }
+          return;
+        }
+        if (e.target.closest('#btnCamCompleteNext')) {
+          const li = getListeningState();
+          const prevCode = li.activeCode || 'C13T1P1';
+          const rec = ensureListeningRecord(prevCode);
+          const prevCompleted = Boolean(rec.completed);
+          const prevCompletedAt = rec.completedAt || '';
+          const log = getLog(activeDate);
+          const prevLogDone = Boolean(log.listeningDone);
+          const prevLogCode = log.listeningPartCode || '';
+
+          rec.completed = true;
+          rec.completedAt = activeDate;
+          rec.updatedAt = Date.now();
+          log.listeningDone = true;
+          log.listeningPartCode = prevCode;
+
+          const seq = buildCamSequence(li.orderMode);
+          const curIdx = Math.max(0, seq.indexOf(prevCode));
+          let nextCode = seq[(curIdx + 1) % seq.length];
+          for (let offset = 1; offset <= seq.length; offset++) {
+            const cand = seq[(curIdx + offset) % seq.length];
+            if (!li.records[cand] || !li.records[cand].completed) {
+              nextCode = cand;
+              break;
+            }
+          }
+          li.activeCode = nextCode;
+          saveAndSync();
+          renderKeepScroll(() => { renderChecklist(); renderTodayWorkbench(); });
+          showToast('✅ 已完成 ' + prevCode + ' 修复，推进到 ' + nextCode, () => {
+            li.activeCode = prevCode;
+            rec.completed = prevCompleted;
+            rec.completedAt = prevCompletedAt;
+            rec.updatedAt = Date.now();
+            log.listeningDone = prevLogDone;
+            log.listeningPartCode = prevLogCode;
+            saveAndSync();
+            renderKeepScroll(() => { renderChecklist(); renderTodayWorkbench(); });
+          });
+          return;
+        }
+        if (e.target.closest('#btnCamUncomplete')) {
+          const li = getListeningState();
+          const code = li.activeCode || 'C13T1P1';
+          const rec = ensureListeningRecord(code);
+          rec.completed = false;
+          rec.completedAt = '';
+          rec.updatedAt = Date.now();
+          saveAndSync();
+          renderKeepScroll(() => { renderChecklist(); renderTodayWorkbench(); });
+          showToast('↩ 已取消 ' + code + ' 完成状态');
+          return;
+        }
+        if (e.target.closest('#btnCamJumpNextTodo')) {
+          const li = getListeningState();
+          const seq = buildCamSequence(li.orderMode);
+          const curIdx = Math.max(0, seq.indexOf(li.activeCode));
+          let nextCode = seq[(curIdx + 1) % seq.length];
+          for (let offset = 1; offset <= seq.length; offset++) {
+            const cand = seq[(curIdx + offset) % seq.length];
+            if (!li.records[cand] || !li.records[cand].completed) {
+              nextCode = cand;
+              break;
+            }
+          }
+          li.activeCode = nextCode;
+          saveAndSync();
+          renderKeepScroll(() => { renderChecklist(); renderTodayWorkbench(); });
+          return;
+        }
+        if (e.target.closest('#btnCamExportDocx') || e.target.closest('#btnCamExportPdf')) {
+          const li = getListeningState();
+          const code = li.activeCode || 'C13T1P1';
+          const rec = getListeningRecord(code);
+          const partData = (CAM_LISTENING && CAM_LISTENING.parts && CAM_LISTENING.parts[code]) || null;
+          if (e.target.closest('#btnCamExportDocx')) {
+            const blob = buildListeningDocxBlob(code, rec, partData);
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = code + '_听力精听与三色错误修复.docx';
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 100);
+            showToast('📄 已导出 Word');
+          } else {
+            openListeningPdfPrint(code, rec, partData);
+          }
+          return;
+        }
         const jumpBtn = e.target.closest('[data-jumpdate]');
         if (jumpBtn) {
           stopAudioPlayback();
@@ -5790,6 +6541,27 @@ const htmlTemplate = `<!DOCTYPE html>
       });
 
       document.addEventListener('change', e => {
+        if (e.target && (e.target.id === 'selCamBook' || e.target.id === 'selCamTest' || e.target.id === 'selCamPart')) {
+          const b = document.getElementById('selCamBook');
+          const t = document.getElementById('selCamTest');
+          const p = document.getElementById('selCamPart');
+          if (b && t && p) {
+            const li = getListeningState();
+            li.activeCode = 'C' + b.value + 'T' + t.value + 'P' + p.value;
+            saveAndSync();
+            renderKeepScroll(() => { renderChecklist(); renderTodayWorkbench(); });
+          }
+          return;
+        }
+        if (e.target && e.target.matches('[data-lifield]')) {
+          const field = e.target.getAttribute('data-lifield');
+          const li = getListeningState();
+          const rec = ensureListeningRecord(li.activeCode || 'C13T1P1');
+          rec[field] = e.target.value;
+          rec.updatedAt = Date.now();
+          saveAndSync();
+          return;
+        }
         if (e.target && e.target.id === 'hwSelect') {
           const curHw = getActiveHomework('reading');
           const prog = getHomeworkProgress(curHw);
@@ -5870,6 +6642,16 @@ const htmlTemplate = `<!DOCTYPE html>
       });
 
       document.addEventListener('input', e => {
+        if (e.target && e.target.matches('[data-lifield]')) {
+          const field = e.target.getAttribute('data-lifield');
+          const li = getListeningState();
+          const rec = ensureListeningRecord(li.activeCode || 'C13T1P1');
+          rec[field] = e.target.value;
+          rec.updatedAt = Date.now();
+          clearTimeout(camInputTimer);
+          camInputTimer = setTimeout(() => saveAndSync(), 400);
+          return;
+        }
         if (e.target && e.target.matches('textarea[data-hwsenttrans]')) {
           const hw = getActiveHomework('reading');
           if (!hw) return;
@@ -6075,6 +6857,18 @@ const htmlTemplate = `<!DOCTYPE html>
           })
           .catch(() => {});
       }
+      if (!camListeningLoaded) {
+        fetch('./data/cam-listening.json')
+          .then(r => (r && r.ok ? r.json() : null))
+          .then(json => {
+            if (json && typeof json === 'object' && json.parts) {
+              CAM_LISTENING = json;
+              camListeningLoaded = true;
+              if (activeView === 'today') renderTodayWorkbench();
+            }
+          })
+          .catch(() => {});
+      }
       pullCloud();
     })();
   </script>
@@ -6097,6 +6891,7 @@ const html = htmlTemplate
   .replace('__HOMEWORK__', () => safeJsonEmbed(HOMEWORK_DATA))
   .replace('__HWDICT__', () => safeJsonEmbed(HOMEWORK_WORD_DICT))
   .replace('__SIMON_INT__', () => safeJsonEmbed(SIMON_INTENSIVE_DATA))
+  .replace('__CAM_LISTENING__', () => safeJsonEmbed(CAM_LISTENING_DATA))
   .replace('__VOCAB_WORD_IDS__', () => safeJsonEmbed(VOCAB_WORD_IDS));
 
 fs.mkdirSync(path.dirname(DIST_OUT), { recursive: true });
