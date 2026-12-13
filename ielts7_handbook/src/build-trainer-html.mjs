@@ -9119,6 +9119,53 @@ const CLIENT_SCRIPT = String.raw`
           renderGroupRecognizePane();
           return;
         }
+        const antonymItems = (() => {
+          const seen = new Set();
+          const out = [];
+          const pushTerm = (rawTerm) => {
+            const cleaned = String(rawTerm || '').trim().toLowerCase();
+            if (!cleaned) return;
+            const candidates = [cleaned, cleaned.replace(/\\s+to$/i, '').trim()].filter(Boolean);
+            for (const c of candidates) {
+              const target = wordByLower.get(c);
+              if (target && target.word.toLowerCase() !== w.word.toLowerCase() && !seen.has(target.word.toLowerCase())) {
+                seen.add(target.word.toLowerCase());
+                out.push({ word: target.word, ipa: target.ipa || '', meaning: target.meaning || '', speechText: target.speechText || target.word });
+                return;
+              }
+            }
+            if (!seen.has(cleaned) && cleaned !== w.word.toLowerCase()) {
+              seen.add(cleaned);
+              out.push({ word: String(rawTerm).trim(), ipa: '', meaning: '', speechText: String(rawTerm).trim() });
+            }
+          };
+          if (w.relations && Array.isArray(w.relations.antonyms)) {
+            for (const a of w.relations.antonyms) pushTerm(a);
+          }
+          if (w.related) {
+            const m = String(w.related).match(/反义[：:]([^；;｜|]+)/);
+            if (m && m[1]) {
+              for (const part of m[1].split(/[\\/／,，、]/)) {
+                const t = part.replace(/（[^）]*）/g, '').replace(/\\([^)]*\\)/g, '').trim();
+                if (t && /^[a-zA-Z][a-zA-Z\\s'-]*$/.test(t)) pushTerm(t);
+              }
+            }
+          }
+          return out;
+        })();
+        const antonymHtml = antonymItems.length
+          ? '<div class="det-line"><span class="det-tag tag-rel">🔄 反义词</span><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">' +
+              antonymItems.map(ant =>
+                '<span style="display:inline-flex;align-items:center;gap:5px;">' +
+                  '<strong style="color:var(--cobalt);">' + esc(ant.word) + '</strong>' +
+                  (ant.ipa ? '<span style="color:var(--muted);font-size:12.5px;">' + esc(ant.ipa) + '</span>' : '') +
+                  (ant.meaning ? '<span style="color:var(--ink-2);font-size:13px;">（' + esc(ant.meaning) + '）</span>' : '') +
+                  '<button type="button" class="audio-btn btn-sm" data-speak="' + esc(ant.speechText) + '" data-speak-repeat="1" style="min-height:24px;padding:1px 7px;font-size:12px;">🔊</button>' +
+                '</span>'
+              ).join('') +
+            '</div></div>'
+          : '';
+        const hasDetailLines = Boolean(w.mnemonic || w.collocation || w.example_en || antonymHtml || w.related);
         const st = getGroupProgressStats();
         const curNum = Math.min(st.activeTotal, st.recogDone + 1);
 
@@ -9153,11 +9200,13 @@ const CLIENT_SCRIPT = String.raw`
                     '<div class="word-detail-top">' +
                       '<div class="detail-meaning">' + formatMeaningHtml(esc(w.meaning)) + '</div>' +
                     '</div>' +
-                    ((w.mnemonic || w.collocation || w.example_en)
+                    (hasDetailLines
                       ? '<div class="word-detail-divider"></div><div class="word-detail-body">' +
                           (w.mnemonic ? '<div class="det-line"><span class="det-tag tag-mem">💡 记忆法</span><span>' + esc(w.mnemonic) + '</span></div>' : '') +
                           (w.collocation ? '<div class="det-line"><span class="det-tag tag-col">🔗 雅思搭配</span><span><strong>' + esc(w.collocation) + '</strong>' + (w.collocationTrans ? '（' + esc(w.collocationTrans) + '）' : '') + '</span></div>' : '') +
                           (w.example_en ? '<div class="det-line"><span class="det-tag tag-ex">📝 例句</span><div><div>' + highlightExampleTarget(w.example_en, w.word) + '</div><div style="color:var(--muted);font-size:13px;">' + esc(w.example_zh) + '</div></div></div>' : '') +
+                          antonymHtml +
+                          (w.related ? '<div class="det-line"><span class="det-tag tag-rel">🔀 关联对比</span><span>' + esc(w.related) + '</span></div>' : '') +
                         '</div>'
                       : '') +
                   '</div>' +
