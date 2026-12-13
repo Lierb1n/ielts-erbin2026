@@ -9309,6 +9309,60 @@
         });
       }
 
+      function buildWordDetailExtraHtml(w) {
+        if (!w) return '';
+        const seen = new Set();
+        const antonyms = [];
+        const pushTerm = (rawTerm) => {
+          const cleaned = String(rawTerm || '').trim().toLowerCase();
+          if (!cleaned) return;
+          const candidates = [cleaned, cleaned.replace(/\\s+to$/i, '').trim()].filter(Boolean);
+          for (const c of candidates) {
+            const target = wordByLower.get(c);
+            if (target && target.word.toLowerCase() !== w.word.toLowerCase() && !seen.has(target.word.toLowerCase())) {
+              seen.add(target.word.toLowerCase());
+              antonyms.push({ word: target.word, ipa: target.ipa || '', meaning: target.meaning || '', speechText: target.speechText || target.word });
+              return;
+            }
+          }
+          if (!seen.has(cleaned) && cleaned !== w.word.toLowerCase()) {
+            seen.add(cleaned);
+            antonyms.push({ word: String(rawTerm).trim(), ipa: '', meaning: '', speechText: String(rawTerm).trim() });
+          }
+        };
+        if (w.relations && Array.isArray(w.relations.antonyms)) {
+          for (const a of w.relations.antonyms) pushTerm(a);
+        }
+        if (w.related) {
+          const m = String(w.related).match(/反义[：:]([^；;｜|]+)/);
+          if (m && m[1]) {
+            for (const part of m[1].split(/[\\/／,，、]/)) {
+              const t = part.replace(/（[^）]*）/g, '').replace(/\\([^)]*\\)/g, '').trim();
+              if (t && /^[a-zA-Z][a-zA-Z\\s'-]*$/.test(t)) pushTerm(t);
+            }
+          }
+        }
+        const antonymHtml = antonyms.length
+          ? '<div class="det-line"><span class="det-tag tag-rel">🔄 反义词</span><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">' +
+              antonyms.map(ant =>
+                '<span style="display:inline-flex;align-items:center;gap:5px;">' +
+                  '<strong style="color:var(--cobalt);">' + esc(ant.word) + '</strong>' +
+                  (ant.ipa ? '<span style="color:var(--muted);font-size:12.5px;">' + esc(ant.ipa) + '</span>' : '') +
+                  (ant.meaning ? '<span style="color:var(--ink-2);font-size:13px;">（' + esc(ant.meaning) + '）</span>' : '') +
+                  '<button type="button" class="audio-btn btn-sm" data-speak="' + esc(ant.speechText) + '" data-speak-repeat="1" style="min-height:24px;padding:1px 7px;font-size:12px;">🔊</button>' +
+                '</span>'
+              ).join('') +
+            '</div></div>'
+          : '';
+        const slug = encodeURIComponent(String(w.word || '').toLowerCase().replace(/\\s+/g, '-'));
+        const dictHtml =
+          '<div class="det-line"><span class="det-tag tag-rel">📖 权威词典</span><span style="display:inline-flex;gap:12px;flex-wrap:wrap;font-size:12.5px;font-weight:700;">' +
+            '<a href="https://www.collinsdictionary.com/dictionary/english/' + slug + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">柯林斯 ↗</a>' +
+            '<a href="https://dictionary.cambridge.org/dictionary/english-chinese-simplified/' + slug + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">剑桥词典 ↗</a>' +
+          '</span></div>';
+        return antonymHtml + dictHtml;
+      }
+
       function renderVocabReveal({ topFeedbackHtml = '', verdictHtml = '', explainHtml = '', meaningHtml, isRevealedMiss = false, isCorrect = false, allowRetype = false, overrideLabel = '意思对/手误，算过' }) {
         const w = currentCard;
         const st = getWordStatus(w);
@@ -9332,7 +9386,8 @@
           (w.collocation ? '<div class="det-line"><span class="det-tag tag-col">🔗 雅思搭配</span><span><strong>' + esc(w.collocation) + '</strong>' + (w.collocationTrans ? '（' + esc(w.collocationTrans) + '）' : '') + '</span></div>' : '') +
           (w.example_en ? '<div class="det-line"><span class="det-tag tag-ex">📝 例句</span><div><div>' + exEnHtml + ' <button type="button" class="audio-btn btn-sm" id="btnExSpeak" data-speak="' + esc(w.example_en) + '" style="min-height:28px;padding:2px 8px;font-size:12px;">🔊</button></div><div style="color:var(--muted);font-size:13px;">' + esc(w.example_zh) + '</div></div></div>' : '') +
           (w.related ? '<div class="det-line"><span class="det-tag tag-rel">🔀 关联对比</span><span>' + esc(w.related) + '</span></div>' : '') +
-          (w.note ? '<div class="det-line"><span class="det-tag tag-mem">⚠️ 提醒</span><span>' + esc(w.note) + '</span></div>' : '');
+          (w.note ? '<div class="det-line"><span class="det-tag tag-mem">⚠️ 提醒</span><span>' + esc(w.note) + '</span></div>' : '') +
+          buildWordDetailExtraHtml(w);
 
         const wordDetailCardHtml =
           '<div class="word-detail-card">' +
@@ -9340,7 +9395,6 @@
               '<div class="detail-header">' +
                 '<span class="detail-word">' + esc(w.word) + '</span>' +
                 '<span class="detail-ipa">' + esc(w.ipa) + '</span>' +
-                '<span class="prompt-pos" style="margin:0;">' + esc(w.pos) + '</span>' +
                 '<button type="button" class="audio-btn btn-sm" id="btnRevealSpeak" data-speak="' + esc(w.speechText) + '">🔊 朗读</button>' +
               '</div>' +
               '<div class="detail-meaning">' + formatMeaningHtml(meaningHtml) + '</div>' +
@@ -10518,53 +10572,8 @@
           renderGroupRecognizePane();
           return;
         }
-        const antonymItems = (() => {
-          const seen = new Set();
-          const out = [];
-          const pushTerm = (rawTerm) => {
-            const cleaned = String(rawTerm || '').trim().toLowerCase();
-            if (!cleaned) return;
-            const candidates = [cleaned, cleaned.replace(/\\s+to$/i, '').trim()].filter(Boolean);
-            for (const c of candidates) {
-              const target = wordByLower.get(c);
-              if (target && target.word.toLowerCase() !== w.word.toLowerCase() && !seen.has(target.word.toLowerCase())) {
-                seen.add(target.word.toLowerCase());
-                out.push({ word: target.word, ipa: target.ipa || '', meaning: target.meaning || '', speechText: target.speechText || target.word });
-                return;
-              }
-            }
-            if (!seen.has(cleaned) && cleaned !== w.word.toLowerCase()) {
-              seen.add(cleaned);
-              out.push({ word: String(rawTerm).trim(), ipa: '', meaning: '', speechText: String(rawTerm).trim() });
-            }
-          };
-          if (w.relations && Array.isArray(w.relations.antonyms)) {
-            for (const a of w.relations.antonyms) pushTerm(a);
-          }
-          if (w.related) {
-            const m = String(w.related).match(/反义[：:]([^；;｜|]+)/);
-            if (m && m[1]) {
-              for (const part of m[1].split(/[\\/／,，、]/)) {
-                const t = part.replace(/（[^）]*）/g, '').replace(/\\([^)]*\\)/g, '').trim();
-                if (t && /^[a-zA-Z][a-zA-Z\\s'-]*$/.test(t)) pushTerm(t);
-              }
-            }
-          }
-          return out;
-        })();
-        const antonymHtml = antonymItems.length
-          ? '<div class="det-line"><span class="det-tag tag-rel">🔄 反义词</span><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">' +
-              antonymItems.map(ant =>
-                '<span style="display:inline-flex;align-items:center;gap:5px;">' +
-                  '<strong style="color:var(--cobalt);">' + esc(ant.word) + '</strong>' +
-                  (ant.ipa ? '<span style="color:var(--muted);font-size:12.5px;">' + esc(ant.ipa) + '</span>' : '') +
-                  (ant.meaning ? '<span style="color:var(--ink-2);font-size:13px;">（' + esc(ant.meaning) + '）</span>' : '') +
-                  '<button type="button" class="audio-btn btn-sm" data-speak="' + esc(ant.speechText) + '" data-speak-repeat="1" style="min-height:24px;padding:1px 7px;font-size:12px;">🔊</button>' +
-                '</span>'
-              ).join('') +
-            '</div></div>'
-          : '';
-        const hasDetailLines = Boolean(w.mnemonic || w.collocation || w.example_en || antonymHtml || w.related);
+        const extraRecogHtml = buildWordDetailExtraHtml(w);
+        const hasDetailLines = Boolean(w.mnemonic || w.collocation || w.example_en || w.related || extraRecogHtml);
         const st = getGroupProgressStats();
         const curNum = Math.min(st.activeTotal, st.recogDone + 1);
 
@@ -10581,7 +10590,7 @@
               '<div class="gs-recog-word">' + esc(w.word) + '</div>' +
               '<div style="display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">' +
                 '<span style="font-family:var(--font-mono);font-size:13px;color:var(--muted);">' + esc(w.ipa) + '</span>' +
-                '<span class="prompt-pos" style="margin:0;">' + esc(w.pos) + '</span>' +
+                (!recogRevealed ? '<span class="prompt-pos" style="margin:0;">' + esc(w.pos) + '</span>' : '') +
               '</div>' +
               '<div class="audio-row">' +
                 '<button type="button" class="audio-btn" id="btnRecogSpeak" data-speak="' + esc(w.speechText) + '" data-speak-repeat="1">🔊 朗读发音</button>' +
@@ -10604,12 +10613,8 @@
                           (w.mnemonic ? '<div class="det-line"><span class="det-tag tag-mem">💡 记忆法</span><span>' + esc(w.mnemonic) + '</span></div>' : '') +
                           (w.collocation ? '<div class="det-line"><span class="det-tag tag-col">🔗 雅思搭配</span><span><strong>' + esc(w.collocation) + '</strong>' + (w.collocationTrans ? '（' + esc(w.collocationTrans) + '）' : '') + '</span></div>' : '') +
                           (w.example_en ? '<div class="det-line"><span class="det-tag tag-ex">📝 例句</span><div><div>' + highlightExampleTarget(w.example_en, w.word) + '</div><div style="color:var(--muted);font-size:13px;">' + esc(w.example_zh) + '</div></div></div>' : '') +
-                          antonymHtml +
                           (w.related ? '<div class="det-line"><span class="det-tag tag-rel">🔀 关联对比</span><span>' + esc(w.related) + '</span></div>' : '') +
-                          '<div class="det-line"><span class="det-tag tag-rel">📖 权威词典</span><span style="display:inline-flex;gap:12px;flex-wrap:wrap;font-size:12.5px;font-weight:700;">' +
-                            '<a href="https://www.collinsdictionary.com/dictionary/english/' + encodeURIComponent(w.word.toLowerCase().replace(/\\s+/g, '-')) + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">柯林斯 ↗</a>' +
-                            '<a href="https://dictionary.cambridge.org/dictionary/english-chinese-simplified/' + encodeURIComponent(w.word.toLowerCase().replace(/\\s+/g, '-')) + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">剑桥词典 ↗</a>' +
-                          '</span></div>' +
+                          extraRecogHtml +
                         '</div>'
                       : '') +
                   '</div>' +
@@ -12936,7 +12941,6 @@
               '<strong style="font-family:var(--font-serif);font-size:19px;color:var(--ink);">' + esc(displayWord) + '</strong>' +
               lemmaNote +
               (info.ipa ? '<span style="font-family:var(--font-mono);font-size:12.5px;color:var(--muted);">' + esc(info.ipa) + '</span>' : '') +
-              (info.pos ? '<span class="prompt-pos" style="margin:0;">' + esc(info.pos) + '</span>' : '') +
               '<button type="button" class="audio-btn btn-sm" data-speak="' + esc(displayWord) + '" style="min-height:28px;padding:2px 8px;font-size:12px;">🔊</button>' +
             '</div>' +
             '<div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">' +
@@ -12949,7 +12953,7 @@
           (info.loading
             ? '<div style="font-size:14px;color:var(--muted);">⏳ 正在结合本句语境查词（自动缓存，下次秒开）...</div>'
             : (
-              '<div style="font-size:15.5px;font-weight:800;color:' + (info.isError ? 'var(--crimson)' : 'var(--ink)') + ';margin-bottom:5px;">' + esc(info.meaning || '（暂无中文释义）') + '</div>' +
+              '<div style="font-size:15.5px;font-weight:800;color:' + (info.isError ? 'var(--crimson)' : 'var(--ink)') + ';margin-bottom:5px;">' + (info.pos && info.meaning && !/^(?:v|n|adj|adv|prep|conj|pron|phr)\./i.test(String(info.meaning).trim()) ? ('<span class="pos-inline-tag">' + esc(info.pos) + '</span> ') : '') + esc(info.meaning || '（暂无中文释义）') + '</div>' +
               (info.contextExplain ? '<div style="font-size:13px;line-height:1.55;color:#1d1d1f;background:var(--cobalt-soft);border:1px solid var(--cobalt-bd);border-radius:10px;padding:7px 10px;margin:6px 0 7px;"><strong style="color:var(--cobalt);">📍 在本句中：</strong>' + esc(info.contextExplain) + '</div>' : '') +
               (info.commonMeanings ? '<div style="font-size:13px;color:var(--ink-2);margin-bottom:4px;">📚 <strong>其他常见义项：</strong>' + esc(info.commonMeanings) + '</div>' : '') +
               (info.collocation ? '<div style="font-size:13px;color:var(--cobalt);font-weight:700;margin-bottom:4px;">🔗 <strong>雅思搭配：</strong>' + esc(info.collocation) + '</div>' : '') +
@@ -13075,7 +13079,6 @@
               '<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">' +
                 '<strong style="font-family:var(--font-serif);font-size:19px;color:var(--ink);">' + esc(w.word) + '</strong>' +
                 '<span style="font-family:var(--font-mono);font-size:12.5px;color:var(--muted);">' + esc(w.ipa) + '</span>' +
-                '<span class="prompt-pos" style="margin:0;">' + esc(w.pos) + '</span>' +
                 '<button type="button" class="audio-btn btn-sm" data-speak="' + esc(w.speechText) + '" style="min-height:28px;padding:2px 8px;font-size:12px;">🔊</button>' +
               '</div>' +
               '<div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">' +
@@ -13958,12 +13961,12 @@
             '<div class="rv-flash-word">' + esc(cur.word) + '</div>' +
             '<div style="display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">' +
               (cur.ipa ? '<span style="font-family:var(--font-mono);font-size:13px;color:var(--muted);">' + esc(cur.ipa) + '</span>' : '') +
-              (cur.pos ? '<span class="prompt-pos" style="margin:0;">' + esc(cur.pos) + '</span>' : '') +
+              (!rvFlashReveal && cur.pos ? '<span class="prompt-pos" style="margin:0;">' + esc(cur.pos) + '</span>' : '') +
               '<button type="button" class="audio-btn btn-sm" data-speak="' + esc(cur.word) + '" style="min-height:28px;padding:2px 9px;font-size:12px;">🔊 朗读</button>' +
             '</div>' +
             '<div class="rv-flash-reveal" id="rvFlashRevealBox">' +
               (rvFlashReveal
-                ? '<div style="font-size:16px;font-weight:800;color:var(--ink);margin-bottom:4px;">' + esc(cur.meaning || '（暂无释义）') + '</div>' +
+                ? '<div style="font-size:16px;font-weight:800;color:var(--ink);margin-bottom:4px;">' + (cur.pos && cur.meaning && !/^(?:v|n|adj|adv|prep|conj|pron|phr)\./i.test(String(cur.meaning).trim()) ? ('<span class="pos-inline-tag">' + esc(cur.pos) + '</span> ') : '') + esc(cur.meaning || '（暂无释义）') + '</div>' +
                   (cur.contextExplain ? '<div style="font-size:13px;color:var(--cobalt);margin-bottom:4px;">📍 ' + esc(cur.contextExplain) + '</div>' : '') +
                   (cur.collocation ? '<div style="font-size:12.5px;color:var(--ink-2);margin-bottom:3px;">🔗 ' + esc(cur.collocation) + '</div>' : '') +
                   (cur.example_en ? '<div style="font-size:12.5px;color:var(--muted);">📖 ' + esc(cur.example_en) + '</div>' : '')
@@ -14038,13 +14041,12 @@
                 '<span style="font-size:12px;font-weight:800;color:var(--muted);">' + String(idx + 1).padStart(2, '0') + '</span>' +
                 '<strong style="font-family:var(--font-serif);font-size:17px;color:var(--ink);">' + esc(it.word) + '</strong>' +
                 (it.ipa ? '<span style="font-family:var(--font-mono);font-size:12px;color:var(--muted);">' + esc(it.ipa) + '</span>' : '') +
-                (it.pos ? '<span class="prompt-pos" style="margin:0;">' + esc(it.pos) + '</span>' : '') +
                 '<button type="button" class="audio-btn btn-sm" data-speak="' + esc(it.word) + '" style="min-height:26px;padding:1px 8px;font-size:12px;">🔊</button>' +
                 (it.source ? '<span class="date-badge">' + esc(it.source) + '</span>' : '') +
               '</div>' +
               (rvMaskZh ? '<span class="rv-meaning-mask" data-rvmask>🙈 点击看中文意思</span>' : '') +
               '<div class="rv-meaning-body">' +
-                '<div style="font-size:14px;font-weight:700;color:var(--ink-2);">' + esc(it.meaning || '（暂无释义）') + '</div>' +
+                '<div style="font-size:14px;font-weight:700;color:var(--ink-2);">' + (it.pos && it.meaning && !/^(?:v|n|adj|adv|prep|conj|pron|phr)\./i.test(String(it.meaning).trim()) ? ('<span class="pos-inline-tag">' + esc(it.pos) + '</span> ') : '') + esc(it.meaning || '（暂无释义）') + '</div>' +
                 (it.contextExplain ? '<div style="font-size:12.5px;color:var(--cobalt);margin-top:2px;">📍 ' + esc(it.contextExplain) + '</div>' : '') +
                 (it.collocation ? '<div style="font-size:12.5px;color:var(--muted);margin-top:2px;">🔗 ' + esc(it.collocation) + '</div>' : '') +
                 (it.example_en ? '<div style="font-size:12.5px;color:var(--muted);margin-top:2px;">📖 ' + esc(it.example_en) + '</div>' : '') +
