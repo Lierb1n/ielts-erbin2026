@@ -52,7 +52,7 @@ const ICLOUD_ARTIFACT_PATTERNS = [
   /\.icloud$/i
 ];
 
-const TRACKED_ROOT_FILES = ['AGENTS.md'];
+const TRACKED_ROOT_FILES = ['AGENTS.md', 'HANDOFF.md'];
 const TRACKED_HANDBOOK_FILES = ['package.json', 'package-lock.json', 'deploy-web.ps1', 'sync-all.ps1'];
 const TRACKED_DIRS = ['ielts7_handbook/src', 'ielts7_handbook/data', 'homework'];
 
