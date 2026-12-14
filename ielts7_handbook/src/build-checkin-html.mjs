@@ -836,6 +836,41 @@ const htmlTemplate = `<!DOCTYPE html>
       border-radius: 8px;
       padding: 6px 9px;
     }
+    .hw-phrase-box {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 9px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .hw-phrase-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--cobalt-bd);
+      background: #fff;
+      color: var(--cobalt);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .hw-phrase-chip:hover {
+      background: var(--cobalt-soft);
+    }
+    .hw-phrase-chip.is-staged {
+      border-color: var(--emerald-bd);
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
     .hw-zh-box {
       margin-top: 7px;
       font-size: 13.5px;
@@ -1961,6 +1996,8 @@ const htmlTemplate = `<!DOCTYPE html>
       let hwFilterMode = 'all'; // 'all' | 'todo' | 'custom'
       let hwSelectedParas = new Set();
       let hwRevealedZh = new Set();
+      let hwParaSyntaxOpen = new Set();
+      let hwParaSyntaxClosed = new Set();
       let hwPlayingParaKey = '';
       let hwSeqRunId = 0;
       let hwActivePeek = null;
@@ -3450,9 +3487,93 @@ const htmlTemplate = `<!DOCTYPE html>
         return String(word || '').toLowerCase().trim() + '::' + String(sentEn || '').trim().slice(0, 80);
       }
 
+      const HW_IRREG_VERBS = {
+        taken: 'take', took: 'take', made: 'make', held: 'hold', found: 'find',
+        given: 'give', gave: 'give', shown: 'show', showed: 'show', built: 'build',
+        led: 'lead', known: 'know', knew: 'know', written: 'write', wrote: 'write',
+        begun: 'begin', began: 'begin', became: 'become', came: 'come', done: 'do',
+        did: 'do', gone: 'go', went: 'go', seen: 'see', saw: 'see', thought: 'think',
+        brought: 'bring', kept: 'keep', left: 'leave', met: 'meet', paid: 'pay',
+        said: 'say', sent: 'send', spent: 'spend', stood: 'stand', told: 'tell',
+        understood: 'understand', won: 'win', grew: 'grow', grown: 'grow',
+        swung: 'swing', struck: 'strike', driven: 'drive', drove: 'drive',
+        split: 'split', spread: 'spread', run: 'run', ran: 'run'
+      };
+      const HW_STOP_TOKENS = new Set(['a', 'an', 'the', 'to', 'of', 'in', 'on', 'at', 'for', 'by', 'with', 'as', 'is', 'are', 'was', 'were', 'be', 'been', 'and', 'or', 'from', 'into', 'it', 'its', 'that', 'this', 'more', 'than']);
+      const HW_BUILTIN_PHRASES = [
+        { phrase: 'take place', ipa: '/teɪk pleɪs/', meaning: 'v. phr. 发生，进行，存在' },
+        { phrase: 'in order to', ipa: '/ɪn ˈɔːdə(r) tuː/', meaning: 'phr. 为了' },
+        { phrase: 'according to', ipa: '/əˈkɔːdɪŋ tuː/', meaning: 'prep. 根据，按照' },
+        { phrase: 'due to', ipa: '/djuː tuː/', meaning: 'prep. phr. 由于，因为' },
+        { phrase: 'carry out', ipa: '/ˈkæri aʊt/', meaning: 'v. phr. 实施，开展' },
+        { phrase: 'lead to', ipa: '/liːd tuː/', meaning: 'v. phr. 导致，引起' },
+        { phrase: 'consist of', ipa: '/kənˈsɪst ɒv/', meaning: 'v. phr. 由……组成' },
+        { phrase: 'date back', ipa: '/deɪt bæk/', meaning: 'v. phr. 追溯到' },
+        { phrase: 'in particular', ipa: '/ɪn pəˈtɪkjələ(r)/', meaning: 'adv. phr. 尤其，特别是' },
+        { phrase: 'for the most part', ipa: '/fə ðə ˈməʊst pɑːt/', meaning: 'adv. phr. 大体上' }
+      ];
+
+      function getHwWordStems(rawWord) {
+        const w = String(rawWord || '').toLowerCase().trim().replace(/\\u2019/g, "'");
+        const set = new Set();
+        if (!w) return set;
+        set.add(w);
+        if (HW_IRREG_VERBS[w]) set.add(HW_IRREG_VERBS[w]);
+        if (w.endsWith('ies') && w.length > 4) set.add(w.slice(0, -3) + 'y');
+        if (w.endsWith('es') && w.length > 3) set.add(w.slice(0, -2));
+        if (w.endsWith('s') && w.length > 3) set.add(w.slice(0, -1));
+        if (w.endsWith('ied') && w.length > 4) set.add(w.slice(0, -3) + 'y');
+        if (w.endsWith('ed') && w.length > 3) {
+          set.add(w.slice(0, -2));
+          set.add(w.slice(0, -1));
+        }
+        if (w.endsWith('ing') && w.length > 4) {
+          set.add(w.slice(0, -3));
+          set.add(w.slice(0, -3) + 'e');
+        }
+        return set;
+      }
+
+      function detectSentencePhrase(rawWord, sentEn, sentPhrases) {
+        const stems = getHwWordStems(rawWord);
+        if (!stems.size) return null;
+        const pool = Array.isArray(sentPhrases) && sentPhrases.length ? sentPhrases : [];
+        const matchPool = (list, requireInSent) => {
+          const sentLow = String(sentEn || '').toLowerCase();
+          for (const item of list) {
+            const pText = String((item && item.phrase) || '').trim();
+            if (!pText) continue;
+            const tokens = pText.toLowerCase().split(/[^a-z-]+/).filter(Boolean);
+            const hit = tokens.some(tok => !HW_STOP_TOKENS.has(tok) && stems.has(tok));
+            if (!hit) continue;
+            if (requireInSent) {
+              const core = tokens.filter(t => !HW_STOP_TOKENS.has(t));
+              if (!core.every(t => sentLow.includes(t.slice(0, Math.max(3, t.length - 1))))) continue;
+            }
+            return {
+              phrase: pText,
+              phraseIpa: String((item && item.ipa) || '').trim(),
+              phraseMeaning: String((item && item.meaning) || '').trim()
+            };
+          }
+          return null;
+        };
+        return matchPool(pool, false) || matchPool(HW_BUILTIN_PHRASES, true);
+      }
+
+      function extractHwMsgText(data) {
+        const choice = data && data.choices && data.choices[0];
+        const msg = choice && choice.message;
+        if (!msg) return '';
+        const raw = Array.isArray(msg.content)
+          ? msg.content.map(p => (p && p.text ? String(p.text) : '')).join('')
+          : String(msg.content || '');
+        return raw.replace(/<think>[\\s\\S]*?<\\/think>/gi, '').trim();
+      }
+
       async function fetchHwAiExplain(word, sentEn, psgTitle) {
         const cfg = getHwAiCfg();
-        if (!cfg || !cfg.apiKey) return null;
+        if (!cfg || !cfg.apiKey) return { ok: false, error: '未配置 AI Key' };
         if (hwPeekAbortCtrl) {
           try { hwPeekAbortCtrl.abort(); } catch (e) {}
         }
@@ -3460,51 +3581,74 @@ const htmlTemplate = `<!DOCTYPE html>
         if (!/\\/chat\\/completions$/i.test(url)) url += '/chat/completions';
         const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
         hwPeekAbortCtrl = ctrl;
-        const timer = ctrl ? setTimeout(() => ctrl.abort(), 15000) : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 30000) : null;
+        const budgets = [1600, 2400];
+        let lastErr = '模型无响应';
         try {
-          const res = await fetch(url, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              Authorization: 'Bearer ' + cfg.apiKey
-            },
-            signal: ctrl ? ctrl.signal : undefined,
-            body: JSON.stringify({
-              model: cfg.model || 'deepseek-ai/DeepSeek-V3',
-              temperature: 0.1,
-              max_tokens: 240,
-              messages: [
-                {
-                  role: 'system',
-                  content: 'Collins COBUILD EN-ZH & IELTS dict. Return ONLY compact JSON (each Chinese field <=18 chars): {"lemma":"base","ipa":"/uk/","pos":"n./v./adj.","meaning":"柯林斯本句精准义","contextExplain":"1句点明句中含义","commonMeanings":"另1-2个柯林斯高频义","collocation":"1-2个搭配含中文","memoryTip":"简短提示"}'
-                },
-                {
-                  role: 'user',
-                  content: (psgTitle ? psgTitle + '\\n' : '') + 'W: ' + word + '\\nS: ' + sentEn
-                }
-              ]
-            })
-          });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          const data = await res.json();
-          const txt = data && data.choices && data.choices[0] && data.choices[0].message ? String(data.choices[0].message.content || '') : '';
-          const m = txt.match(/\\{[\\s\\S]*\\}/);
-          if (!m) return null;
-          const parsed = JSON.parse(m[0]);
-          if (!parsed || !parsed.meaning) return null;
-          return {
-            lemma: String(parsed.lemma || word).trim(),
-            ipa: String(parsed.ipa || '').trim(),
-            pos: String(parsed.pos || '').trim(),
-            meaning: String(parsed.meaning || '').trim(),
-            contextExplain: String(parsed.contextExplain || '').trim(),
-            commonMeanings: String(parsed.commonMeanings || '').trim(),
-            collocation: String(parsed.collocation || '').trim(),
-            memoryTip: String(parsed.memoryTip || '').trim(),
-            source: '✨ AI 语境精讲'
-          };
+          for (let attempt = 0; attempt < budgets.length; attempt++) {
+            const res = await fetch(url, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: 'Bearer ' + cfg.apiKey
+              },
+              signal: ctrl ? ctrl.signal : undefined,
+              body: JSON.stringify({
+                model: cfg.model || 'deepseek-ai/DeepSeek-V3',
+                temperature: 0.15,
+                max_tokens: budgets[attempt],
+                messages: [
+                  {
+                    role: 'system',
+                    content: 'You are an authoritative bilingual dictionary combining 《柯林斯高阶英汉双解词典 (Collins COBUILD)》 and 《牛津高阶英汉双解词典 (Oxford Learner\\x27s)》. Return ONLY valid compact JSON: {"lemma":"dictionary base form","ipa":"/uk_ipa/","pos":"part of speech in this sentence (e.g. n./v./adj./v. phr.)","meaning":"柯林斯/牛津该词在当前词性下的精准中文释义（只译该词本身，不吞并相邻词）","dictNote":"柯林斯/牛津权威双解核心定义与典型用法（35字内）","contextExplain":"1句点明该词在本句中的具体含义、形式及搭配角色","commonMeanings":"柯林斯/牛津另1-2个高频义项（附词性）","collocation":"1-2个柯林斯/牛津高频搭配（含中文）","memoryTip":"简短词根/用法提示","phrase":"若该词属于句中固定短语/动词短语（如 has taken place -> take place），填短语原形，否则空串","phraseIpa":"短语英式音标","phraseMeaning":"如：v. phr. 发生，进行"}'
+                  },
+                  {
+                    role: 'user',
+                    content: (psgTitle ? psgTitle + '\\n' : '') + 'W: ' + word + '\\nS: ' + sentEn
+                  }
+                ]
+              })
+            });
+            if (!res.ok) {
+              lastErr = 'HTTP ' + res.status;
+              if (res.status === 401 || res.status === 403 || res.status === 404) break;
+              continue;
+            }
+            const data = await res.json();
+            const txt = extractHwMsgText(data);
+            const m = txt.match(/\\{[\\s\\S]*\\}/);
+            if (!m) {
+              lastErr = txt ? '返回非JSON' : '思考耗时耗尽token';
+              continue;
+            }
+            let parsed = null;
+            try { parsed = JSON.parse(m[0]); } catch (je) { lastErr = 'JSON解析失败'; continue; }
+            if (!parsed || !parsed.meaning) {
+              lastErr = '缺少释义字段';
+              continue;
+            }
+            return {
+              ok: true,
+              data: {
+                lemma: String(parsed.lemma || word).trim(),
+                ipa: String(parsed.ipa || '').trim(),
+                pos: String(parsed.pos || '').trim(),
+                meaning: String(parsed.meaning || '').trim(),
+                dictNote: String(parsed.dictNote || '').trim(),
+                contextExplain: String(parsed.contextExplain || '').trim(),
+                commonMeanings: String(parsed.commonMeanings || '').trim(),
+                collocation: String(parsed.collocation || '').trim(),
+                memoryTip: String(parsed.memoryTip || '').trim(),
+                phrase: String(parsed.phrase || '').trim(),
+                phraseIpa: String(parsed.phraseIpa || '').trim(),
+                phraseMeaning: String(parsed.phraseMeaning || '').trim(),
+                source: '✨ 柯林斯/牛津精解'
+              }
+            };
+          }
+          return { ok: false, error: lastErr };
         } catch (e) {
-          return null;
+          return { ok: false, error: (e && e.name === 'AbortError') ? '请求超时(30s)' : ((e && e.message) || '网络异常') };
         } finally {
           if (timer) clearTimeout(timer);
           if (hwPeekAbortCtrl === ctrl) hwPeekAbortCtrl = null;
@@ -3628,6 +3772,26 @@ const htmlTemplate = `<!DOCTYPE html>
           const btnFoot = document.getElementById('btnHwBatchEnrollRvFooter');
           if (btnFoot) btnFoot.textContent = '📗 整篇生词录入阅读生词本 (' + cnt + ')';
         }
+        document.querySelectorAll('.hw-phrase-chip[data-hwaddphrase-pk]').forEach(chip => {
+          if (chip.getAttribute('data-hwaddphrase-pk') !== paraKey) return;
+          const sid = chip.getAttribute('data-hwaddphrase-sid');
+          const pIdx = Number(chip.getAttribute('data-hwaddphrase-idx'));
+          const found = hw ? findHwSentenceById(hw, sid) : null;
+          const phObj = found && found.sent && Array.isArray(found.sent.phrases) ? found.sent.phrases[pIdx] : null;
+          if (!phObj) return;
+          const on = isWordInParaNotebook(hwId, paraKey, phObj.phrase);
+          chip.classList.toggle('is-staged', on);
+          const lastSpan = chip.querySelector('span:last-child');
+          if (lastSpan) lastSpan.textContent = on ? '✓' : '+';
+        });
+        if (hwActivePeek && hwActivePeek.paraKey === paraKey && hwActivePeek.info && hwActivePeek.info.phrase) {
+          const phBtn = document.getElementById('btnHwPeekStagePhrase');
+          if (phBtn) {
+            const phOn = isWordInParaNotebook(hwId, paraKey, hwActivePeek.info.phrase);
+            phBtn.classList.toggle('active-nb', phOn);
+            phBtn.textContent = phOn ? '✓ 短语已存右侧' : '📓 短语存右侧';
+          }
+        }
       }
 
       function openHwInlinePeek(rawWord, paraKey, sentIdx, opts = {}) {
@@ -3640,12 +3804,14 @@ const htmlTemplate = `<!DOCTYPE html>
         if (!sent) return;
 
         const baseInfo = lookupHwWord(rawWord, sent.vocab || []);
+        const offlinePhrase = detectSentencePhrase(rawWord, sent.en, sent.phrases || []);
         const cacheKey = makeHwExtKey(rawWord, sent.en);
         const cache = getHwExtCache();
-        const cachedAi = (!opts.forceRefresh && cache[cacheKey]) ? cache[cacheKey] : null;
+        const rawCached = (!opts.forceRefresh && cache[cacheKey]) ? cache[cacheKey] : null;
+        const cachedAi = (rawCached && rawCached.meaning && !rawCached.isError) ? rawCached : null;
         const mySeq = ++hwPeekReqSeq;
         const aiCfg = getHwAiCfg();
-        const needAi = (!baseInfo.fromSent || opts.forceRefresh) && (!cachedAi || opts.forceRefresh);
+        const needAi = !cachedAi || opts.forceRefresh;
         const canFetchAi = Boolean(aiCfg && aiCfg.apiKey && needAi);
 
         const mergedInfo = cachedAi ? {
@@ -3653,9 +3819,14 @@ const htmlTemplate = `<!DOCTYPE html>
           ...cachedAi,
           ipa: cachedAi.ipa || baseInfo.ipa,
           pos: cachedAi.pos || baseInfo.pos,
-          meaning: cachedAi.meaning || baseInfo.meaning
+          meaning: cachedAi.meaning || baseInfo.meaning,
+          phrase: cachedAi.phrase || (offlinePhrase ? offlinePhrase.phrase : ''),
+          phraseIpa: cachedAi.phraseIpa || (offlinePhrase ? offlinePhrase.phraseIpa : ''),
+          phraseMeaning: cachedAi.phraseMeaning || (offlinePhrase ? offlinePhrase.phraseMeaning : ''),
+          source: cachedAi.dictNote ? '✨ 柯林斯/牛津精解' : (cachedAi.source || '✨ 柯林斯/牛津精解')
         } : {
           ...baseInfo,
+          ...(offlinePhrase || {}),
           contextExplain: baseInfo.fromSent ? ('本句语境义：' + baseInfo.meaning) : (sent.zh ? ('参考句意：' + sent.zh) : ''),
           source: baseInfo.fromSent ? '本句核心词' : (baseInfo.meaning ? '离线词库' : '外链速查')
         };
@@ -3672,18 +3843,32 @@ const htmlTemplate = `<!DOCTYPE html>
         patchHwPeekDom();
 
         if (canFetchAi) {
-          fetchHwAiExplain(rawWord, sent.en, psg.code + ' ' + psg.title).then(aiRes => {
+          fetchHwAiExplain(rawWord, sent.en, psg.code + ' ' + psg.title).then(aiResult => {
             if (mySeq !== hwPeekReqSeq || !hwActivePeek || hwActivePeek.sentId !== sent.id) return;
             hwActivePeek.loadingAi = false;
-            if (aiRes) {
+            if (aiResult && aiResult.ok && aiResult.data) {
+              const aiRes = aiResult.data;
+              const mergedSave = {
+                ...aiRes,
+                phrase: aiRes.phrase || (offlinePhrase ? offlinePhrase.phrase : ''),
+                phraseIpa: aiRes.phraseIpa || (offlinePhrase ? offlinePhrase.phraseIpa : ''),
+                phraseMeaning: aiRes.phraseMeaning || (offlinePhrase ? offlinePhrase.phraseMeaning : '')
+              };
               const nextCache = getHwExtCache();
-              nextCache[cacheKey] = aiRes;
+              nextCache[cacheKey] = mergedSave;
               setHwExtCache(nextCache);
               hwActivePeek.info = {
                 ...baseInfo,
-                ...aiRes,
-                ipa: aiRes.ipa || baseInfo.ipa,
-                pos: aiRes.pos || baseInfo.pos
+                ...mergedSave,
+                ipa: mergedSave.ipa || baseInfo.ipa,
+                pos: mergedSave.pos || baseInfo.pos
+              };
+            } else {
+              const errMsg = (aiResult && aiResult.error) ? aiResult.error : '请求失败';
+              hwActivePeek.info = {
+                ...hwActivePeek.info,
+                aiError: errMsg,
+                source: '⚠️ AI失败(' + errMsg + ') · ' + (baseInfo.fromSent ? '本句核心词' : (baseInfo.meaning ? '离线词库' : '外链速查'))
               };
             }
             patchHwPeekDom();
@@ -3693,9 +3878,11 @@ const htmlTemplate = `<!DOCTYPE html>
 
       function openHwSimplePeek(rawWord, sentId, sentEn, title, tokenIdx, opts = {}) {
         const baseInfo = lookupHwWord(rawWord, []);
+        const offlinePhrase = detectSentencePhrase(rawWord, sentEn, []);
         const cacheKey = makeHwExtKey(rawWord, sentEn);
         const cache = getHwExtCache();
-        const cachedAi = (!opts.forceRefresh && cache[cacheKey]) ? cache[cacheKey] : null;
+        const rawCached = (!opts.forceRefresh && cache[cacheKey]) ? cache[cacheKey] : null;
+        const cachedAi = (rawCached && rawCached.meaning && !rawCached.isError) ? rawCached : null;
         const mySeq = ++hwPeekReqSeq;
         const aiCfg = getHwAiCfg();
         const needAi = !cachedAi || opts.forceRefresh;
@@ -3706,9 +3893,14 @@ const htmlTemplate = `<!DOCTYPE html>
           ...cachedAi,
           ipa: cachedAi.ipa || baseInfo.ipa,
           pos: cachedAi.pos || baseInfo.pos,
-          meaning: cachedAi.meaning || baseInfo.meaning
+          meaning: cachedAi.meaning || baseInfo.meaning,
+          phrase: cachedAi.phrase || (offlinePhrase ? offlinePhrase.phrase : ''),
+          phraseIpa: cachedAi.phraseIpa || (offlinePhrase ? offlinePhrase.phraseIpa : ''),
+          phraseMeaning: cachedAi.phraseMeaning || (offlinePhrase ? offlinePhrase.phraseMeaning : ''),
+          source: cachedAi.dictNote ? '✨ 柯林斯/牛津精解' : (cachedAi.source || '✨ 柯林斯/牛津精解')
         } : {
           ...baseInfo,
+          ...(offlinePhrase || {}),
           contextExplain: '',
           source: baseInfo.meaning ? '离线词库' : '外链速查'
         };
@@ -3728,18 +3920,32 @@ const htmlTemplate = `<!DOCTYPE html>
         patchHwPeekDom();
 
         if (canFetchAi) {
-          fetchHwAiExplain(rawWord, sentEn, title).then(aiRes => {
+          fetchHwAiExplain(rawWord, sentEn, title).then(aiResult => {
             if (mySeq !== hwPeekReqSeq || !hwActivePeek || !hwActivePeek.isWriting || hwActivePeek.sentId !== sentId) return;
             hwActivePeek.loadingAi = false;
-            if (aiRes) {
+            if (aiResult && aiResult.ok && aiResult.data) {
+              const aiRes = aiResult.data;
+              const mergedSave = {
+                ...aiRes,
+                phrase: aiRes.phrase || (offlinePhrase ? offlinePhrase.phrase : ''),
+                phraseIpa: aiRes.phraseIpa || (offlinePhrase ? offlinePhrase.phraseIpa : ''),
+                phraseMeaning: aiRes.phraseMeaning || (offlinePhrase ? offlinePhrase.phraseMeaning : '')
+              };
               const nextCache = getHwExtCache();
-              nextCache[cacheKey] = aiRes;
+              nextCache[cacheKey] = mergedSave;
               setHwExtCache(nextCache);
               hwActivePeek.info = {
                 ...baseInfo,
-                ...aiRes,
-                ipa: aiRes.ipa || baseInfo.ipa,
-                pos: aiRes.pos || baseInfo.pos
+                ...mergedSave,
+                ipa: mergedSave.ipa || baseInfo.ipa,
+                pos: mergedSave.pos || baseInfo.pos
+              };
+            } else {
+              const errMsg = (aiResult && aiResult.error) ? aiResult.error : '请求失败';
+              hwActivePeek.info = {
+                ...hwActivePeek.info,
+                aiError: errMsg,
+                source: '⚠️ AI失败(' + errMsg + ') · ' + (baseInfo.meaning ? '离线词库' : '外链速查')
               };
             }
             patchHwPeekDom();
@@ -3752,13 +3958,16 @@ const htmlTemplate = `<!DOCTYPE html>
         const info = hwActivePeek.info || {};
         const saveWord = String(info.lemma || info.word || hwActivePeek.displayWord || '').trim();
         const staged = isWordInParaNotebook(hwId, paraKey, saveWord) || isWordInParaNotebook(hwId, paraKey, hwActivePeek.displayWord);
+        const phraseText = String(info.phrase || '').trim();
+        const showPhraseBar = Boolean(phraseText && phraseText.toLowerCase() !== hwActivePeek.displayWord.toLowerCase());
+        const phraseStaged = showPhraseBar && paraKey && isWordInParaNotebook(hwId, paraKey, phraseText);
         const qWord = encodeURIComponent(saveWord.toLowerCase());
         const qSlug = encodeURIComponent(saveWord.toLowerCase().replace(/\\s+/g, '-'));
         const collinsUrl = 'https://www.collinsdictionary.com/dictionary/english/' + qSlug;
+        const oxfordUrl = 'https://www.oxfordlearnersdictionaries.com/definition/english/' + qSlug;
         const cambridgeUrl = 'https://dictionary.cambridge.org/dictionary/english-chinese-simplified/' + qSlug;
         const youdaoUrl = 'https://dict.youdao.com/result?word=' + qWord + '&lang=en';
         const eudicUrl = 'https://dict.eudic.net/dicts/en/' + qWord;
-        const bingUrl = 'https://cn.bing.com/dict/search?q=' + qWord;
         const lemmaTag = (info.lemma && info.lemma.toLowerCase() !== hwActivePeek.displayWord.toLowerCase())
           ? ('<span style="font-size:12px;color:var(--muted);">原形 ' + esc(info.lemma) + '</span>')
           : '';
@@ -3772,7 +3981,7 @@ const htmlTemplate = `<!DOCTYPE html>
               '<button type="button" class="btn btn-sm" data-speak="' + esc(hwActivePeek.displayWord) + '" style="min-height:26px;padding:2px 8px;font-size:12px;">🔊</button>' +
             '</div>' +
             '<div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">' +
-              '<span style="font-size:11.5px;color:var(--muted);font-weight:700;">' + esc(hwActivePeek.loadingAi ? '⏳ AI 语境解析中...' : (info.source || '词典释义')) + '</span>' +
+              '<span style="font-size:11.5px;color:' + (info.aiError ? 'var(--crimson)' : 'var(--muted)') + ';font-weight:700;">' + esc(hwActivePeek.loadingAi ? '⏳ 柯林斯/牛津语境解析中...' : (info.source || '词典释义')) + '</span>' +
               '<button type="button" class="rd-act-btn" id="btnHwPeekRetry">🔄 重查</button>' +
               (paraKey ? ('<button type="button" class="qs-btn' + (staged ? ' active-nb' : '') + '" id="btnHwPeekStage">' + (staged ? '✓ 已存右侧' : '📓 暂存右侧') + '</button>') : '') +
               '<button type="button" class="rd-act-btn" id="btnHwPeekClose">×</button>' +
@@ -3782,16 +3991,28 @@ const htmlTemplate = `<!DOCTYPE html>
             (info.pos && info.meaning && !/^(?:v|n|adj|adv|prep|conj|pron|phr)\./i.test(String(info.meaning).trim()) ? ('<span class="pill pill-cobalt" style="padding:1px 6px;font-size:11px;margin-right:5px;">' + esc(info.pos) + '</span>') : '') +
             esc(info.meaning || '暂无离线释义，可点下方词典直查或右侧手动记录') +
           '</div>' +
+          (showPhraseBar ? (
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:var(--emerald-soft);border:1px solid var(--emerald-bd);border-radius:10px;padding:6px 10px;margin:6px 0 7px;">' +
+              '<div style="font-size:12.5px;color:var(--ink);">' +
+                '<strong style="color:var(--emerald);">🧩 句中短语：</strong>' +
+                '<strong>' + esc(phraseText) + '</strong> ' +
+                (info.phraseIpa ? '<span style="font-size:11.5px;color:var(--muted);">' + esc(info.phraseIpa) + '</span> ' : '') +
+                (info.phraseMeaning ? ('<span>— ' + esc(info.phraseMeaning) + '</span>') : '') +
+              '</div>' +
+              (paraKey ? ('<button type="button" class="qs-btn' + (phraseStaged ? ' active-nb' : '') + '" id="btnHwPeekStagePhrase">' + (phraseStaged ? '✓ 短语已存右侧' : '📓 短语存右侧') + '</button>') : '') +
+            '</div>'
+          ) : '') +
+          (info.dictNote ? '<div style="font-size:13px;line-height:1.55;color:#1d1d1f;background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:7px 10px;margin:6px 0 7px;"><strong style="color:var(--ink);">📖 柯林斯 / 牛津释义：</strong>' + esc(info.dictNote) + '</div>' : '') +
           (info.contextExplain ? '<div style="font-size:13px;line-height:1.55;color:#1d1d1f;background:var(--cobalt-soft);border:1px solid var(--cobalt-bd);border-radius:10px;padding:7px 10px;margin:6px 0 7px;"><strong style="color:var(--cobalt);">📍 在本句中：</strong>' + esc(info.contextExplain) + '</div>' : '') +
           (info.commonMeanings ? '<div style="font-size:13px;color:var(--ink-2);margin-bottom:4px;">📚 <strong>其他常见义项：</strong>' + esc(info.commonMeanings) + '</div>' : '') +
           (info.collocation ? '<div style="font-size:13px;color:var(--cobalt);font-weight:700;margin-bottom:4px;">🔗 <strong>雅思搭配：</strong>' + esc(info.collocation) + '</div>' : '') +
           (info.memoryTip ? '<div style="font-size:12.5px;color:var(--ink-2);margin-bottom:5px;">💡 ' + esc(info.memoryTip) + '</div>' : '') +
           '<div style="margin-top:6px;display:flex;gap:12px;flex-wrap:wrap;font-size:12px;font-weight:700;">' +
             '<a href="' + collinsUrl + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">柯林斯词典 ↗</a>' +
+            '<a href="' + oxfordUrl + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">牛津词典 ↗</a>' +
             '<a href="' + cambridgeUrl + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">剑桥词典 ↗</a>' +
             '<a href="' + youdaoUrl + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">有道词典 ↗</a>' +
             '<a href="' + eudicUrl + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">欧路词典 ↗</a>' +
-            '<a href="' + bingUrl + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">必应词典 ↗</a>' +
           '</div>' +
         '</div>';
       }
@@ -4918,6 +5139,9 @@ const htmlTemplate = `<!DOCTYPE html>
           const pk = psg.code + '::' + para.para;
           const isParaDone = Boolean(donePMap[pk]);
           const isPlayingThis = hwPlayingParaKey === pk;
+          const isParaSyntax = (hwMode === 'syntax' || hwMode === 'full')
+            ? !hwParaSyntaxClosed.has(pk)
+            : hwParaSyntaxOpen.has(pk);
           const capList = Array.isArray(capsMap[pk]) ? capsMap[pk] : [];
           const noteVal = String(notesMap[pk] || '');
 
@@ -4928,6 +5152,7 @@ const htmlTemplate = `<!DOCTYPE html>
                 (para.paraSummary ? '<div style="font-size:12.5px;color:var(--muted);margin-top:4px;">' + esc(para.paraSummary) + '</div>' : '') +
               '</div>' +
               '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+                '<button type="button" class="btn btn-sm ' + (isParaSyntax ? 'btn-primary' : '') + '" data-hwtogglesyntax="' + esc(pk) + '">' + (isParaSyntax ? '🔍 收起主干' : '🔍 主干拆解') + '</button>' +
                 '<button type="button" class="btn btn-sm" data-hwplaypara="' + esc(pk) + '">' + (isPlayingThis ? '⏹ 停止本段' : '🔊 朗读本段') + '</button>' +
                 '<button type="button" class="btn btn-sm ' + (isParaDone ? 'btn-emerald' : 'btn-primary') + '" data-hwdonepara="' + esc(pk) + '">' + (isParaDone ? '✅ 本段已通关' : '✓ 标为本段通关') + '</button>' +
               '</div>' +
@@ -4937,7 +5162,7 @@ const htmlTemplate = `<!DOCTYPE html>
 
           (para.sentences || []).forEach((s, sIdx) => {
             const sDone = Boolean(doneSMap[s.id]);
-            const showSyntax = hwMode === 'syntax' || hwMode === 'full';
+            const showSyntax = isParaSyntax;
             const showZh = hwMode === 'full' || hwRevealedZh.has(s.id);
             const sentTransVal = String(transMap[s.id] || '');
             const activeTokIdx = (hwActivePeek && hwActivePeek.sentId === s.id && Number.isFinite(hwActivePeek.tokenIdx))
@@ -4947,7 +5172,7 @@ const htmlTemplate = `<!DOCTYPE html>
               ? tokenizeTextNodes(s.syntaxHtml, true, activeTokIdx)
               : tokenizeTextNodes(s.en, false, activeTokIdx);
 
-            // Typing-first order: English sentence -> Typing box -> Peek slot -> Syntax/Grammar -> Ref translation
+            // Typing-first order: English sentence -> Typing box -> Peek slot -> Syntax/Phrases/Grammar -> Ref translation
             html += '<div class="hw-sent-card' + (sDone ? ' is-done' : '') + '" data-hwpk="' + esc(pk) + '" data-hwsidx="' + sIdx + '">' +
               '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">' +
                 '<div style="display:flex;gap:5px;align-items:center;">' +
@@ -4969,6 +5194,18 @@ const htmlTemplate = `<!DOCTYPE html>
 
             if (showSyntax && s.syntaxPlain) {
               html += '<div class="hw-syntax-plain">🔎 ' + esc(s.syntaxPlain) + '</div>';
+            }
+            if (showSyntax && Array.isArray(s.phrases) && s.phrases.length) {
+              html += '<div class="hw-phrase-box"><span>🧩 <strong>句中短语：</strong></span>' +
+                s.phrases.map((ph, pIdx) => {
+                  const stagedPh = isWordInParaNotebook(hw.id, pk, ph.phrase);
+                  return '<button type="button" class="hw-phrase-chip' + (stagedPh ? ' is-staged' : '') + '" data-hwaddphrase-pk="' + esc(pk) + '" data-hwaddphrase-sid="' + esc(s.id) + '" data-hwaddphrase-idx="' + pIdx + '" title="' + esc(ph.meaning || '') + '">' +
+                    '<span>' + esc(ph.phrase) + '</span>' +
+                    (ph.meaning ? '<span style="font-weight:500;opacity:0.85;">(' + esc(ph.meaning) + ')</span>' : '') +
+                    '<span>' + (stagedPh ? '✓' : '+') + '</span>' +
+                  '</button>';
+                }).join('') +
+              '</div>';
             }
             if (showSyntax && s.grammarNote) {
               html += '<div class="hw-grammar-note">📐 ' + esc(s.grammarNote) + '</div>';
@@ -5756,6 +5993,42 @@ const htmlTemplate = `<!DOCTYPE html>
           }
           return;
         }
+        if (e.target.closest('#btnHwPeekStagePhrase')) {
+          if (!hwActivePeek || !hwActivePeek.paraKey) return;
+          const hw = getActiveHomework('reading');
+          if (!hw) return;
+          const info = hwActivePeek.info || {};
+          const phText = String(info.phrase || '').trim();
+          if (!phText) return;
+          const added = toggleWordInParaNotebook(hw.id, hwActivePeek.paraKey, {
+            word: phText,
+            ipa: info.phraseIpa || '',
+            pos: 'phr.',
+            meaning: info.phraseMeaning || info.meaning || ''
+          });
+          saveAndSync();
+          const phBtn = document.getElementById('btnHwPeekStagePhrase');
+          if (phBtn) {
+            phBtn.classList.toggle('active-nb', added);
+            phBtn.textContent = added ? '✓ 短语已存右侧' : '📓 短语存右侧';
+          }
+          document.querySelectorAll('.hw-phrase-chip[data-hwaddphrase-pk]').forEach(chip => {
+            if (chip.getAttribute('data-hwaddphrase-pk') === hwActivePeek.paraKey) {
+              const sid = chip.getAttribute('data-hwaddphrase-sid');
+              const pIdx = Number(chip.getAttribute('data-hwaddphrase-idx'));
+              const found = findHwSentenceById(hw, sid);
+              const phObj = found && found.sent && Array.isArray(found.sent.phrases) ? found.sent.phrases[pIdx] : null;
+              if (phObj && phObj.phrase.toLowerCase() === phText.toLowerCase()) {
+                chip.classList.toggle('is-staged', added);
+                const lastSpan = chip.querySelector('span:last-child');
+                if (lastSpan) lastSpan.textContent = added ? '✓' : '+';
+              }
+            }
+          });
+          patchHwParaSideDom(hw.id, hwActivePeek.paraKey);
+          showToast(added ? '📓 已将短语「' + phText + '」存至右侧生词本' : '已从右侧段落生词移除');
+          return;
+        }
         if (e.target.closest('#btnHwPeekStage')) {
           if (!hwActivePeek) return;
           const hw = getActiveHomework('reading');
@@ -5838,13 +6111,59 @@ const htmlTemplate = `<!DOCTYPE html>
           hwPassageIdx = Number(hwPsgBtn.getAttribute('data-hwpassage') || 0);
           hwFilterMode = 'all';
           hwSelectedParas.clear();
+          hwParaSyntaxOpen.clear();
+          hwParaSyntaxClosed.clear();
           renderHomeworkView();
           return;
         }
         const hwModeBtn = e.target.closest('[data-hwmode]');
         if (hwModeBtn) {
           hwMode = hwModeBtn.getAttribute('data-hwmode') || 'bare';
+          hwParaSyntaxOpen.clear();
+          hwParaSyntaxClosed.clear();
           renderKeepScroll(() => renderHomeworkView());
+          return;
+        }
+        const hwToggleSyntaxBtn = e.target.closest('[data-hwtogglesyntax]');
+        if (hwToggleSyntaxBtn) {
+          const pk = hwToggleSyntaxBtn.getAttribute('data-hwtogglesyntax');
+          if (hwMode === 'syntax' || hwMode === 'full') {
+            if (hwParaSyntaxClosed.has(pk)) hwParaSyntaxClosed.delete(pk);
+            else hwParaSyntaxClosed.add(pk);
+          } else {
+            if (hwParaSyntaxOpen.has(pk)) hwParaSyntaxOpen.delete(pk);
+            else hwParaSyntaxOpen.add(pk);
+          }
+          renderKeepScroll(() => renderHomeworkView());
+          return;
+        }
+        const hwAddPhraseBtn = e.target.closest('[data-hwaddphrase-sid]');
+        if (hwAddPhraseBtn) {
+          const pk = hwAddPhraseBtn.getAttribute('data-hwaddphrase-pk');
+          const sid = hwAddPhraseBtn.getAttribute('data-hwaddphrase-sid');
+          const pIdx = Number(hwAddPhraseBtn.getAttribute('data-hwaddphrase-idx'));
+          const hw = getActiveHomework('reading');
+          if (!hw || !pk || !sid) return;
+          const found = findHwSentenceById(hw, sid);
+          const ph = found && found.sent && Array.isArray(found.sent.phrases) ? found.sent.phrases[pIdx] : null;
+          if (!ph || !ph.phrase) return;
+          const added = toggleWordInParaNotebook(hw.id, pk, {
+            word: ph.phrase,
+            ipa: ph.ipa || '',
+            pos: 'phr.',
+            meaning: ph.meaning || ''
+          });
+          saveAndSync();
+          hwAddPhraseBtn.classList.toggle('is-staged', added);
+          const lastSpan = hwAddPhraseBtn.querySelector('span:last-child');
+          if (lastSpan) lastSpan.textContent = added ? '✓' : '+';
+          const phBtn = document.getElementById('btnHwPeekStagePhrase');
+          if (phBtn && hwActivePeek && hwActivePeek.paraKey === pk && String((hwActivePeek.info && hwActivePeek.info.phrase) || '').toLowerCase() === ph.phrase.toLowerCase()) {
+            phBtn.classList.toggle('active-nb', added);
+            phBtn.textContent = added ? '✓ 短语已存右侧' : '📓 短语存右侧';
+          }
+          patchHwParaSideDom(hw.id, pk);
+          showToast(added ? '📓 已将短语「' + ph.phrase + '」存至右侧生词本' : '已从右侧段落生词移除');
           return;
         }
         const hwFilterBtn = e.target.closest('[data-hwfilter]');
