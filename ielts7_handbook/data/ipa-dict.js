@@ -725,7 +725,22 @@ export const WORD_IPA = {
   'on the other hand': '/ɒn ði ˈʌðə hænd/',
   'in contrast': '/ɪn ˈkɒntrɑːst/',
   'in conclusion': '/ɪn kənˈkluːʒn/',
-  'to sum up': '/tuː sʌm ʌp/'
+  'to sum up': '/tuː sʌm ʌp/',
+
+  // C13T1P1 Purple Listening Words (13)
+  'cookery': '/ˈkʊkəri/',
+  'several': '/ˈsevrəl/',
+  'seasonal': '/ˈsiːzənl/',
+  'suppose': '/səˈpəʊz/',
+  'concentrate': '/ˈkɒnsntreɪt/',
+  'specialist': '/ˈspeʃəlɪst/',
+  'diet': '/ˈdaɪət/',
+  'particularly': '/pəˈtɪkjələli/',
+  'calorie': '/ˈkæləri/',
+  'recipe': '/ˈresəpi/',
+  'ingredient': '/ɪnˈɡriːdiənt/',
+  'bone': '/bəʊn/',
+  'sort of': '/sɔːt əv/'
 };
 
 export function getIpa(wordStr = '') {

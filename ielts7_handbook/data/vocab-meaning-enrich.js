@@ -692,5 +692,18 @@ export const MEANING_OVERRIDES = {
   "on the other hand": "phr. 另一方面",
   "in contrast": "phr. 相比之下，与之相反",
   "in conclusion": "phr. 总之，综上所述",
-  "to sum up": "phr. 总而言之，概括来说"
+  "to sum up": "phr. 总而言之，概括来说",
+  cookery: "n. 烹饪，烹调术，厨艺",
+  several: "pron. / adj. 几个，数个，若干（接复数名词）",
+  seasonal: "adj. 季节性的，应季的，随季节变化的",
+  suppose: "v. 假定，假设；料想，认为（be supposed to do）",
+  concentrate: "v. 专心，集中注意力；聚焦于（concentrate on）；n. 浓缩物",
+  specialist: "n. 专家，专科医生；adj. 专业的，专科的",
+  diet: "n. 日常饮食；节食（on a diet）；v. 节食，控制饮食",
+  particularly: "adv. 尤其，特别；格外地",
+  calorie: "n. 卡路里，大卡（热量单位）",
+  recipe: "n. 食谱，烹饪法；秘诀，方法（recipe for）",
+  ingredient: "n. 原料，食材，成分；要素",
+  bone: "n. 骨，骨头，骨骼；v. 剔除……的骨头",
+  "sort of": "phr. 种类，这类；有几分，稍微"
 };
