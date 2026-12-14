@@ -83,5 +83,12 @@
    - For paired/comparison content (e.g., intensive listening dictation + corrections, vocabulary + meanings), prefer **single-column stacked line-by-line layout** or at most a 2-column compact table (total width ≤ 340px).
    - Strictly forbid multi-column tables with an empty leading column so iPhone Feishu renders completely without horizontal scrolling.
 
+## 9. Pre-Task Time Estimation & Speed-First Rule
+1. **Estimate Duration Up Front**:
+   - Before starting any task, state the estimated wall-clock duration during the co-planning step.
+2. **Propose Faster Alternatives When > 3 Minutes**:
+   - Whenever a task is expected to exceed ~3 minutes (e.g., multi-step browser UI clicking/pasting, or re-uploading large unchanged `.bin` bundles), proactively propose a faster alternative first (such as generating local `.docx` / `.html` files in ~10s for the user to drag-import in 5s, or skipping unchanged assets) before executing.
+
+
 
 

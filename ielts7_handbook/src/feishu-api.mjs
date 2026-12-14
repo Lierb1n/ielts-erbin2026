@@ -1,0 +1,510 @@
+/**
+ * Feishu Open Platform API client & IELTS Wiki Native Rich-Text Formatter
+ * Credentials are read from ~/.ielts_feishu_cred.json (never committed to repo).
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import { MODULE_B_NEW_2026_12_14 } from '../data/vocab-2026-12-14.js';
+
+const BASE = 'https://open.feishu.cn/open-apis';
+
+export function loadCredentials() {
+  const envId = (process.env.FEISHU_APP_ID || '').trim();
+  const envSecret = (process.env.FEISHU_APP_SECRET || '').trim();
+  if (envId && envSecret) return { appId: envId, appSecret: envSecret };
+
+  const credPath = path.join(os.homedir(), '.ielts_feishu_cred.json');
+  if (!fs.existsSync(credPath)) {
+    throw new Error(`Missing Feishu credentials at ${credPath}`);
+  }
+  const raw = JSON.parse(fs.readFileSync(credPath, 'utf8'));
+  if (!raw.appId || !raw.appSecret) {
+    throw new Error(`Invalid Feishu credentials in ${credPath}`);
+  }
+  return { appId: raw.appId.trim(), appSecret: raw.appSecret.trim() };
+}
+
+export async function getTenantAccessToken() {
+  const { appId, appSecret } = loadCredentials();
+  const res = await fetch(`${BASE}/auth/v3/tenant_access_token/internal`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ app_id: appId, app_secret: appSecret })
+  });
+  const data = await res.json();
+  if (data.code !== 0 || !data.tenant_access_token) {
+    throw new Error(`Feishu auth failed (${data.code}): ${data.msg}`);
+  }
+  return data.tenant_access_token;
+}
+
+async function apiReq(token, method, apiPath, body = null) {
+  const opts = {
+    method,
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json'
+    }
+  };
+  if (body !== null) opts.body = JSON.stringify(body);
+  const res = await fetch(`${BASE}${apiPath}`, opts);
+  const data = await res.json();
+  if (data.code !== 0) {
+    throw new Error(`Feishu API ${method} ${apiPath} failed (${data.code}): ${data.msg}`);
+  }
+  return data.data;
+}
+
+export async function getWikiNode(token, nodeToken) {
+  const data = await apiReq(token, 'GET', `/wiki/v2/spaces/get_node?token=${encodeURIComponent(nodeToken)}`);
+  return data.node;
+}
+
+export async function listWikiChildren(token, spaceId, parentNodeToken) {
+  const items = [];
+  let pageToken = '';
+  do {
+    const q = new URLSearchParams({ page_size: '50', parent_node_token: parentNodeToken });
+    if (pageToken) q.set('page_token', pageToken);
+    const data = await apiReq(token, 'GET', `/wiki/v2/spaces/${encodeURIComponent(spaceId)}/nodes?${q}`);
+    items.push(...(data.items || []));
+    pageToken = data.has_more ? data.page_token : '';
+  } while (pageToken);
+  return items;
+}
+
+export async function listAllBlocks(token, docId) {
+  const items = [];
+  let pageToken = '';
+  do {
+    const q = new URLSearchParams({ page_size: '500' });
+    if (pageToken) q.set('page_token', pageToken);
+    const data = await apiReq(token, 'GET', `/docx/v1/documents/${encodeURIComponent(docId)}/blocks?${q}`);
+    items.push(...(data.items || []));
+    pageToken = data.has_more ? data.page_token : '';
+  } while (pageToken);
+  return items;
+}
+
+export async function deleteChildrenRange(token, docId, parentBlockId, startIndex, endIndex) {
+  if (endIndex <= startIndex) return;
+  await apiReq(
+    token,
+    'DELETE',
+    `/docx/v1/documents/${encodeURIComponent(docId)}/blocks/${encodeURIComponent(parentBlockId)}/children/batch_delete`,
+    { start_index: startIndex, end_index: endIndex }
+  );
+}
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+export async function appendChildren(token, docId, parentBlockId, children, insertIndex = undefined) {
+  let idx = insertIndex;
+  for (let i = 0; i < children.length; i += 50) {
+    const chunk = children.slice(i, i + 50);
+    const body = { children: chunk };
+    if (typeof idx === 'number') {
+      body.index = idx;
+      idx += chunk.length;
+    }
+    await apiReq(
+      token,
+      'POST',
+      `/docx/v1/documents/${encodeURIComponent(docId)}/blocks/${encodeURIComponent(parentBlockId)}/children`,
+      body
+    );
+    if (i + 50 < children.length) await sleep(180);
+  }
+}
+
+// ---------- Native Block Builders ----------
+export function run(content, style = {}) {
+  return { text_run: { content: String(content), text_element_style: style } };
+}
+
+export function h2(text) {
+  return { block_type: 4, heading2: { elements: [run(text)] } };
+}
+
+export function h3(text) {
+  return { block_type: 5, heading3: { elements: [run(text)] } };
+}
+
+export function para(elements) {
+  return { block_type: 2, text: { elements: Array.isArray(elements) ? elements : [run(elements)] } };
+}
+
+export function bullet(elements) {
+  return { block_type: 12, bullet: { elements: Array.isArray(elements) ? elements : [run(elements)] } };
+}
+
+export function ordered(elements) {
+  return { block_type: 13, ordered: { elements: Array.isArray(elements) ? elements : [run(elements)] } };
+}
+
+export function quote(elements) {
+  return { block_type: 15, quote: { elements: Array.isArray(elements) ? elements : [run(elements)] } };
+}
+
+export function divider() {
+  return { block_type: 22, divider: {} };
+}
+
+// ---------- Document 1: 2026-12-14 议论文写作基础能力训练 ----------
+function buildWritingCourseBlocks() {
+  return [
+    quote([run('课程：', { bold: true }), run('羊驼雅思 · 议论文写作基础能力训练')]),
+    quote([
+      run('笔记要点：', { bold: true }),
+      run('结合课堂 PPT 与手写笔记整理，重点关注 '),
+      run('审题大纲、开头段8种改写、主体段因果/举例论证、开头语与连接词', { bold: true }),
+      run('。')
+    ]),
+    divider(),
+
+    h2('一、雅思写作概况与时间分配'),
+    bullet([run('总时长：', { bold: true }), run('60 min（Task 1 与 Task 2 不单独限时）')]),
+    bullet([
+      run('Task 1（小作文）：', { bold: true }),
+      run('数据图表分析，约 150 词，占总分 '),
+      run('1/3', { bold: true }),
+      run('（课件建议 20 min；实战紧凑分配：'),
+      run('15 min', { bold: true }),
+      run('）')
+    ]),
+    bullet([
+      run('Task 2（大作文）：', { bold: true }),
+      run('议论文写作，约 250 词，占总分 '),
+      run('2/3', { bold: true }),
+      run('（课件建议 40 min；实战紧凑分配：'),
+      run('35 min', { bold: true }),
+      run(' + 预留约 10 min '),
+      run('Check 检查', { bold: true }),
+      run('）')
+    ]),
+    bullet([run('四大评分维度（各占 25%）：', { bold: true })]),
+    ordered([run('TR（Task Response 回应写作任务）：', { bold: true }), run('紧扣题目、回答所有提问、论证充分。')]),
+    ordered([
+      run('CC（Coherence and Cohesion 连贯与衔接）：', { bold: true }),
+      run('逻辑顺畅、前言搭后语、正确使用衔接词（'),
+      run('课堂红笔重点：开头语、连接词', { bold: true }),
+      run('，如 For example、Thus、Therefore）。')
+    ]),
+    ordered([run('LR（Lexical Resources 词汇丰富度）：', { bold: true }), run('避免同一个词反复使用，灵活同义替换；7分+需较高级地道表达。')]),
+    ordered([run('GRA（Grammatical Range and Accuracy 语法多样性及准确性）：', { bold: true }), run('简单句与复杂句变换使用，语法正确。')]),
+    divider(),
+
+    h2('二、大作文三大题型与写作框架（4–5段）'),
+    h3('1. 三大常见题型'),
+    bullet([run('观点类：', { bold: true }), run('Agree or Disagree（To what extent do you agree or disagree?）')]),
+    bullet([run('讨论类：', { bold: true }), run('Discuss both views and give your own opinion / Positive or negative development? / Do the advantages outweigh the disadvantages?')]),
+    bullet([run('报告类：', { bold: true }), run('Why and How / Reason & Solution / Reason + Positive or negative?')]),
+
+    h3('2. 标准四/五段式框架'),
+    bullet([run('Introduction（开头段）：', { bold: true }), run('话题背景（改写题目）+ 我的观点（Context + My view）')]),
+    bullet([run('Body Paragraph（主体段）', { bold: true })]),
+    bullet([run('BP1：', { bold: true }), run('段落主题句（Subject / Topic sentence）+ 支持句（Support）')]),
+    bullet([run('BP2：', { bold: true }), run('段落主题句（与 BP1 并列、转折或对比）+ 支持句')]),
+    bullet([run('BP3：', { bold: true }), run('非必需（视篇幅与论点需要）')]),
+    bullet([run('Conclusion（结尾段）：', { bold: true }), run('Restate my view & reason（重申观点，概括 BP1 与 BP2 的核心理由）')]),
+
+    h3('3. 考场 5 步写作流程（+ 检查）'),
+    para([
+      run('1. 审题 (1-2 min) → ', { bold: true }),
+      run('2. 写大纲 (3-5 min) ★ → ', { bold: true }),
+      run('3. 开头段 (2-3 min) → ', { bold: true }),
+      run('4. 主体段 (20-30 min) ★ → ', { bold: true }),
+      run('5. 结尾段 (3-5 min) → Check', { bold: true })
+    ]),
+    quote([run('第 2 步（写大纲）和第 4 步（主体段）最花时间，也最为重要。')]),
+    divider(),
+
+    h2('三、开头段写作：8 种题目改写（Paraphrasing）技巧'),
+    ordered([
+      run('主动 ⇄ 被动：', { bold: true }),
+      run('Foreign visitors should pay more... → It is sometimes argued that tourists from overseas should be charged more than local residents to visit important sites and monuments.')
+    ]),
+    ordered([
+      run('There be... ⇄ ...can be found 或其他句型：', { bold: true }),
+      run('There are many different types of music... → It is true that a rich variety of musical styles can be found around the world.')
+    ]),
+    ordered([
+      run('有灵主语 ⇄ 无灵主语：', { bold: true }),
+      run('More and more people are migrating to cities... → Cities are often seen as places of opportunity, but there are also some major drawbacks of living in a large metropolis.')
+    ]),
+    ordered([
+      run('调换句子顺序（因果倒置）：', { bold: true }),
+      run('Wild animals have no place..., so protecting them is a waste... → Some people argue that it is pointless to spend money on the protection of wild animals because we humans have no need for them.')
+    ]),
+    ordered([
+      run('转换词性：', { bold: true }),
+      run('...traditional cultures will be lost as technology develops. → Some people believe that technological developments lead to the loss of traditional cultures.')
+    ]),
+    ordered([
+      run('下定义（具象化 / 抽象化）：', { bold: true }),
+      run('具象化（source of news → the best place to find information about what is happening in the world）；抽象化（fathers stay at home → '),
+      run('househusband', { bold: true }),
+      run('；mothers go out to work → '),
+      run('breadwinners', { bold: true }),
+      run('）。')
+    ]),
+    ordered([
+      run('换句话说，反过来说：', { bold: true }),
+      run('...governments should not allow salaries above a certain level. → People have different views about whether governments should introduce a maximum wage.')
+    ]),
+    ordered([
+      run('聊聊原因 / 结果引出背景：', { bold: true }),
+      run('Climate change represents a major threat to life on Earth, but some people argue that we need to accept it rather than try to stop it.')
+    ]),
+    divider(),
+
+    h2('四、主体段论证：Topic Sentence + Supporting Sentences'),
+    bullet([run('Topic Sentence（主题句）：', { bold: true }), run('主体段每段第一句话，直接呈现段落核心观点。')]),
+    bullet([run('Supporting Sentences（支持句）：', { bold: true }), run('解释中心句观点，使其具体且有说服力，'), run('直接决定 TR 和 CC 的分数', { bold: true }), run('。')]),
+
+    h3('论证方法一：因果论证链（因 → 拓展结果 → 最终结果）'),
+    bullet([run('经典例句（开车 → 环境污染）：', { bold: true }), run('汽车增多 → 依赖化石燃料提供动能 → 引擎燃烧释放含 SO2 / CO2 的有害尾气 → 导致空气污染。')]),
+    quote([run('范文：The growth of car ownership puts much strain on the environment. Most cars rely heavily on the fossil fuels as they serve as the major power source for the device. When fuels are burnt in the car engines, they give off exhaust fumes containing a variety of harmful chemicals ranging from sulfur dioxide to carbon dioxide, thereby leading to air pollution.（注：课件原文 raging from 为拼写笔误，应为 ranging from。）')]),
+    bullet([run('课堂练习（Music class should be mandatory in high school）：', { bold: true })]),
+    ordered([run('了解音乐风格流派 → 探索历史文化背景 → 理解不同社会价值观与信仰 → 培养同理心与尊重 → 减少文化冲突。')]),
+    ordered([run('学习乐器 → 艺术对认知要求较低 → 学生放松休息、恢复精力 → 理解记忆知识更快 → 提升其他学术课程成绩。')]),
+    ordered([run('音乐课 → 艺术没有对错 → 敢于尝试不同方式表达感受 → 提高创造力 → 学会用有效且富有创造力的方式解决问题 → 提升解决问题的能力。')]),
+
+    h3('论证方法二：因果论证 + 举例子 + 进一步因果论证'),
+    bullet([run('主题句：', { bold: true }), run('Online socializing has a negative impact on interpersonal relationships.')]),
+    bullet([run('因果1：', { bold: true }), run('网聊主要靠打字或语音，不需要现实交流技巧 → 减少面对面交流，沟通能力退化。')]),
+    bullet([run('举例子（For example）：', { bold: true }), run('和网友聊天无法提供像线下聚餐（礼貌表达意图、询问喜欢的菜、祝酒）一样的社交体验。')]),
+    bullet([run('进一步因果：', { bold: true }), run('缺乏人际技巧 → 在派对或商务场合不自信 → 难以建立现实人脉并变得不善社交。')]),
+    divider(),
+
+    h2('五、每日训练计划（Daily Training）'),
+    bullet([run('每日任务：', { bold: true }), run('1 篇大作文 + 1 篇小作文 / 范文翻译（同步强化开头语与连接词运用）。')])
+  ];
+}
+
+// ---------- Document 2: 词汇搭配积累 (words) ----------
+function cleanMeaning(s) {
+  return String(s || '').replace(/（[^）]*）/g, '').trim();
+}
+
+function buildWordsAppendBlocks() {
+  const part1 = MODULE_B_NEW_2026_12_14.slice(0, 99);
+  const part2 = MODULE_B_NEW_2026_12_14.slice(99);
+  const p2Map = new Map(part2.map(w => [w.word, w]));
+
+  const shortTip = {
+    therefore: '（须用句号或分号）',
+    thus: '（可接 , thus + doing）',
+    consequently: '（句首或分号后）',
+    hence: '（可接 hence + 名词）',
+    moreover: '（句首或分号后）',
+    furthermore: '（句首递进）',
+    additionally: '（等同 In addition,）',
+    meanwhile: '（时间/对比过渡）',
+    nevertheless: '（句首或分号后）',
+    nonetheless: '（可与 nevertheless 互换）',
+    whereas: '（连词，直接连两分句）',
+    conversely: '（引出反面情况）',
+    albeit: '（接短语不接完整句）',
+    'on the contrary': '（彻底推翻前句）',
+    'for instance': '（与 for example 互换）',
+    specifically: '（细化主题句）',
+    namely: '（精确列举前文）',
+    'in particular': '（可放名词后）',
+    arguably: '（客观礼貌表达）',
+    admittedly: '（让步段开头，配 however）',
+    undoubtedly: '（加强核心结论）',
+    evidently: '（基于证据判断）',
+    presumably: '（合理推测）',
+    'in recent years': '（开头段配现在完成时）',
+    'on the other hand': '（引出对立观点）',
+    'in contrast': '（接名词用 to）',
+    'in conclusion': '（结尾段首）',
+    'to sum up': '（结尾段首）'
+  };
+
+  const groups = [
+    ['因果推导', ['therefore', 'thus', 'consequently', 'hence']],
+    ['递进补充', ['moreover', 'furthermore', 'additionally', 'meanwhile']],
+    ['转折 / 让步 / 对比', ['nevertheless', 'nonetheless', 'whereas', 'conversely', 'albeit', 'on the contrary']],
+    ['举例 / 细化', ['for instance', 'specifically', 'namely', 'in particular']],
+    ['开头 / 态度副词', ['arguably', 'admittedly', 'undoubtedly', 'evidently', 'presumably']],
+    ['段首 / 结尾高频短语', ['in recent years', 'on the other hand', 'in contrast', 'in conclusion', 'to sum up']]
+  ];
+
+  const blocks = [
+    h2(`12.14 NEW WORDS (${part1.length} 条)`),
+    ...part1.map(w => bullet([run(w.word, { bold: true }), run(`  ${cleanMeaning(w.meaning)}`)])),
+    h2(`12.14 写作常用连接词与开头词 (${part2.length} 条)`)
+  ];
+
+  for (const [gName, keys] of groups) {
+    blocks.push(h3(gName));
+    for (const k of keys) {
+      const w = p2Map.get(k);
+      blocks.push(bullet([run(w.word, { bold: true }), run(`  ${cleanMeaning(w.meaning)}${shortTip[k] || ''}`)]));
+    }
+  }
+  return blocks;
+}
+
+// ---------- Main CLI ----------
+async function fixWritingDoc(token) {
+  const node = await getWikiNode(token, 'N3RlwJxmQigluNklCo2cFv5Wn7Q');
+  const docId = node.obj_token;
+  const blocks = await listAllBlocks(token, docId);
+  const root = blocks.find(b => b.block_id === docId || b.block_type === 1);
+  const topCount = (root?.children || []).length;
+  if (topCount > 0) {
+    await deleteChildrenRange(token, docId, root.block_id, 0, topCount);
+  }
+  const newBlocks = buildWritingCourseBlocks();
+  await appendChildren(token, docId, root.block_id, newBlocks);
+  console.log(`✔ Fixed 《${node.title}》 (${docId}): wrote ${newBlocks.length} native blocks`);
+}
+
+async function fixWordsDoc(token) {
+  const node = await getWikiNode(token, 'EzctwJkASiJCRyks1wvcjqqinMe');
+  const docId = node.obj_token;
+  const blocks = await listAllBlocks(token, docId);
+  const blockMap = new Map(blocks.map(b => [b.block_id, b]));
+  const root = blocks.find(b => b.block_id === docId || b.block_type === 1);
+  const topIds = root?.children || [];
+
+  const getPlain = b => {
+    const body = b?.text || b?.heading1 || b?.heading2 || b?.heading3 || b?.bullet || b?.ordered || b?.quote;
+    return (body?.elements || []).map(e => e.text_run?.content || '').join('');
+  };
+
+  let cutIdx = -1;
+  for (let i = 0; i < topIds.length; i++) {
+    const txt = getPlain(blockMap.get(topIds[i]));
+    if (
+      txt.includes('2026-12-14 新增词汇') ||
+      txt.includes('12.14 NEW WORDS') ||
+      txt.includes('一、12.14 NEW WORDS')
+    ) {
+      cutIdx = i;
+      break;
+    }
+  }
+
+  if (cutIdx !== -1) {
+    await deleteChildrenRange(token, docId, root.block_id, cutIdx, topIds.length);
+  }
+  const newBlocks = buildWordsAppendBlocks();
+  await appendChildren(token, docId, root.block_id, newBlocks);
+  console.log(`✔ Fixed 《${node.title}》 (${docId}): cut from idx ${cutIdx}, appended ${newBlocks.length} native blocks`);
+}
+
+async function fixListeningSubpages(token) {
+  const listeningList = await listWikiChildren(token, (await getWikiNode(token, 'QNPqwY0yKi64i3kVd8ZcvsbHnMb')).space_id, 'QNPqwY0yKi64i3kVd8ZcvsbHnMb');
+  const listeningNode = listeningList.find(n => n.title.includes('listening') || n.title.includes('听力精听'));
+  if (!listeningNode) throw new Error('Could not find 听力精听 node under 📚 备考积累与素材库');
+
+  const subpages = await listWikiChildren(token, listeningNode.space_id, listeningNode.node_token);
+  for (const sub of subpages) {
+    const docId = sub.obj_token;
+    const blocks = await listAllBlocks(token, docId);
+    const blockMap = new Map(blocks.map(b => [b.block_id, b]));
+    const root = blocks.find(b => b.block_id === docId || b.block_type === 1);
+    const topIds = root?.children || [];
+
+    const tableIdx = topIds.findIndex(id => blockMap.get(id)?.block_type === 31);
+    if (tableIdx === -1) {
+      console.log(`ℹ 《${sub.title}》 (${docId}): no table found, skipping`);
+      continue;
+    }
+
+    const tbl = blockMap.get(topIds[tableIdx]);
+    const cols = tbl.table?.property?.column_size || 3;
+    const rows = tbl.table?.property?.row_size || 0;
+    const cellIds = tbl.table?.cells || [];
+
+    const extractCellElements = cellId => {
+      const cell = blockMap.get(cellId);
+      const out = [];
+      for (const childId of (cell?.children || [])) {
+        const cb = blockMap.get(childId);
+        const body = cb?.text || cb?.bullet || cb?.ordered || cb?.quote;
+        const elems = (body?.elements || []).filter(e => e.text_run && e.text_run.content !== '');
+        if (out.length > 0 && elems.length > 0) out.push(run(' '));
+        out.push(...elems.map(e => ({ text_run: e.text_run })));
+      }
+      return out;
+    };
+
+    const stackedBlocks = [];
+    let sentenceNum = 0;
+    for (let r = 0; r < rows; r++) {
+      // Determine column mapping: if 3 cols and col 0 is empty, col1=dictation, col2=correction; if 2 cols, col0=dictation, col1=correction
+      let dictElems = [];
+      let corrElems = [];
+      if (cols >= 3) {
+        dictElems = extractCellElements(cellIds[r * cols + 1]);
+        corrElems = extractCellElements(cellIds[r * cols + 2]);
+      } else if (cols === 2) {
+        dictElems = extractCellElements(cellIds[r * cols + 0]);
+        corrElems = extractCellElements(cellIds[r * cols + 1]);
+      }
+      const dictText = dictElems.map(e => e.text_run.content).join('').trim();
+      const corrText = corrElems.map(e => e.text_run.content).join('').trim();
+
+      // Skip header row ("听写原文" / "右侧核对")
+      if (r === 0 && (dictText.includes('听写原文') || corrText.includes('核对'))) continue;
+      if (!dictText && !corrText) continue;
+
+      sentenceNum++;
+      stackedBlocks.push(para([run(`${sentenceNum}. `, { bold: true }), ...dictElems]));
+      if (corrText) {
+        stackedBlocks.push(para([run('    ↳ '), run('核对：', { bold: true }), ...corrElems]));
+      }
+    }
+
+    await deleteChildrenRange(token, docId, root.block_id, tableIdx, tableIdx + 1);
+    await appendChildren(token, docId, root.block_id, stackedBlocks, tableIdx);
+    console.log(`✔ Fixed 《${sub.title}》 (${docId}): converted ${sentenceNum} rows to ${stackedBlocks.length} mobile-friendly stacked blocks`);
+  }
+}
+
+async function verifyAll(token) {
+  const targets = [
+    { label: '写作笔记', token: 'N3RlwJxmQigluNklCo2cFv5Wn7Q' },
+    { label: '词汇积累', token: 'EzctwJkASiJCRyks1wvcjqqinMe' }
+  ];
+  const libNode = await getWikiNode(token, 'QNPqwY0yKi64i3kVd8ZcvsbHnMb');
+  const libChildren = await listWikiChildren(token, libNode.space_id, libNode.node_token);
+  const listeningNode = libChildren.find(n => n.title.includes('listening') || n.title.includes('听力精听'));
+  if (listeningNode) {
+    const subs = await listWikiChildren(token, listeningNode.space_id, listeningNode.node_token);
+    for (const s of subs) targets.push({ label: `精听-${s.title}`, token: s.node_token });
+  }
+
+  for (const t of targets) {
+    const node = await getWikiNode(token, t.token);
+    const blocks = await listAllBlocks(token, node.obj_token);
+    const hCount = blocks.filter(b => b.block_type === 4 || b.block_type === 5).length;
+    const bCount = blocks.filter(b => b.block_type === 12 || b.block_type === 13).length;
+    const tblCount = blocks.filter(b => b.block_type === 31).length;
+    const rawMdHits = blocks.filter(b => {
+      const body = b.text || b.heading2 || b.heading3 || b.bullet || b.ordered || b.quote;
+      const txt = (body?.elements || []).map(e => e.text_run?.content || '').join('');
+      return /(^|\s)#{1,3}\s|\*\*[^*]+\*\*/.test(txt);
+    }).length;
+    console.log(`VERIFY [${t.label}] 《${node.title}》: blocks=${blocks.length}, headings=${hCount}, lists=${bCount}, tables=${tblCount}, rawMdHits=${rawMdHits}`);
+  }
+}
+
+const cmd = process.argv[2];
+if (cmd === '--fix-all') {
+  const token = await getTenantAccessToken();
+  await fixWritingDoc(token);
+  await fixWordsDoc(token);
+  await fixListeningSubpages(token);
+  await verifyAll(token);
+} else if (cmd === '--verify-all') {
+  const token = await getTenantAccessToken();
+  await verifyAll(token);
+}
