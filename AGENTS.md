@@ -1,12 +1,14 @@
-# IELTS 7.0 Sprint Project Rules (iCloud Synced Workspace)
+# IELTS 7.0 Sprint Project Rules (GitHub Synced Local Workspace)
 
-## 1. Workspace & iCloud Sync Rule
-- **Primary Workspace (iCloud Drive)**: `<iCloudDrive>\Antigravity-Workspace\ielts_plan`（当前本机为 `E:\iCloud\iCloudDrive\Antigravity-Workspace\ielts_plan`，原电脑为 `D:\iCloud\...`）
-- **Single-Folder Policy**: Old duplicate `<iCloudDrive>\ielts_plan` mirror folder has been retired (`2026-12-08`); `Antigravity-Workspace\ielts_plan` is the sole iCloud-synced directory. Never recreate `<iCloudDrive>\ielts_plan`.
-- Because this workspace itself resides inside iCloud Drive, every file saved or compiled here automatically syncs to iCloud. Only recompile the affected PDF(s) (via `sync-all.ps1` or `render*.mjs`) when modifying PDF content or PDF rendering sources (`data/days/**`, `data/vocab-book.js`, `src/render*.mjs`, `src/styles.css`, etc.); **skip PDF recompilation for web-only changes** (e.g., `build-trainer-html.mjs`, `build-site.mjs`, `confusion-explanations.js`) that do not change PDF content:
+## 1. Workspace & Sync Rule
+- **Primary Workspace (Standalone Local)**: `E:\Antigravity-Workspace\ielts_plan` (detached from iCloud Drive on `2026-12-14`; never place active project files inside iCloud Drive).
+- **Multi-Device Sync Split**:
+  - **Code / Data / Homework**: Synced across PCs via GitHub (`Lierb1n/ielts-erbin2026@workspace` via `sync-workspace.mjs`).
+  - **Study Progress & Drafts**: Synced in real time across PCs & iPhone via Supabase + GitHub Pages (`deploy-web.ps1`).
+  - **Personal Notes**: Synced via 飞书知识库 (`IELTS`).
+- Only recompile the affected PDF(s) (via `sync-all.ps1` or `render*.mjs`) when modifying PDF content or PDF rendering sources (`data/days/**`, `data/vocab-book.js`, `src/render*.mjs`, `src/styles.css`, etc.); **skip PDF recompilation for web-only changes** (e.g., `build-trainer-html.mjs`, `build-site.mjs`, `confusion-explanations.js`) that do not change PDF content:
   - `雅思7分冲刺复习手册_2026年11月.pdf`
   - `雅思高频遗忘词攻坚单词本.pdf`
-- Note: Keep **“始终保留在此设备上”（Always keep on this device）** enabled on `Antigravity-Workspace` in Windows Explorer so iCloud does not offload active project files to cloud-only placeholders.
 
 ## 2. Build Commands (Relative to Workspace Root)
 - Main Handbook: `node ielts7_handbook\src\render.mjs`
@@ -47,12 +49,12 @@
 1. **Strictly 2-Version Rolling Backup (Latest + Previous Only)**:
    - Before modifying any code, build script, or data file in this workspace, **ALWAYS** run `node ielts7_handbook\src\snapshot-prev.mjs "<brief reason>"` first to snapshot the pre-edit state into `ielts7_handbook\backups\prev\`.
    - Maintain **strictly 2 versions only**: the active workspace (latest) and `ielts7_handbook\backups\prev\` (single previous version, overwritten before each new edit). **Never** create `v2`/`v3`/dated backup directories or duplicate copies.
-   - Because `ielts7_handbook\backups\prev\` lives inside the iCloud-synced workspace (and skips heavy `site/audio/*.bin`, `dist/`, and PDFs), it automatically syncs across all PCs.
+   - `ielts7_handbook\backups\prev\` is kept locally (skipping heavy `site/audio/*.bin`, `dist/`, and PDFs) for fast single-step rollback.
    - Whenever the user asks to revert/restore the previous version, run `node ielts7_handbook\src\snapshot-prev.mjs --restore` (and re-run `ielts7_handbook\deploy-web.ps1` if the hosted web app should also roll back).
 2. **Dual-PC GitHub Auto-Sync & Anti-Overwrite Rule**:
    - **Auto-Pull on New Conversation**: At the start of every new conversation (before reading or editing project files), **ALWAYS** automatically run `node ielts7_handbook\src\sync-workspace.mjs --pull` to pull the latest `AGENTS.md`, `ielts7_handbook/src/`, `ielts7_handbook/data/`, and `homework/` from `Lierb1n/ielts-erbin2026@workspace` (~1–2s, zero `git.exe` dependency).
-   - **Auto-Push After Edits**: After modifying any tracked source, data, or homework files (if not already pushed via `deploy-web.ps1`), run `node ielts7_handbook\src\sync-workspace.mjs --push "<brief summary>"` so the other PC can pull immediately without waiting for iCloud.
-   - **Cold/Secret Exclusion**: Keep large cold files (`information/` 4 GB PDFs/audio, `dist/`, `backups/`, root compiled PDFs) local/iCloud-only; never upload `.ielts_gh_token` or any secrets.
+   - **Auto-Push After Edits**: After modifying any tracked source, data, or homework files (if not already pushed via `deploy-web.ps1`), run `node ielts7_handbook\src\sync-workspace.mjs --push "<brief summary>"` so the other PC can pull immediately.
+   - **Cold/Secret Exclusion**: Keep large cold files (`information/` 4 GB PDFs/audio, `dist/`, `backups/`, root compiled PDFs) local-only; never upload `.ielts_gh_token` or any secrets.
    - **Anti-Overwrite Guard**: Never force-push over newer remote commits on `workspace` or `main`. If `sync-workspace.mjs` reports a conflict or newer remote commit, stop and inspect before overwriting.
 
 ## 6. Unified Studio Neural Audio & Tab-Switch Performance Rule
