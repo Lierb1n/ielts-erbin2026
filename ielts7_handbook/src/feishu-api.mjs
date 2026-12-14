@@ -62,17 +62,25 @@ export async function getWikiNode(token, nodeToken) {
   return data.node;
 }
 
-export async function listWikiChildren(token, spaceId, parentNodeToken) {
+export async function listWikiChildren(token, spaceId, parentNodeToken = '') {
   const items = [];
   let pageToken = '';
   do {
-    const q = new URLSearchParams({ page_size: '50', parent_node_token: parentNodeToken });
+    const q = new URLSearchParams({ page_size: '50' });
+    if (parentNodeToken) q.set('parent_node_token', parentNodeToken);
     if (pageToken) q.set('page_token', pageToken);
     const data = await apiReq(token, 'GET', `/wiki/v2/spaces/${encodeURIComponent(spaceId)}/nodes?${q}`);
     items.push(...(data.items || []));
     pageToken = data.has_more ? data.page_token : '';
   } while (pageToken);
   return items;
+}
+
+export async function createWikiNode(token, spaceId, parentNodeToken, title) {
+  const body = { obj_type: 'docx', node_type: 'origin', title };
+  if (parentNodeToken) body.parent_node_token = parentNodeToken;
+  const data = await apiReq(token, 'POST', `/wiki/v2/spaces/${encodeURIComponent(spaceId)}/nodes`, body);
+  return data.node;
 }
 
 export async function listAllBlocks(token, docId) {
@@ -497,6 +505,157 @@ async function verifyAll(token) {
   }
 }
 
+function mapRgbToFeishuColor(hex) {
+  const h = String(hex || '').toUpperCase();
+  if (!h || h === 'NONE' || h === '000000') return undefined;
+  // Feishu docx text_color: 1=red, 2=orange, 3=yellow, 4=green, 5=blue, 6=purple, 7=grey
+  if (h.startsWith('FF00') || h.startsWith('E54C') || h.startsWith('C000') || h.startsWith('D32')) return 1;
+  if (h.startsWith('00B0') || h.startsWith('0080') || h.startsWith('2E7D') || h.startsWith('388E')) return 4;
+  if (h.startsWith('0070') || h.startsWith('0000FF') || h.startsWith('1976')) return 5;
+  if (h.startsWith('7030') || h.startsWith('7B1F') || h.startsWith('800080')) return 6;
+  return 1;
+}
+
+function runsToElements(runs) {
+  return (runs || []).filter(r => r.text).map(r => {
+    const style = {};
+    if (r.bold) style.bold = true;
+    if (r.strike) style.strikethrough = true;
+    const tc = mapRgbToFeishuColor(r.color);
+    if (tc) style.text_color = tc;
+    return run(r.text, style);
+  });
+}
+
+async function ensureNode(token, spaceId, parentToken, title) {
+  const existing = await listWikiChildren(token, spaceId, parentToken);
+  const found = existing.find(n => n.title === title);
+  if (found) return found;
+  return await createWikiNode(token, spaceId, parentToken, title);
+}
+
+async function replaceDocBody(token, docId, blocksToAppend) {
+  const existing = await listAllBlocks(token, docId);
+  const root = existing.find(b => b.block_id === docId || b.block_type === 1);
+  const topCount = (root?.children || []).length;
+  if (topCount > 0) {
+    await deleteChildrenRange(token, docId, root.block_id, 0, topCount);
+  }
+  if (blocksToAppend.length > 0) {
+    await appendChildren(token, docId, root.block_id, blocksToAppend);
+  }
+}
+
+function buildListeningBlocks(pairs) {
+  const legend = para([
+    run(`完整保留原文档标记颜色（共 ${pairs.length} 句 · `),
+    run('红色 = 错听', { text_color: 1 }),
+    run(' · '),
+    run('绿色 = 漏听', { text_color: 4 }),
+    run(' · '),
+    run('紫色 = 完全不认识', { text_color: 6 }),
+    run('）')
+  ]);
+  const blocks = [legend];
+  pairs.forEach((row, idx) => {
+    blocks.push(para([run(`${idx + 1}. `, { bold: true }), ...runsToElements(row.dict)]));
+    if (row.corr && row.corr.length > 0) {
+      blocks.push(para([run('    ↳ '), run('核对：', { bold: true }), ...runsToElements(row.corr)]));
+    }
+  });
+  return blocks;
+}
+
+function buildWordsFullBlocks(wordsOld) {
+  const dateHeadings = new Set(['12.9', '12.10', '12.11', '12.12.2026', '12.14.2026']);
+  const blocks = [h2('基础词汇与搭配积累')];
+  for (const line of wordsOld) {
+    if (dateHeadings.has(line)) {
+      blocks.push(h2(line));
+    } else {
+      blocks.push(bullet(line));
+    }
+  }
+  return [...blocks, ...buildWordsAppendBlocks()];
+}
+
+function buildSimpleDocBlocks(paras) {
+  return (paras || []).map(p => {
+    const els = runsToElements(p.runs);
+    if ((p.style || '').startsWith('Heading')) {
+      return h2(els.map(e => e.text_run.content).join(''));
+    }
+    return bullet(els);
+  });
+}
+
+async function bootstrapSpace(token, spaceId, exportJsonPath) {
+  const hw = JSON.parse(fs.readFileSync(exportJsonPath, 'utf8'));
+
+  // 1. Root folders
+  const libFolder = await ensureNode(token, spaceId, '', '📚 备考积累与素材库');
+  const courseFolder = await ensureNode(token, spaceId, '', '📖 课程内容');
+
+  // 2. Under 📚 备考积累与素材库
+  const listeningNode = await ensureNode(token, spaceId, libFolder.node_token, '🎧 听力精听 (listening)');
+  const c21Node = await ensureNode(token, spaceId, listeningNode.node_token, 'C21T1P1');
+  await replaceDocBody(token, c21Node.obj_token, buildListeningBlocks(hw.c21));
+  console.log(`✔ C21T1P1 (${c21Node.node_token})`);
+
+  const c13Node = await ensureNode(token, spaceId, listeningNode.node_token, 'C13T1P1');
+  await replaceDocBody(token, c13Node.obj_token, buildListeningBlocks(hw.c13));
+  console.log(`✔ C13T1P1 (${c13Node.node_token})`);
+
+  const talkingNode = await ensureNode(token, spaceId, libFolder.node_token, '口语素材 (talking)');
+  await replaceDocBody(token, talkingNode.obj_token, buildSimpleDocBlocks(hw.talking));
+  console.log(`✔ 口语素材 (${talkingNode.node_token})`);
+
+  const wordsNode = await ensureNode(token, spaceId, libFolder.node_token, '词汇搭配积累 (words)');
+  await replaceDocBody(token, wordsNode.obj_token, buildWordsFullBlocks(hw.words_old));
+  console.log(`✔ 词汇搭配积累 (${wordsNode.node_token})`);
+
+  const synNode = await ensureNode(token, spaceId, libFolder.node_token, '阅读同义替换');
+  await replaceDocBody(token, synNode.obj_token, buildSimpleDocBlocks(hw.synonyms));
+  console.log(`✔ 阅读同义替换 (${synNode.node_token})`);
+
+  const kwNode = await ensureNode(token, spaceId, libFolder.node_token, '阅读考点词');
+  await replaceDocBody(token, kwNode.obj_token, buildSimpleDocBlocks(hw.keywords));
+  console.log(`✔ 阅读考点词 (${kwNode.node_token})`);
+
+  // 3. Under 📖 课程内容
+  const lCourse = await ensureNode(token, spaceId, courseFolder.node_token, '🎧 听力（Listening）');
+  const sCourse = await ensureNode(token, spaceId, courseFolder.node_token, '🗣️ 口语（Speaking）');
+  const rCourse = await ensureNode(token, spaceId, courseFolder.node_token, '📖 阅读（Reading）');
+  const wCourse = await ensureNode(token, spaceId, courseFolder.node_token, '✍️ 写作（Writing）');
+
+  const w1214 = await ensureNode(token, spaceId, wCourse.node_token, '2026-12-14 议论文写作基础能力训练');
+  await replaceDocBody(token, w1214.obj_token, buildWritingCourseBlocks());
+  console.log(`✔ 2026-12-14 议论文写作基础能力训练 (${w1214.node_token})`);
+
+  // Save node map to ~/.ielts_feishu_cred.json
+  const credPath = path.join(os.homedir(), '.ielts_feishu_cred.json');
+  const cred = JSON.parse(fs.readFileSync(credPath, 'utf8'));
+  cred.wikiSpaceId = spaceId;
+  cred.nodes = {
+    libFolder: libFolder.node_token,
+    listening: listeningNode.node_token,
+    c21t1p1: c21Node.node_token,
+    c13t1p1: c13Node.node_token,
+    talking: talkingNode.node_token,
+    words: wordsNode.node_token,
+    synonyms: synNode.node_token,
+    keywords: kwNode.node_token,
+    courseFolder: courseFolder.node_token,
+    listeningCourse: lCourse.node_token,
+    speakingCourse: sCourse.node_token,
+    readingCourse: rCourse.node_token,
+    writingCourse: wCourse.node_token,
+    writing_2026_12_14: w1214.node_token
+  };
+  fs.writeFileSync(credPath, JSON.stringify(cred, null, 2), 'utf8');
+  console.log('✔ Saved wikiSpaceId & node map to', credPath);
+}
+
 const cmd = process.argv[2];
 if (cmd === '--fix-all') {
   const token = await getTenantAccessToken();
@@ -507,4 +666,12 @@ if (cmd === '--fix-all') {
 } else if (cmd === '--verify-all') {
   const token = await getTenantAccessToken();
   await verifyAll(token);
+} else if (cmd === '--bootstrap-space') {
+  const spaceId = process.argv[3];
+  const jsonPath = process.argv[4];
+  if (!spaceId || !jsonPath) {
+    throw new Error('Usage: node feishu-api.mjs --bootstrap-space <spaceId> <exportJsonPath>');
+  }
+  const token = await getTenantAccessToken();
+  await bootstrapSpace(token, spaceId, jsonPath);
 }
