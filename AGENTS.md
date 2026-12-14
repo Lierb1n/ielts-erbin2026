@@ -74,4 +74,14 @@
 2. **Mandatory Submission Export (Word & PDF)**:
    - Every free-writing daily check-in or homework module **MUST** include **📄 导出 Word (`.docx`)** and **🖨️ 导出 PDF** buttons exporting clean prompts and user answers for submission.
 
+## 8. Feishu Cloud Doc Native Rich-Text & Mobile Formatting Rule
+1. **Zero Raw Markdown Symbols**:
+   - Never paste or output raw Markdown syntax (`#`, `##`, `###`, `**`, `***`, `---`, backticks `` ` ``, or manual `- ` bullets) as plain text into Feishu Cloud Docs.
+   - Always write native Feishu blocks via **HTML clipboard rich-text paste (`text/html`)** or Feishu native block commands/imports so headings become native `heading1`/`heading2`/`heading3`, key terms use native `bold`/highlight colors, and lists use native `bullet`/`ordered` blocks.
+   - **Mandatory Verification Gate**: After writing or updating any Feishu doc, verify that the left outline auto-populates native headings and zero raw `#` / `**` / `` ` `` remain in the body.
+2. **iPhone Mobile Adaptation (Zero Horizontal Scrolling)**:
+   - For paired/comparison content (e.g., intensive listening dictation + corrections, vocabulary + meanings), prefer **single-column stacked line-by-line layout** or at most a 2-column compact table (total width ≤ 340px).
+   - Strictly forbid multi-column tables with an empty leading column so iPhone Feishu renders completely without horizontal scrolling.
+
+
 
