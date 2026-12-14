@@ -656,6 +656,87 @@ async function bootstrapSpace(token, spaceId, exportJsonPath) {
   console.log('✔ Saved wikiSpaceId & node map to', credPath);
 }
 
+async function pullNewVocab(token) {
+  const credPath = path.join(os.homedir(), '.ielts_feishu_cred.json');
+  const cred = JSON.parse(fs.readFileSync(credPath, 'utf8'));
+  if (!cred.wikiSpaceId || !cred.nodes?.words || !cred.nodes?.listening) {
+    throw new Error('Missing wikiSpaceId or nodes.words / nodes.listening in ~/.ielts_feishu_cred.json');
+  }
+
+  const { buildUnifiedVocabEntries } = await import('./vocab-dataset.mjs');
+  const appEntries = await buildUnifiedVocabEntries();
+  const appSet = new Set();
+  for (const e of appEntries) {
+    if (e.word) appSet.add(e.word.toLowerCase().trim());
+    for (const acc of (e.accepted || [])) appSet.add(String(acc).toLowerCase().trim());
+  }
+
+  // 1. Scan 词汇搭配积累 (words)
+  const wordsNode = await getWikiNode(token, cred.nodes.words);
+  const wordsBlocks = await listAllBlocks(token, wordsNode.obj_token);
+  const newFromWords = [];
+  const seenWords = new Set();
+
+  for (const b of wordsBlocks) {
+    if (b.block_type !== 2 && b.block_type !== 12 && b.block_type !== 13) continue;
+    const body = b.text || b.bullet || b.ordered;
+    const txt = (body?.elements || []).map(e => e.text_run?.content || '').join('').trim();
+    if (!txt || /^\d{1,2}\.\d{1,2}/.test(txt)) continue;
+
+    // Extract leading English word/phrase before POS (n./v./adj./adv./prep./conj./phr.) or Chinese
+    const m = txt.match(/^([A-Za-z][A-Za-z\s'\-\/\.]+?)(?=\s+(?:n\.|v\.|adj\.|adv\.|prep\.|conj\.|phr\.)|\s*[\u4e00-\u9fff（]|$)/);
+    if (!m) continue;
+    const rawPhrase = m[1].replace(/[.,;:]+$/, '').trim();
+    // Skip multi-word full sentences (> 4 words) or single-letter artifacts
+    if (!rawPhrase || rawPhrase.split(/\s+/).length > 4 || rawPhrase.length < 2) continue;
+
+    const parts = rawPhrase.includes('/') ? rawPhrase.split('/').map(s => s.trim()).filter(Boolean) : [rawPhrase];
+    for (const p of parts) {
+      const low = p.toLowerCase();
+      if (low.length < 2 || seenWords.has(low)) continue;
+      seenWords.add(low);
+      if (!appSet.has(low)) {
+        newFromWords.push({ word: p, context: txt });
+      }
+    }
+  }
+
+  // 2. Scan 🎧 听力精听 (listening) subpages for purple (text_color === 6) words
+  const listeningSubs = await listWikiChildren(token, cred.wikiSpaceId, cred.nodes.listening);
+  const purpleAll = [];
+  const purpleNew = [];
+  const seenPurple = new Set();
+
+  for (const sub of listeningSubs) {
+    const blocks = await listAllBlocks(token, sub.obj_token);
+    for (const b of blocks) {
+      const body = b.text || b.bullet || b.ordered || b.quote;
+      for (const el of (body?.elements || [])) {
+        const tr = el.text_run;
+        if (!tr || tr.text_element_style?.text_color !== 6) continue;
+        const raw = String(tr.content || '').trim();
+        if (!raw || raw.includes('紫色') || raw.includes('完全不认识')) continue;
+        for (const seg of raw.split(/[,，/]+/)) {
+          const tok = seg.replace(/^[\s"'“”‘’()]+|[\s"'“”‘’().?!;:]+$/g, '').trim();
+          if (!tok || !/[A-Za-z]/.test(tok)) continue;
+          const low = tok.toLowerCase();
+          if (seenPurple.has(low)) continue;
+          seenPurple.add(low);
+          const item = { word: tok, source: sub.title };
+          purpleAll.push(item);
+          if (!appSet.has(low)) purpleNew.push(item);
+        }
+      }
+    }
+  }
+
+  console.log(`=== Feishu New Vocab Scan (App total: ${appEntries.length} words) ===`);
+  console.log(`1) From 《词汇搭配积累 (words)》 not in App: ${newFromWords.length}`);
+  for (const it of newFromWords) console.log(`   - ${it.word}  [${it.context.slice(0, 60)}]`);
+  console.log(`2) From 《听力精听》 purple (完全不认识): ${purpleAll.length} found, ${purpleNew.length} not in App`);
+  for (const it of purpleNew) console.log(`   - ${it.word}  (${it.source})`);
+}
+
 const cmd = process.argv[2];
 if (cmd === '--fix-all') {
   const token = await getTenantAccessToken();
@@ -666,6 +747,9 @@ if (cmd === '--fix-all') {
 } else if (cmd === '--verify-all') {
   const token = await getTenantAccessToken();
   await verifyAll(token);
+} else if (cmd === '--pull-new') {
+  const token = await getTenantAccessToken();
+  await pullNewVocab(token);
 } else if (cmd === '--bootstrap-space') {
   const spaceId = process.argv[3];
   const jsonPath = process.argv[4];
