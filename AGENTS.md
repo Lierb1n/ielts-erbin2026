@@ -56,6 +56,9 @@
    - **Auto-Push After Edits**: After modifying any tracked source, data, or homework files (if not already pushed via `deploy-web.ps1`), run `node ielts7_handbook\src\sync-workspace.mjs --push "<brief summary>"` so the other PC can pull immediately.
    - **Cold/Secret Exclusion**: Keep large cold files (`information/` 4 GB PDFs/audio, `dist/`, `backups/`, root compiled PDFs) local-only; never upload `.ielts_gh_token` or any secrets.
    - **Anti-Overwrite Guard**: Never force-push over newer remote commits on `workspace` or `main`. If `sync-workspace.mjs` reports a conflict or newer remote commit, stop and inspect before overwriting.
+3. **Zero-Junk & Strict Cleanliness Rule**:
+   - Both the local workspace and GitHub (`main` and `workspace`) **MUST** keep only essential active files plus the single rolling previous-version snapshot (`ielts7_handbook/backups/prev/`).
+   - Never leave temporary files, conflict copies (`* 2.*`, `*(1).*`, `*.bak`, `*.tmp`, `*.old`, `*.orig`, `~$*`), or deprecated platform configs/scripts locally or on GitHub; verify and clean up after every future edit.
 
 ## 6. Unified Studio Neural Audio & Tab-Switch Performance Rule
 1. **Shared Studio Neural Audio Everywhere**:

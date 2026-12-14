@@ -49,7 +49,9 @@ const SECRET_NAME_PATTERNS = [
 
 const ICLOUD_ARTIFACT_PATTERNS = [
   / \d+\.[^.]+$/,
-  /\.icloud$/i
+  /\(\d+\)\.[^.]+$/,
+  /\.(icloud|bak|tmp|old|orig)$/i,
+  /^~\$/
 ];
 
 const TRACKED_ROOT_FILES = ['AGENTS.md', 'HANDOFF.md'];

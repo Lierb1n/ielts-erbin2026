@@ -1744,6 +1744,21 @@ for (const f of siteFiles) {
   fs.writeFileSync(outPath, f.data);
 }
 
+// Prune stray/conflict files inside site/data/ not in the active manifest
+const siteDataDir = path.join(SITE_DIR, 'data');
+if (fs.existsSync(siteDataDir)) {
+  const expectedDataFiles = new Set(
+    siteFiles.filter(f => f.name.startsWith('data/')).map(f => path.basename(f.name))
+  );
+  for (const entry of fs.readdirSync(siteDataDir, { withFileTypes: true })) {
+    if (!expectedDataFiles.has(entry.name)) {
+      const strayPath = path.join(siteDataDir, entry.name);
+      fs.rmSync(strayPath, { recursive: true, force: true });
+      console.log(`✔ Pruned stray file from site/data: ${entry.name}`);
+    }
+  }
+}
+
 const zipBuffer = buildZipBuffer(siteFiles);
 fs.writeFileSync(ZIP_OUT, zipBuffer);
 
