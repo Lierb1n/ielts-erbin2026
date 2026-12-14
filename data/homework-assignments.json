@@ -108,7 +108,24 @@
                       "meaning": "规范，管理，调节"
                     }
                   ],
-                  "zh": "根据考古证据，早在至少五千年前、远在罗马帝国兴起之前，古巴比伦人就已经开始计量时间，并引入历法来协调集体活动、规划货物运输，尤其是用来安排播种与收割。"
+                  "zh": "根据考古证据，早在至少五千年前、远在罗马帝国兴起之前，古巴比伦人就已经开始计量时间，并引入历法来协调集体活动、规划货物运输，尤其是用来安排播种与收割。",
+                  "phrases": [
+                    {
+                      "phrase": "according to",
+                      "ipa": "/əˈkɔːdɪŋ tuː/",
+                      "meaning": "prep. 根据，按照"
+                    },
+                    {
+                      "phrase": "in particular",
+                      "ipa": "/ɪn pəˈtɪkjələ(r)/",
+                      "meaning": "adv. phr. 尤其，特别是"
+                    },
+                    {
+                      "phrase": "measure time",
+                      "ipa": "/ˈmeʒə(r) taɪm/",
+                      "meaning": "v. phr. 计时，测量时间"
+                    }
+                  ]
                 },
                 {
                   "id": "c8-A-2",
@@ -150,7 +167,24 @@
                       "meaning": "（天体）公转；革命"
                     }
                   ],
-                  "zh": "他们以三种自然周期作为历法基础：一是太阳日，以地球自转带来的昼夜交替为标志；二是朔望月，追随月球绕地球运行时的月相变化；三是太阳年，以地球绕日公转所伴随的四季更替来界定。"
+                  "zh": "他们以三种自然周期作为历法基础：一是太阳日，以地球自转带来的昼夜交替为标志；二是朔望月，追随月球绕地球运行时的月相变化；三是太阳年，以地球绕日公转所伴随的四季更替来界定。",
+                  "phrases": [
+                    {
+                      "phrase": "base ... on",
+                      "ipa": "/beɪs ɒn/",
+                      "meaning": "v. phr. 以……为基础"
+                    },
+                    {
+                      "phrase": "light and darkness",
+                      "ipa": "/laɪt ənd ˈdɑːknəs/",
+                      "meaning": "n. phr. 昼夜明暗"
+                    },
+                    {
+                      "phrase": "on its axis",
+                      "ipa": "/ɒn ɪts ˈæksɪs/",
+                      "meaning": "prep. phr. 绕地轴（自转）"
+                    }
+                  ]
                 }
               ]
             },
@@ -174,7 +208,19 @@
                       "meaning": "人造的，人工的"
                     }
                   ],
-                  "zh": "在人工照明发明以前，月亮对人类社会有着更大的影响。"
+                  "zh": "在人工照明发明以前，月亮对人类社会有着更大的影响。",
+                  "phrases": [
+                    {
+                      "phrase": "artificial light",
+                      "ipa": "/ˌɑːtɪˈfɪʃl laɪt/",
+                      "meaning": "n. phr. 人造光"
+                    },
+                    {
+                      "phrase": "social impact",
+                      "ipa": "/ˈsəʊʃl ˈɪmpækt/",
+                      "meaning": "n. phr. 社会影响"
+                    }
+                  ]
                 },
                 {
                   "id": "c8-B-2",
@@ -204,7 +250,24 @@
                       "meaning": "显眼的，引人注目的"
                     }
                   ],
-                  "zh": "而且，尤其对于生活在赤道附近的人们来说，月亮的阴晴圆缺比季节交替更加显而易见。"
+                  "zh": "而且，尤其对于生活在赤道附近的人们来说，月亮的阴晴圆缺比季节交替更加显而易见。",
+                  "phrases": [
+                    {
+                      "phrase": "waxing and waning",
+                      "ipa": "/ˈwæksɪŋ ənd ˈweɪnɪŋ/",
+                      "meaning": "n. phr. 月相盈亏，圆缺"
+                    },
+                    {
+                      "phrase": "in particular",
+                      "ipa": "/ɪn pəˈtɪkjələ(r)/",
+                      "meaning": "adv. phr. 尤其，特别是"
+                    },
+                    {
+                      "phrase": "passing of the seasons",
+                      "ipa": "/ˈpɑːsɪŋ əv ðə ˈsiːznz/",
+                      "meaning": "n. phr. 四季更替"
+                    }
+                  ]
                 },
                 {
                   "id": "c8-B-3",
@@ -228,7 +291,19 @@
                       "meaning": "纬度"
                     }
                   ],
-                  "zh": "因此，在低纬度地区发展起来的历法，更多受到阴历周期而非太阳年的影响。"
+                  "zh": "因此，在低纬度地区发展起来的历法，更多受到阴历周期而非太阳年的影响。",
+                  "phrases": [
+                    {
+                      "phrase": "lower latitudes",
+                      "ipa": "/ˈləʊə(r) ˈlætɪtjuːdz/",
+                      "meaning": "n. phr. 低纬度地区"
+                    },
+                    {
+                      "phrase": "lunar cycle",
+                      "ipa": "/ˈluːnə(r) ˈsaɪkl/",
+                      "meaning": "n. phr. 阴历周期，月相周期"
+                    }
+                  ]
                 },
                 {
                   "id": "c8-B-4",
@@ -252,7 +327,19 @@
                       "meaning": "至关重要的"
                     }
                   ],
-                  "zh": "然而，在实行季节性农业的较北方地区，太阳年则变得更为关键。"
+                  "zh": "然而，在实行季节性农业的较北方地区，太阳年则变得更为关键。",
+                  "phrases": [
+                    {
+                      "phrase": "northern climes",
+                      "ipa": "/ˈnɔːðən klaɪmz/",
+                      "meaning": "n. phr. 北方气候带"
+                    },
+                    {
+                      "phrase": "seasonal agriculture",
+                      "ipa": "/ˈsiːzənl ˈæɡrɪkʌltʃə(r)/",
+                      "meaning": "n. phr. 季节性农耕"
+                    }
+                  ]
                 },
                 {
                   "id": "c8-B-5",
@@ -276,7 +363,19 @@
                       "meaning": "多半，在很大程度上"
                     }
                   ],
-                  "zh": "随着罗马帝国向北扩张，帝国大体上也是围绕太阳年来规划其日常活动日程的。"
+                  "zh": "随着罗马帝国向北扩张，帝国大体上也是围绕太阳年来规划其日常活动日程的。",
+                  "phrases": [
+                    {
+                      "phrase": "expand northward",
+                      "ipa": "/ɪkˈspænd ˈnɔːθwəd/",
+                      "meaning": "v. phr. 向北扩张"
+                    },
+                    {
+                      "phrase": "for the most part",
+                      "ipa": "/fə ðə ˈməʊst pɑːt/",
+                      "meaning": "adv. phr. 大体上，在很大程度上"
+                    }
+                  ]
                 }
               ]
             },
@@ -312,7 +411,19 @@
                       "meaning": "（熟词僻义）接近，近似于"
                     }
                   ],
-                  "zh": "早在罗马帝国出现前几百年，古埃及人就制定出了一套市政历法：一年共有12个月、每月30天，另外再补上5天，使之近似于一个太阳年。"
+                  "zh": "早在罗马帝国出现前几百年，古埃及人就制定出了一套市政历法：一年共有12个月、每月30天，另外再补上5天，使之近似于一个太阳年。",
+                  "phrases": [
+                    {
+                      "phrase": "formulate a calendar",
+                      "ipa": "/ˈfɔːmjuleɪt ə ˈkælɪndə(r)/",
+                      "meaning": "v. phr. 制定历法"
+                    },
+                    {
+                      "phrase": "approximate the solar year",
+                      "ipa": "/əˈprɒksɪmeɪt ðə ˈsəʊlə(r) jɪə(r)/",
+                      "meaning": "v. phr. 接近太阳年长度"
+                    }
+                  ]
                 },
                 {
                   "id": "c8-C-2",
@@ -330,7 +441,19 @@
                       "meaning": "旬星（古埃及每十天观测的特定星群）"
                     }
                   ],
-                  "zh": "每十天为一个周期，都以被称作“旬星”的特定星群的出现作为标志。"
+                  "zh": "每十天为一个周期，都以被称作“旬星”的特定星群的出现作为标志。",
+                  "phrases": [
+                    {
+                      "phrase": "be marked by",
+                      "ipa": "/biː mɑːkt baɪ/",
+                      "meaning": "v. phr. 以……为标志"
+                    },
+                    {
+                      "phrase": "special groups of",
+                      "ipa": "/ˈspeʃl ɡruːps ɒv/",
+                      "meaning": "n. phr. 特定的一组……"
+                    }
+                  ]
                 },
                 {
                   "id": "c8-C-3",
@@ -360,7 +483,24 @@
                       "meaning": "横跨，跨越"
                     }
                   ],
-                  "zh": "每天狼星赶在日出前升起时——这恰好发生在至关重要的尼罗河年度泛滥期前后——人们就能看到12组旬星横跨天际。"
+                  "zh": "每天狼星赶在日出前升起时——这恰好发生在至关重要的尼罗河年度泛滥期前后——人们就能看到12组旬星横跨天际。",
+                  "phrases": [
+                    {
+                      "phrase": "at the rise of",
+                      "ipa": "/æt ðə raɪz ɒv/",
+                      "meaning": "prep. phr. 在……升起之时"
+                    },
+                    {
+                      "phrase": "annual flooding",
+                      "ipa": "/ˈænjuəl ˈflʌdɪŋ/",
+                      "meaning": "n. phr. 一年一度的泛滥"
+                    },
+                    {
+                      "phrase": "span the heavens",
+                      "ipa": "/spæn ðə ˈhevnz/",
+                      "meaning": "v. phr. 横跨天际"
+                    }
+                  ]
                 },
                 {
                   "id": "c8-C-4",
@@ -390,7 +530,24 @@
                       "meaning": "一打，十二个"
                     }
                   ],
-                  "zh": "古埃及人赋予这12组旬星重大的宇宙意义，这也促使他们建立起一套计时制度：将每段黑夜（后来也包括每段白昼）均分为十二等份。"
+                  "zh": "古埃及人赋予这12组旬星重大的宇宙意义，这也促使他们建立起一套计时制度：将每段黑夜（后来也包括每段白昼）均分为十二等份。",
+                  "phrases": [
+                    {
+                      "phrase": "cosmic significance",
+                      "ipa": "/ˈkɒzmɪk sɪɡˈnɪfɪkəns/",
+                      "meaning": "n. phr. 天文/宇宙意义"
+                    },
+                    {
+                      "phrase": "lead sb to do",
+                      "ipa": "/liːd tuː duː/",
+                      "meaning": "v. phr. 促使某人做……"
+                    },
+                    {
+                      "phrase": "divide into",
+                      "ipa": "/dɪˈvaɪd ˈɪntuː/",
+                      "meaning": "v. phr. 把……划分为"
+                    }
+                  ]
                 },
                 {
                   "id": "c8-C-5",
@@ -414,7 +571,19 @@
                       "meaning": "持续时间"
                     }
                   ],
-                  "zh": "这些时段后来被称为“季节时”，因为每个小时的时长会随着四季推移、昼夜长短的改变而变化。"
+                  "zh": "这些时段后来被称为“季节时”，因为每个小时的时长会随着四季推移、昼夜长短的改变而变化。",
+                  "phrases": [
+                    {
+                      "phrase": "become known as",
+                      "ipa": "/bɪˈkʌm nəʊn æz/",
+                      "meaning": "v. phr. 被称为，以……闻名"
+                    },
+                    {
+                      "phrase": "according to",
+                      "ipa": "/əˈkɔːdɪŋ tuː/",
+                      "meaning": "prep. 随着，根据"
+                    }
+                  ]
                 },
                 {
                   "id": "c8-C-6",
@@ -432,7 +601,19 @@
                       "meaning": "昼夜平分点（春分/秋分）"
                     }
                   ],
-                  "zh": "夏天的一小时较长，冬天的一小时较短；唯有在春分和秋分时，昼夜每一小时的时长才完全相等。"
+                  "zh": "夏天的一小时较长，冬天的一小时较短；唯有在春分和秋分时，昼夜每一小时的时长才完全相等。",
+                  "phrases": [
+                    {
+                      "phrase": "spring and autumn equinoxes",
+                      "ipa": "/sprɪŋ ənd ˈɔːtəm ˈiːkwɪnɒksɪz/",
+                      "meaning": "n. phr. 春分与秋分"
+                    },
+                    {
+                      "phrase": "daylight and darkness",
+                      "ipa": "/ˈdeɪlaɪt ənd ˈdɑːknəs/",
+                      "meaning": "n. phr. 白昼与黑夜"
+                    }
+                  ]
                 },
                 {
                   "id": "c8-C-7",
@@ -456,7 +637,19 @@
                       "meaning": "传播，散布（理念、信息等）"
                     }
                   ],
-                  "zh": "“季节时”先是被希腊人采用，之后又由罗马人采纳并传遍欧洲，前前后后共沿用了2500多年。"
+                  "zh": "“季节时”先是被希腊人采用，之后又由罗马人采纳并传遍欧洲，前前后后共沿用了2500多年。",
+                  "phrases": [
+                    {
+                      "phrase": "remain in use",
+                      "ipa": "/rɪˈmeɪn ɪn juːs/",
+                      "meaning": "v. phr. 一直沿用，仍在使用"
+                    },
+                    {
+                      "phrase": "more than",
+                      "ipa": "/mɔː(r) ðæn/",
+                      "meaning": "phr. 超过，多于"
+                    }
+                  ]
                 }
               ]
             },
@@ -486,7 +679,19 @@
                       "meaning": "日晷"
                     }
                   ],
-                  "zh": "为了在白天追踪“季节时”，发明家们造出了日晷，通过太阳投影的长度或方向来指示时间。"
+                  "zh": "为了在白天追踪“季节时”，发明家们造出了日晷，通过太阳投影的长度或方向来指示时间。",
+                  "phrases": [
+                    {
+                      "phrase": "in order to",
+                      "ipa": "/ɪn ˈɔːdə(r) tuː/",
+                      "meaning": "phr. 为了"
+                    },
+                    {
+                      "phrase": "indicate time",
+                      "ipa": "/ˈɪndɪkeɪt taɪm/",
+                      "meaning": "v. phr. 指示时间"
+                    }
+                  ]
                 },
                 {
                   "id": "c8-D-2",
@@ -504,7 +709,19 @@
                       "meaning": "相对应的人或物"
                     }
                   ],
-                  "zh": "与日晷相对应的水钟（刻漏），则是专门用来在夜间测量“季节时”的。"
+                  "zh": "与日晷相对应的水钟（刻漏），则是专门用来在夜间测量“季节时”的。",
+                  "phrases": [
+                    {
+                      "phrase": "be designed to",
+                      "ipa": "/biː dɪˈzaɪnd tuː/",
+                      "meaning": "v. phr. 旨在，被设计用来"
+                    },
+                    {
+                      "phrase": "at night",
+                      "ipa": "/æt naɪt/",
+                      "meaning": "prep. phr. 在夜间"
+                    }
+                  ]
                 },
                 {
                   "id": "c8-D-3",
@@ -528,7 +745,19 @@
                       "meaning": "滴下，滴落"
                     }
                   ],
-                  "zh": "最早的水钟之一就是一个底部附近钻有小孔的盆，水会从这个小孔一滴滴往外渗漏。"
+                  "zh": "最早的水钟之一就是一个底部附近钻有小孔的盆，水会从这个小孔一滴滴往外渗漏。",
+                  "phrases": [
+                    {
+                      "phrase": "near the bottom",
+                      "ipa": "/nɪə(r) ðə ˈbɒtəm/",
+                      "meaning": "prep. phr. 在底部附近"
+                    },
+                    {
+                      "phrase": "drip out",
+                      "ipa": "/drɪp aʊt/",
+                      "meaning": "v. phr. 滴出，渗漏出来"
+                    }
+                  ]
                 },
                 {
                   "id": "c8-D-4",
@@ -558,7 +787,24 @@
                       "meaning": "刻，铭刻"
                     }
                   ],
-                  "zh": "不断下降的水位指示着时间的流逝：每当水面降到内壁刻好的时刻线以下，就说明又过去了一个小时。"
+                  "zh": "不断下降的水位指示着时间的流逝：每当水面降到内壁刻好的时刻线以下，就说明又过去了一个小时。",
+                  "phrases": [
+                    {
+                      "phrase": "water level",
+                      "ipa": "/ˈwɔːtə(r) ˈlevl/",
+                      "meaning": "n. phr. 水位"
+                    },
+                    {
+                      "phrase": "dip below",
+                      "ipa": "/dɪp bɪˈləʊ/",
+                      "meaning": "v. phr. 降到……以下"
+                    },
+                    {
+                      "phrase": "inscribe on",
+                      "ipa": "/ɪnˈskraɪb ɒn/",
+                      "meaning": "v. phr. 刻在……上"
+                    }
+                  ]
                 },
                 {
                   "id": "c8-D-5",
@@ -582,7 +828,19 @@
                       "meaning": "地中海（地区）"
                     }
                   ],
-                  "zh": "尽管这些装置在地中海周边地区运行得不错，但在经常多云甚至严寒结冰的北欧天气里，它们却未必总能靠得住。"
+                  "zh": "尽管这些装置在地中海周边地区运行得不错，但在经常多云甚至严寒结冰的北欧天气里，它们却未必总能靠得住。",
+                  "phrases": [
+                    {
+                      "phrase": "perform satisfactorily",
+                      "ipa": "/pəˈfɔːm ˌsætɪsˈfæktərəli/",
+                      "meaning": "v. phr. 运行令人满意"
+                    },
+                    {
+                      "phrase": "depend on",
+                      "ipa": "/dɪˈpend ɒn/",
+                      "meaning": "v. phr. 依赖，指望"
+                    }
+                  ]
                 }
               ]
             },
@@ -612,7 +870,19 @@
                       "meaning": "适合于"
                     }
                   ],
-                  "zh": "机械钟的出现意味着：虽然它经过调校也能保持“季节时”，但它天生还是更适合计量长度相等的小时。"
+                  "zh": "机械钟的出现意味着：虽然它经过调校也能保持“季节时”，但它天生还是更适合计量长度相等的小时。",
+                  "phrases": [
+                    {
+                      "phrase": "mechanical clock",
+                      "ipa": "/məˈkænɪkl klɒk/",
+                      "meaning": "n. phr. 机械钟"
+                    },
+                    {
+                      "phrase": "be suited to",
+                      "ipa": "/biː ˈsuːtɪd tuː/",
+                      "meaning": "adj. phr. 适合于……"
+                    }
+                  ]
                 },
                 {
                   "id": "c8-E-2",
@@ -636,7 +906,19 @@
                       "meaning": "演变，逐步发展出"
                     }
                   ],
-                  "zh": "然而，随之而来的问题是从什么时候开始计时；因此，到了14世纪初，好几套不同的计时系统演变了出来。"
+                  "zh": "然而，随之而来的问题是从什么时候开始计时；因此，到了14世纪初，好几套不同的计时系统演变了出来。",
+                  "phrases": [
+                    {
+                      "phrase": "a number of",
+                      "ipa": "/ə ˈnʌmbə(r) ɒv/",
+                      "meaning": "phr. 若干，多种"
+                    },
+                    {
+                      "phrase": "begin counting",
+                      "ipa": "/bɪˈɡɪn ˈkaʊntɪŋ/",
+                      "meaning": "v. phr. 开始计数/计时"
+                    }
+                  ]
                 },
                 {
                   "id": "c8-E-3",
@@ -660,7 +942,19 @@
                       "meaning": "天文学的"
                     }
                   ],
-                  "zh": "这些把一天划分为24等份的方案因计数起点不同而各不相同：意大利时从日落算起，巴比伦时从日出算起，天文时从正午算起，而德国部分大型公共时钟所用的“大钟时”则从午夜算起。"
+                  "zh": "这些把一天划分为24等份的方案因计数起点不同而各不相同：意大利时从日落算起，巴比伦时从日出算起，天文时从正午算起，而德国部分大型公共时钟所用的“大钟时”则从午夜算起。",
+                  "phrases": [
+                    {
+                      "phrase": "vary according to",
+                      "ipa": "/ˈveəri əˈkɔːdɪŋ tuː/",
+                      "meaning": "v. phr. 根据……而变化"
+                    },
+                    {
+                      "phrase": "at sunset / at midday",
+                      "ipa": "/æt ˈsʌnset/",
+                      "meaning": "prep. phr. 在日落时 / 在正午"
+                    }
+                  ]
                 },
                 {
                   "id": "c8-E-4",
@@ -684,7 +978,24 @@
                       "meaning": "开始（正式用词）"
                     }
                   ],
-                  "zh": "最终，这些体系都被“小钟时”（也叫法国时）取代了——它把一天分成两个从午夜开始算起的12小时阶段。"
+                  "zh": "最终，这些体系都被“小钟时”（也叫法国时）取代了——它把一天分成两个从午夜开始算起的12小时阶段。",
+                  "phrases": [
+                    {
+                      "phrase": "be superseded by",
+                      "ipa": "/biː ˌsuːpəˈsiːdɪd baɪ/",
+                      "meaning": "v. phr. 被……取代"
+                    },
+                    {
+                      "phrase": "split ... into",
+                      "ipa": "/splɪt ˈɪntuː/",
+                      "meaning": "v. phr. 把……分成"
+                    },
+                    {
+                      "phrase": "commence at",
+                      "ipa": "/kəˈmens æt/",
+                      "meaning": "v. phr. 从……开始"
+                    }
+                  ]
                 }
               ]
             },
@@ -708,7 +1019,19 @@
                       "meaning": "重锤驱动的"
                     }
                   ],
-                  "zh": "有记载的最早一座重锤驱动机械钟，于1283年建在英国的贝德福德郡。"
+                  "zh": "有记载的最早一座重锤驱动机械钟，于1283年建在英国的贝德福德郡。",
+                  "phrases": [
+                    {
+                      "phrase": "earliest recorded",
+                      "ipa": "/ˈɜːliɪst rɪˈkɔːdɪd/",
+                      "meaning": "adj. phr. 有记录以来最早的"
+                    },
+                    {
+                      "phrase": "weight-driven",
+                      "ipa": "/weɪt ˈdrɪvn/",
+                      "meaning": "adj. 重锤驱动的"
+                    }
+                  ]
                 },
                 {
                   "id": "c8-F-2",
@@ -750,7 +1073,24 @@
                       "meaning": "擒纵机构（控制时钟走时节奏的核心部件）"
                     }
                   ],
-                  "zh": "这种新型计时器真正具有革命性的一点，既不是提供动力的下坠重锤，也不是负责传输动力、早已问世至少1300年的齿轮，而是一个名叫“擒纵机构”的部件。"
+                  "zh": "这种新型计时器真正具有革命性的一点，既不是提供动力的下坠重锤，也不是负责传输动力、早已问世至少1300年的齿轮，而是一个名叫“擒纵机构”的部件。",
+                  "phrases": [
+                    {
+                      "phrase": "neither ... nor ...",
+                      "ipa": "/ˈnaɪðə(r) ... nɔː(r)/",
+                      "meaning": "conj. 既不是……也不是……"
+                    },
+                    {
+                      "phrase": "motive force",
+                      "ipa": "/ˈməʊtɪv fɔːs/",
+                      "meaning": "n. phr. 驱动力，动力"
+                    },
+                    {
+                      "phrase": "be around",
+                      "ipa": "/biː əˈraʊnd/",
+                      "meaning": "v. phr. 已经存在，出现"
+                    }
+                  ]
                 },
                 {
                   "id": "c8-F-3",
@@ -792,7 +1132,19 @@
                       "meaning": "主发条"
                     }
                   ],
-                  "zh": "到了15世纪初，人们发明了螺旋发条或均力圆锥轮，使得即便在主发条张力不断变化的情况下，依然能向计时器齿轮提供恒定不变的驱动力。"
+                  "zh": "到了15世纪初，人们发明了螺旋发条或均力圆锥轮，使得即便在主发条张力不断变化的情况下，依然能向计时器齿轮提供恒定不变的驱动力。",
+                  "phrases": [
+                    {
+                      "phrase": "coiled spring",
+                      "ipa": "/kɔɪld sprɪŋ/",
+                      "meaning": "n. phr. 发条，盘簧"
+                    },
+                    {
+                      "phrase": "constant force",
+                      "ipa": "/ˈkɒnstənt fɔːs/",
+                      "meaning": "n. phr. 恒定力量"
+                    }
+                  ]
                 },
                 {
                   "id": "c8-F-4",
@@ -822,7 +1174,19 @@
                       "meaning": "弧，弧线"
                     }
                   ],
-                  "zh": "到16世纪时，摆钟已经问世，但它的钟摆摆动幅度过大，因此运行效率并不高。"
+                  "zh": "到16世纪时，摆钟已经问世，但它的钟摆摆动幅度过大，因此运行效率并不高。",
+                  "phrases": [
+                    {
+                      "phrase": "pendulum clock",
+                      "ipa": "/ˈpendjələm klɒk/",
+                      "meaning": "n. phr. 摆钟"
+                    },
+                    {
+                      "phrase": "swing in a large arc",
+                      "ipa": "/swɪŋ ɪn ə lɑːdʒ ɑːk/",
+                      "meaning": "v. phr. 以大弧度摆动"
+                    }
+                  ]
                 }
               ]
             },
@@ -846,7 +1210,19 @@
                       "meaning": "变体，改良版，变化形式"
                     }
                   ],
-                  "zh": "为了解决这个问题，1670年英国人在原有擒纵机构的基础上发明了一种改良装置。"
+                  "zh": "为了解决这个问题，1670年英国人在原有擒纵机构的基础上发明了一种改良装置。",
+                  "phrases": [
+                    {
+                      "phrase": "address this",
+                      "ipa": "/əˈdres ðɪs/",
+                      "meaning": "v. phr. 解决这一问题"
+                    },
+                    {
+                      "phrase": "a variation on",
+                      "ipa": "/ə ˌveəriˈeɪʃn ɒn/",
+                      "meaning": "n. phr. ……的变体/改进版"
+                    }
+                  ]
                 },
                 {
                   "id": "c8-G-2",
@@ -864,7 +1240,19 @@
                       "meaning": "基于杠杆原理的"
                     }
                   ],
-                  "zh": "它被称作“锚式擒纵机构”，是一种外形酷似船锚的杠杆装置。"
+                  "zh": "它被称作“锚式擒纵机构”，是一种外形酷似船锚的杠杆装置。",
+                  "phrases": [
+                    {
+                      "phrase": "lever-based device",
+                      "ipa": "/ˈliːvə(r) beɪst dɪˈvaɪs/",
+                      "meaning": "n. phr. 杠杆式装置"
+                    },
+                    {
+                      "phrase": "shaped like",
+                      "ipa": "/ʃeɪpt laɪk/",
+                      "meaning": "adj. phr. 形状像……的"
+                    }
+                  ]
                 },
                 {
                   "id": "c8-G-3",
@@ -894,7 +1282,24 @@
                       "meaning": "进而，相应地"
                     }
                   ],
-                  "zh": "钟摆的运动会带动这一装置来回摇摆，使其卡住并随后释放擒纵轮的每一个轮齿，从而让擒纵轮每次都精确转动一个固定幅度。"
+                  "zh": "钟摆的运动会带动这一装置来回摇摆，使其卡住并随后释放擒纵轮的每一个轮齿，从而让擒纵轮每次都精确转动一个固定幅度。",
+                  "phrases": [
+                    {
+                      "phrase": "so that",
+                      "ipa": "/səʊ ðæt/",
+                      "meaning": "conj. 以便，从而使"
+                    },
+                    {
+                      "phrase": "in turn",
+                      "ipa": "/ɪn tɜːn/",
+                      "meaning": "adv. phr. 继而，反过来"
+                    },
+                    {
+                      "phrase": "a precise amount",
+                      "ipa": "/ə prɪˈsaɪs əˈmaʊnt/",
+                      "meaning": "n. phr. 精确的量/角度"
+                    }
+                  ]
                 },
                 {
                   "id": "c8-G-4",
@@ -912,7 +1317,19 @@
                       "meaning": "允许，使能够"
                     }
                   ],
-                  "zh": "与早期摆钟所用的旧式机构不同，锚式擒纵机构让钟摆只需要在很小的弧度内摆动即可。"
+                  "zh": "与早期摆钟所用的旧式机构不同，锚式擒纵机构让钟摆只需要在很小的弧度内摆动即可。",
+                  "phrases": [
+                    {
+                      "phrase": "unlike",
+                      "ipa": "/ˌʌnˈlaɪk/",
+                      "meaning": "prep. 与……不同"
+                    },
+                    {
+                      "phrase": "permit ... to do",
+                      "ipa": "/pəˈmɪt tuː duː/",
+                      "meaning": "v. phr. 允许/使……能够"
+                    }
+                  ]
                 },
                 {
                   "id": "c8-G-5",
@@ -936,7 +1353,24 @@
                       "meaning": "落地大摆钟，爷爷钟"
                     }
                   ],
-                  "zh": "此外，这项发明让每秒摆动一次的长钟摆得以使用，进而催生出一种全新的落地式钟壳设计，也就是后来大家常说的“爷爷钟”（落地大摆钟）。"
+                  "zh": "此外，这项发明让每秒摆动一次的长钟摆得以使用，进而催生出一种全新的落地式钟壳设计，也就是后来大家常说的“爷爷钟”（落地大摆钟）。",
+                  "phrases": [
+                    {
+                      "phrase": "once a second",
+                      "ipa": "/wʌns ə ˈsekənd/",
+                      "meaning": "adv. phr. 每秒一次"
+                    },
+                    {
+                      "phrase": "lead to",
+                      "ipa": "/liːd tuː/",
+                      "meaning": "v. phr. 导致，催生"
+                    },
+                    {
+                      "phrase": "become known as",
+                      "ipa": "/bɪˈkʌm nəʊn æz/",
+                      "meaning": "v. phr. 被称为"
+                    }
+                  ]
                 }
               ]
             },
@@ -966,7 +1400,19 @@
                       "meaning": "定下节拍，控制运行节奏"
                     }
                   ],
-                  "zh": "如今，高度精确的计时仪器为绝大多数电子设备设定着运行节拍。"
+                  "zh": "如今，高度精确的计时仪器为绝大多数电子设备设定着运行节拍。",
+                  "phrases": [
+                    {
+                      "phrase": "timekeeping instruments",
+                      "ipa": "/ˈtaɪmkiːpɪŋ ˈɪnstrəmənts/",
+                      "meaning": "n. phr. 计时仪器"
+                    },
+                    {
+                      "phrase": "set the beat for",
+                      "ipa": "/set ðə biːt fɔː(r)/",
+                      "meaning": "v. phr. 为……设定节拍/基准"
+                    }
+                  ]
                 },
                 {
                   "id": "c8-H-2",
@@ -984,7 +1430,19 @@
                       "meaning": "石英晶体的"
                     }
                   ],
-                  "zh": "几乎所有计算机内部都配有一个石英晶体时钟，用来规范和协调其运行。"
+                  "zh": "几乎所有计算机内部都配有一个石英晶体时钟，用来规范和协调其运行。",
+                  "phrases": [
+                    {
+                      "phrase": "quartz-crystal clock",
+                      "ipa": "/kwɔːts ˈkrɪstl klɒk/",
+                      "meaning": "n. phr. 石英晶体钟"
+                    },
+                    {
+                      "phrase": "regulate operation",
+                      "ipa": "/ˈreɡjuleɪt ˌɒpəˈreɪʃn/",
+                      "meaning": "v. phr. 调控运行"
+                    }
+                  ]
                 },
                 {
                   "id": "c8-H-3",
@@ -1020,7 +1478,24 @@
                       "meaning": "配电网络，电网"
                     }
                   ],
-                  "zh": "不仅如此，全球定位系统（GPS）卫星向地面发回的时间信号，不仅能够校准精密导航设备的运行功能，也同样为手机、即时股票交易系统以及全国配电网络提供授时校准。"
+                  "zh": "不仅如此，全球定位系统（GPS）卫星向地面发回的时间信号，不仅能够校准精密导航设备的运行功能，也同样为手机、即时股票交易系统以及全国配电网络提供授时校准。",
+                  "phrases": [
+                    {
+                      "phrase": "not only ... (but) as well",
+                      "ipa": "/nɒt ˈəʊnli ... æz wel/",
+                      "meaning": "conj. 不仅……而且……"
+                    },
+                    {
+                      "phrase": "beam down from",
+                      "ipa": "/biːm daʊn frɒm/",
+                      "meaning": "v. phr. 从……向下发射（信号）"
+                    },
+                    {
+                      "phrase": "power-distribution grids",
+                      "ipa": "/ˈpaʊə(r) ˌdɪstrɪˈbjuːʃn ɡrɪdz/",
+                      "meaning": "n. phr. 输配电网"
+                    }
+                  ]
                 },
                 {
                   "id": "c8-H-4",
@@ -1050,7 +1525,24 @@
                       "meaning": "依赖，依靠"
                     }
                   ],
-                  "zh": "这些基于时间的技术已经变得与人们的日常生活密不可分，以至于往往只有在它们失灵停摆的时候，我们才会意识到自己对它们的依赖究竟有多深。"
+                  "zh": "这些基于时间的技术已经变得与人们的日常生活密不可分，以至于往往只有在它们失灵停摆的时候，我们才会意识到自己对它们的依赖究竟有多深。",
+                  "phrases": [
+                    {
+                      "phrase": "become integral to",
+                      "ipa": "/bɪˈkʌm ˈɪntɪɡrəl tuː/",
+                      "meaning": "v. phr. 成为……不可或缺的一部分"
+                    },
+                    {
+                      "phrase": "day-to-day existence",
+                      "ipa": "/ˌdeɪ tə ˈdeɪ ɪɡˈzɪstəns/",
+                      "meaning": "n. phr. 日常生活"
+                    },
+                    {
+                      "phrase": "dependency on",
+                      "ipa": "/dɪˈpendənsi ɒn/",
+                      "meaning": "n. phr. 对……的依赖"
+                    }
+                  ]
                 }
               ]
             }
@@ -1188,7 +1680,24 @@
                       "meaning": "山坡，山腰"
                     }
                   ],
-                  "zh": "在英格兰山坡地面上刻画巨型图案（即所谓“地画”）的历史，已经延续了三千多年。"
+                  "zh": "在英格兰山坡地面上刻画巨型图案（即所谓“地画”）的历史，已经延续了三千多年。",
+                  "phrases": [
+                    {
+                      "phrase": "take place",
+                      "ipa": "/teɪk pleɪs/",
+                      "meaning": "v. phr. 发生，进行，存在"
+                    },
+                    {
+                      "phrase": "more than",
+                      "ipa": "/mɔː(r) ðæn/",
+                      "meaning": "phr. 超过，多于"
+                    },
+                    {
+                      "phrase": "into the earth",
+                      "ipa": "/ˈɪntuː ði ɜːθ/",
+                      "meaning": "prep. phr. 刻入地面/泥土中"
+                    }
+                  ]
                 },
                 {
                   "id": "c16-1-2",
@@ -1212,7 +1721,19 @@
                       "meaning": "白垩高地 / 白垩丘陵草原"
                     }
                   ],
-                  "zh": "全英格兰各地散布着56处山丘图形，其中绝大多数分布在南部各郡的白垩丘陵地带上。"
+                  "zh": "全英格兰各地散布着56处山丘图形，其中绝大多数分布在南部各郡的白垩丘陵地带上。",
+                  "phrases": [
+                    {
+                      "phrase": "scattered around",
+                      "ipa": "/ˈskætəd əˈraʊnd/",
+                      "meaning": "v. phr. 散落在……各地"
+                    },
+                    {
+                      "phrase": "the vast majority",
+                      "ipa": "/ðə vɑːst məˈdʒɒrəti/",
+                      "meaning": "n. phr. 绝大多数"
+                    }
+                  ]
                 },
                 {
                   "id": "c16-1-3",
@@ -1230,7 +1751,14 @@
                       "meaning": "军团徽章"
                     }
                   ],
-                  "zh": "这些图案的造型包括巨人、骏马、十字架以及军团徽章。"
+                  "zh": "这些图案的造型包括巨人、骏马、十字架以及军团徽章。",
+                  "phrases": [
+                    {
+                      "phrase": "regimental badges",
+                      "ipa": "/ˌredʒɪˈmentl ˈbædʒɪz/",
+                      "meaning": "n. phr. 军队团徽"
+                    }
+                  ]
                 },
                 {
                   "id": "c16-1-4",
@@ -1248,7 +1776,24 @@
                       "meaning": "追溯到……年代，建于……时期"
                     }
                   ],
-                  "zh": "尽管大多数地画的历史不过近三百年左右，但仍有一两处远比这古老得多。"
+                  "zh": "尽管大多数地画的历史不过近三百年左右，但仍有一两处远比这古老得多。",
+                  "phrases": [
+                    {
+                      "phrase": "the majority of",
+                      "ipa": "/ðə məˈdʒɒrəti ɒv/",
+                      "meaning": "phr. 大多数……"
+                    },
+                    {
+                      "phrase": "date within",
+                      "ipa": "/deɪt wɪˈðɪn/",
+                      "meaning": "v. phr. 追溯到……以内"
+                    },
+                    {
+                      "phrase": "or so",
+                      "ipa": "/ɔː(r) səʊ/",
+                      "meaning": "adv. phr. 左右，大约"
+                    }
+                  ]
                 }
               ]
             },
@@ -1272,7 +1817,14 @@
                       "meaning": "神秘的，难以捉摸的"
                     }
                   ],
-                  "zh": "这些图案中最负盛名、或许也最为神秘的，便是位于牛津郡的厄芬顿白马。"
+                  "zh": "这些图案中最负盛名、或许也最为神秘的，便是位于牛津郡的厄芬顿白马。",
+                  "phrases": [
+                    {
+                      "phrase": "the most famous of",
+                      "ipa": "/ðə məʊst ˈfeɪməs ɒv/",
+                      "meaning": "phr. ……中最著名的"
+                    }
+                  ]
                 },
                 {
                   "id": "c16-2-2",
@@ -1296,7 +1848,19 @@
                       "meaning": "认定，指定，划归"
                     }
                   ],
-                  "zh": "近期重新测定年代后发现，这匹白马甚至比人们先前认定的古老“前罗马铁器时代”还要更早。"
+                  "zh": "近期重新测定年代后发现，这匹白马甚至比人们先前认定的古老“前罗马铁器时代”还要更早。",
+                  "phrases": [
+                    {
+                      "phrase": "be shown to be",
+                      "ipa": "/biː ʃəʊn tuː biː/",
+                      "meaning": "v. phr. 被证明是"
+                    },
+                    {
+                      "phrase": "previously assigned",
+                      "ipa": "/ˈpriːviəsli əˈsaɪnd/",
+                      "meaning": "adj. phr. 此前断定的，原先划定的"
+                    }
+                  ]
                 },
                 {
                   "id": "c16-2-3",
@@ -1320,7 +1884,14 @@
                       "meaning": "神秘莫测的，费解的"
                     }
                   ],
-                  "zh": "相比之下，更具争议的则是苏塞克斯郡神秘地画“威明顿长人”的建造年代。"
+                  "zh": "相比之下，更具争议的则是苏塞克斯郡神秘地画“威明顿长人”的建造年代。",
+                  "phrases": [
+                    {
+                      "phrase": "more controversial is",
+                      "ipa": "/mɔː(r) ˌkɒntrəˈvɜːʃl ɪz/",
+                      "meaning": "phr. 更具争议的是（表语倒装）"
+                    }
+                  ]
                 },
                 {
                   "id": "c16-2-4",
@@ -1350,7 +1921,19 @@
                       "meaning": "小修道院，女修道院"
                     }
                   ],
-                  "zh": "虽然许多历史学家坚信这处人像属于史前时期，但也有学者认为它出自附近修道院一位极富艺术天赋的修士之手，创作于11至15世纪之间。"
+                  "zh": "虽然许多历史学家坚信这处人像属于史前时期，但也有学者认为它出自附近修道院一位极富艺术天赋的修士之手，创作于11至15世纪之间。",
+                  "phrases": [
+                    {
+                      "phrase": "be convinced (that)",
+                      "ipa": "/biː kənˈvɪnst/",
+                      "meaning": "adj. phr. 确信，深信"
+                    },
+                    {
+                      "phrase": "the work of",
+                      "ipa": "/ðə wɜːk ɒv/",
+                      "meaning": "n. phr. ……的作品"
+                    }
+                  ]
                 }
               ]
             },
@@ -1380,7 +1963,19 @@
                       "meaning": "闪亮的，洁白发亮的"
                     }
                   ],
-                  "zh": "刻画这些庞大图形的方法其实很简单，就是铲除表面覆盖的草皮，露出下面闪闪发亮的白色白垩层。"
+                  "zh": "刻画这些庞大图形的方法其实很简单，就是铲除表面覆盖的草皮，露出下面闪闪发亮的白色白垩层。",
+                  "phrases": [
+                    {
+                      "phrase": "overlying grass",
+                      "ipa": "/ˌəʊvəˈlaɪɪŋ ɡrɑːs/",
+                      "meaning": "n. phr. 表面覆盖的草皮"
+                    },
+                    {
+                      "phrase": "gleaming white chalk",
+                      "ipa": "/ˈɡliːmɪŋ waɪt tʃɔːk/",
+                      "meaning": "n. phr. 泛着亮光的白垩岩"
+                    }
+                  ]
                 },
                 {
                   "id": "c16-3-2",
@@ -1398,7 +1993,19 @@
                       "meaning": "擦洗，彻底清理（草皮、污垢）"
                     }
                   ],
-                  "zh": "然而，若没有规模可观的一批人定期加以清理和铲刷，青草很快就会再次长满整幅地画。"
+                  "zh": "然而，若没有规模可观的一批人定期加以清理和铲刷，青草很快就会再次长满整幅地画。",
+                  "phrases": [
+                    {
+                      "phrase": "grow over",
+                      "ipa": "/ɡrəʊ ˈəʊvə(r)/",
+                      "meaning": "v. phr. 长满，覆盖"
+                    },
+                    {
+                      "phrase": "a fairly large team of",
+                      "ipa": "/ə ˈfeəli lɑːdʒ tiːm ɒv/",
+                      "meaning": "n. phr. 相当大规模的一群人"
+                    }
+                  ]
                 },
                 {
                   "id": "c16-3-3",
@@ -1428,7 +2035,24 @@
                       "meaning": "暴露，显露出来"
                     }
                   ],
-                  "zh": "绝大多数山丘地画之所以消失，原因之一在于：一旦与这些图形相关的传统渐渐消逝，人们便不再想起、也懒得再去铲除杂草以显露底下的白垩轮廓。"
+                  "zh": "绝大多数山丘地画之所以消失，原因之一在于：一旦与这些图形相关的传统渐渐消逝，人们便不再想起、也懒得再去铲除杂草以显露底下的白垩轮廓。",
+                  "phrases": [
+                    {
+                      "phrase": "associated with",
+                      "ipa": "/əˈsəʊsieɪtɪd wɪð/",
+                      "meaning": "adj. phr. 与……相关的"
+                    },
+                    {
+                      "phrase": "bother to do",
+                      "ipa": "/ˈbɒðə(r) tuː duː/",
+                      "meaning": "v. phr. 费心去做……"
+                    },
+                    {
+                      "phrase": "clear away",
+                      "ipa": "/klɪə(r) əˈweɪ/",
+                      "meaning": "v. phr. 清除，清理掉"
+                    }
+                  ]
                 },
                 {
                   "id": "c16-3-4",
@@ -1446,7 +2070,19 @@
                       "meaning": "轮廓，外框线"
                     }
                   ],
-                  "zh": "此外，在数百年的时间里，图案的轮廓有时还会走样，这是因为人们清理时并不总是精准地沿着原位置下铲，久而久之便与最初的地画形状有所偏离。"
+                  "zh": "此外，在数百年的时间里，图案的轮廓有时还会走样，这是因为人们清理时并不总是精准地沿着原位置下铲，久而久之便与最初的地画形状有所偏离。",
+                  "phrases": [
+                    {
+                      "phrase": "due to",
+                      "ipa": "/djuː tuː/",
+                      "meaning": "prep. phr. 由于，因为"
+                    },
+                    {
+                      "phrase": "over hundreds of years",
+                      "ipa": "/ˈəʊvə(r) ˈhʌndrədz əv jɪəz/",
+                      "meaning": "prep. phr. 在数百年间"
+                    }
+                  ]
                 },
                 {
                   "id": "c16-3-5",
@@ -1482,7 +2118,24 @@
                       "meaning": "数千年（millennium 的复数）"
                     }
                   ],
-                  "zh": "时至今日，英格兰居然还有古代山丘地画留存下来，这一事实本身就充分证明了当地风俗与信仰强大的生命力和延续性——至少就其中一例来看，这样的习俗必定已绵延了数千年。"
+                  "zh": "时至今日，英格兰居然还有古代山丘地画留存下来，这一事实本身就充分证明了当地风俗与信仰强大的生命力和延续性——至少就其中一例来看，这样的习俗必定已绵延了数千年。",
+                  "phrases": [
+                    {
+                      "phrase": "be testament to",
+                      "ipa": "/biː ˈtestəmənt tuː/",
+                      "meaning": "v. phr. 是……的明证"
+                    },
+                    {
+                      "phrase": "at all",
+                      "ipa": "/æt ɔːl/",
+                      "meaning": "adv. phr. 竟然还，居然"
+                    },
+                    {
+                      "phrase": "stretch back over",
+                      "ipa": "/stretʃ bæk ˈəʊvə(r)/",
+                      "meaning": "v. phr. 追溯跨越……之久"
+                    }
+                  ]
                 }
               ]
             },
@@ -1524,7 +2177,19 @@
                       "meaning": "有鸟喙状嘴的"
                     }
                   ],
-                  "zh": "厄芬顿白马是一种独树一帜、高度风格化的骏马造型，由修长流畅的马背、纤细且呈分段感的四条腿、迎风飘逸的长尾，以及一个犹如鸟喙般的头部构成。"
+                  "zh": "厄芬顿白马是一种独树一帜、高度风格化的骏马造型，由修长流畅的马背、纤细且呈分段感的四条腿、迎风飘逸的长尾，以及一个犹如鸟喙般的头部构成。",
+                  "phrases": [
+                    {
+                      "phrase": "stylised representation",
+                      "ipa": "/ˈstaɪlaɪzd ˌreprɪzenˈteɪʃn/",
+                      "meaning": "n. phr. 风格化造型，艺术表现"
+                    },
+                    {
+                      "phrase": "consist of",
+                      "ipa": "/kənˈsɪst ɒv/",
+                      "meaning": "v. phr. 由……组成"
+                    }
+                  ]
                 },
                 {
                   "id": "c16-4-2",
@@ -1542,7 +2207,14 @@
                       "meaning": "融入，融化消隐于……之中"
                     }
                   ],
-                  "zh": "这尊线条优雅的生灵几乎融进了周围的山水景致之中。"
+                  "zh": "这尊线条优雅的生灵几乎融进了周围的山水景致之中。",
+                  "phrases": [
+                    {
+                      "phrase": "melt into the landscape",
+                      "ipa": "/melt ˈɪntuː ðə ˈlændskeɪp/",
+                      "meaning": "v. phr. 融进地貌风景中"
+                    }
+                  ]
                 },
                 {
                   "id": "c16-4-3",
@@ -1578,7 +2250,24 @@
                       "meaning": "（熟词僻义）小道，古道"
                     }
                   ],
-                  "zh": "这匹白马坐落在距离厄芬顿村2.5公里的一处陡坡上，紧邻青铜时代晚期（约公元前7世纪）的厄芬顿城堡山丘堡垒，下方不远处则是新石器时代的长途古道“山脊之路”。"
+                  "zh": "这匹白马坐落在距离厄芬顿村2.5公里的一处陡坡上，紧邻青铜时代晚期（约公元前7世纪）的厄芬顿城堡山丘堡垒，下方不远处则是新石器时代的长途古道“山脊之路”。",
+                  "phrases": [
+                    {
+                      "phrase": "be situated ... from",
+                      "ipa": "/biː ˈsɪtʃueɪtɪd frɒm/",
+                      "meaning": "v. phr. 坐落在距……处"
+                    },
+                    {
+                      "phrase": "close to",
+                      "ipa": "/kləʊs tuː/",
+                      "meaning": "prep. phr. 靠近，紧邻"
+                    },
+                    {
+                      "phrase": "long-distance track",
+                      "ipa": "/ˌlɒŋ ˈdɪstəns træk/",
+                      "meaning": "n. phr. 长途古道"
+                    }
+                  ]
                 }
               ]
             },
@@ -1602,7 +2291,19 @@
                       "meaning": "墓冢，古坟堆"
                     }
                   ],
-                  "zh": "厄芬顿白马周围同样环绕着诸多青铜时代的墓冢。"
+                  "zh": "厄芬顿白马周围同样环绕着诸多青铜时代的墓冢。",
+                  "phrases": [
+                    {
+                      "phrase": "be surrounded by",
+                      "ipa": "/biː səˈraʊndɪd baɪ/",
+                      "meaning": "v. phr. 被……环绕"
+                    },
+                    {
+                      "phrase": "burial mounds",
+                      "ipa": "/ˈberiəl maʊndz/",
+                      "meaning": "n. phr. 古墓冢，坟丘"
+                    }
+                  ]
                 },
                 {
                   "id": "c16-5-2",
@@ -1626,7 +2327,24 @@
                       "meaning": "保存完好的"
                     }
                   ],
-                  "zh": "它距离青铜时代的兰伯恩七冢墓地也并不遥远，而那片墓地里其实共有三十多座保存完好的古墓冢。"
+                  "zh": "它距离青铜时代的兰伯恩七冢墓地也并不遥远，而那片墓地里其实共有三十多座保存完好的古墓冢。",
+                  "phrases": [
+                    {
+                      "phrase": "not far from",
+                      "ipa": "/nɒt fɑː(r) frɒm/",
+                      "meaning": "prep. phr. 离……不远"
+                    },
+                    {
+                      "phrase": "consist of",
+                      "ipa": "/kənˈsɪst ɒv/",
+                      "meaning": "v. phr. 包含，由……组成"
+                    },
+                    {
+                      "phrase": "well-preserved",
+                      "ipa": "/ˌwel prɪˈzɜːvd/",
+                      "meaning": "adj. 保存完好的"
+                    }
+                  ]
                 },
                 {
                   "id": "c16-5-3",
@@ -1650,7 +2368,24 @@
                       "meaning": "（熟词僻义）欣赏，领略"
                     }
                   ],
-                  "zh": "这尊雕刻选址的位置非常特别，让人在近处极难看清它的模样；而且就像许多大地艺术一样，它最适合从空中俯瞰欣赏。"
+                  "zh": "这尊雕刻选址的位置非常特别，让人在近处极难看清它的模样；而且就像许多大地艺术一样，它最适合从空中俯瞰欣赏。",
+                  "phrases": [
+                    {
+                      "phrase": "in such a way as to",
+                      "ipa": "/ɪn sʌtʃ ə weɪ æz tuː/",
+                      "meaning": "phr. 以……的方式以至于"
+                    },
+                    {
+                      "phrase": "from close quarters",
+                      "ipa": "/frɒm kləʊs ˈkwɔːtəz/",
+                      "meaning": "prep. phr. 从近处"
+                    },
+                    {
+                      "phrase": "from the air",
+                      "ipa": "/frɒm ði eə(r)/",
+                      "meaning": "prep. phr. 从空中"
+                    }
+                  ]
                 },
                 {
                   "id": "c16-5-4",
@@ -1680,7 +2415,19 @@
                       "meaning": "观感，轮廓印象"
                     }
                   ],
-                  "zh": "尽管如此，在“白马谷”（也就是囊括并因这一神秘造物而得名的山谷）中，依然有某些区域能让人清晰领略到白马相当完整的轮廓。"
+                  "zh": "尽管如此，在“白马谷”（也就是囊括并因这一神秘造物而得名的山谷）中，依然有某些区域能让人清晰领略到白马相当完整的轮廓。",
+                  "phrases": [
+                    {
+                      "phrase": "be named after",
+                      "ipa": "/biː neɪmd ˈɑːftə(r)/",
+                      "meaning": "v. phr. 以……命名"
+                    },
+                    {
+                      "phrase": "gain an impression",
+                      "ipa": "/ɡeɪn ən ɪmˈpreʃn/",
+                      "meaning": "v. phr. 获得观感/印象"
+                    }
+                  ]
                 },
                 {
                   "id": "c16-5-5",
@@ -1698,7 +2445,19 @@
                       "meaning": "多达，远至"
                     }
                   ],
-                  "zh": "事实上，在天气晴朗的日子里，人们从远至30公里外的地方就能望见这处雕刻。"
+                  "zh": "事实上，在天气晴朗的日子里，人们从远至30公里外的地方就能望见这处雕刻。",
+                  "phrases": [
+                    {
+                      "phrase": "on a clear day",
+                      "ipa": "/ɒn ə klɪə(r) deɪ/",
+                      "meaning": "prep. phr. 在晴朗的日子里"
+                    },
+                    {
+                      "phrase": "up to",
+                      "ipa": "/ʌp tuː/",
+                      "meaning": "prep. phr. 高达，远至"
+                    }
+                  ]
                 }
               ]
             },
@@ -1728,7 +2487,19 @@
                       "meaning": "提及，记载"
                     }
                   ],
-                  "zh": "有关厄芬顿有白马的最早文字证据来自公元1070年代，当时附近阿宾登修道院的文献里提到了“白马山”；而首次直接提及白马本身的记录则紧随其后，出现在公元1190年。"
+                  "zh": "有关厄芬顿有白马的最早文字证据来自公元1070年代，当时附近阿宾登修道院的文献里提到了“白马山”；而首次直接提及白马本身的记录则紧随其后，出现在公元1190年。",
+                  "phrases": [
+                    {
+                      "phrase": "earliest evidence of",
+                      "ipa": "/ˈɜːliɪst ˈevɪdəns ɒv/",
+                      "meaning": "n. phr. 关于……的最早证据"
+                    },
+                    {
+                      "phrase": "soon after",
+                      "ipa": "/suːn ˈɑːftə(r)/",
+                      "meaning": "adv. phr. 不久之后"
+                    }
+                  ]
                 },
                 {
                   "id": "c16-6-2",
@@ -1746,7 +2517,19 @@
                       "meaning": "追溯到"
                     }
                   ],
-                  "zh": "然而，人们普遍认为这处地画的历史远比文献记载的要久远得多。"
+                  "zh": "然而，人们普遍认为这处地画的历史远比文献记载的要久远得多。",
+                  "phrases": [
+                    {
+                      "phrase": "be believed to",
+                      "ipa": "/biː bɪˈliːvd tuː/",
+                      "meaning": "v. phr. 被认为，据信"
+                    },
+                    {
+                      "phrase": "date back",
+                      "ipa": "/deɪt bæk/",
+                      "meaning": "v. phr. 追溯到"
+                    }
+                  ]
                 },
                 {
                   "id": "c16-6-3",
@@ -1770,7 +2553,19 @@
                       "meaning": "描绘，刻画，图像"
                     }
                   ],
-                  "zh": "由于厄芬顿白马与公元前1世纪硬币上风格化的骏马图案颇为相似，人们过去一度以为这尊白马必定也诞生于那个时代。"
+                  "zh": "由于厄芬顿白马与公元前1世纪硬币上风格化的骏马图案颇为相似，人们过去一度以为这尊白马必定也诞生于那个时代。",
+                  "phrases": [
+                    {
+                      "phrase": "due to",
+                      "ipa": "/djuː tuː/",
+                      "meaning": "prep. phr. 由于，鉴于"
+                    },
+                    {
+                      "phrase": "date to",
+                      "ipa": "/deɪt tuː/",
+                      "meaning": "v. phr. 追溯到（某时期）"
+                    }
+                  ]
                 }
               ]
             },
@@ -1800,7 +2595,19 @@
                       "meaning": "小组，分队，研究机构"
                     }
                   ],
-                  "zh": "然而在1995年，牛津考古队利用光释光（OSL）技术，对取自白马身躯下层两处土层以及接近底部另一切口处的土壤展开了测年检测。"
+                  "zh": "然而在1995年，牛津考古队利用光释光（OSL）技术，对取自白马身躯下层两处土层以及接近底部另一切口处的土壤展开了测年检测。",
+                  "phrases": [
+                    {
+                      "phrase": "carry out",
+                      "ipa": "/ˈkæri aʊt/",
+                      "meaning": "v. phr. 实施，开展（测试/研究）"
+                    },
+                    {
+                      "phrase": "lower layers",
+                      "ipa": "/ˈləʊə(r) ˈleɪəz/",
+                      "meaning": "n. phr. 较深土层，下层"
+                    }
+                  ]
                 },
                 {
                   "id": "c16-7-2",
@@ -1818,7 +2625,19 @@
                       "meaning": "起源，年代由来"
                     }
                   ],
-                  "zh": "检测结果将其修建年代锁定在公元前1400年至公元前600年之间——换言之，它起源于青铜时代晚期或铁器时代早期。"
+                  "zh": "检测结果将其修建年代锁定在公元前1400年至公元前600年之间——换言之，它起源于青铜时代晚期或铁器时代早期。",
+                  "phrases": [
+                    {
+                      "phrase": "in other words",
+                      "ipa": "/ɪn ˈʌðə(r) wɜːdz/",
+                      "meaning": "adv. phr. 换句话说"
+                    },
+                    {
+                      "phrase": "have ... origin",
+                      "ipa": "/hæv ˈɒrɪdʒɪn/",
+                      "meaning": "v. phr. 起源于……时期"
+                    }
+                  ]
                 }
               ]
             },
@@ -1860,7 +2679,24 @@
                       "meaning": "居民，栖居者"
                     }
                   ],
-                  "zh": "这一年代区间的偏晚阶段恰好能与附近厄芬顿山丘堡垒的驻守时期联系起来，这意味着白马或许是一种部落徽记，用来标记这座堡垒居民的领地范围。"
+                  "zh": "这一年代区间的偏晚阶段恰好能与附近厄芬顿山丘堡垒的驻守时期联系起来，这意味着白马或许是一种部落徽记，用来标记这座堡垒居民的领地范围。",
+                  "phrases": [
+                    {
+                      "phrase": "latter end",
+                      "ipa": "/ˈlætə(r) end/",
+                      "meaning": "n. phr. 后半段，晚期"
+                    },
+                    {
+                      "phrase": "tie ... in with",
+                      "ipa": "/taɪ ɪn wɪð/",
+                      "meaning": "v. phr. 把……与……联系起来"
+                    },
+                    {
+                      "phrase": "tribal emblem",
+                      "ipa": "/ˈtraɪbl ˈembləm/",
+                      "meaning": "n. phr. 部落图腾/徽章"
+                    }
+                  ]
                 },
                 {
                   "id": "c16-8-2",
@@ -1878,7 +2714,14 @@
                       "meaning": "仪式，宗教典礼"
                     }
                   ],
-                  "zh": "另一种可能是，这尊地画是在青铜时代或铁器时代的某次祭祀仪式期间雕琢而成的。"
+                  "zh": "另一种可能是，这尊地画是在青铜时代或铁器时代的某次祭祀仪式期间雕琢而成的。",
+                  "phrases": [
+                    {
+                      "phrase": "carry out",
+                      "ipa": "/ˈkæri aʊt/",
+                      "meaning": "v. phr. 实施，举行"
+                    }
+                  ]
                 },
                 {
                   "id": "c16-8-3",
@@ -1908,7 +2751,19 @@
                       "meaning": "生育力，丰饶多产"
                     }
                   ],
-                  "zh": "一些研究者认为，这匹白马象征着凯尔特人的马神艾波娜——她既作为马匹的守护神受人供奉，也因与繁衍丰饶相关而备受崇拜。"
+                  "zh": "一些研究者认为，这匹白马象征着凯尔特人的马神艾波娜——她既作为马匹的守护神受人供奉，也因与繁衍丰饶相关而备受崇拜。",
+                  "phrases": [
+                    {
+                      "phrase": "see ... as",
+                      "ipa": "/siː æz/",
+                      "meaning": "v. phr. 把……视为"
+                    },
+                    {
+                      "phrase": "associations with",
+                      "ipa": "/əˌsəʊsiˈeɪʃnz wɪð/",
+                      "meaning": "n. phr. 与……的关联/象征"
+                    }
+                  ]
                 },
                 {
                   "id": "c16-8-4",
@@ -1932,7 +2787,14 @@
                       "meaning": "引入，传入"
                     }
                   ],
-                  "zh": "然而，对艾波娜的信仰直到公元1世纪前后才从高卢（即如今的法国）传入不列颠。"
+                  "zh": "然而，对艾波娜的信仰直到公元1世纪前后才从高卢（即如今的法国）传入不列颠。",
+                  "phrases": [
+                    {
+                      "phrase": "be imported from",
+                      "ipa": "/biː ɪmˈpɔːtɪd frɒm/",
+                      "meaning": "v. phr. 从……传入"
+                    }
+                  ]
                 },
                 {
                   "id": "c16-8-5",
@@ -1950,7 +2812,14 @@
                       "meaning": "世纪，百年"
                     }
                   ],
-                  "zh": "这个时间比厄芬顿白马极可能被雕刻出来的年代至少晚了六个世纪。"
+                  "zh": "这个时间比厄芬顿白马极可能被雕刻出来的年代至少晚了六个世纪。",
+                  "phrases": [
+                    {
+                      "phrase": "at least",
+                      "ipa": "/æt liːst/",
+                      "meaning": "adv. phr. 至少"
+                    }
+                  ]
                 },
                 {
                   "id": "c16-8-6",
@@ -1974,7 +2843,19 @@
                       "meaning": "证实，证明"
                     }
                   ],
-                  "zh": "尽管如此，马在青铜时代和铁器时代仍具有极其重大的祭祀与经济意义，这一点从当时珠宝和其他金属器物上的马匹图案便可得到证实。"
+                  "zh": "尽管如此，马在青铜时代和铁器时代仍具有极其重大的祭祀与经济意义，这一点从当时珠宝和其他金属器物上的马匹图案便可得到证实。",
+                  "phrases": [
+                    {
+                      "phrase": "ritual and economic significance",
+                      "ipa": "/ˈrɪtʃuəl ənd ˌiːkəˈnɒmɪk sɪɡˈnɪfɪkəns/",
+                      "meaning": "n. phr. 宗教与经济意义"
+                    },
+                    {
+                      "phrase": "as attested by",
+                      "ipa": "/æz əˈtestɪd baɪ/",
+                      "meaning": "phr. 正如……所证实"
+                    }
+                  ]
                 },
                 {
                   "id": "c16-8-7",
@@ -1998,7 +2879,19 @@
                       "meaning": "神话（体系）"
                     }
                   ],
-                  "zh": "这尊地画也有可能代表本土神话中的某位女神，例如莉安农——在后来的威尔士神话里，她被描绘为一位身着华美金衣、骑乘白马的女子。"
+                  "zh": "这尊地画也有可能代表本土神话中的某位女神，例如莉安农——在后来的威尔士神话里，她被描绘为一位身着华美金衣、骑乘白马的女子。",
+                  "phrases": [
+                    {
+                      "phrase": "native mythology",
+                      "ipa": "/ˈneɪtɪv mɪˈθɒlədʒi/",
+                      "meaning": "n. phr. 本土神话"
+                    },
+                    {
+                      "phrase": "dressed in gold",
+                      "ipa": "/drest ɪn ɡəʊld/",
+                      "meaning": "adj. phr. 身着金衣"
+                    }
+                  ]
                 }
               ]
             },
@@ -2028,7 +2921,24 @@
                       "meaning": "临时性的姿态/表达行为"
                     }
                   ],
-                  "zh": "地画连同与之相关的仪式和象征意义都极易消失，这一事实表明：创作它们的先民或许本就只打算将其作为一种临时性的表达姿态，而非追求永恒。"
+                  "zh": "地画连同与之相关的仪式和象征意义都极易消失，这一事实表明：创作它们的先民或许本就只打算将其作为一种临时性的表达姿态，而非追求永恒。",
+                  "phrases": [
+                    {
+                      "phrase": "along with",
+                      "ipa": "/əˈlɒŋ wɪð/",
+                      "meaning": "prep. phr. 连同，随着"
+                    },
+                    {
+                      "phrase": "be intended to",
+                      "ipa": "/biː ɪnˈtendɪd tuː/",
+                      "meaning": "v. phr. 旨在，原本打算"
+                    },
+                    {
+                      "phrase": "not ... anything more than",
+                      "ipa": "/ˈeniθɪŋ mɔː(r) ðæn/",
+                      "meaning": "phr. 只不过是，仅仅是"
+                    }
+                  ]
                 },
                 {
                   "id": "c16-9-2",
@@ -2046,7 +2956,14 @@
                       "meaning": "减少，降低，削弱"
                     }
                   ],
-                  "zh": "但这并不减损它们的重要价值。"
+                  "zh": "但这并不减损它们的重要价值。",
+                  "phrases": [
+                    {
+                      "phrase": "lessen their importance",
+                      "ipa": "/ˈlesn ðeər ɪmˈpɔːtns/",
+                      "meaning": "v. phr. 削弱它们的重要性"
+                    }
+                  ]
                 },
                 {
                   "id": "c16-9-3",
@@ -2070,7 +2987,14 @@
                       "meaning": "创造者，创作者"
                     }
                   ],
-                  "zh": "这些宏伟的雕刻为我们打开了一扇迷人的窗口，让我们得以一窥先民的精神世界，以及他们是如何看待自己所栖居的那片大地风貌的。"
+                  "zh": "这些宏伟的雕刻为我们打开了一扇迷人的窗口，让我们得以一窥先民的精神世界，以及他们是如何看待自己所栖居的那片大地风貌的。",
+                  "phrases": [
+                    {
+                      "phrase": "a glimpse into",
+                      "ipa": "/ə ɡlɪmps ˈɪntuː/",
+                      "meaning": "n. phr. 一窥，对……的短暂洞察"
+                    }
+                  ]
                 }
               ]
             }

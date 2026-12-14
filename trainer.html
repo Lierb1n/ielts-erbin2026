@@ -12977,10 +12977,10 @@
         const qWord = encodeURIComponent(saveWord.toLowerCase());
         const qSlug = encodeURIComponent(saveWord.toLowerCase().replace(/\\s+/g, '-'));
         const collinsUrl = 'https://www.collinsdictionary.com/dictionary/english/' + qSlug;
+        const oxfordUrl = 'https://www.oxfordlearnersdictionaries.com/definition/english/' + qSlug;
         const cambridgeUrl = 'https://dictionary.cambridge.org/dictionary/english-chinese-simplified/' + qSlug;
         const youdaoUrl = 'https://dict.youdao.com/result?word=' + qWord + '&lang=en';
         const eudicUrl = 'https://dict.eudic.net/dicts/en/' + qWord;
-        const bingUrl = 'https://cn.bing.com/dict/search?q=' + qWord;
         card.innerHTML =
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
             '<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">' +
@@ -13000,16 +13000,17 @@
             ? '<div style="font-size:14px;color:var(--muted);">⏳ 正在结合本句语境查词（自动缓存，下次秒开）...</div>'
             : (
               '<div style="font-size:15.5px;font-weight:800;color:' + (info.isError ? 'var(--crimson)' : 'var(--ink)') + ';margin-bottom:5px;">' + (info.pos && info.meaning && !/^(?:v|n|adj|adv|prep|conj|pron|phr)\./i.test(String(info.meaning).trim()) ? ('<span class="pos-inline-tag">' + esc(info.pos) + '</span> ') : '') + esc(info.meaning || '（暂无中文释义）') + '</div>' +
+              (info.dictNote ? '<div style="font-size:13px;line-height:1.55;color:#1d1d1f;background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:7px 10px;margin:6px 0 7px;"><strong style="color:var(--ink);">📖 柯林斯 / 牛津释义：</strong>' + esc(info.dictNote) + '</div>' : '') +
               (info.contextExplain ? '<div style="font-size:13px;line-height:1.55;color:#1d1d1f;background:var(--cobalt-soft);border:1px solid var(--cobalt-bd);border-radius:10px;padding:7px 10px;margin:6px 0 7px;"><strong style="color:var(--cobalt);">📍 在本句中：</strong>' + esc(info.contextExplain) + '</div>' : '') +
               (info.commonMeanings ? '<div style="font-size:13px;color:var(--ink-2);margin-bottom:4px;">📚 <strong>其他常见义项：</strong>' + esc(info.commonMeanings) + '</div>' : '') +
               (info.collocation ? '<div style="font-size:13px;color:var(--cobalt);font-weight:700;margin-bottom:4px;">🔗 <strong>雅思搭配：</strong>' + esc(info.collocation) + '</div>' : '') +
               (info.memoryTip ? '<div style="font-size:12.5px;color:var(--ink-2);margin-bottom:5px;">💡 ' + esc(info.memoryTip) + '</div>' : '') +
               '<div style="margin-top:6px;display:flex;gap:12px;flex-wrap:wrap;font-size:12px;font-weight:700;">' +
                 '<a href="' + collinsUrl + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">柯林斯词典 ↗</a>' +
+                '<a href="' + oxfordUrl + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">牛津词典 ↗</a>' +
                 '<a href="' + cambridgeUrl + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">剑桥词典 ↗</a>' +
                 '<a href="' + youdaoUrl + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">有道词典 ↗</a>' +
                 '<a href="' + eudicUrl + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">欧路词典 ↗</a>' +
-                '<a href="' + bingUrl + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">必应词典 ↗</a>' +
               '</div>'
             )
           );
@@ -13068,11 +13069,11 @@
             {
               model: cfg.model,
               temperature: 0.2,
-              max_tokens: 650,
+              max_tokens: 1600,
               messages: [
                 {
                   role: 'system',
-                  content: 'You are an authoritative Collins COBUILD English-Chinese dictionary and IELTS reading tutor. Return ONLY valid JSON with these keys: {"lemma":"dictionary base form","ipa":"/uk_ipa/","pos":"part of speech in this sentence (e.g. n./v./adj./adv./prep./conj.)","meaning":"严格参照《柯林斯高阶英汉双解词典》给出该词本身在当前词性下的精准简明中文释义（只译这个词本身，严禁把相邻的形容词或名词吞进来一起翻译，例如 in environmental footprint 中 footprint 应译为“足迹；影响范围”，而不是“环境足迹”）","contextExplain":"用1句自然地道的中文解释该词在这篇短文当前句子中的具体含义、语法形式（如所有格/过去分词/固定搭配的一部分）及所指对象","commonMeanings":"按《柯林斯》词典列出该词其他2-3个高频义项（附词性，如：n. 脚印；n. 占地范围）","collocation":"2个柯林斯/雅思高频实用搭配（含中文）","memoryTip":"1句简洁词根/用法/同义提示"}.'
+                  content: 'You are an authoritative bilingual dictionary combining 《柯林斯高阶英汉双解词典 (Collins COBUILD)》 and 《牛津高阶英汉双解词典 (Oxford Learner\'s)》 for IELTS reading. Return ONLY valid JSON with these keys: {"lemma":"dictionary base form","ipa":"/uk_ipa/","pos":"part of speech in this sentence (e.g. n./v./adj./adv./prep./conj.)","meaning":"严格参照《柯林斯》《牛津》给出该词本身在当前词性下的精准简明中文释义（只译这个词本身，严禁把相邻的形容词或名词吞进来一起翻译，例如 in environmental footprint 中 footprint 应译为“足迹；影响范围”，而不是“环境足迹”）","dictNote":"柯林斯/牛津权威双解核心定义与典型语法用法（35字内）","contextExplain":"用1句自然地道的中文解释该词在这篇短文当前句子中的具体含义、语法形式（如所有格/过去分词/固定搭配的一部分）及所指对象","commonMeanings":"按《柯林斯》《牛津》词典列出该词其他2-3个高频义项（附词性，如：n. 脚印；n. 占地范围）","collocation":"2个柯林斯/牛津高频实用搭配（含中文）","memoryTip":"1句简洁词根/用法/同义提示"}.'
                 },
                 {
                   role: 'user',
@@ -13080,7 +13081,7 @@
                 }
               ]
             },
-            { stream: true, timeoutMs: 25000 }
+            { stream: true, timeoutMs: 30000 }
           );
           const parsed = extractJsonObject(raw);
           if (!parsed || !parsed.meaning) throw new Error('模型未返回释义字段');
@@ -13089,14 +13090,15 @@
             ipa: String(parsed.ipa || '').trim(),
             pos: String(parsed.pos || '').trim(),
             meaning: String(parsed.meaning || '').trim(),
+            dictNote: String(parsed.dictNote || '').trim(),
             contextExplain: String(parsed.contextExplain || '').trim(),
             commonMeanings: String(parsed.commonMeanings || '').trim(),
             collocation: String(parsed.collocation || '').trim(),
             memoryTip: String(parsed.memoryTip || '').trim(),
-            source: '✨ AI 语境精解'
+            source: '✨ 柯林斯/牛津精解'
           };
         } catch (err) {
-          const msg = err.name === 'AbortError' ? '请求超时（25s）' : (err.message || '网络异常');
+          const msg = err.name === 'AbortError' ? '请求超时（30s）' : (err.message || '网络异常');
           return {
             isError: true,
             lemma: cleanWord,
