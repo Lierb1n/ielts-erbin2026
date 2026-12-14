@@ -880,6 +880,22 @@ const htmlTemplate = `<!DOCTYPE html>
       border-radius: 8px;
       padding: 7px 10px;
     }
+    .hw-sent-actions {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 7px;
+    }
+    .hw-sent-actions .hw-zh-toggle {
+      margin-top: 0;
+    }
+    .hw-zh-toggle.is-active {
+      background: var(--cobalt);
+      color: #fff;
+      border-style: solid;
+      border-color: var(--cobalt);
+    }
     .hw-zh-toggle {
       margin-top: 7px;
       font-size: 12.5px;
@@ -1998,6 +2014,8 @@ const htmlTemplate = `<!DOCTYPE html>
       let hwRevealedZh = new Set();
       let hwParaSyntaxOpen = new Set();
       let hwParaSyntaxClosed = new Set();
+      let hwSentSyntaxOpen = new Set();
+      let hwSentSyntaxClosed = new Set();
       let hwPlayingParaKey = '';
       let hwSeqRunId = 0;
       let hwActivePeek = null;
@@ -5162,7 +5180,7 @@ const htmlTemplate = `<!DOCTYPE html>
 
           (para.sentences || []).forEach((s, sIdx) => {
             const sDone = Boolean(doneSMap[s.id]);
-            const showSyntax = isParaSyntax;
+            const showSyntax = isParaSyntax ? !hwSentSyntaxClosed.has(s.id) : hwSentSyntaxOpen.has(s.id);
             const showZh = hwMode === 'full' || hwRevealedZh.has(s.id);
             const sentTransVal = String(transMap[s.id] || '');
             const activeTokIdx = (hwActivePeek && hwActivePeek.sentId === s.id && Number.isFinite(hwActivePeek.tokenIdx))
@@ -5214,10 +5232,12 @@ const htmlTemplate = `<!DOCTYPE html>
               html += '<div class="hw-oral-tip">🗣️ ' + esc(s.oralTip) + '</div>';
             }
 
+            html += '<div class="hw-sent-actions">' +
+              '<button type="button" class="hw-zh-toggle' + (showZh ? ' is-active' : '') + '" data-hwzh="' + esc(s.id) + '">' + (showZh ? '🙈 收起译文' : '👀 核对参考译文') + '</button>' +
+              '<button type="button" class="hw-zh-toggle' + (showSyntax ? ' is-active' : '') + '" data-hwsentsyntax="' + esc(s.id) + '" data-hwsentpk="' + esc(pk) + '">' + (showSyntax ? '🔍 收起主干' : '🔍 主干拆解') + '</button>' +
+            '</div>';
             if (showZh) {
               html += '<div class="hw-zh-box" data-hwzh="' + esc(s.id) + '" style="cursor:pointer;">🇨🇳 ' + esc(s.zh || '') + '</div>';
-            } else {
-              html += '<button type="button" class="hw-zh-toggle" data-hwzh="' + esc(s.id) + '">👀 核对参考译文</button>';
             }
             html += '</div>';
           });
@@ -6113,6 +6133,8 @@ const htmlTemplate = `<!DOCTYPE html>
           hwSelectedParas.clear();
           hwParaSyntaxOpen.clear();
           hwParaSyntaxClosed.clear();
+          hwSentSyntaxOpen.clear();
+          hwSentSyntaxClosed.clear();
           renderHomeworkView();
           return;
         }
@@ -6121,6 +6143,8 @@ const htmlTemplate = `<!DOCTYPE html>
           hwMode = hwModeBtn.getAttribute('data-hwmode') || 'bare';
           hwParaSyntaxOpen.clear();
           hwParaSyntaxClosed.clear();
+          hwSentSyntaxOpen.clear();
+          hwSentSyntaxClosed.clear();
           renderKeepScroll(() => renderHomeworkView());
           return;
         }
@@ -6133,6 +6157,32 @@ const htmlTemplate = `<!DOCTYPE html>
           } else {
             if (hwParaSyntaxOpen.has(pk)) hwParaSyntaxOpen.delete(pk);
             else hwParaSyntaxOpen.add(pk);
+          }
+          const hw = getActiveHomework('reading');
+          const psg = hw && hw.passages ? (hw.passages[hwPassageIdx] || hw.passages[0]) : null;
+          const para = psg && psg.paragraphs ? psg.paragraphs.find(p => (psg.code + '::' + p.para) === pk) : null;
+          if (para && Array.isArray(para.sentences)) {
+            for (const s of para.sentences) {
+              hwSentSyntaxOpen.delete(s.id);
+              hwSentSyntaxClosed.delete(s.id);
+            }
+          }
+          renderKeepScroll(() => renderHomeworkView());
+          return;
+        }
+        const hwSentSyntaxBtn = e.target.closest('[data-hwsentsyntax]');
+        if (hwSentSyntaxBtn) {
+          const sid = hwSentSyntaxBtn.getAttribute('data-hwsentsyntax');
+          const pk = hwSentSyntaxBtn.getAttribute('data-hwsentpk') || '';
+          const isParaSyn = (hwMode === 'syntax' || hwMode === 'full')
+            ? !hwParaSyntaxClosed.has(pk)
+            : hwParaSyntaxOpen.has(pk);
+          if (isParaSyn) {
+            if (hwSentSyntaxClosed.has(sid)) hwSentSyntaxClosed.delete(sid);
+            else hwSentSyntaxClosed.add(sid);
+          } else {
+            if (hwSentSyntaxOpen.has(sid)) hwSentSyntaxOpen.delete(sid);
+            else hwSentSyntaxOpen.add(sid);
           }
           renderKeepScroll(() => renderHomeworkView());
           return;
