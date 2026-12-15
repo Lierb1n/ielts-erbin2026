@@ -82,6 +82,7 @@
 2. **iPhone Mobile Adaptation (Zero Horizontal Scrolling)**:
    - For paired/comparison content (e.g., intensive listening dictation + corrections, vocabulary + meanings), prefer **single-column stacked line-by-line layout** or at most a 2-column compact table (total width ≤ 340px).
    - Strictly forbid multi-column tables with an empty leading column so iPhone Feishu renders completely without horizontal scrolling.
+   - **Unified Intensive Listening Format**: Use Feishu native **ordered list (`1. 2. 3.`)** for dictation sentences and **nested `Tab`-indented child `bullet`** beneath a sentence for colored corrections (red/green/purple), so manual edits in Feishu and API syncs share the exact same structure.
 3. **Feishu-to-App Automatic Vocab Sync Workflow**:
    - Whenever syncing new vocabulary from Feishu (`node ielts7_handbook\src\feishu-api.mjs --pull-new`), automatically collect new entries from `词汇搭配积累 (words)` AND purple (`text_color === 6`, 完全不认识) words/phrases across all `🎧 听力精听 (listening)` subpages.
    - Enroll all newly discovered words into the Web App vocab book strictly following Section 3 & Section 6 standards: 100% standard British spelling, 100% British IPA in `data/ipa-dict.js`, Collins COBUILD authoritative meanings/forms/synonyms/grammar/collocations/examples, concise ≤15-char mnemonic, Studio Neural British audio, and `verify-web.mjs` pass before deploying.

@@ -110,6 +110,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 export async function appendChildren(token, docId, parentBlockId, children, insertIndex = undefined) {
   let idx = insertIndex;
+  const created = [];
   for (let i = 0; i < children.length; i += 50) {
     const chunk = children.slice(i, i + 50);
     const body = { children: chunk };
@@ -117,14 +118,16 @@ export async function appendChildren(token, docId, parentBlockId, children, inse
       body.index = idx;
       idx += chunk.length;
     }
-    await apiReq(
+    const res = await apiReq(
       token,
       'POST',
       `/docx/v1/documents/${encodeURIComponent(docId)}/blocks/${encodeURIComponent(parentBlockId)}/children`,
       body
     );
+    if (Array.isArray(res?.children)) created.push(...res.children);
     if (i + 50 < children.length) await sleep(180);
   }
+  return created;
 }
 
 // ---------- Native Block Builders ----------
@@ -509,11 +512,11 @@ function mapRgbToFeishuColor(hex) {
   const h = String(hex || '').toUpperCase();
   if (!h || h === 'NONE' || h === '000000') return undefined;
   // Feishu docx text_color: 1=red, 2=orange, 3=yellow, 4=green, 5=blue, 6=purple, 7=grey
-  if (h.startsWith('FF00') || h.startsWith('E54C') || h.startsWith('C000') || h.startsWith('D32')) return 1;
+  if (h.startsWith('FF00') || h.startsWith('E54C') || h.startsWith('E539') || h.startsWith('C000') || h.startsWith('D32') || h.startsWith('DC26') || h.startsWith('EF44')) return 1;
   if (h.startsWith('00B0') || h.startsWith('0080') || h.startsWith('2E7D') || h.startsWith('388E')) return 4;
   if (h.startsWith('0070') || h.startsWith('0000FF') || h.startsWith('1976')) return 5;
   if (h.startsWith('7030') || h.startsWith('7B1F') || h.startsWith('800080')) return 6;
-  return 1;
+  return undefined;
 }
 
 function runsToElements(runs) {
@@ -542,7 +545,187 @@ async function replaceDocBody(token, docId, blocksToAppend) {
     await deleteChildrenRange(token, docId, root.block_id, 0, topCount);
   }
   if (blocksToAppend.length > 0) {
-    await appendChildren(token, docId, root.block_id, blocksToAppend);
+    return await appendChildren(token, docId, root.block_id, blocksToAppend);
+  }
+  return [];
+}
+
+async function writeListeningUnified(token, docId, rows) {
+  const legend = para([
+    run(`完整保留原文档标记颜色（共 ${rows.length} 句 · `),
+    run('红色 = 错听', { text_color: 1 }),
+    run(' · '),
+    run('绿色 = 漏听', { text_color: 4 }),
+    run(' · '),
+    run('紫色 = 完全不认识', { text_color: 6 }),
+    run(' · 按 Enter+Tab 在句下缩进核对）')
+  ]);
+  const topBlocks = [legend, ...rows.map(r => ordered(r.dictEls))];
+  const created = await replaceDocBody(token, docId, topBlocks);
+  // created[0] is legend, created[1..n] are the ordered sentence blocks
+  for (let i = 0; i < rows.length; i++) {
+    const corrEls = rows[i].corrEls;
+    const parentBlock = created[i + 1];
+    if (corrEls && corrEls.length > 0 && parentBlock?.block_id) {
+      await appendChildren(token, docId, parentBlock.block_id, [bullet(corrEls)]);
+      await sleep(80);
+    }
+  }
+}
+
+async function fixTalkingDoc(token, talkingJsonPath) {
+  const credPath = path.join(os.homedir(), '.ielts_feishu_cred.json');
+  const cred = JSON.parse(fs.readFileSync(credPath, 'utf8'));
+  const node = await getWikiNode(token, cred.nodes.talking);
+  const docId = node.obj_token;
+  const data = JSON.parse(fs.readFileSync(talkingJsonPath, 'utf8'));
+
+  const buildSection = (heading, list) => {
+    const out = [{ block: h2(heading), children: [] }];
+    for (const item of list) {
+      const mainLine = (item.c0[0] || '').replace(/^\d+\.\s*/, '').trim();
+      const extraC0 = item.c0.slice(1);
+      const childBullets = [
+        ...extraC0.map(ln => bullet(ln)),
+        ...item.c1.map(ln => bullet(ln))
+      ];
+      out.push({ block: ordered([run(mainLine, { bold: true })]), children: childBullets });
+    }
+    return out;
+  };
+
+  const plan = [];
+  if (data.banner) plan.push({ block: quote(data.banner), children: [] });
+  plan.push(...buildSection('#1 Myself', data.myself));
+  plan.push(...buildSection('#2 Family', data.family));
+  if (data.p1_title) {
+    plan.push({ block: h2(data.p1_title), children: [] });
+    if (data.p1[0]) plan.push({ block: bullet([run(data.p1[0], { bold: true })]), children: [] });
+    for (const ans of data.p1.slice(1)) {
+      plan.push({ block: para(ans), children: [] });
+    }
+  }
+
+  const created = await replaceDocBody(token, docId, plan.map(p => p.block));
+  for (let i = 0; i < plan.length; i++) {
+    if (plan[i].children.length > 0 && created[i]?.block_id) {
+      await appendChildren(token, docId, created[i].block_id, plan[i].children);
+      await sleep(80);
+    }
+  }
+  console.log(`✔ Restored 《${node.title}》 (${docId}): ${data.myself.length} + ${data.family.length} sentences + P1 Q&A`);
+}
+
+function stripLeadingPrefix(elements, regex) {
+  const cloned = elements.map(e => ({ text_run: { content: e.text_run.content, text_element_style: { ...(e.text_run.text_element_style || {}) } } }));
+  while (cloned.length > 0) {
+    const first = cloned[0].text_run.content;
+    const stripped = first.replace(regex, '');
+    if (stripped !== first) {
+      cloned[0].text_run.content = stripped;
+      if (cloned[0].text_run.content === '') cloned.shift();
+      else break;
+    } else {
+      break;
+    }
+  }
+  return cloned.filter(e => e.text_run.content !== '');
+}
+
+async function unifyListeningLive(token) {
+  const credPath = path.join(os.homedir(), '.ielts_feishu_cred.json');
+  const cred = JSON.parse(fs.readFileSync(credPath, 'utf8'));
+  const subs = await listWikiChildren(token, cred.wikiSpaceId, cred.nodes.listening);
+
+  for (const sub of subs) {
+    const docId = sub.obj_token;
+    const blocks = await listAllBlocks(token, docId);
+    const map = new Map(blocks.map(b => [b.block_id, b]));
+    const root = blocks.find(b => b.block_id === docId || b.block_type === 1);
+    const topIds = root?.children || [];
+
+    const getEls = b => ((b?.text || b?.ordered || b?.bullet)?.elements || []).filter(e => e.text_run && e.text_run.content !== '');
+    const getTxt = els => els.map(e => e.text_run.content).join('').trim();
+
+    const rows = [];
+    // Parse existing blocks:
+    // Case A: already ordered block (type 13) with nested child bullet(s) -> keep!
+    // Case B: para "N. <dictation>" optionally followed by para "    ↳ 核对：<corr>"
+    // Case C: user-typed ordered blocks (type 13) without children, where next ordered block is either blank ("") or correction line
+    let i = 0;
+    while (i < topIds.length) {
+      const b = map.get(topIds[i]);
+      const els = getEls(b);
+      const txt = getTxt(els);
+
+      // Skip legend line or empty non-ordered blocks
+      if (!txt && b?.block_type !== 13) { i++; continue; }
+      if (txt.includes('完整保留原文档标记颜色')) { i++; continue; }
+
+      if (b?.block_type === 2 && /^\d+\.\s*/.test(txt)) {
+        const dictEls = stripLeadingPrefix(els, /^\d+\.\s*/);
+        let corrEls = [];
+        if (i + 1 < topIds.length) {
+          const nb = map.get(topIds[i + 1]);
+          const nEls = getEls(nb);
+          const nTxt = getTxt(nEls);
+          if (nTxt.startsWith('↳') || nTxt.includes('核对：')) {
+            corrEls = stripLeadingPrefix(nEls, /^\s*↳?\s*核对：\s*/);
+            i++;
+          }
+        }
+        rows.push({ dictEls, corrEls });
+        i++;
+        continue;
+      }
+
+      if (b?.block_type === 13) {
+        if (!txt) { i++; continue; } // skip blank numbered lines (31., 33., 39.)
+        // Check if it already has nested children
+        if ((b.children || []).length > 0) {
+          const childEls = [];
+          for (const cid of b.children) {
+            childEls.push(...getEls(map.get(cid)));
+          }
+          rows.push({ dictEls: els, corrEls: childEls });
+          i++;
+          continue;
+        }
+        // User-typed ordered line: peek next ordered block
+        let corrEls = [];
+        if (i + 1 < topIds.length) {
+          const nb = map.get(topIds[i + 1]);
+          const nEls = getEls(nb);
+          const nTxt = getTxt(nEls);
+          if (nb?.block_type === 13 && nTxt) {
+            // Heuristic: if next ordered line is short/fragment or starts with correction-like text and current line has red/green/blank or ends with ?/.
+            // Specifically in user's C13T1P1: 30(""), 32(""), 38("") had empty lines after them; all paired corrections were immediately followed by non-empty lines!
+            // Check if current line has colored runs or '--', or if next line is non-empty and followed by a new sentence (no blank after current)
+            const hasErrMark = els.some(e => e.text_run.text_element_style?.text_color === 1 || e.text_run.content.includes('--'));
+            const nextHasColor = nEls.some(e => {
+              const c = e.text_run.text_element_style?.text_color;
+              return c === 1 || c === 4 || c === 6;
+            });
+            // In user's C13T1P1, lines 60..83: every non-empty next ordered line whose current line has err/red OR next line has err/purple/red is a correction pair, EXCEPT 66(4,1)+67(1) etc.
+            // Even cleaner: 64 has no blank? Wait: 65 WAS blank! 81 WAS blank! 57 WAS blank! 59 WAS blank!
+            // So whenever current line had NO correction, user hit Enter twice leaving a blank ordered block (57, 59, 65, 81)!
+            // Whenever next block is non-empty ordered AND (hasErrMark || nextHasColor), it IS the correction line!
+            if (hasErrMark || nextHasColor) {
+              corrEls = nEls;
+              i++;
+            }
+          }
+        }
+        rows.push({ dictEls: els, corrEls });
+        i++;
+        continue;
+      }
+
+      i++;
+    }
+
+    await writeListeningUnified(token, docId, rows);
+    console.log(`✔ Unified 《${sub.title}》 (${docId}): ${rows.length} sentences (ordered + Tab-indented child bullets)`);
   }
 }
 
@@ -750,6 +933,14 @@ if (cmd === '--fix-all') {
 } else if (cmd === '--pull-new') {
   const token = await getTenantAccessToken();
   await pullNewVocab(token);
+} else if (cmd === '--fix-talking') {
+  const jsonPath = process.argv[3];
+  if (!jsonPath) throw new Error('Usage: node feishu-api.mjs --fix-talking <talkingJsonPath>');
+  const token = await getTenantAccessToken();
+  await fixTalkingDoc(token, jsonPath);
+} else if (cmd === '--unify-listening') {
+  const token = await getTenantAccessToken();
+  await unifyListeningLive(token);
 } else if (cmd === '--bootstrap-space') {
   const spaceId = process.argv[3];
   const jsonPath = process.argv[4];
