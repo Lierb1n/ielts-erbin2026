@@ -12,6 +12,7 @@ import {
   EXTRA_EXAMPLES
 } from '../data/trainer-data.js';
 import { MEANING_OVERRIDES } from '../data/vocab-meaning-enrich.js';
+import { RELATED_OVERRIDES } from '../data/vocab-related-enrich.js';
 import { SIMPLE_DICTATION_SENTENCES } from '../data/simple-dictation-sentences.js';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
@@ -271,7 +272,7 @@ export async function buildUnifiedVocabEntries() {
       meaning: normalizeMeaningWithPos(word, rawData.pos || '', rawData.meaning || ''),
       status,
       defaultStatus: status,
-      related: rawData.related || '',
+      related: RELATED_OVERRIDES[key] || rawData.related || '',
       mnemonic: rawData.mnemonic || '',
       collocation: colloc,
       collocationTrans: collocTrans,
@@ -525,6 +526,9 @@ export async function buildUnifiedVocabEntries() {
       }
     }
   }
+
+  // Tag 2026-12-15 Feishu red-highlighted existing word(s)
+  recordWordDate('figure', '2026-12-15');
 
   // Finalize normalized date & dates array on every entry (YYYY-MM-DD desc first, 筑基档案 last)
   for (const e of entries) {

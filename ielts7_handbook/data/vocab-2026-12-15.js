@@ -1137,5 +1137,85 @@ export const MODULE_B_NEW_2026_12_15 = [
     example: 'Urban planners must pay particular attention to pedestrian safety near schools.',
     exampleTrans: '城市规划者必须特别关注学校周边的行人安全。',
     note: 'C8T1P1 阅读转入；be particular about（对……挑剔）'
+  },
+
+  // ================= Group C: 12.15 Feishu Red-Highlighted Words (6) =================
+  {
+    word: 'severe',
+    pos: 'adj.',
+    meaning: 'adj. 严重的，剧烈的，严峻的；严厉的，苛刻的',
+    status: 'new',
+    related: '词形：severely / severity；同义词：acute, harsh, extreme, serious；反义词：mild, minor, lenient；语法：[ADJ n.] severe blizzard/shortage/damage',
+    mnemonic: 'sever(严厉)+e→极其严厉的=严重的/剧烈的',
+    collocation: 'severe blizzard / severe shortage',
+    collocationTrans: '强暴风雪 / 严重短缺',
+    example: 'A severe blizzard forced local authorities to suspend all flights and rail services overnight.',
+    exampleTrans: '一场强暴风雪迫使当地政府连夜暂停了所有航班和铁路服务。',
+    note: '12.15 标红新词；雅思写作“严重问题/后果”高频升级词'
+  },
+  {
+    word: 'advertising',
+    pos: 'n.',
+    meaning: 'n. 广告活动，广告业，登广告（不可数名词）',
+    status: 'new',
+    related: '词形：advertise / advertisement / advertiser；同义词：promotion, publicity, marketing；语法：[U] advertising campaign/revenue',
+    mnemonic: 'advertis(做广告)+ing→广告行业与推广活动',
+    collocation: 'advertising campaign / digital advertising',
+    collocationTrans: '广告宣传活动 / 数字广告',
+    example: 'The company launched a nationwide advertising campaign to promote its new electric vehicle.',
+    exampleTrans: '该公司发起了一场全国性的广告宣传活动，以推广其新款电动汽车。',
+    note: '12.15 标红新词；不可数名词（单则具体广告用 advertisement / ad）'
+  },
+  {
+    word: 'against',
+    pos: 'prep.',
+    meaning: 'prep. 反对，违背；不利于；紧靠着；以……为背景',
+    status: 'new',
+    related: '词形：无词形变化；同义词：opposed to, contrary to, versus；反义词：for, in favour of；语法：campaign/argue/protect against sth',
+    mnemonic: 'a+gainst(相对)→站在对面顶着=反对/紧靠',
+    collocation: 'campaign against / protect against',
+    collocationTrans: '发起反对……的运动 / 防范、保护免受',
+    example: 'Environmental groups have long campaigned against single-use plastic packaging.',
+    exampleTrans: '环保组织长期以来一直发起运动反对使用一次性塑料包装。',
+    note: '12.15 标红新词；雅思写作高频搭配：argue against / guard against'
+  },
+  {
+    word: 'razor',
+    pos: 'n.',
+    meaning: 'n. 剃须刀，刮胡刀（可数名词）',
+    status: 'new',
+    related: '词形：razors；同义词：shaver, blade；语法：[C] razor blade / electric razor / razor-sharp',
+    mnemonic: 'raz(刮擦)+or(工具)→用来刮毛发的工具=剃须刀',
+    collocation: 'razor blade / electric razor',
+    collocationTrans: '剃须刀片 / 电动剃须刀',
+    example: 'Replacing disposable plastic razor blades with recyclable steel ones helps cut household waste.',
+    exampleTrans: '用可回收钢制剃须刀片替代一次性塑料刀片有助于减少家庭垃圾。',
+    note: '12.15 标红新词；复合形容词 razor-sharp（极其锋利的/敏锐的）'
+  },
+  {
+    word: 'spread',
+    pos: 'v. / n.',
+    meaning: 'v. 传播，散布；蔓延，扩散；摊开（spread — spread — spread）；n. 传播，蔓延；涂抹酱',
+    status: 'new',
+    related: '词形：spreads / spreading / spread（过去式/分词同形）；同义词：disseminate, circulate, expand；反义词：contain, curb, confine；语法：[VERB n.] / [V] spread rapidly',
+    mnemonic: 'sp+read(延伸读开)→向四周铺开=传播/蔓延',
+    collocation: 'spread information / rapid spread of',
+    collocationTrans: '传播信息 / ……的迅速蔓延',
+    example: 'Social media platforms enable unverified rumours to spread far more rapidly than before.',
+    exampleTrans: '社交媒体平台使未经核实的谣言比以往传播得快得多。',
+    note: '12.15 标红新词；不规则动词三态同形 spread — spread — spread'
+  },
+  {
+    word: 'circulate',
+    pos: 'v.',
+    meaning: 'v. 传播，流传，传阅；循环，流通（血液/空气/资金）',
+    status: 'new',
+    related: '词形：circulates / circulating / circulated / circulation；同义词：disseminate, spread, distribute；反义词：stagnate, withhold；语法：[V] / [VERB n.] circulate around/among',
+    mnemonic: 'circul(圆环)+ate→绕圈流动起来=循环/流传',
+    collocation: 'circulate information / circulate freely',
+    collocationTrans: '传播信息 / 自由流通',
+    example: 'Fresh air must circulate freely inside classrooms to keep students alert and healthy.',
+    exampleTrans: '新鲜空气必须在教室内自由流通，以保持学生清醒和健康。',
+    note: '12.15 标红新词；名词 circulation 指“流通/循环/报纸发行量”'
   }
 ];

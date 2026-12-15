@@ -829,7 +829,15 @@ export const WORD_IPA = {
   'in order to': '/ɪn ˈɔːdə(r) tuː/',
   'arise': '/əˈraɪz/',
   'practise': '/ˈpræktɪs/',
-  'particular': '/pəˈtɪkjələ(r)/'
+  'particular': '/pəˈtɪkjələ(r)/',
+
+  // 2026-12-15 Feishu Red-Highlighted Words
+  'severe': '/sɪˈvɪə(r)/',
+  'advertising': '/ˈædvətaɪzɪŋ/',
+  'against': '/əˈɡenst/',
+  'razor': '/ˈreɪzə(r)/',
+  'spread': '/spred/',
+  'circulate': '/ˈsɜːkjəleɪt/'
 };
 
 export function getIpa(wordStr = '') {
