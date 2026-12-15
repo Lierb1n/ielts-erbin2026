@@ -560,7 +560,7 @@ export async function writeListeningUnified(token, docId, rows) {
     run('紫色 = 完全不认识', { text_color: 6 }),
     run(' · 按 Enter+Tab 在句下缩进核对）')
   ]);
-  const topBlocks = [legend, ...rows.map(r => ordered(r.dictEls))];
+  const topBlocks = [legend, ...rows.map(r => bullet(r.dictEls))];
   const created = await replaceDocBody(token, docId, topBlocks);
   // created[0] is legend, created[1..n] are the ordered sentence blocks
   for (let i = 0; i < rows.length; i++) {
@@ -657,7 +657,7 @@ async function unifyListeningLive(token) {
     // never re-run heuristic pairing on ordered siblings!
     const hasNestedChildren = topIds.some(id => {
       const b = map.get(id);
-      return b?.block_type === 13 && (b.children || []).length > 0;
+      return (b?.block_type === 13 || b?.block_type === 12) && (b.children || []).length > 0;
     });
 
     const rows = [];
@@ -667,8 +667,8 @@ async function unifyListeningLive(token) {
       const els = getEls(b);
       const txt = getTxt(els);
 
-      // Skip legend line or empty non-ordered blocks
-      if (!txt && b?.block_type !== 13) { i++; continue; }
+      // Skip legend line or empty non-list blocks
+      if (!txt && b?.block_type !== 13 && b?.block_type !== 12) { i++; continue; }
       if (txt.includes('完整保留原文档标记颜色')) { i++; continue; }
 
       if (b?.block_type === 2 && /^\d+\.\s*/.test(txt)) {
@@ -688,8 +688,8 @@ async function unifyListeningLive(token) {
         continue;
       }
 
-      if (b?.block_type === 13) {
-        if (!txt) { i++; continue; } // skip blank numbered lines
+      if (b?.block_type === 13 || b?.block_type === 12) {
+        if (!txt) { i++; continue; } // skip blank lines
         if ((b.children || []).length > 0) {
           const childEls = [];
           for (const cid of b.children) {
@@ -700,18 +700,18 @@ async function unifyListeningLive(token) {
           continue;
         }
         if (hasNestedChildren) {
-          // Already unified doc: an ordered block without children is a 100%-correct sentence!
+          // Already unified doc: a list block without children is a 100%-correct sentence!
           rows.push({ dictEls: els, corrEls: [] });
           i++;
           continue;
         }
-        // Legacy un-nested user-typed ordered line: peek next ordered block
+        // Legacy un-nested user-typed line: peek next block
         let corrEls = [];
         if (i + 1 < topIds.length) {
           const nb = map.get(topIds[i + 1]);
           const nEls = getEls(nb);
           const nTxt = getTxt(nEls);
-          if (nb?.block_type === 13 && nTxt) {
+          if ((nb?.block_type === 13 || nb?.block_type === 12) && nTxt) {
             const hasErrMark = els.some(e => e.text_run.text_element_style?.text_color === 1 || e.text_run.content.includes('--'));
             const nextHasColor = nEls.some(e => {
               const c = e.text_run.text_element_style?.text_color;
