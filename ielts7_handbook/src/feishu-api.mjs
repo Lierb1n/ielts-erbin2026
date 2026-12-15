@@ -550,7 +550,7 @@ async function replaceDocBody(token, docId, blocksToAppend) {
   return [];
 }
 
-async function writeListeningUnified(token, docId, rows) {
+export async function writeListeningUnified(token, docId, rows) {
   const legend = para([
     run(`完整保留原文档标记颜色（共 ${rows.length} 句 · `),
     run('红色 = 错听', { text_color: 1 }),
@@ -572,6 +572,8 @@ async function writeListeningUnified(token, docId, rows) {
     }
   }
 }
+
+export { runsToElements };
 
 async function fixTalkingDoc(token, talkingJsonPath) {
   const credPath = path.join(os.homedir(), '.ielts_feishu_cred.json');
@@ -624,12 +626,16 @@ function stripLeadingPrefix(elements, regex) {
     if (stripped !== first) {
       cloned[0].text_run.content = stripped;
       if (cloned[0].text_run.content === '') cloned.shift();
-      else break;
+      else if (cloned[0].text_run.content.trim() === '') cloned.shift();
     } else {
       break;
     }
   }
   return cloned.filter(e => e.text_run.content !== '');
+}
+
+function stripCorrectionPrefix(elements) {
+  return stripLeadingPrefix(elements, /^(?:\s+|↳+|核对：\s*)+/);
 }
 
 async function unifyListeningLive(token) {
@@ -647,11 +653,14 @@ async function unifyListeningLive(token) {
     const getEls = b => ((b?.text || b?.ordered || b?.bullet)?.elements || []).filter(e => e.text_run && e.text_run.content !== '');
     const getTxt = els => els.map(e => e.text_run.content).join('').trim();
 
+    // Guard: if the document is ALREADY unified (has ordered blocks with nested children and no legacy "N. " paras),
+    // never re-run heuristic pairing on ordered siblings!
+    const hasNestedChildren = topIds.some(id => {
+      const b = map.get(id);
+      return b?.block_type === 13 && (b.children || []).length > 0;
+    });
+
     const rows = [];
-    // Parse existing blocks:
-    // Case A: already ordered block (type 13) with nested child bullet(s) -> keep!
-    // Case B: para "N. <dictation>" optionally followed by para "    ↳ 核对：<corr>"
-    // Case C: user-typed ordered blocks (type 13) without children, where next ordered block is either blank ("") or correction line
     let i = 0;
     while (i < topIds.length) {
       const b = map.get(topIds[i]);
@@ -670,7 +679,7 @@ async function unifyListeningLive(token) {
           const nEls = getEls(nb);
           const nTxt = getTxt(nEls);
           if (nTxt.startsWith('↳') || nTxt.includes('核对：')) {
-            corrEls = stripLeadingPrefix(nEls, /^\s*↳?\s*核对：\s*/);
+            corrEls = stripCorrectionPrefix(nEls);
             i++;
           }
         }
@@ -680,36 +689,34 @@ async function unifyListeningLive(token) {
       }
 
       if (b?.block_type === 13) {
-        if (!txt) { i++; continue; } // skip blank numbered lines (31., 33., 39.)
-        // Check if it already has nested children
+        if (!txt) { i++; continue; } // skip blank numbered lines
         if ((b.children || []).length > 0) {
           const childEls = [];
           for (const cid of b.children) {
             childEls.push(...getEls(map.get(cid)));
           }
-          rows.push({ dictEls: els, corrEls: childEls });
+          rows.push({ dictEls: els, corrEls: stripCorrectionPrefix(childEls) });
           i++;
           continue;
         }
-        // User-typed ordered line: peek next ordered block
+        if (hasNestedChildren) {
+          // Already unified doc: an ordered block without children is a 100%-correct sentence!
+          rows.push({ dictEls: els, corrEls: [] });
+          i++;
+          continue;
+        }
+        // Legacy un-nested user-typed ordered line: peek next ordered block
         let corrEls = [];
         if (i + 1 < topIds.length) {
           const nb = map.get(topIds[i + 1]);
           const nEls = getEls(nb);
           const nTxt = getTxt(nEls);
           if (nb?.block_type === 13 && nTxt) {
-            // Heuristic: if next ordered line is short/fragment or starts with correction-like text and current line has red/green/blank or ends with ?/.
-            // Specifically in user's C13T1P1: 30(""), 32(""), 38("") had empty lines after them; all paired corrections were immediately followed by non-empty lines!
-            // Check if current line has colored runs or '--', or if next line is non-empty and followed by a new sentence (no blank after current)
             const hasErrMark = els.some(e => e.text_run.text_element_style?.text_color === 1 || e.text_run.content.includes('--'));
             const nextHasColor = nEls.some(e => {
               const c = e.text_run.text_element_style?.text_color;
               return c === 1 || c === 4 || c === 6;
             });
-            // In user's C13T1P1, lines 60..83: every non-empty next ordered line whose current line has err/red OR next line has err/purple/red is a correction pair, EXCEPT 66(4,1)+67(1) etc.
-            // Even cleaner: 64 has no blank? Wait: 65 WAS blank! 81 WAS blank! 57 WAS blank! 59 WAS blank!
-            // So whenever current line had NO correction, user hit Enter twice leaving a blank ordered block (57, 59, 65, 81)!
-            // Whenever next block is non-empty ordered AND (hasErrMark || nextHasColor), it IS the correction line!
             if (hasErrMark || nextHasColor) {
               corrEls = nEls;
               i++;
