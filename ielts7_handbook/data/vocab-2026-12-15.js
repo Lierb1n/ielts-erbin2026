@@ -1217,5 +1217,98 @@ export const MODULE_B_NEW_2026_12_15 = [
     example: 'Fresh air must circulate freely inside classrooms to keep students alert and healthy.',
     exampleTrans: '新鲜空气必须在教室内自由流通，以保持学生清醒和健康。',
     note: '12.15 标红新词；名词 circulation 指“流通/循环/报纸发行量”'
+  },
+
+  // ================= Group D: C13T1P1 下半段精听紫色生词 (7) =================
+  {
+    word: 'turn up',
+    pos: 'phr.',
+    meaning: 'phr. 出现，露面，到场（无需提前预约直接前往）；调大（音量）',
+    status: 'new',
+    related: '同义词：appear, arrive, show up；反义：fail to show up；语法：just turn up at + 地点/时间',
+    mnemonic: 'turn(转)+up(出现)→转过来露面=出现/到场',
+    collocation: 'turn up at 7.30 / turn up on time',
+    collocationTrans: '7点半直接到场 / 准时出现',
+    example: 'It is free and you do not need to book; just turn up at 7.30.',
+    exampleTrans: '讲座免费且无需预约，7点半直接到场即可。',
+    note: 'C13T1P1 精听紫色词；听写时容易连读吞音（曾听成 telephone）'
+  },
+  {
+    word: 'actual',
+    pos: 'adj.',
+    meaning: 'adj. 实际的，真实的，真正的（仅置于名词前作定语）',
+    status: 'new',
+    related: '词形：actually；同义词：real, genuine, true；反义：virtual, imaginary；语法：[ADJ n.]',
+    mnemonic: 'act(行动)+ual→真正做出来的=实际的',
+    collocation: 'actual class / in actual fact',
+    collocationTrans: '正式/实际的课程 / 事实上',
+    example: 'Attending a free lecture helps you decide whether to join an actual class.',
+    exampleTrans: '参加一次免费讲座有助于你决定是否报名正式课程。',
+    note: 'C13T1P1 精听紫色词；只能放名词前（an actual class），不作表语'
+  },
+  {
+    word: 'reputation',
+    pos: 'n.',
+    meaning: 'n. 名声，声誉，口碑（可数/不可数，have a good reputation for）',
+    status: 'new',
+    related: '词形：reputations / reputable；同义词：standing, prestige, fame；语法：have a good reputation for',
+    mnemonic: 're(再)+put(思考)+ation→众人反复评价=名声/声誉',
+    collocation: 'have a good reputation / damage one’s reputation',
+    collocationTrans: '享有良好口碑 / 损害声誉',
+    example: 'The cookery school has a very good reputation for its vegetarian dishes.',
+    exampleTrans: '这所烹饪学校以其素食菜肴享有极佳的口碑。',
+    note: 'C13T1P1 精听紫色词；写作常用 have a solid reputation for'
+  },
+  {
+    word: 'certainly',
+    pos: 'adv.',
+    meaning: 'adv. 当然，无疑，确实（口语常用于句首肯定回应）',
+    status: 'new',
+    related: '词形：certain / certainty；同义词：definitely, undoubtedly, surely；语法：句首或实义动词前',
+    mnemonic: 'certain(确定的)+ly→确定地=当然/无疑',
+    collocation: 'certainly an area / almost certainly',
+    collocationTrans: '确实是一个领域 / 几乎肯定',
+    example: 'Vegetarian cooking is certainly an area I would like to learn more about.',
+    exampleTrans: '素食烹饪确实是我很想深入了解的一个领域。',
+    note: 'C13T1P1 精听紫色词；口语高频肯定词'
+  },
+  {
+    word: 'sharpen',
+    pos: 'v.',
+    meaning: 'v. 磨快，削尖；使敏锐，提高（技能/注意力，+ sth）',
+    status: 'new',
+    related: '词形：sharpens / sharpening / sharpened / sharp；同义词：hone, whet, improve；反义：blunt；语法：[VERB n.]',
+    mnemonic: 'sharp(锋利的)+en(使)→使锋利=磨快/提升',
+    collocation: 'sharpen a knife / sharpen one’s skills',
+    collocationTrans: '磨刀 / 磨炼技能',
+    example: 'The two-hour workshop covers basic knife safety, sharpening, and chopping techniques.',
+    exampleTrans: '这节两小时的课程涵盖基本用刀安全、磨刀和切菜技巧。',
+    note: 'C13T1P1 精听紫色词；形容词 + -en 构成“使……”动词'
+  },
+  {
+    word: 'chop',
+    pos: 'v. / n.',
+    meaning: 'v. 切碎，剁，砍（chopping / chopped）；n. 排骨；砍',
+    status: 'new',
+    related: '词形：chops / chopping / chopped；同义词：dice, slice, mince；语法：[VERB n.] chopping board/techniques',
+    mnemonic: 'chop→象声“嚓”地切下去=切碎/剁',
+    collocation: 'chopping techniques / chop vegetables',
+    collocationTrans: '切菜技巧 / 切碎蔬菜',
+    example: 'Learning proper chopping techniques makes meal preparation both faster and safer.',
+    exampleTrans: '学习正确的切菜技巧能让备餐既更快又更安全。',
+    note: 'C13T1P1 精听紫色词；注意与 shopping 区分（双写 p：chopping）'
+  },
+  {
+    word: 'exactly',
+    pos: 'adv.',
+    meaning: 'adv. 精确地，确切地；正是，完全（口语常单独回应表赞同）',
+    status: 'new',
+    related: '词形：exact / exactness；同义词：precisely, accurately, quite；语法：not exactly（不完全是）',
+    mnemonic: 'exact(精确的)+ly→精确地/正是如此',
+    collocation: 'not exactly / exactly the same',
+    collocationTrans: '不完全是 / 完全一样',
+    example: 'I am not exactly sure how large the classes are, though they are usually quite small.',
+    exampleTrans: '我不太确定班级具体有多大，不过通常人数都挺少的。',
+    note: 'C13T1P1 精听紫色词；听力口语常见弱读，注意与 quite 搭配'
   }
 ];

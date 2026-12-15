@@ -837,7 +837,16 @@ export const WORD_IPA = {
   'against': '/əˈɡenst/',
   'razor': '/ˈreɪzə(r)/',
   'spread': '/spred/',
-  'circulate': '/ˈsɜːkjəleɪt/'
+  'circulate': '/ˈsɜːkjəleɪt/',
+
+  // 2026-12-15 C13T1P1 Lower-Half Purple Words (7)
+  'turn up': '/tɜːn ʌp/',
+  'actual': '/ˈæktʃuəl/',
+  'reputation': '/ˌrepjuˈteɪʃn/',
+  'certainly': '/ˈsɜːtnli/',
+  'sharpen': '/ˈʃɑːpən/',
+  'chop': '/tʃɒp/',
+  'exactly': '/ɪɡˈzæktli/'
 };
 
 export function getIpa(wordStr = '') {

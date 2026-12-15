@@ -792,5 +792,12 @@ export const MEANING_OVERRIDES = {
   "in order to": "phr. 为了……，以便……",
   arise: "v. 出现，产生，发生（arise from）",
   practise: "v. 练习，实践；实行，从事",
-  particular: "adj. 特定的，某一；特别的；挑剔的；n. 细节"
+  particular: "adj. 特定的，某一；特别的；挑剔的；n. 细节",
+  "turn up": "phr. 出现，露面，到场；调大",
+  actual: "adj. 实际的，真实的，真正的",
+  reputation: "n. 名声，声誉，口碑",
+  certainly: "adv. 当然，无疑，确实",
+  sharpen: "v. 磨快，削尖；使敏锐，提高",
+  chop: "v. 切碎，剁，砍；n. 排骨；砍",
+  exactly: "adv. 精确地，确切地；正是，完全"
 };
