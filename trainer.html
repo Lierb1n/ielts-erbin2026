@@ -3758,7 +3758,7 @@
             <span class="date-badge" id="wordDateBadge"></span>
             <span class="streak-badge hidden" id="streakBadge"></span>
             <span class="cooling-badge hidden" id="coolingBadge"></span>
-            <span class="retry-badge hidden" id="retryBadge">🔄 错题 3 题后重测</span>
+            <span class="retry-badge hidden" id="retryBadge">🔄 错题稍后随机重测</span>
           </div>
           <span class="queue-info" id="queueInfo">第 1 题 · 错题队列 0</span>
         </div>
@@ -6272,10 +6272,18 @@
         stage: 'overview',
         inflectEnabled: true,
         progress: {},
+        passedTypes: {},
         clearedIds: [],
         queue: [],
         updatedAt: 0
       });
+
+      function pickWideRandomOffset(queueLen, minFrac = 0.25, maxFrac = 0.9, minAbs = 4) {
+        if (queueLen <= 1) return queueLen;
+        const lo = Math.min(queueLen, Math.max(minAbs, Math.floor(queueLen * minFrac)));
+        const hi = Math.min(queueLen, Math.max(lo, Math.ceil(queueLen * maxFrac)));
+        return lo + Math.floor(Math.random() * (hi - lo + 1));
+      }
 
       function getTodayLearnedWordIds() {
         const parts = getTodayKey().split('-').map(Number);
@@ -6306,15 +6314,29 @@
           stage: ['overview', 'quiz', 'done'].includes(cur.stage) ? cur.stage : 'overview',
           inflectEnabled: inflectOn,
           progress: {},
+          passedTypes: {},
           clearedIds: Array.isArray(cur.clearedIds) ? [...new Set(cur.clearedIds.filter(id => wordById.has(id)))] : [],
           queue: Array.isArray(cur.queue) ? [...new Set(cur.queue.filter(id => wordById.has(id)))] : [],
           updatedAt: Number(cur.updatedAt || 0)
         };
         const clearedSet = new Set(tr.clearedIds);
+        const rawPassed = cur.passedTypes && typeof cur.passedTypes === 'object' ? cur.passedTypes : {};
+        for (const [id, arr] of Object.entries(rawPassed)) {
+          if (!wordById.has(id) || clearedSet.has(id) || !Array.isArray(arr)) continue;
+          const valid = [...new Set(arr.filter(t => t === 'en2zh' || t === 'zh2en' || t === 'listen'))];
+          if (valid.length < 3) {
+            tr.passedTypes[id] = valid;
+            tr.progress[id] = valid.length;
+          }
+        }
         if (cur.progress && typeof cur.progress === 'object') {
           for (const [id, val] of Object.entries(cur.progress)) {
-            if (wordById.has(id) && !clearedSet.has(id)) {
-              tr.progress[id] = Math.max(0, Math.min(2, Number(val) || 0));
+            if (!wordById.has(id) || clearedSet.has(id)) continue;
+            if (!Array.isArray(tr.passedTypes[id])) {
+              const cnt = Math.max(0, Math.min(2, Number(val) || 0));
+              const fallback = ['en2zh', 'zh2en', 'listen'].slice(0, cnt);
+              tr.passedTypes[id] = fallback;
+              tr.progress[id] = cnt;
             }
           }
         }
@@ -6338,7 +6360,8 @@
         let added = 0;
         for (const item of todayIds) {
           if (!clearedSet.has(item.id)) {
-            if (typeof tr.progress[item.id] !== 'number') tr.progress[item.id] = 0;
+            if (!Array.isArray(tr.passedTypes[item.id])) tr.passedTypes[item.id] = [];
+            tr.progress[item.id] = tr.passedTypes[item.id].length;
             if (!queueSet.has(item.id)) {
               tr.queue.push(item.id);
               queueSet.add(item.id);
@@ -6852,9 +6875,9 @@
       }
 
       function getRetryOffset(retryStep) {
-        if (retryStep <= 1) return 3;
-        if (retryStep === 2) return 8;
-        return 15;
+        if (retryStep <= 1) return 5 + Math.floor(Math.random() * 10);
+        if (retryStep === 2) return 8 + Math.floor(Math.random() * 10);
+        return 12 + Math.floor(Math.random() * 12);
       }
 
       function isInNotebook(wordId) {
@@ -7071,6 +7094,7 @@
       let currentInflection = null;
       let lastTodayRollback = null;
       const todayResetIds = new Set();
+      const recentTodayIds = [];
       let currentIsRetry = false;
       let cardStep = 0;
       let hintLevel = 0;
@@ -9419,17 +9443,29 @@
             renderTodayReviewUi();
             return;
           }
-          const nextId = tr.queue.shift();
+          const prevCardId = currentCard ? currentCard.id : '';
+          let candidates = tr.queue.filter(id => !recentTodayIds.includes(id));
+          if (!candidates.length && tr.queue.length > 1 && prevCardId) {
+            candidates = tr.queue.filter(id => id !== prevCardId);
+          }
+          if (!candidates.length) candidates = tr.queue;
+          const nextId = candidates[Math.floor(Math.random() * candidates.length)];
           const w = wordById.get(nextId);
           if (!w) {
+            tr.queue = tr.queue.filter(id => id !== nextId);
             pickNextVocabCard(autoSpeakAllowed);
             return;
           }
+          recentTodayIds.push(nextId);
+          const maxRecent = Math.min(5, Math.max(1, tr.queue.length - 1));
+          while (recentTodayIds.length > maxRecent) recentTodayIds.shift();
           currentCard = w;
-          const stageIdx = Math.max(0, Math.min(2, Number(tr.progress[nextId] || 0)));
-          currentQType = ['en2zh', 'zh2en', 'listen'][stageIdx];
+          const passed = Array.isArray(tr.passedTypes[nextId]) ? tr.passedTypes[nextId] : [];
+          const remTypes = ['en2zh', 'zh2en', 'listen'].filter(t => !passed.includes(t));
+          const typePool = remTypes.length ? remTypes : ['en2zh', 'zh2en', 'listen'];
+          currentQType = typePool[Math.floor(Math.random() * typePool.length)];
           currentInflection = buildTodayInflection(w);
-          currentIsRetry = stageIdx === 0 && todayResetIds.has(nextId);
+          currentIsRetry = passed.length === 0 && todayResetIds.has(nextId);
           document.getElementById('vocabForm').classList.remove('hidden');
           renderTodayReviewHeaderBar();
           markDirtyAndSync();
@@ -9598,11 +9634,15 @@
             '🔥 回炉再测 · 已测 ' + (passedCnt + demotedCnt) + '/' + totalBatch + ' · 队列余 ' + (remCnt + 1) + ' 词';
         } else if (isTodayReviewActive()) {
           const tr = appState.todayReview || defaultTodayReview();
-          const stIdx = Math.max(0, Math.min(2, Number((tr.progress && tr.progress[w.id]) || 0)));
-          const stageTags = ['📅 第 1/3 关 · 看英写中', '📅 第 2/3 关 · 看中写英', '📅 第 3/3 关 · 听音拼词'];
-          retryBadgeEl.textContent = currentIsRetry ? '🔄 错后重置 · 第 1/3 关' : stageTags[stIdx];
+          const passedCnt = Array.isArray(tr.passedTypes && tr.passedTypes[w.id])
+            ? tr.passedTypes[w.id].length
+            : Math.max(0, Math.min(2, Number((tr.progress && tr.progress[w.id]) || 0)));
+          const qtNames = { en2zh: '看英写中', zh2en: '看中写英', listen: '听音拼词' };
+          retryBadgeEl.textContent = currentIsRetry
+            ? ('🔄 错后重置 · 已过 0/3 · ' + qtNames[currentQType])
+            : ('🎲 已过 ' + passedCnt + '/3 题型 · 本题 ' + qtNames[currentQType]);
           retryBadgeEl.classList.remove('hidden');
-          const remCnt = (tr.queue || []).length + 1;
+          const remCnt = (tr.queue || []).length;
           const clearedCnt = (tr.clearedIds || []).length;
           document.getElementById('queueInfo').textContent =
             '📅 今日三关巩固 · 剩余 ' + remCnt + ' 词 · 已清零 ' + clearedCnt + ' 词';
@@ -9756,13 +9796,13 @@
             transitionMsg = '✅ 复核通过！已解除预警，稳固保留 🟢 已掌握';
           }
         } else if (softMiss) {
-          retryOffset = allowQueueRetry ? enqueueRetry(w, 3) : 0;
+          retryOffset = allowQueueRetry ? enqueueRetry(w, getRetryOffset(1)) : 0;
           transitionType = 'soft';
           transitionMsg = allowQueueRetry
-            ? '🛡️ 近义表达已保护：未计入重灾区惩罚，3 题后巩固目标词「' + w.word + '」'
+            ? '🛡️ 近义表达已保护：未计入重灾区惩罚，+' + retryOffset + '题后随机巩固目标词「' + w.word + '」'
             : '🛡️ 近义表达已保护：未计入重灾区惩罚';
         } else if (prevStatus === 'mastered' && minorSlip) {
-          retryOffset = allowQueueRetry ? enqueueRetry(w, 3) : 0;
+          retryOffset = allowQueueRetry ? enqueueRetry(w, getRetryOffset(1)) : 0;
           transitionType = 'minor_protect';
           transitionMsg = allowQueueRetry
             ? '🛡️ 轻微手误保护：保留 🟢 已掌握（不计入遗忘，+' + retryOffset + '题后顺手巩固）'
@@ -9779,10 +9819,10 @@
 
           if (prevStatus === 'mastered') {
             if (stat.wrongStreak < 2) {
-              retryOffset = allowQueueRetry ? enqueueRetry(w, 3) : 0;
+              retryOffset = allowQueueRetry ? enqueueRetry(w, getRetryOffset(1)) : 0;
               transitionType = 'mastered_warn';
               transitionMsg = allowQueueRetry
-                ? '🛡️ 首次失误缓冲：暂保留 🟢 已掌握（+' + retryOffset + '题后复核，连错 2 次才退回遗忘）'
+                ? '🛡️ 首次失误缓冲：暂保留 🟢 已掌握（+' + retryOffset + '题后随机复核，连错 2 次才退回遗忘）'
                 : '🛡️ 首次失误缓冲：暂保留 🟢 已掌握（连错 2 次才自动移入遗忘）';
             } else {
               nextStatus = 'forgotten';
@@ -10166,14 +10206,14 @@
             }
             if (isTodayReviewActive()) {
               recordTodayReviewOutcome(w.id, false, { rollbackPass: true });
-              showToast('🔄 已重置为第 1/3 关，稍后重测');
+              showToast('🔄 已重置为 0/3，全池稍后随机重测');
               pickNextVocabCard(true);
               return;
             }
             const outcome = applyMasteryOutcome(w, { isCorrect: false, isSpelling: currentQType !== 'en2zh', usedHint: hintLevel > 0 });
             if (dateRound.active) requeueCurrentRoundWord(w.id);
             updateDateFilterUI();
-            showToast(outcome.transitionMsg || (dateRound.active ? '已插回本轮末尾，稍后重测' : '已记录遗忘，3 题后重测'));
+            showToast(outcome.transitionMsg || (dateRound.active ? '已插回本轮末尾，稍后重测' : '已记录遗忘，稍后随机重测'));
             pickNextVocabCard(true);
           });
         }
@@ -10290,9 +10330,9 @@
         const inGroupQuiz = isGroupQuizActive();
         const inCheckpoint = isCheckpointTestActive();
         const inToday = isTodayReviewActive();
-        const defaultRetryLabel = (inGroupQuiz || dateRound.active) ? '本组稍后重测' : (inToday ? '错后重置 · 稍后重测' : '3题后重测');
+        const defaultRetryLabel = (inGroupQuiz || dateRound.active) ? '本组稍后随机重测' : (inToday ? '错后归零 · 随机重测' : '稍后随机重测');
         const getRetryLabel = (out) => inCheckpoint
-          ? ((out && out.transitionType === 'mastered_warn') ? '3题后复核' : '可去「遗忘与重灾区」专攻')
+          ? ((out && out.transitionType === 'mastered_warn') ? '稍后随机复核' : '可去「遗忘与重灾区」专攻')
           : defaultRetryLabel;
 
         if (currentQType === 'en2zh') {
@@ -10365,7 +10405,7 @@
           }
           updateDateFilterUI();
           const todayOkLead = todayRes
-            ? (todayRes.cleared ? '🎉 3关全部连过！已从今日清单清除' : ('✅ 第 ' + todayRes.passedStage + '/3 关通过 · 稍后进入下一关'))
+            ? (todayRes.cleared ? '🎉 3种题型全部连过！已从今日清单清除' : ('✅ 已通过 ' + todayRes.passedStage + '/3 题型 · 全池随机继续'))
             : '';
           const vHtml = evalRes.hit
             ? buildCompactStatusBanner({
@@ -10376,7 +10416,7 @@
               })
             : buildMistakeCompareCard({
                 statusText: formatStatusSummary({
-                  lead: inToday ? '↩ 未命中释义，已重置为第 1/3 关' : (inCheckpoint ? '↩ 回炉再次失误' : '❌ 未命中核心释义'),
+                  lead: inToday ? '↩ 未命中释义，进度已归零 (0/3)' : (inCheckpoint ? '↩ 回炉再次失误' : '❌ 未命中核心释义'),
                   outcome,
                   retryLabel: getRetryLabel(outcome),
                   showRetry: true
@@ -10529,7 +10569,7 @@
           });
         } else if (isExact) {
           const todayOkLead = todayRes
-            ? (todayRes.cleared ? '🎉 3关全部连过！已从今日清单清除' : ('✅ 第 ' + todayRes.passedStage + '/3 关通过 · 稍后进入第 ' + (todayRes.passedStage + 1) + ' 关'))
+            ? (todayRes.cleared ? '🎉 3种题型全部连过！已从今日清单清除' : ('✅ 已通过 ' + todayRes.passedStage + '/3 题型 · 全池随机继续'))
             : '';
           topFeedbackHtml = buildCompactStatusBanner({
             tone: 'ok',
@@ -11053,7 +11093,7 @@
         }
         if (!gs.quizMissedIds.includes(wordId)) gs.quizMissedIds.push(wordId);
         if (!gs.quizQueue.includes(wordId)) {
-          const insertAt = Math.min(gs.quizQueue.length, 3 + Math.floor(Math.random() * 3));
+          const insertAt = pickWideRandomOffset(gs.quizQueue.length, 0.25, 0.9, 4);
           gs.quizQueue.splice(insertAt, 0, wordId);
         }
         markDirtyAndSync();
@@ -11545,7 +11585,7 @@
           stat.totalWrong = Number(stat.totalWrong || 0) + 1;
           if (getWordStatus(w) === 'mastered' && stat.wrongStreak < 2) {
             saveWordStat(w, stat);
-            const insertAt = Math.min(3, gs.checkpointQueue.length);
+            const insertAt = pickWideRandomOffset(gs.checkpointQueue.length, 0.25, 0.9, 4);
             gs.checkpointQueue.splice(insertAt, 0, wordId);
             buffered = true;
             outcome = { transitionType: 'mastered_warn', nextStatus: 'mastered' };
@@ -11586,7 +11626,7 @@
         bar.innerHTML =
           '<div class="gs-bar-top">' +
             '<div class="gs-title">' +
-              '<span>🔥 5组回炉再测（没错通过，首错3题后复核，连错2次移入 🔴 遗忘）</span>' +
+              '<span>🔥 5组回炉再测（没错通过，首错稍后随机复核，连错2次移入 🔴 遗忘）</span>' +
               '<span class="date-badge">✅ 通过 ' + passedCnt + ' · 🔴 移入遗忘 ' + demotedCnt + '</span>' +
             '</div>' +
             '<div class="gs-steps">' +
@@ -11635,7 +11675,7 @@
               '<span class="gs-progress-text">' + cpCount + ' / 5 组</span>' +
             '</div>' +
             '<div style="font-size:13px;color:var(--ink-2);line-height:1.6;margin-bottom:10px;">' +
-              '规则：每组 20 词通关后，该组曾卡壳回炉的词会自动进入这里。回炉再测采用<strong>随机混合（看英写中 / 看中写英）</strong>，<strong>没错即通过（稳固在 🟢 已掌握）</strong>，<strong>首次错3题后复核，连错2次移入 🔴 遗忘词（不退回未学）</strong>（日常复习仍随机抽取，想专攻时点击「🔴 遗忘与重灾区」即可）。' +
+              '规则：每组 20 词通关后，该组曾卡壳回炉的词会自动进入这里。回炉再测采用<strong>随机混合（看英写中 / 看中写英）</strong>，<strong>没错即通过（稳固在 🟢 已掌握）</strong>，<strong>首次错稍后随机复核，连错2次移入 🔴 遗忘词（不退回未学）</strong>（日常复习仍随机抽取，想专攻时点击「🔴 遗忘与重灾区」即可）。' +
             '</div>' +
             (poolWords.length
               ? '<div class="gs-word-chips" style="justify-content:flex-start;">' +
@@ -11754,36 +11794,39 @@
         const tr = syncTodayReviewPool(appState);
         const w = wordById.get(wordId);
         if (!w) return { cleared: false, finished: false, passedStage: 0 };
-        tr.queue = (tr.queue || []).filter(id => id !== wordId);
-        let prevStage = Math.max(0, Math.min(2, Number(tr.progress[wordId] || 0)));
+        if (!tr.passedTypes || typeof tr.passedTypes !== 'object') tr.passedTypes = {};
+        let prevPassed = Array.isArray(tr.passedTypes[wordId]) ? [...tr.passedTypes[wordId]] : [];
         if (opts.rollbackFromReset && lastTodayRollback && lastTodayRollback.wordId === wordId) {
-          prevStage = lastTodayRollback.prevStage;
+          prevPassed = [...(lastTodayRollback.prevPassed || [])];
         }
         const wasCleared = (tr.clearedIds || []).includes(wordId);
-        lastTodayRollback = { wordId, prevStage, wasCleared };
+        lastTodayRollback = { wordId, prevPassed: [...prevPassed], wasCleared };
 
         let cleared = false;
         let passedStage = 0;
         if (isCorrect) {
           todayResetIds.delete(wordId);
-          const nextStage = prevStage + 1;
-          passedStage = Math.min(3, nextStage);
-          if (nextStage >= 3) {
+          const nextPassed = [...prevPassed];
+          if (!nextPassed.includes(currentQType)) nextPassed.push(currentQType);
+          passedStage = Math.min(3, nextPassed.length);
+          if (nextPassed.length >= 3) {
+            tr.queue = (tr.queue || []).filter(id => id !== wordId);
             delete tr.progress[wordId];
+            delete tr.passedTypes[wordId];
             if (!tr.clearedIds.includes(wordId)) tr.clearedIds.push(wordId);
             cleared = true;
           } else {
             tr.clearedIds = tr.clearedIds.filter(id => id !== wordId);
-            tr.progress[wordId] = nextStage;
-            const offset = Math.min(tr.queue.length, 3 + Math.floor(Math.random() * 3));
-            tr.queue.splice(offset, 0, wordId);
+            if (!tr.queue.includes(wordId)) tr.queue.push(wordId);
+            tr.passedTypes[wordId] = nextPassed;
+            tr.progress[wordId] = nextPassed.length;
           }
         } else {
           todayResetIds.add(wordId);
           tr.clearedIds = tr.clearedIds.filter(id => id !== wordId);
+          if (!tr.queue.includes(wordId)) tr.queue.push(wordId);
+          tr.passedTypes[wordId] = [];
           tr.progress[wordId] = 0;
-          const offset = Math.min(tr.queue.length, 2 + Math.floor(Math.random() * 2));
-          tr.queue.splice(offset, 0, wordId);
           tr.stage = 'quiz';
         }
 
@@ -11802,6 +11845,8 @@
         const tr = syncTodayReviewPool(appState);
         if (!wordById.has(wordId)) return;
         tr.clearedIds = (tr.clearedIds || []).filter(id => id !== wordId);
+        if (!tr.passedTypes || typeof tr.passedTypes !== 'object') tr.passedTypes = {};
+        tr.passedTypes[wordId] = [];
         tr.progress[wordId] = 0;
         todayResetIds.delete(wordId);
         if (!tr.queue.includes(wordId)) tr.queue.unshift(wordId);
@@ -11809,7 +11854,7 @@
         tr.updatedAt = Date.now();
         markDirtyAndSync();
         renderTodayReviewUi();
-        showToast('↩ 已放回今日待测队列（从第 1/3 关开始）');
+        showToast('↩ 已放回今日待测池（3种题型重置为 0/3）');
       }
 
       function buildTodayClearedDrawerHtml(tr) {
@@ -11855,15 +11900,14 @@
         const bar = document.getElementById('vocabTodayBar');
         if (!bar) return;
         const tr = syncTodayReviewPool(appState);
-        const activeOnScreen = (isTodayReviewActive() && currentCard && !cardSubmitted && !tr.queue.includes(currentCard.id) && !(tr.clearedIds || []).includes(currentCard.id)) ? 1 : 0;
-        const remCnt = (tr.queue || []).length + activeOnScreen;
+        const remCnt = (tr.queue || []).length;
         const clearedCnt = (tr.clearedIds || []).length;
         const total = remCnt + clearedCnt;
         const pct = total ? Math.round((clearedCnt / total) * 100) : 0;
         bar.innerHTML =
           '<div class="gs-bar-top">' +
             '<div class="gs-title">' +
-              '<span>📅 今日学词三关巩固（看英写中 → 看中写英 → 听音拼词 · 错即归零）</span>' +
+              '<span>📅 今日学词全池随机巩固（3种题型随机抽取 · 全部连过清零 · 错即归零）</span>' +
               '<span class="date-badge">✅ 已清零 ' + clearedCnt + ' · ⏳ 剩余 ' + remCnt + '</span>' +
             '</div>' +
             '<div class="gs-steps">' +
@@ -11882,9 +11926,6 @@
         const backBtn = document.getElementById('btnTrBackOverview');
         if (backBtn) {
           backBtn.addEventListener('click', () => {
-            if (currentCard && !cardSubmitted && isTodayReviewActive() && !tr.queue.includes(currentCard.id) && !(tr.clearedIds || []).includes(currentCard.id)) {
-              tr.queue.unshift(currentCard.id);
-            }
             tr.stage = 'overview';
             tr.updatedAt = Date.now();
             markDirtyAndSync();
@@ -11924,7 +11965,7 @@
               '<span class="gs-progress-text">' + clearedCnt + ' / ' + total + ' 词</span>' +
             '</div>' +
             '<div style="font-size:13px;color:var(--ink-2);line-height:1.6;margin-bottom:10px;">' +
-              '机制：自动抓取今日（' + esc(tr.date) + '）在 App 学过的所有词。每个词须<strong>连续通过 3 关（① 看英写中 → ② 看中写英 → ③ 听音拼词）</strong>才算完全记住并从清单清除；任一关答错立即<strong>重置回 0/3</strong> 并稍后重测。开启「时态/复数变形」后，动词会随机考核过去式/过去分词/-ing/三单，可数名词穿插复数变形。' +
+              '机制：自动抓取今日（' + esc(tr.date) + '）在 App 学过的所有词，<strong>全池完全随机抽词 + 随机抽取未过题型（看英写中 / 看中写英 / 听音拼词）</strong>。每个词须连续通过全部 3 种题型才从清单清除；任一题型答错立即<strong>重置回 0/3</strong> 并全池随机重测。开启「时态/复数变形」后，动词考核过去式/过去分词/-ing/三单，可数名词穿插复数变形。' +
             '</div>' +
             (remWords.length
               ? '<div class="gs-word-chips" style="justify-content:flex-start;">' +
