@@ -94,6 +94,37 @@ export function createSharedSyncMergeScript() {
     return comp * 10000 + gnum * 200 + stageScore + slashed * 2 + recog + quiz * 2 + ckptStage + ckptPass + rerollTie;
   }
 
+  function trScore(tr) {
+    if (!isObj(tr)) return 0;
+    var cleared = Array.isArray(tr.clearedIds) ? tr.clearedIds.length : 0;
+    var progSum = 0;
+    if (isObj(tr.progress)) {
+      var ks = Object.keys(tr.progress);
+      for (var i = 0; i < ks.length; i++) progSum += Number(tr.progress[ks[i]] || 0);
+    }
+    return cleared * 10 + progSum;
+  }
+
+  function mergeTodayReview(lTr, rTr, rVocabNewer) {
+    if (!isObj(lTr) && !isObj(rTr)) return null;
+    if (!isObj(lTr)) return cloneJson(rTr);
+    if (!isObj(rTr)) return cloneJson(lTr);
+    var lDate = String(lTr.date || '');
+    var rDate = String(rTr.date || '');
+    if (lDate && rDate && lDate !== rDate) {
+      return cloneJson(rDate > lDate ? rTr : lTr);
+    }
+    var lTs = Number(lTr.updatedAt || 0);
+    var rTs = Number(rTr.updatedAt || 0);
+    if (rTs > lTs) return cloneJson(rTr);
+    if (lTs > rTs) return cloneJson(lTr);
+    var lSc = trScore(lTr);
+    var rSc = trScore(rTr);
+    if (rSc > lSc) return cloneJson(rTr);
+    if (lSc > rSc) return cloneJson(lTr);
+    return cloneJson(rVocabNewer ? rTr : lTr);
+  }
+
   function mergeCheckin(lDc, rDc, rCheckNewer) {
     if (!isObj(lDc) && !isObj(rDc)) return null;
     if (!isObj(lDc)) return cloneJson(rDc);
@@ -848,6 +879,7 @@ export function createSharedSyncMergeScript() {
       customVocab: outCustomVocab,
       notebookSeeded_20261204: Boolean(l.notebookSeeded_20261204 || r.notebookSeeded_20261204),
       groupSprint: chosenGs,
+      todayReview: mergeTodayReview(l.todayReview, r.todayReview, rVocabNewer),
       readingStats: mergeReadingStats(l.readingStats, r.readingStats, rVocabNewer),
       aiConfig: mergeAiConfig(l.aiConfig, r.aiConfig, rVocabNewer),
       listeningStats: mergeSimpleStats(l.listeningStats, r.listeningStats, rVocabNewer, false),
@@ -954,6 +986,7 @@ export function createSharedSyncMergeScript() {
       if (Number(a.checkinUpdatedAt || 0) !== Number(b.checkinUpdatedAt || 0)) return true;
       if (JSON.stringify(a.statuses || {}) !== JSON.stringify(b.statuses || {})) return true;
       if (JSON.stringify(a.groupSprint || {}) !== JSON.stringify(b.groupSprint || {})) return true;
+      if (JSON.stringify(a.todayReview || {}) !== JSON.stringify(b.todayReview || {})) return true;
       if (JSON.stringify(a.dailyCheckin || null) !== JSON.stringify(b.dailyCheckin || null)) return true;
       if (JSON.stringify(a.sentDictation || {}) !== JSON.stringify(b.sentDictation || {})) return true;
       if (JSON.stringify(a.readingStats || {}) !== JSON.stringify(b.readingStats || {})) return true;
