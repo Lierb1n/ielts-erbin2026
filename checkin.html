@@ -3542,15 +3542,36 @@
     var outTodayDate = lTd >= rTd ? lTd : rTd;
     var outTodayDone = 0;
     var outTodayRight = 0;
+    var outTodayWordOutcomes = {};
+    var lOutcomes = (l.todayWordOutcomes && typeof l.todayWordOutcomes === 'object') ? l.todayWordOutcomes : {};
+    var rOutcomes = (r.todayWordOutcomes && typeof r.todayWordOutcomes === 'object') ? r.todayWordOutcomes : {};
     if (lTd && lTd === rTd) {
-      outTodayDone = Math.max(Number(l.todayDone || 0), Number(r.todayDone || 0));
-      outTodayRight = Math.max(Number(l.todayRight || 0), Number(r.todayRight || 0));
+      var baseOutcomes = rVocabNewer ? lOutcomes : rOutcomes;
+      var topOutcomes = rVocabNewer ? rOutcomes : lOutcomes;
+      Object.keys(baseOutcomes).forEach(function (k) { outTodayWordOutcomes[k] = Boolean(baseOutcomes[k]); });
+      Object.keys(topOutcomes).forEach(function (k) {
+        if (!Object.prototype.hasOwnProperty.call(outTodayWordOutcomes, k)) {
+          outTodayWordOutcomes[k] = Boolean(topOutcomes[k]);
+        }
+      });
+      var outcomeVals = Object.values(outTodayWordOutcomes);
+      if (outcomeVals.length > 0) {
+        outTodayDone = outcomeVals.length;
+        outTodayRight = outcomeVals.filter(Boolean).length;
+      } else {
+        outTodayDone = Math.max(Number(l.todayDone || 0), Number(r.todayDone || 0));
+        outTodayRight = Math.max(Number(l.todayRight || 0), Number(r.todayRight || 0));
+      }
     } else if (outTodayDate === rTd && rTd) {
-      outTodayDone = Number(r.todayDone || 0);
-      outTodayRight = Number(r.todayRight || 0);
+      outTodayWordOutcomes = cloneJson(rOutcomes);
+      var rVals = Object.values(outTodayWordOutcomes);
+      outTodayDone = rVals.length > 0 ? rVals.length : Number(r.todayDone || 0);
+      outTodayRight = rVals.length > 0 ? rVals.filter(Boolean).length : Number(r.todayRight || 0);
     } else {
-      outTodayDone = Number(l.todayDone || 0);
-      outTodayRight = Number(l.todayRight || 0);
+      outTodayWordOutcomes = cloneJson(lOutcomes);
+      var lVals = Object.values(outTodayWordOutcomes);
+      outTodayDone = lVals.length > 0 ? lVals.length : Number(l.todayDone || 0);
+      outTodayRight = lVals.length > 0 ? lVals.filter(Boolean).length : Number(l.todayRight || 0);
     }
 
     var outVocabTs = Math.max(lVocabTs, rVocabTs);
@@ -3592,6 +3613,7 @@
       todayDate: outTodayDate,
       todayDone: outTodayDone,
       todayRight: outTodayRight,
+      todayWordOutcomes: outTodayWordOutcomes,
       sentenceHistory: outSentHist
     };
   }

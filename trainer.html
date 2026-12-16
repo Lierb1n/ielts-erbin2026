@@ -5380,15 +5380,36 @@
     var outTodayDate = lTd >= rTd ? lTd : rTd;
     var outTodayDone = 0;
     var outTodayRight = 0;
+    var outTodayWordOutcomes = {};
+    var lOutcomes = (l.todayWordOutcomes && typeof l.todayWordOutcomes === 'object') ? l.todayWordOutcomes : {};
+    var rOutcomes = (r.todayWordOutcomes && typeof r.todayWordOutcomes === 'object') ? r.todayWordOutcomes : {};
     if (lTd && lTd === rTd) {
-      outTodayDone = Math.max(Number(l.todayDone || 0), Number(r.todayDone || 0));
-      outTodayRight = Math.max(Number(l.todayRight || 0), Number(r.todayRight || 0));
+      var baseOutcomes = rVocabNewer ? lOutcomes : rOutcomes;
+      var topOutcomes = rVocabNewer ? rOutcomes : lOutcomes;
+      Object.keys(baseOutcomes).forEach(function (k) { outTodayWordOutcomes[k] = Boolean(baseOutcomes[k]); });
+      Object.keys(topOutcomes).forEach(function (k) {
+        if (!Object.prototype.hasOwnProperty.call(outTodayWordOutcomes, k)) {
+          outTodayWordOutcomes[k] = Boolean(topOutcomes[k]);
+        }
+      });
+      var outcomeVals = Object.values(outTodayWordOutcomes);
+      if (outcomeVals.length > 0) {
+        outTodayDone = outcomeVals.length;
+        outTodayRight = outcomeVals.filter(Boolean).length;
+      } else {
+        outTodayDone = Math.max(Number(l.todayDone || 0), Number(r.todayDone || 0));
+        outTodayRight = Math.max(Number(l.todayRight || 0), Number(r.todayRight || 0));
+      }
     } else if (outTodayDate === rTd && rTd) {
-      outTodayDone = Number(r.todayDone || 0);
-      outTodayRight = Number(r.todayRight || 0);
+      outTodayWordOutcomes = cloneJson(rOutcomes);
+      var rVals = Object.values(outTodayWordOutcomes);
+      outTodayDone = rVals.length > 0 ? rVals.length : Number(r.todayDone || 0);
+      outTodayRight = rVals.length > 0 ? rVals.filter(Boolean).length : Number(r.todayRight || 0);
     } else {
-      outTodayDone = Number(l.todayDone || 0);
-      outTodayRight = Number(l.todayRight || 0);
+      outTodayWordOutcomes = cloneJson(lOutcomes);
+      var lVals = Object.values(outTodayWordOutcomes);
+      outTodayDone = lVals.length > 0 ? lVals.length : Number(l.todayDone || 0);
+      outTodayRight = lVals.length > 0 ? lVals.filter(Boolean).length : Number(l.todayRight || 0);
     }
 
     var outVocabTs = Math.max(lVocabTs, rVocabTs);
@@ -5430,6 +5451,7 @@
       todayDate: outTodayDate,
       todayDone: outTodayDone,
       todayRight: outTodayRight,
+      todayWordOutcomes: outTodayWordOutcomes,
       sentenceHistory: outSentHist
     };
   }
@@ -6506,6 +6528,7 @@
         todayDate: getTodayKey(),
         todayDone: 0,
         todayRight: 0,
+        todayWordOutcomes: {},
         sentenceHistory: []
       });
 
@@ -6847,10 +6870,12 @@
           if (typeof appState.retypeOnMiss !== 'boolean') appState.retypeOnMiss = true;
           if (!appState.confusedPairs || typeof appState.confusedPairs !== 'object') appState.confusedPairs = {};
           appState.dateFilter = normalizeClientDateFilter(appState.dateFilter);
+          if (!appState.todayWordOutcomes || typeof appState.todayWordOutcomes !== 'object') appState.todayWordOutcomes = {};
           if (appState.todayDate !== getTodayKey()) {
             appState.todayDate = getTodayKey();
             appState.todayDone = 0;
             appState.todayRight = 0;
+            appState.todayWordOutcomes = {};
           }
           if (migrateToCleanSlateV2(appState)) localWasAutoMigratedV2 = true;
         }
@@ -10031,9 +10056,30 @@
         '</div>';
       }
 
-      function recordAttempt(isCorrect) {
-        appState.todayDone++;
-        if (isCorrect) appState.todayRight++;
+      function recordAttempt(isCorrect, wordId) {
+        const todayKey = getTodayKey();
+        if (appState.todayDate !== todayKey) {
+          appState.todayDate = todayKey;
+          appState.todayDone = 0;
+          appState.todayRight = 0;
+          appState.todayWordOutcomes = {};
+        }
+        if (!appState.todayWordOutcomes || typeof appState.todayWordOutcomes !== 'object') {
+          appState.todayWordOutcomes = {};
+        }
+        const key = wordId !== undefined && wordId !== null ? String(wordId).trim() : '';
+        if (key) {
+          if (Object.prototype.hasOwnProperty.call(appState.todayWordOutcomes, key)) {
+            return;
+          }
+          appState.todayWordOutcomes[key] = Boolean(isCorrect);
+          const vals = Object.values(appState.todayWordOutcomes);
+          appState.todayDone = vals.length;
+          appState.todayRight = vals.filter(Boolean).length;
+        } else {
+          appState.todayDone++;
+          if (isCorrect) appState.todayRight++;
+        }
         markDirtyAndSync();
         updateKPIs();
       }
@@ -10245,7 +10291,7 @@
 
         if (btnRight) {
           btnRight.addEventListener('click', () => {
-            recordAttempt(true);
+            recordAttempt(true, w.id);
             if (isGroupQuizActive()) {
               const gRes = recordGroupQuizOutcome(w.id, true);
               if (gRes.groupFinished) {
@@ -10453,7 +10499,7 @@
             : null;
           if (forceReveal || evalRes.empty) {
             lastAttemptRollback = null;
-            recordAttempt(false);
+            recordAttempt(false, w.id);
             let outcome = null;
             if (inGroupQuiz) {
               recordGroupQuizOutcome(w.id, false);
@@ -10484,7 +10530,7 @@
             });
             return;
           }
-          recordAttempt(evalRes.hit);
+          recordAttempt(evalRes.hit, w.id);
           let outcome = null;
           let todayRes = null;
           if (inGroupQuiz) {
@@ -10571,7 +10617,7 @@
         if (forceReveal || !userVal.trim()) {
           if (synBar) { synBar.textContent = ''; synBar.classList.add('hidden'); }
           cardSubmitted = true;
-          recordAttempt(false);
+          recordAttempt(false, w.id);
           let outcome = null;
           if (inGroupQuiz) {
             lastAttemptRollback = null;
@@ -10661,7 +10707,7 @@
 
         const isExact = diag.kind === 'exact';
         const usedHintThisTurn = hintLevel > 0;
-        recordAttempt(isExact);
+        recordAttempt(isExact, w.id);
         if (!isExact && ['synonym', 'pos_family', 'confusable', 'antonym', 'wrong_vocab_word'].includes(diag.kind) && diag.cleanUser) {
           recordConfusedPair(w.word, diag.cleanUser, diag.kind);
         }
@@ -17230,10 +17276,12 @@
         normalized.dateFilter = normalizeClientDateFilter(normalized.dateFilter);
         normalizeNotebookAndReading(normalized);
         normalizeGroupSprint(normalized);
+        if (!normalized.todayWordOutcomes || typeof normalized.todayWordOutcomes !== 'object') normalized.todayWordOutcomes = {};
         if (normalized.todayDate !== getTodayKey()) {
           normalized.todayDate = getTodayKey();
           normalized.todayDone = 0;
           normalized.todayRight = 0;
+          normalized.todayWordOutcomes = {};
         }
         appState = normalized;
         localWasAutoMigratedV2 = false;
