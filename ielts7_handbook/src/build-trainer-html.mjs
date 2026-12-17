@@ -9343,6 +9343,9 @@ const CLIENT_SCRIPT = String.raw`
         if (vocabSubMode === 'due' && (!isDueReviewActive() || !currentCard)) {
           if (cardSubmitted && getDueSession().stage === 'done') {
             renderDueReviewUi();
+          } else {
+            renderDueReviewUi();
+            showToast('⏳ 复习状态已同步刷新，请重新核对');
           }
           return;
         }
@@ -9589,6 +9592,7 @@ const CLIENT_SCRIPT = String.raw`
             synBar.textContent = '⚠️ 语义正确（「' + userVal.trim() + '」也是该含义），但本题目标词以 ' + firstLetter + ' 开头（共 ' + letterCount + ' 个字母' + (currentInflection ? (' · 要求 ' + currentInflection.label) : '') + '），请换词再试';
             synBar.classList.remove('hidden');
           }
+          showToast('⚠️ 「' + userVal.trim() + '」是同义词，目标词以 ' + firstLetter + ' 开头（共 ' + letterCount + ' 字母）');
           if (inp) {
             inp.disabled = false;
             try { inp.focus(); inp.select(); } catch (e) {}
@@ -9766,11 +9770,32 @@ const CLIENT_SCRIPT = String.raw`
         });
       }
 
+      let lastVocabSubmitAt = 0;
+      function triggerVocabSubmit(forceReveal = false) {
+        const now = Date.now();
+        if (now - lastVocabSubmitAt < 280) return;
+        lastVocabSubmitAt = now;
+        setVocabFilterOpen(false);
+        handleVocabSubmit(forceReveal);
+      }
+
       document.getElementById('vocabForm').addEventListener('submit', e => {
         e.preventDefault();
-        setVocabFilterOpen(false);
-        handleVocabSubmit(false);
+        triggerVocabSubmit(false);
       });
+      const submitVocabBtn = document.getElementById('btnSubmitVocab');
+      if (submitVocabBtn) {
+        submitVocabBtn.addEventListener('pointerdown', e => {
+          if (e.pointerType === 'touch' || e.pointerType === 'pen') {
+            e.preventDefault();
+            triggerVocabSubmit(false);
+          }
+        });
+        submitVocabBtn.addEventListener('click', e => {
+          e.preventDefault();
+          triggerVocabSubmit(false);
+        });
+      }
       document.getElementById('btnSkipVocab').addEventListener('click', () => handleVocabSubmit(true));
       const groupSlashCardBtn = document.getElementById('btnGroupSlashCard');
       if (groupSlashCardBtn) {
@@ -11436,6 +11461,7 @@ const CLIENT_SCRIPT = String.raw`
         dueSession.totalTarget = picked.length;
         dueSession.qTypes = {};
         dueSession.updatedAt = Date.now();
+        cardStep = 0;
         markDirtyAndSync();
         renderDueReviewUi();
       }
