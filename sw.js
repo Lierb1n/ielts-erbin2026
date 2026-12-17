@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ielts7-pwa-ac6a20a67547';
+const CACHE_NAME = 'ielts7-pwa-35f3543af102';
 const CORE_ASSETS = [
   './',
   './index.html',
