@@ -873,6 +873,23 @@ export function createSharedSyncMergeScript() {
       outTodayRight = lVals.length > 0 ? lVals.filter(Boolean).length : Number(l.todayRight || 0);
     }
 
+    var outTodayNewIds = [];
+    var outTodayReviewIds = [];
+    var lNewIds = Array.isArray(l.todayNewIds) ? l.todayNewIds : [];
+    var rNewIds = Array.isArray(r.todayNewIds) ? r.todayNewIds : [];
+    var lRevIds = Array.isArray(l.todayReviewIds) ? l.todayReviewIds : [];
+    var rRevIds = Array.isArray(r.todayReviewIds) ? r.todayReviewIds : [];
+    if (lTd && lTd === rTd) {
+      outTodayNewIds = uniqStrList(lNewIds.concat(rNewIds));
+      outTodayReviewIds = uniqStrList(lRevIds.concat(rRevIds));
+    } else if (outTodayDate === rTd && rTd) {
+      outTodayNewIds = uniqStrList(rNewIds);
+      outTodayReviewIds = uniqStrList(rRevIds);
+    } else {
+      outTodayNewIds = uniqStrList(lNewIds);
+      outTodayReviewIds = uniqStrList(lRevIds);
+    }
+
     var outVocabTs = Math.max(lVocabTs, rVocabTs);
     var outCheckTs = Math.max(lCheckTs, rCheckTs);
     var outUpdated = Math.max(lUpdated, rUpdated, outVocabTs, outCheckTs);
@@ -913,6 +930,11 @@ export function createSharedSyncMergeScript() {
       todayDone: outTodayDone,
       todayRight: outTodayRight,
       todayWordOutcomes: outTodayWordOutcomes,
+      todayNewIds: outTodayNewIds,
+      todayReviewIds: outTodayReviewIds,
+      dailyReviewRatio: [1, 2, 3].includes(Number(vocabPref.dailyReviewRatio)) ? Number(vocabPref.dailyReviewRatio) : ([1, 2, 3].includes(Number(vocabOther.dailyReviewRatio)) ? Number(vocabOther.dailyReviewRatio) : 2),
+      dailyNewGoal: Math.max(10, Number(vocabPref.dailyNewGoal || vocabOther.dailyNewGoal || 20)),
+      todayGateBypassDate: (l.todayGateBypassDate === outTodayDate || r.todayGateBypassDate === outTodayDate) ? outTodayDate : '',
       sentenceHistory: outSentHist
     };
   }
