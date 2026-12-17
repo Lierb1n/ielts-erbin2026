@@ -105,6 +105,26 @@ export function createSharedSyncMergeScript() {
     return cleared * 10 + progSum;
   }
 
+  function mergeDueReview(lDr, rDr, rVocabNewer, todayKey) {
+    var lObj = isObj(lDr) ? lDr : null;
+    var rObj = isObj(rDr) ? rDr : null;
+    if (!lObj && !rObj) return null;
+    if (!lObj) return cloneJson(rObj);
+    if (!rObj) return cloneJson(lObj);
+    var ld = String(lObj.date || '');
+    var rd = String(rObj.date || '');
+    if (ld !== rd) {
+      return cloneJson(rd > ld ? rObj : lObj);
+    }
+    var lt = Number(lObj.updatedAt || 0);
+    var rt = Number(rObj.updatedAt || 0);
+    if (rt !== lt) return cloneJson(rt > lt ? rObj : lObj);
+    var lp = Array.isArray(lObj.passedIds) ? lObj.passedIds.length : 0;
+    var rp = Array.isArray(rObj.passedIds) ? rObj.passedIds.length : 0;
+    if (rp !== lp) return cloneJson(rp > lp ? rObj : lObj);
+    return cloneJson(rVocabNewer ? rObj : lObj);
+  }
+
   function mergeTodayReview(lTr, rTr, rVocabNewer) {
     if (!isObj(lTr) && !isObj(rTr)) return null;
     if (!isObj(lTr)) return cloneJson(rTr);
@@ -917,6 +937,7 @@ export function createSharedSyncMergeScript() {
       customVocab: outCustomVocab,
       notebookSeeded_20261204: Boolean(l.notebookSeeded_20261204 || r.notebookSeeded_20261204),
       groupSprint: chosenGs,
+      dueReview: mergeDueReview(l.dueReview, r.dueReview, rVocabNewer, outTodayDate),
       todayReview: mergeTodayReview(l.todayReview, r.todayReview, rVocabNewer),
       readingStats: mergeReadingStats(l.readingStats, r.readingStats, rVocabNewer),
       aiConfig: mergeAiConfig(l.aiConfig, r.aiConfig, rVocabNewer),

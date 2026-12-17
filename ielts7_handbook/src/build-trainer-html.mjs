@@ -4939,6 +4939,42 @@ const CLIENT_SCRIPT = String.raw`
         return null;
       }
 
+      const defaultDueReview = () => ({
+        date: getTodayKey(),
+        stage: 'overview',
+        queue: [],
+        passedIds: [],
+        missedIds: [],
+        totalTarget: 0,
+        qTypes: {},
+        updatedAt: 0
+      });
+
+      function normalizeDueReview(st) {
+        const tk = getTodayKey();
+        const cur = st && st.dueReview && typeof st.dueReview === 'object' ? st.dueReview : {};
+        if (cur.date && cur.date !== tk) {
+          const fresh = defaultDueReview();
+          if (st && typeof st === 'object') st.dueReview = fresh;
+          return fresh;
+        }
+        const dr = {
+          date: tk,
+          stage: ['overview', 'quiz', 'done'].includes(cur.stage) ? cur.stage : 'overview',
+          queue: Array.isArray(cur.queue) ? [...new Set(cur.queue.filter(id => wordById.has(id)))] : [],
+          passedIds: Array.isArray(cur.passedIds) ? [...new Set(cur.passedIds.filter(id => wordById.has(id)))] : [],
+          missedIds: Array.isArray(cur.missedIds) ? [...new Set(cur.missedIds.filter(id => wordById.has(id)))] : [],
+          totalTarget: Math.max(0, Number(cur.totalTarget || 0)),
+          qTypes: (cur.qTypes && typeof cur.qTypes === 'object') ? { ...cur.qTypes } : {},
+          updatedAt: Number(cur.updatedAt || 0)
+        };
+        if (dr.stage === 'quiz' && dr.queue.length === 0) {
+          dr.stage = dr.passedIds.length > 0 ? 'done' : 'overview';
+        }
+        if (st && typeof st === 'object') st.dueReview = dr;
+        return dr;
+      }
+
       const defaultTodayReview = () => ({
         date: getTodayKey(),
         stage: 'overview',
@@ -5127,6 +5163,7 @@ const CLIENT_SCRIPT = String.raw`
         readingVocabUpdatedAt: 0,
         notebookSeeded_20261204: false,
         groupSprint: defaultGroupSprint(),
+        dueReview: defaultDueReview(),
         todayReview: defaultTodayReview(),
         readingStats: { readIds: [], savedPassages: [], backTransRecords: {} },
         aiConfig: { ...DEFAULT_AI_CFG },
@@ -8222,6 +8259,7 @@ const CLIENT_SCRIPT = String.raw`
         lastMissedEn2Zh = null;
 
         if (isDueReviewActive()) {
+          const dueSession = getDueSession();
           dueSession.queue = (dueSession.queue || []).filter(id => wordById.has(id));
           if (!dueSession.queue.length) {
             dueSession.stage = 'done';
@@ -8527,6 +8565,7 @@ const CLIENT_SCRIPT = String.raw`
           document.getElementById('queueInfo').textContent =
             '📅 今日巩固 · 剩余 ' + remCnt + ' 词 · 已清零 ' + clearedCnt + ' 词';
         } else if (isDueReviewActive()) {
+          const dueSession = getDueSession();
           const passedCnt = (dueSession.passedIds || []).length;
           const totalBatch = dueSession.totalTarget || (passedCnt + (dueSession.queue || []).length + 1);
           const lv = getWordStat(w).srsLevel || 0;
@@ -9068,32 +9107,7 @@ const CLIENT_SCRIPT = String.raw`
         if (btnRight) {
           btnRight.addEventListener('click', () => {
             recordAttempt(true, w.id);
-            if (isDueReviewActive()) {
-          dueSession.queue = (dueSession.queue || []).filter(id => wordById.has(id));
-          if (!dueSession.queue.length) {
-            dueSession.stage = 'done';
-            renderDueReviewUi();
-            return;
-          }
-          const nextId = dueSession.queue.shift();
-          const w = wordById.get(nextId);
-          if (!w) {
-            pickNextVocabCard(autoSpeakAllowed);
-            return;
-          }
-          currentCard = w;
-          currentIsRetry = (dueSession.missedIds || []).includes(nextId);
-          document.getElementById('vocabForm').classList.remove('hidden');
-          const assignedType = dueSession.qTypes && dueSession.qTypes[nextId];
-          const enabledList = ['en2zh', 'zh2en', 'listen'].filter(t => appState.enabledTypes && appState.enabledTypes[t]);
-          const qPool = enabledList.length ? enabledList : ['en2zh', 'zh2en'];
-          currentQType = qPool.includes(assignedType) ? assignedType : qPool[Math.floor(Math.random() * qPool.length)];
-          dueSession.qTypes[nextId] = currentQType;
-          renderVocabCard(autoSpeakAllowed);
-          return;
-        }
-
-        if (isGroupQuizActive()) {
+            if (isGroupQuizActive()) {
               const gRes = recordGroupQuizOutcome(w.id, true);
               if (gRes.groupFinished) {
                 showToast('🏆 第 ' + appState.groupSprint.groupNum + ' 组通关！已全部转入 🟢 已掌握');
@@ -9151,32 +9165,7 @@ const CLIENT_SCRIPT = String.raw`
                 saveWordStat(w, lastAttemptRollback.prevStat);
               }
             }
-            if (isDueReviewActive()) {
-          dueSession.queue = (dueSession.queue || []).filter(id => wordById.has(id));
-          if (!dueSession.queue.length) {
-            dueSession.stage = 'done';
-            renderDueReviewUi();
-            return;
-          }
-          const nextId = dueSession.queue.shift();
-          const w = wordById.get(nextId);
-          if (!w) {
-            pickNextVocabCard(autoSpeakAllowed);
-            return;
-          }
-          currentCard = w;
-          currentIsRetry = (dueSession.missedIds || []).includes(nextId);
-          document.getElementById('vocabForm').classList.remove('hidden');
-          const assignedType = dueSession.qTypes && dueSession.qTypes[nextId];
-          const enabledList = ['en2zh', 'zh2en', 'listen'].filter(t => appState.enabledTypes && appState.enabledTypes[t]);
-          const qPool = enabledList.length ? enabledList : ['en2zh', 'zh2en'];
-          currentQType = qPool.includes(assignedType) ? assignedType : qPool[Math.floor(Math.random() * qPool.length)];
-          dueSession.qTypes[nextId] = currentQType;
-          renderVocabCard(autoSpeakAllowed);
-          return;
-        }
-
-        if (isGroupQuizActive()) {
+            if (isGroupQuizActive()) {
               recordGroupQuizOutcome(w.id, false, { rollbackPass: true });
               showToast('🔄 已插回本组队列，稍后重测');
               pickNextVocabCard(true);
@@ -9232,32 +9221,7 @@ const CLIENT_SCRIPT = String.raw`
               }
             }
             lastMissedEn2Zh = null;
-            if (isDueReviewActive()) {
-          dueSession.queue = (dueSession.queue || []).filter(id => wordById.has(id));
-          if (!dueSession.queue.length) {
-            dueSession.stage = 'done';
-            renderDueReviewUi();
-            return;
-          }
-          const nextId = dueSession.queue.shift();
-          const w = wordById.get(nextId);
-          if (!w) {
-            pickNextVocabCard(autoSpeakAllowed);
-            return;
-          }
-          currentCard = w;
-          currentIsRetry = (dueSession.missedIds || []).includes(nextId);
-          document.getElementById('vocabForm').classList.remove('hidden');
-          const assignedType = dueSession.qTypes && dueSession.qTypes[nextId];
-          const enabledList = ['en2zh', 'zh2en', 'listen'].filter(t => appState.enabledTypes && appState.enabledTypes[t]);
-          const qPool = enabledList.length ? enabledList : ['en2zh', 'zh2en'];
-          currentQType = qPool.includes(assignedType) ? assignedType : qPool[Math.floor(Math.random() * qPool.length)];
-          dueSession.qTypes[nextId] = currentQType;
-          renderVocabCard(autoSpeakAllowed);
-          return;
-        }
-
-        if (isGroupQuizActive()) {
+            if (isGroupQuizActive()) {
               const gRes = recordGroupQuizOutcome(w.id, true, { clearMissed: true });
               if (gRes.groupFinished) {
                 showToast('🏆 第 ' + appState.groupSprint.groupNum + ' 组通关！已全部转入 🟢 已掌握');
@@ -9326,7 +9290,7 @@ const CLIENT_SCRIPT = String.raw`
               renderTodayReviewUi();
               return;
             }
-            if (vocabSubMode === 'due' && dueSession.stage === 'done') {
+            if (vocabSubMode === 'due' && getDueSession().stage === 'done') {
               renderDueReviewUi();
               return;
             }
@@ -9356,7 +9320,7 @@ const CLIENT_SCRIPT = String.raw`
           return;
         }
         if (vocabSubMode === 'due' && (!isDueReviewActive() || !currentCard)) {
-          if (cardSubmitted && dueSession.stage === 'done') {
+          if (cardSubmitted && getDueSession().stage === 'done') {
             renderDueReviewUi();
           }
           return;
@@ -9914,8 +9878,13 @@ const CLIENT_SCRIPT = String.raw`
           }
           return;
         }
-        if (vocabSubMode !== 'drill' && !isGroupQuizActive() && !isCheckpointTestActive() && !isTodayReviewActive() && !(vocabSubMode === 'checkpoint' && appState.groupSprint && appState.groupSprint.checkpointStage === 'done') && !(vocabSubMode === 'today' && appState.todayReview && appState.todayReview.stage === 'done')) return;
+        if (vocabSubMode !== 'drill' && !isGroupQuizActive() && !isCheckpointTestActive() && !isTodayReviewActive() && !isDueReviewActive() && !(vocabSubMode === 'checkpoint' && appState.groupSprint && appState.groupSprint.checkpointStage === 'done') && !(vocabSubMode === 'today' && appState.todayReview && appState.todayReview.stage === 'done') && !(vocabSubMode === 'due' && getDueSession().stage === 'done')) return;
         if (e.key === 'Enter' && cardSubmitted && tag !== 'BUTTON' && tag !== 'INPUT' && tag !== 'TEXTAREA') {
+          if (vocabSubMode === 'due' && getDueSession().stage === 'done') {
+            e.preventDefault();
+            renderDueReviewUi();
+            return;
+          }
           if (vocabSubMode === 'group' && appState.groupSprint && appState.groupSprint.stage === 'done') {
             e.preventDefault();
             renderGroupSprintUi();
@@ -10178,7 +10147,7 @@ const CLIENT_SCRIPT = String.raw`
         if (goBtn) {
           goBtn.addEventListener('click', () => {
             setVocabSubMode('due');
-            if (dueSession.stage !== 'quiz') startDueReviewBatch();
+            if (getDueSession().stage !== 'quiz') startDueReviewBatch();
           });
         }
         const bypassBtn = container.querySelector('#btnGateBypassToday');
@@ -10198,7 +10167,7 @@ const CLIENT_SCRIPT = String.raw`
           if (plan.reviewGateBlocked) {
             showToast('⏰ 今日复习还差 ' + plan.remainingToGoal + ' 词达标，先帮你打开到期复习（也可点跳过）');
             setVocabSubMode('due');
-            if (dueSession.stage !== 'quiz') startDueReviewBatch();
+            if (getDueSession().stage !== 'quiz') startDueReviewBatch();
             return;
           }
         }
@@ -11335,17 +11304,12 @@ const CLIENT_SCRIPT = String.raw`
         }
       }
 
-      let dueSession = {
-        stage: 'overview', // 'overview' | 'quiz' | 'done'
-        queue: [],
-        passedIds: [],
-        missedIds: [],
-        totalTarget: 0,
-        qTypes: {}
-      };
+      function getDueSession() {
+        return normalizeDueReview(appState);
+      }
 
       function isDueReviewActive() {
-        return vocabSubMode === 'due' && dueSession.stage === 'quiz';
+        return vocabSubMode === 'due' && getDueSession().stage === 'quiz';
       }
 
       function renderDueSubBadge() {
@@ -11393,17 +11357,20 @@ const CLIENT_SCRIPT = String.raw`
         if (goBtn) {
           goBtn.addEventListener('click', () => {
             setVocabSubMode('due');
-            if (dueSession.stage !== 'quiz') startDueReviewBatch();
+            if (getDueSession().stage !== 'quiz') startDueReviewBatch();
           });
         }
       }
 
       function startDueReviewBatch(maxBatch) {
+        const dueSession = getDueSession();
         const plan = getDailyPlanStats();
         const dueWords = plan.dueWords;
         if (!dueWords.length) {
           dueSession.stage = 'overview';
           dueSession.queue = [];
+          dueSession.updatedAt = Date.now();
+          markDirtyAndSync();
           renderDueReviewUi();
           showToast('🎉 当前没有到期待复习的词了！');
           return;
@@ -11416,10 +11383,13 @@ const CLIENT_SCRIPT = String.raw`
         dueSession.missedIds = [];
         dueSession.totalTarget = picked.length;
         dueSession.qTypes = {};
+        dueSession.updatedAt = Date.now();
+        markDirtyAndSync();
         renderDueReviewUi();
       }
 
       function recordDueReviewOutcome(wordId, isCorrect, opts = {}) {
+        const dueSession = getDueSession();
         const w = wordById.get(wordId);
         if (!w) return { finished: false };
         dueSession.queue = (dueSession.queue || []).filter(id => id !== wordId);
@@ -11436,6 +11406,9 @@ const CLIENT_SCRIPT = String.raw`
         } else {
           if (opts.rollbackPass) {
             dueSession.passedIds = (dueSession.passedIds || []).filter(id => id !== wordId);
+            if (Array.isArray(appState.todayReviewIds)) {
+              appState.todayReviewIds = appState.todayReviewIds.filter(id => id !== wordId);
+            }
           }
           if (!dueSession.missedIds.includes(wordId)) dueSession.missedIds.push(wordId);
           recordWordSrsOutcome(w, false);
@@ -11451,6 +11424,7 @@ const CLIENT_SCRIPT = String.raw`
         }
         const finished = dueSession.queue.length === 0;
         if (finished) dueSession.stage = 'done';
+        dueSession.updatedAt = Date.now();
         markDirtyAndSync();
         updateKPIs();
         renderDueHeaderBar();
@@ -11458,6 +11432,7 @@ const CLIENT_SCRIPT = String.raw`
       }
 
       function renderDueHeaderBar() {
+        const dueSession = getDueSession();
         const bar = document.getElementById('vocabDueBar');
         if (!bar) return;
         const plan = getDailyPlanStats();
@@ -11482,6 +11457,8 @@ const CLIENT_SCRIPT = String.raw`
         if (backBtn) {
           backBtn.addEventListener('click', () => {
             dueSession.stage = 'overview';
+            dueSession.updatedAt = Date.now();
+            markDirtyAndSync();
             renderDueReviewUi();
           });
         }
@@ -11549,6 +11526,7 @@ const CLIENT_SCRIPT = String.raw`
       }
 
       function renderDueReviewUi() {
+        const dueSession = getDueSession();
         const bar = document.getElementById('vocabDueBar');
         const over = document.getElementById('vocabDueOverviewPane');
         const done = document.getElementById('vocabDueDonePane');
@@ -16505,6 +16483,7 @@ const CLIENT_SCRIPT = String.raw`
         normalized.dateFilter = normalizeClientDateFilter(normalized.dateFilter);
         normalizeNotebookAndReading(normalized);
         normalizeGroupSprint(normalized);
+        normalizeDueReview(normalized);
         if (!normalized.todayWordOutcomes || typeof normalized.todayWordOutcomes !== 'object') normalized.todayWordOutcomes = {};
         if (!Array.isArray(normalized.todayNewIds)) normalized.todayNewIds = [];
         if (!Array.isArray(normalized.todayReviewIds)) normalized.todayReviewIds = [];
