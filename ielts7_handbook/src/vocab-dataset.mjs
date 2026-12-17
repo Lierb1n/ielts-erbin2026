@@ -45,7 +45,9 @@ export const UK_US_VARIANTS = {
   artifact: ['artefact'],
   artefact: ['artifact'],
   harbour: ['harbor'],
-  harbor: ['harbour']
+  harbor: ['harbour'],
+  theatre: ['theater'],
+  theater: ['theatre']
 };
 
 export function resolveIpaSafe(wordStr) {

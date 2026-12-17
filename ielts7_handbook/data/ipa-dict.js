@@ -886,7 +886,12 @@ export const WORD_IPA = {
   'duty': '/ˈdjuːti/',
   'enquiry': '/ɪnˈkwaɪəri/',
   'deal': '/diːl/',
-  'deal with': '/diːl wɪð/'
+  'deal with': '/diːl wɪð/',
+  'dietary': '/ˈdaɪətəri/',
+  'nursing': '/ˈnɜːsɪŋ/',
+  'bedsit': '/ˈbedsɪt/',
+  'theatre': '/ˈθɪətə(r)/',
+  'shared area': '/ʃeəd ˈeəriə/'
 };
 
 export function getIpa(wordStr = '') {
