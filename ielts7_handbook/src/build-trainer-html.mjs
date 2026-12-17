@@ -10148,7 +10148,7 @@ const CLIENT_SCRIPT = String.raw`
         if (goBtn) {
           goBtn.addEventListener('click', () => {
             setVocabSubMode('due');
-            if (getDueSession().stage !== 'quiz') startDueReviewBatch();
+            resumeOrStartDueReview();
           });
         }
         const bypassBtn = container.querySelector('#btnGateBypassToday');
@@ -10168,7 +10168,7 @@ const CLIENT_SCRIPT = String.raw`
           if (plan.reviewGateBlocked) {
             showToast('⏰ 今日复习还差 ' + plan.remainingToGoal + ' 词达标，先帮你打开到期复习（也可点跳过）');
             setVocabSubMode('due');
-            if (getDueSession().stage !== 'quiz') startDueReviewBatch();
+            resumeOrStartDueReview();
             return;
           }
         }
@@ -11358,7 +11358,7 @@ const CLIENT_SCRIPT = String.raw`
         if (goBtn) {
           goBtn.addEventListener('click', () => {
             setVocabSubMode('due');
-            if (getDueSession().stage !== 'quiz') startDueReviewBatch();
+            resumeOrStartDueReview();
           });
         }
       }
@@ -11387,6 +11387,18 @@ const CLIENT_SCRIPT = String.raw`
         dueSession.updatedAt = Date.now();
         markDirtyAndSync();
         renderDueReviewUi();
+      }
+
+      function resumeOrStartDueReview() {
+        const ds = getDueSession();
+        if (ds.queue && ds.queue.length > 0) {
+          ds.stage = 'quiz';
+          ds.updatedAt = Date.now();
+          markDirtyAndSync();
+          renderDueReviewUi();
+        } else {
+          startDueReviewBatch();
+        }
       }
 
       function recordDueReviewOutcome(wordId, isCorrect, opts = {}) {
@@ -11425,6 +11437,7 @@ const CLIENT_SCRIPT = String.raw`
         }
         const finished = dueSession.queue.length === 0;
         if (finished) dueSession.stage = 'done';
+        else if (dueSession.stage === 'done') dueSession.stage = 'quiz';
         dueSession.updatedAt = Date.now();
         markDirtyAndSync();
         updateKPIs();
@@ -11457,8 +11470,9 @@ const CLIENT_SCRIPT = String.raw`
         const backBtn = document.getElementById('btnDueBackOverview');
         if (backBtn) {
           backBtn.addEventListener('click', () => {
-            dueSession.stage = 'overview';
-            dueSession.updatedAt = Date.now();
+            const ds = getDueSession();
+            ds.stage = 'overview';
+            ds.updatedAt = Date.now();
             markDirtyAndSync();
             renderDueReviewUi();
           });
@@ -11468,6 +11482,8 @@ const CLIENT_SCRIPT = String.raw`
       function renderDueOverviewPane() {
         const pane = document.getElementById('vocabDueOverviewPane');
         if (!pane) return;
+        const ds = getDueSession();
+        const hasPausedBatch = Array.isArray(ds.queue) && ds.queue.length > 0;
         const plan = getDailyPlanStats();
         const previewWords = plan.dueWords.slice(0, 24);
         pane.innerHTML =
@@ -11478,9 +11494,12 @@ const CLIENT_SCRIPT = String.raw`
                 '<div style="font-size:12.5px;color:var(--muted);margin-top:2px;">今日已复习 <strong>' + plan.reviewCount + '</strong> / ' + plan.reviewGoal + ' 词 · 今日已新学 <strong>' + plan.newCount + '</strong> / ' + plan.newGoal + ' 词（新旧比例 1:' + plan.ratio + '）</div>' +
               '</div>' +
               '<div class="btn-row">' +
-                (plan.dueCount > 0
-                  ? '<button type="button" class="btn btn-primary btn-sm" id="btnStartDueBatch">🚀 开始本批到期复习（' + Math.min(plan.dueCount, plan.remainingToGoal > 0 ? Math.max(10, plan.remainingToGoal) : 30) + ' 词）→</button>'
-                  : '') +
+                (hasPausedBatch
+                  ? '<button type="button" class="btn btn-primary btn-sm" id="btnResumeDueBatch">▶️ 继续当前批次（剩余 ' + ds.queue.length + ' 词）→</button>' +
+                    '<button type="button" class="btn btn-sm" id="btnStartDueBatch">🔀 重新抽批</button>'
+                  : (plan.dueCount > 0
+                    ? '<button type="button" class="btn btn-primary btn-sm" id="btnStartDueBatch">🚀 开始本批到期复习（' + Math.min(plan.dueCount, plan.remainingToGoal > 0 ? Math.max(10, plan.remainingToGoal) : 30) + ' 词）→</button>'
+                    : '')) +
                 '<button type="button" class="btn btn-sm" id="btnDueGoGroup">🎯 去学 20 词新词</button>' +
               '</div>' +
             '</div>' +
@@ -11499,6 +11518,8 @@ const CLIENT_SCRIPT = String.raw`
                   '<div style="font-size:13px;color:var(--muted);">已学词均在 1→3→7→15→30 天记忆保护期内，现在可以放心去学新词。</div>' +
                 '</div>') +
           '</div>';
+        const resBtn = document.getElementById('btnResumeDueBatch');
+        if (resBtn) resBtn.addEventListener('click', resumeOrStartDueReview);
         const stBtn = document.getElementById('btnStartDueBatch');
         if (stBtn) stBtn.addEventListener('click', () => startDueReviewBatch());
         const grpBtn = document.getElementById('btnDueGoGroup');
