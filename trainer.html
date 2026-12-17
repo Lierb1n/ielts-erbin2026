@@ -9994,31 +9994,6 @@
         refreshCardHeaderBadges(w);
 
         const retryBadgeEl = document.getElementById('retryBadge');
-        if (isDueReviewActive()) {
-          dueSession.queue = (dueSession.queue || []).filter(id => wordById.has(id));
-          if (!dueSession.queue.length) {
-            dueSession.stage = 'done';
-            renderDueReviewUi();
-            return;
-          }
-          const nextId = dueSession.queue.shift();
-          const w = wordById.get(nextId);
-          if (!w) {
-            pickNextVocabCard(autoSpeakAllowed);
-            return;
-          }
-          currentCard = w;
-          currentIsRetry = (dueSession.missedIds || []).includes(nextId);
-          document.getElementById('vocabForm').classList.remove('hidden');
-          const assignedType = dueSession.qTypes && dueSession.qTypes[nextId];
-          const enabledList = ['en2zh', 'zh2en', 'listen'].filter(t => appState.enabledTypes && appState.enabledTypes[t]);
-          const qPool = enabledList.length ? enabledList : ['en2zh', 'zh2en'];
-          currentQType = qPool.includes(assignedType) ? assignedType : qPool[Math.floor(Math.random() * qPool.length)];
-          dueSession.qTypes[nextId] = currentQType;
-          renderVocabCard(autoSpeakAllowed);
-          return;
-        }
-
         if (isGroupQuizActive()) {
           const gs = appState.groupSprint;
           const activeIds = getActiveGroupWordIds(gs);
