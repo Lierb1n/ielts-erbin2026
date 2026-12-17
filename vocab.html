@@ -39842,14 +39842,14 @@
     var lRevIds = Array.isArray(l.todayReviewIds) ? l.todayReviewIds : [];
     var rRevIds = Array.isArray(r.todayReviewIds) ? r.todayReviewIds : [];
     if (lTd && lTd === rTd) {
-      outTodayNewIds = uniqStrList(lNewIds.concat(rNewIds));
-      outTodayReviewIds = uniqStrList(lRevIds.concat(rRevIds));
+      outTodayNewIds = unionStrings(lNewIds, rNewIds);
+      outTodayReviewIds = unionStrings(lRevIds, rRevIds);
     } else if (outTodayDate === rTd && rTd) {
-      outTodayNewIds = uniqStrList(rNewIds);
-      outTodayReviewIds = uniqStrList(rRevIds);
+      outTodayNewIds = unionStrings(rNewIds, []);
+      outTodayReviewIds = unionStrings(rRevIds, []);
     } else {
-      outTodayNewIds = uniqStrList(lNewIds);
-      outTodayReviewIds = uniqStrList(lRevIds);
+      outTodayNewIds = unionStrings(lNewIds, []);
+      outTodayReviewIds = unionStrings(lRevIds, []);
     }
 
     var outVocabTs = Math.max(lVocabTs, rVocabTs);
