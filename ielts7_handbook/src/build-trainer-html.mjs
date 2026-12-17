@@ -8266,9 +8266,10 @@ const CLIENT_SCRIPT = String.raw`
             renderDueReviewUi();
             return;
           }
-          const nextId = dueSession.queue.shift();
+          const nextId = dueSession.queue[0];
           const w = wordById.get(nextId);
           if (!w) {
+            dueSession.queue.shift();
             pickNextVocabCard(autoSpeakAllowed);
             return;
           }
@@ -8567,12 +8568,12 @@ const CLIENT_SCRIPT = String.raw`
         } else if (isDueReviewActive()) {
           const dueSession = getDueSession();
           const passedCnt = (dueSession.passedIds || []).length;
-          const totalBatch = dueSession.totalTarget || (passedCnt + (dueSession.queue || []).length + 1);
+          const totalBatch = dueSession.totalTarget || (passedCnt + (dueSession.queue || []).length);
           const lv = getWordStat(w).srsLevel || 0;
           retryBadgeEl.textContent = currentIsRetry ? '🔄 本批错词回炉' : ('⏰ 到期复习 · Lv' + lv);
           retryBadgeEl.classList.remove('hidden');
           document.getElementById('queueInfo').textContent =
-            '⏰ 到期复习 · 已过 ' + passedCnt + '/' + totalBatch + ' · 队列余 ' + ((dueSession.queue || []).length + 1) + ' 词';
+            '⏰ 到期复习 · 已过 ' + passedCnt + '/' + totalBatch + ' · 队列余 ' + (dueSession.queue || []).length + ' 词';
         } else {
           retryBadgeEl.textContent = (dateRound.active && currentIsRetry) ? '🔄 本轮错词回炉' : ('🔄 阶梯重测（+' + retryOffset + '题）');
           retryBadgeEl.classList.toggle('hidden', !currentIsRetry);
@@ -11548,7 +11549,9 @@ const CLIENT_SCRIPT = String.raw`
           if (filterWrap) filterWrap.classList.add('hidden');
           if (drillPane) drillPane.classList.remove('hidden');
           renderDueHeaderBar();
-          pickNextVocabCard(false);
+          if (!currentCard || currentCard.id !== dueSession.queue[0] || cardSubmitted) {
+            pickNextVocabCard(false);
+          }
         } else if (dueSession.stage === 'done') {
           if (bar) bar.classList.add('hidden');
           if (over) over.classList.add('hidden');
