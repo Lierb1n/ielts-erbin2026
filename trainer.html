@@ -1640,6 +1640,104 @@
       border-color: var(--crimson-bd);
       color: var(--crimson);
     }
+    .daily-plan-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 13px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .dp-stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .dp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--ink-2);
+    }
+    .dp-pill.is-new {
+      background: var(--cobalt-soft);
+      border-color: var(--cobalt-bd);
+      color: var(--cobalt);
+    }
+    .dp-pill.is-rev {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-bd);
+      color: var(--emerald);
+    }
+    .dp-pill.is-due {
+      background: var(--amber-soft);
+      border-color: var(--amber-bd);
+      color: var(--amber);
+    }
+    .dp-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .dp-ratio-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 4px;
+      font-size: 12px;
+      color: var(--ink-2);
+      font-weight: 700;
+    }
+    .dp-ratio-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .dp-ratio-btn.active {
+      background: var(--cobalt);
+      color: #ffffff;
+    }
+    .review-gate-card {
+      background: var(--amber-soft);
+      border: 1.5px solid var(--amber-bd);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .review-gate-card.is-ok {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-bd);
+    }
     .tr-inflect-badge {
       display: inline-flex;
       align-items: center;
@@ -3731,13 +3829,18 @@
 
     <!-- MODULE 1: MIXED VOCABULARY TRAINER -->
     <section id="tabVocab">
+      <div class="daily-plan-bar" id="dailyPlanBar"></div>
       <div class="submode-bar" id="vocabSubBar">
+        <button type="button" class="submode-btn" data-vsub="due">⏰ 到期复习 <span class="cp-sub-badge" id="dueReviewSubBadge">0词</span></button>
         <button type="button" class="submode-btn active" data-vsub="group">🎯 20词分组学新词</button>
         <button type="button" class="submode-btn" data-vsub="checkpoint">🔥 5组回炉再测 <span class="cp-sub-badge" id="checkpointSubBadge">0/5 · 0词</span></button>
         <button type="button" class="submode-btn" data-vsub="today">📅 今日学词巩固 <span class="cp-sub-badge" id="todayReviewSubBadge">0词</span></button>
         <button type="button" class="submode-btn" data-vsub="drill">🔄 已学词随机刷词</button>
       </div>
 
+      <div class="gs-bar hidden" id="vocabDueBar"></div>
+      <div id="vocabDueOverviewPane" class="hidden"></div>
+      <div id="vocabDueDonePane" class="hidden"></div>
       <div class="gs-bar" id="vocabGroupBar"></div>
       <div id="vocabGroupPreviewPane"></div>
       <div id="vocabGroupRecognizePane" class="hidden"></div>
@@ -5412,6 +5515,23 @@
       outTodayRight = lVals.length > 0 ? lVals.filter(Boolean).length : Number(l.todayRight || 0);
     }
 
+    var outTodayNewIds = [];
+    var outTodayReviewIds = [];
+    var lNewIds = Array.isArray(l.todayNewIds) ? l.todayNewIds : [];
+    var rNewIds = Array.isArray(r.todayNewIds) ? r.todayNewIds : [];
+    var lRevIds = Array.isArray(l.todayReviewIds) ? l.todayReviewIds : [];
+    var rRevIds = Array.isArray(r.todayReviewIds) ? r.todayReviewIds : [];
+    if (lTd && lTd === rTd) {
+      outTodayNewIds = uniqStrList(lNewIds.concat(rNewIds));
+      outTodayReviewIds = uniqStrList(lRevIds.concat(rRevIds));
+    } else if (outTodayDate === rTd && rTd) {
+      outTodayNewIds = uniqStrList(rNewIds);
+      outTodayReviewIds = uniqStrList(rRevIds);
+    } else {
+      outTodayNewIds = uniqStrList(lNewIds);
+      outTodayReviewIds = uniqStrList(lRevIds);
+    }
+
     var outVocabTs = Math.max(lVocabTs, rVocabTs);
     var outCheckTs = Math.max(lCheckTs, rCheckTs);
     var outUpdated = Math.max(lUpdated, rUpdated, outVocabTs, outCheckTs);
@@ -5452,6 +5572,11 @@
       todayDone: outTodayDone,
       todayRight: outTodayRight,
       todayWordOutcomes: outTodayWordOutcomes,
+      todayNewIds: outTodayNewIds,
+      todayReviewIds: outTodayReviewIds,
+      dailyReviewRatio: [1, 2, 3].includes(Number(vocabPref.dailyReviewRatio)) ? Number(vocabPref.dailyReviewRatio) : ([1, 2, 3].includes(Number(vocabOther.dailyReviewRatio)) ? Number(vocabOther.dailyReviewRatio) : 2),
+      dailyNewGoal: Math.max(10, Number(vocabPref.dailyNewGoal || vocabOther.dailyNewGoal || 20)),
+      todayGateBypassDate: (l.todayGateBypassDate === outTodayDate || r.todayGateBypassDate === outTodayDate) ? outTodayDate : '',
       sentenceHistory: outSentHist
     };
   }
@@ -5638,6 +5763,8 @@
         onlyUnmastered: false
       });
 
+      const DAY_MS = 24 * 60 * 60 * 1000;
+      const SRS_INTERVAL_DAYS = [1, 3, 7, 15, 30];
       const COOLING_MS = 4 * 60 * 60 * 1000;
       const AI_CFG_STORAGE_KEY = 'ielts_trainer_ai_cfg_v1';
       const DEFAULT_AI_CFG = { baseUrl: 'https://www.yyapi.cloud/v1', apiKey: '', model: 'deepseek-v4.1-flash' };
@@ -6529,6 +6656,11 @@
         todayDone: 0,
         todayRight: 0,
         todayWordOutcomes: {},
+        todayNewIds: [],
+        todayReviewIds: [],
+        dailyReviewRatio: 2,
+        dailyNewGoal: 20,
+        todayGateBypassDate: '',
         sentenceHistory: []
       });
 
@@ -6871,11 +7003,17 @@
           if (!appState.confusedPairs || typeof appState.confusedPairs !== 'object') appState.confusedPairs = {};
           appState.dateFilter = normalizeClientDateFilter(appState.dateFilter);
           if (!appState.todayWordOutcomes || typeof appState.todayWordOutcomes !== 'object') appState.todayWordOutcomes = {};
+          if (!Array.isArray(appState.todayNewIds)) appState.todayNewIds = [];
+          if (!Array.isArray(appState.todayReviewIds)) appState.todayReviewIds = [];
+          if (![1, 2, 3].includes(Number(appState.dailyReviewRatio))) appState.dailyReviewRatio = 2;
+          appState.dailyNewGoal = Math.max(10, Number(appState.dailyNewGoal || 20));
           if (appState.todayDate !== getTodayKey()) {
             appState.todayDate = getTodayKey();
             appState.todayDone = 0;
             appState.todayRight = 0;
             appState.todayWordOutcomes = {};
+            appState.todayNewIds = [];
+            appState.todayReviewIds = [];
           }
           if (migrateToCleanSlateV2(appState)) localWasAutoMigratedV2 = true;
         }
@@ -6957,17 +7095,126 @@
           coolingUntil: Number(cur.coolingUntil || 0),
           retryStep: Number(cur.retryStep || 0),
           wrongStreak: Number(cur.wrongStreak || 0),
-          totalWrong: Number(cur.totalWrong || 0)
+          totalWrong: Number(cur.totalWrong || 0),
+          srsLevel: Number(cur.srsLevel || 0),
+          nextReviewAt: Number(cur.nextReviewAt || 0),
+          lastReviewedAt: Number(cur.lastReviewedAt || 0)
         };
       }
 
       function saveWordStat(w, stat) {
         if (!appState.wordStats) appState.wordStats = {};
-        if (!stat.streak && !stat.spellStreak && !stat.en2zhPassed && !stat.spellPassed && !stat.coolingUntil && !stat.retryStep && !stat.wrongStreak && !stat.totalWrong) {
+        if (!stat.streak && !stat.spellStreak && !stat.en2zhPassed && !stat.spellPassed && !stat.coolingUntil && !stat.retryStep && !stat.wrongStreak && !stat.totalWrong && !stat.srsLevel && !stat.nextReviewAt && !stat.lastReviewedAt) {
           delete appState.wordStats[w.id];
         } else {
           appState.wordStats[w.id] = { ...stat };
         }
+      }
+
+      function ensureTodayCounters() {
+        const tk = getTodayKey();
+        if (appState.todayDate !== tk) {
+          appState.todayDate = tk;
+          appState.todayDone = 0;
+          appState.todayRight = 0;
+          appState.todayWordOutcomes = {};
+          appState.todayNewIds = [];
+          appState.todayReviewIds = [];
+        }
+        if (!Array.isArray(appState.todayNewIds)) appState.todayNewIds = [];
+        if (!Array.isArray(appState.todayReviewIds)) appState.todayReviewIds = [];
+        if (![1, 2, 3].includes(Number(appState.dailyReviewRatio))) appState.dailyReviewRatio = 2;
+        appState.dailyNewGoal = Math.max(10, Number(appState.dailyNewGoal || 20));
+      }
+
+      function recordWordSrsOutcome(w, isCorrect, opts = {}) {
+        if (!w || !w.id) return;
+        ensureTodayCounters();
+        const now = Date.now();
+        const stat = getWordStat(w);
+        if (opts.isNewLearn) {
+          stat.srsLevel = Math.max(1, Number(stat.srsLevel || 0));
+          stat.lastReviewedAt = now;
+          stat.nextReviewAt = now + DAY_MS;
+          stat.wrongStreak = 0;
+          stat.retryStep = 0;
+          if (!appState.todayNewIds.includes(w.id)) appState.todayNewIds.push(w.id);
+        } else if (isCorrect) {
+          const nextLv = Math.min(SRS_INTERVAL_DAYS.length, Math.max(1, Number(stat.srsLevel || 0) + 1));
+          const days = SRS_INTERVAL_DAYS[nextLv - 1] || 30;
+          stat.srsLevel = nextLv;
+          stat.lastReviewedAt = now;
+          stat.nextReviewAt = now + days * DAY_MS;
+          if (!appState.todayReviewIds.includes(w.id)) appState.todayReviewIds.push(w.id);
+        } else {
+          stat.srsLevel = 0;
+          stat.lastReviewedAt = now;
+          stat.nextReviewAt = now + 12 * 60 * 60 * 1000;
+        }
+        saveWordStat(w, stat);
+      }
+
+      function getWordDueAt(w, now = Date.now()) {
+        if (!w) return Infinity;
+        const st = getWordStatus(w);
+        if (st === 'new') return Infinity;
+        const stat = getWordStat(w);
+        if (stat.nextReviewAt > 0) return stat.nextReviewAt;
+        if (st === 'forgotten' || st === 'starred') return now - 1;
+        const metaTs = Number((appState.statusMeta && appState.statusMeta[w.id]) || 0);
+        if (metaTs > 0) return metaTs + DAY_MS;
+        return now - 1;
+      }
+
+      function getDueReviewWords(now = Date.now()) {
+        ensureTodayCounters();
+        const todayNewSet = new Set(appState.todayNewIds || []);
+        const todayRevSet = new Set(appState.todayReviewIds || []);
+        const list = [];
+        for (const w of VOCAB_DATA) {
+          const st = getWordStatus(w);
+          if (st === 'new') continue;
+          if (todayNewSet.has(w.id) || todayRevSet.has(w.id)) continue;
+          const dueAt = getWordDueAt(w, now);
+          if (dueAt <= now) {
+            list.push({ w, st, dueAt });
+          }
+        }
+        list.sort((a, b) => {
+          const pa = (a.st === 'starred' ? 0 : (a.st === 'forgotten' ? 1 : 2));
+          const pb = (b.st === 'starred' ? 0 : (b.st === 'forgotten' ? 1 : 2));
+          if (pa !== pb) return pa - pb;
+          return a.dueAt - b.dueAt;
+        });
+        return list.map(x => x.w);
+      }
+
+      function isGateBypassedToday() {
+        return appState.todayGateBypassDate === getTodayKey();
+      }
+
+      function getDailyPlanStats() {
+        ensureTodayCounters();
+        const ratio = Number(appState.dailyReviewRatio || 2);
+        const newGoal = Number(appState.dailyNewGoal || 20);
+        const reviewGoal = newGoal * ratio;
+        const newCount = (appState.todayNewIds || []).length;
+        const reviewCount = (appState.todayReviewIds || []).length;
+        const dueWords = getDueReviewWords();
+        const dueCount = dueWords.length;
+        const remainingToGoal = Math.max(0, reviewGoal - reviewCount);
+        const reviewGateBlocked = dueCount > 0 && remainingToGoal > 0 && !isGateBypassedToday();
+        return {
+          ratio,
+          newGoal,
+          reviewGoal,
+          newCount,
+          reviewCount,
+          dueWords,
+          dueCount,
+          remainingToGoal,
+          reviewGateBlocked
+        };
       }
 
       function isCooling(w) {
@@ -7420,6 +7667,8 @@
         const acc = appState.todayDone ? Math.round((appState.todayRight / appState.todayDone) * 100) : 0;
         document.getElementById('kpiToday').textContent = appState.todayDone + ' / ' + acc + '%';
         if (typeof renderSentDictBadge === 'function') renderSentDictBadge();
+        if (typeof renderDailyPlanBar === 'function') renderDailyPlanBar();
+        if (typeof renderDueSubBadge === 'function') renderDueSubBadge();
       }
 
       // Unified Studio Neural MP3 + Preload + 30-LRU + 3-State + 2.5s Timeout Fallback Audio Engine
@@ -9268,7 +9517,7 @@
         } else {
           startDateRound(getDateFilteredPool());
         }
-        if (vocabSubMode === 'drill' || isGroupQuizActive() || isCheckpointTestActive()) {
+        if (vocabSubMode === 'drill' || isGroupQuizActive() || isCheckpointTestActive() || isDueReviewActive()) {
           pickNextVocabCard(autoSpeakAllowed);
         }
       }
@@ -9476,6 +9725,31 @@
         currentInflection = null;
         lastTodayRollback = null;
         lastMissedEn2Zh = null;
+
+        if (isDueReviewActive()) {
+          dueSession.queue = (dueSession.queue || []).filter(id => wordById.has(id));
+          if (!dueSession.queue.length) {
+            dueSession.stage = 'done';
+            renderDueReviewUi();
+            return;
+          }
+          const nextId = dueSession.queue.shift();
+          const w = wordById.get(nextId);
+          if (!w) {
+            pickNextVocabCard(autoSpeakAllowed);
+            return;
+          }
+          currentCard = w;
+          currentIsRetry = (dueSession.missedIds || []).includes(nextId);
+          document.getElementById('vocabForm').classList.remove('hidden');
+          const assignedType = dueSession.qTypes && dueSession.qTypes[nextId];
+          const enabledList = ['en2zh', 'zh2en', 'listen'].filter(t => appState.enabledTypes && appState.enabledTypes[t]);
+          const qPool = enabledList.length ? enabledList : ['en2zh', 'zh2en'];
+          currentQType = qPool.includes(assignedType) ? assignedType : qPool[Math.floor(Math.random() * qPool.length)];
+          dueSession.qTypes[nextId] = currentQType;
+          renderVocabCard(autoSpeakAllowed);
+          return;
+        }
 
         if (isGroupQuizActive()) {
           const gs = appState.groupSprint;
@@ -9686,7 +9960,7 @@
         const streakBadge = document.getElementById('streakBadge');
         if (!streakBadge) return;
         streakBadge.classList.remove('is-warn');
-        if (isGroupQuizActive() || isCheckpointTestActive() || isTodayReviewActive()) {
+        if (isGroupQuizActive() || isCheckpointTestActive() || isTodayReviewActive() || isDueReviewActive()) {
           streakBadge.classList.add('hidden');
         } else if (st === 'mastered' && stat.wrongStreak > 0) {
           streakBadge.textContent = '🛡️ 待复核 (' + stat.wrongStreak + '/2) · 答对即稳固';
@@ -9720,6 +9994,31 @@
         refreshCardHeaderBadges(w);
 
         const retryBadgeEl = document.getElementById('retryBadge');
+        if (isDueReviewActive()) {
+          dueSession.queue = (dueSession.queue || []).filter(id => wordById.has(id));
+          if (!dueSession.queue.length) {
+            dueSession.stage = 'done';
+            renderDueReviewUi();
+            return;
+          }
+          const nextId = dueSession.queue.shift();
+          const w = wordById.get(nextId);
+          if (!w) {
+            pickNextVocabCard(autoSpeakAllowed);
+            return;
+          }
+          currentCard = w;
+          currentIsRetry = (dueSession.missedIds || []).includes(nextId);
+          document.getElementById('vocabForm').classList.remove('hidden');
+          const assignedType = dueSession.qTypes && dueSession.qTypes[nextId];
+          const enabledList = ['en2zh', 'zh2en', 'listen'].filter(t => appState.enabledTypes && appState.enabledTypes[t]);
+          const qPool = enabledList.length ? enabledList : ['en2zh', 'zh2en'];
+          currentQType = qPool.includes(assignedType) ? assignedType : qPool[Math.floor(Math.random() * qPool.length)];
+          dueSession.qTypes[nextId] = currentQType;
+          renderVocabCard(autoSpeakAllowed);
+          return;
+        }
+
         if (isGroupQuizActive()) {
           const gs = appState.groupSprint;
           const activeIds = getActiveGroupWordIds(gs);
@@ -9757,6 +10056,14 @@
           const clearedCnt = (tr.clearedIds || []).length;
           document.getElementById('queueInfo').textContent =
             '📅 今日巩固 · 剩余 ' + remCnt + ' 词 · 已清零 ' + clearedCnt + ' 词';
+        } else if (isDueReviewActive()) {
+          const passedCnt = (dueSession.passedIds || []).length;
+          const totalBatch = dueSession.totalTarget || (passedCnt + (dueSession.queue || []).length + 1);
+          const lv = getWordStat(w).srsLevel || 0;
+          retryBadgeEl.textContent = currentIsRetry ? '🔄 本批错词回炉' : ('⏰ 到期复习 · Lv' + lv);
+          retryBadgeEl.classList.remove('hidden');
+          document.getElementById('queueInfo').textContent =
+            '⏰ 到期复习 · 已过 ' + passedCnt + '/' + totalBatch + ' · 队列余 ' + ((dueSession.queue || []).length + 1) + ' 词';
         } else {
           retryBadgeEl.textContent = (dateRound.active && currentIsRetry) ? '🔄 本轮错词回炉' : ('🔄 阶梯重测（+' + retryOffset + '题）');
           retryBadgeEl.classList.toggle('hidden', !currentIsRetry);
@@ -9981,6 +10288,11 @@
         }
 
         saveWordStat(w, stat);
+        if (isCorrect) {
+          recordWordSrsOutcome(w, true, { isNewLearn: prevStatus === 'new' });
+        } else if (!softMiss && !(prevStatus === 'mastered' && minorSlip)) {
+          recordWordSrsOutcome(w, false);
+        }
         if (nextStatus !== prevStatus) {
           setWordStatus(w, nextStatus);
         } else {
@@ -10057,13 +10369,7 @@
       }
 
       function recordAttempt(isCorrect, wordId) {
-        const todayKey = getTodayKey();
-        if (appState.todayDate !== todayKey) {
-          appState.todayDate = todayKey;
-          appState.todayDone = 0;
-          appState.todayRight = 0;
-          appState.todayWordOutcomes = {};
-        }
+        ensureTodayCounters();
         if (!appState.todayWordOutcomes || typeof appState.todayWordOutcomes !== 'object') {
           appState.todayWordOutcomes = {};
         }
@@ -10292,7 +10598,32 @@
         if (btnRight) {
           btnRight.addEventListener('click', () => {
             recordAttempt(true, w.id);
-            if (isGroupQuizActive()) {
+            if (isDueReviewActive()) {
+          dueSession.queue = (dueSession.queue || []).filter(id => wordById.has(id));
+          if (!dueSession.queue.length) {
+            dueSession.stage = 'done';
+            renderDueReviewUi();
+            return;
+          }
+          const nextId = dueSession.queue.shift();
+          const w = wordById.get(nextId);
+          if (!w) {
+            pickNextVocabCard(autoSpeakAllowed);
+            return;
+          }
+          currentCard = w;
+          currentIsRetry = (dueSession.missedIds || []).includes(nextId);
+          document.getElementById('vocabForm').classList.remove('hidden');
+          const assignedType = dueSession.qTypes && dueSession.qTypes[nextId];
+          const enabledList = ['en2zh', 'zh2en', 'listen'].filter(t => appState.enabledTypes && appState.enabledTypes[t]);
+          const qPool = enabledList.length ? enabledList : ['en2zh', 'zh2en'];
+          currentQType = qPool.includes(assignedType) ? assignedType : qPool[Math.floor(Math.random() * qPool.length)];
+          dueSession.qTypes[nextId] = currentQType;
+          renderVocabCard(autoSpeakAllowed);
+          return;
+        }
+
+        if (isGroupQuizActive()) {
               const gRes = recordGroupQuizOutcome(w.id, true);
               if (gRes.groupFinished) {
                 showToast('🏆 第 ' + appState.groupSprint.groupNum + ' 组通关！已全部转入 🟢 已掌握');
@@ -10322,6 +10653,16 @@
               pickNextVocabCard(true);
               return;
             }
+            if (isDueReviewActive()) {
+              const dRes = recordDueReviewOutcome(w.id, true);
+              showToast('✅ 到期复习通过，记忆间隔已延长');
+              if (dRes.finished) {
+                renderDueReviewUi();
+                return;
+              }
+              pickNextVocabCard(true);
+              return;
+            }
             const outcome = applyMasteryOutcome(w, { isCorrect: true, isSpelling: false, usedHint: false });
             if (dateRound.active) markCurrentRoundWordPassed(w.id);
             updateDateFilterUI();
@@ -10335,12 +10676,37 @@
             if (lastAttemptRollback && lastAttemptRollback.wordId === w.id) {
               // User had been marked right on auto-check, roll back the right count/stat first
               if (appState.todayRight > 0) appState.todayRight--;
-              if (!isGroupQuizActive() && vocabSubMode !== 'checkpoint' && !isTodayReviewActive()) {
+              if (!isGroupQuizActive() && vocabSubMode !== 'checkpoint' && !isTodayReviewActive() && !isDueReviewActive()) {
                 setWordStatus(w, lastAttemptRollback.prevStatus);
                 saveWordStat(w, lastAttemptRollback.prevStat);
               }
             }
-            if (isGroupQuizActive()) {
+            if (isDueReviewActive()) {
+          dueSession.queue = (dueSession.queue || []).filter(id => wordById.has(id));
+          if (!dueSession.queue.length) {
+            dueSession.stage = 'done';
+            renderDueReviewUi();
+            return;
+          }
+          const nextId = dueSession.queue.shift();
+          const w = wordById.get(nextId);
+          if (!w) {
+            pickNextVocabCard(autoSpeakAllowed);
+            return;
+          }
+          currentCard = w;
+          currentIsRetry = (dueSession.missedIds || []).includes(nextId);
+          document.getElementById('vocabForm').classList.remove('hidden');
+          const assignedType = dueSession.qTypes && dueSession.qTypes[nextId];
+          const enabledList = ['en2zh', 'zh2en', 'listen'].filter(t => appState.enabledTypes && appState.enabledTypes[t]);
+          const qPool = enabledList.length ? enabledList : ['en2zh', 'zh2en'];
+          currentQType = qPool.includes(assignedType) ? assignedType : qPool[Math.floor(Math.random() * qPool.length)];
+          dueSession.qTypes[nextId] = currentQType;
+          renderVocabCard(autoSpeakAllowed);
+          return;
+        }
+
+        if (isGroupQuizActive()) {
               recordGroupQuizOutcome(w.id, false, { rollbackPass: true });
               showToast('🔄 已插回本组队列，稍后重测');
               pickNextVocabCard(true);
@@ -10364,6 +10730,12 @@
               pickNextVocabCard(true);
               return;
             }
+            if (isDueReviewActive()) {
+              recordDueReviewOutcome(w.id, false, { rollbackPass: true });
+              showToast('🔄 已插回本批队列，稍后重测');
+              pickNextVocabCard(true);
+              return;
+            }
             const outcome = applyMasteryOutcome(w, { isCorrect: false, isSpelling: currentQType !== 'en2zh', usedHint: hintLevel > 0 });
             if (dateRound.active) requeueCurrentRoundWord(w.id);
             updateDateFilterUI();
@@ -10374,7 +10746,7 @@
         if (btnOverride) {
           btnOverride.addEventListener('click', () => {
             retryQueue = retryQueue.filter(r => r.id !== w.id);
-            if (lastAttemptRollback && lastAttemptRollback.wordId === w.id && !isGroupQuizActive() && vocabSubMode !== 'checkpoint' && !isTodayReviewActive()) {
+            if (lastAttemptRollback && lastAttemptRollback.wordId === w.id && !isGroupQuizActive() && vocabSubMode !== 'checkpoint' && !isTodayReviewActive() && !isDueReviewActive()) {
               setWordStatus(w, lastAttemptRollback.prevStatus);
               saveWordStat(w, lastAttemptRollback.prevStat);
             }
@@ -10390,7 +10762,32 @@
               }
             }
             lastMissedEn2Zh = null;
-            if (isGroupQuizActive()) {
+            if (isDueReviewActive()) {
+          dueSession.queue = (dueSession.queue || []).filter(id => wordById.has(id));
+          if (!dueSession.queue.length) {
+            dueSession.stage = 'done';
+            renderDueReviewUi();
+            return;
+          }
+          const nextId = dueSession.queue.shift();
+          const w = wordById.get(nextId);
+          if (!w) {
+            pickNextVocabCard(autoSpeakAllowed);
+            return;
+          }
+          currentCard = w;
+          currentIsRetry = (dueSession.missedIds || []).includes(nextId);
+          document.getElementById('vocabForm').classList.remove('hidden');
+          const assignedType = dueSession.qTypes && dueSession.qTypes[nextId];
+          const enabledList = ['en2zh', 'zh2en', 'listen'].filter(t => appState.enabledTypes && appState.enabledTypes[t]);
+          const qPool = enabledList.length ? enabledList : ['en2zh', 'zh2en'];
+          currentQType = qPool.includes(assignedType) ? assignedType : qPool[Math.floor(Math.random() * qPool.length)];
+          dueSession.qTypes[nextId] = currentQType;
+          renderVocabCard(autoSpeakAllowed);
+          return;
+        }
+
+        if (isGroupQuizActive()) {
               const gRes = recordGroupQuizOutcome(w.id, true, { clearMissed: true });
               if (gRes.groupFinished) {
                 showToast('🏆 第 ' + appState.groupSprint.groupNum + ' 组通关！已全部转入 🟢 已掌握');
@@ -10416,6 +10813,16 @@
               showToast((tRes.cleared ? '🎉 已改判通过并清除' : ('✅ 已改判通过 (' + tRes.passedStage + '/' + tRes.targetStages + ')')) + learnedSynMsg);
               if (tRes.finished) {
                 renderTodayReviewUi();
+                return;
+              }
+              pickNextVocabCard(true);
+              return;
+            }
+            if (isDueReviewActive()) {
+              const dRes = recordDueReviewOutcome(w.id, true, { clearMissed: true });
+              showToast('✅ 已改判通过 · 记忆间隔已延长' + learnedSynMsg);
+              if (dRes.finished) {
+                renderDueReviewUi();
                 return;
               }
               pickNextVocabCard(true);
@@ -10449,6 +10856,10 @@
               renderTodayReviewUi();
               return;
             }
+            if (vocabSubMode === 'due' && dueSession.stage === 'done') {
+              renderDueReviewUi();
+              return;
+            }
             pickNextVocabCard(true);
           });
         }
@@ -10474,6 +10885,12 @@
           }
           return;
         }
+        if (vocabSubMode === 'due' && (!isDueReviewActive() || !currentCard)) {
+          if (cardSubmitted && dueSession.stage === 'done') {
+            renderDueReviewUi();
+          }
+          return;
+        }
         if (cardSubmitted) {
           pickNextVocabCard(true);
           return;
@@ -10485,7 +10902,8 @@
         const inGroupQuiz = isGroupQuizActive();
         const inCheckpoint = isCheckpointTestActive();
         const inToday = isTodayReviewActive();
-        const defaultRetryLabel = (inGroupQuiz || dateRound.active) ? '本组稍后随机重测' : (inToday ? '错后归零 · 随机重测' : '稍后随机重测');
+        const inDue = isDueReviewActive();
+        const defaultRetryLabel = (inGroupQuiz || dateRound.active) ? '本组稍后随机重测' : (inToday ? '错后归零 · 随机重测' : (inDue ? '本批稍后重测' : '稍后随机重测'));
         const getRetryLabel = (out) => inCheckpoint
           ? ((out && out.transitionType === 'mastered_warn') ? '稍后随机复核' : '可去「遗忘与重灾区」专攻')
           : defaultRetryLabel;
@@ -10511,6 +10929,8 @@
               }
             } else if (inToday) {
               recordTodayReviewOutcome(w.id, false);
+            } else if (inDue) {
+              recordDueReviewOutcome(w.id, false);
             } else {
               outcome = applyMasteryOutcome(w, { isCorrect: false, isSpelling: false, usedHint: false });
               if (dateRound.active) requeueCurrentRoundWord(w.id);
@@ -10550,6 +10970,12 @@
             todayRes = recordTodayReviewOutcome(w.id, evalRes.hit);
             if (todayRes.finished) {
               showToast('🎉 今日学词已全部 3 关连过清零！');
+            }
+          } else if (inDue) {
+            lastAttemptRollback = { wordId: w.id, prevStatus: getWordStatus(w), prevStat: { ...getWordStat(w) } };
+            const dRes = recordDueReviewOutcome(w.id, evalRes.hit);
+            if (dRes.finished) {
+              showToast('🏆 本批到期复习已完成！');
             }
           } else {
             outcome = applyMasteryOutcome(w, { isCorrect: evalRes.hit, isSpelling: false, usedHint: false });
@@ -10629,6 +11055,9 @@
           } else if (inToday) {
             lastAttemptRollback = null;
             recordTodayReviewOutcome(w.id, false);
+          } else if (inDue) {
+            lastAttemptRollback = null;
+            recordDueReviewOutcome(w.id, false);
           } else {
             outcome = applyMasteryOutcome(w, { isCorrect: false, isSpelling: true, usedHint: hintLevel > 0 });
             if (dateRound.active) requeueCurrentRoundWord(w.id);
@@ -10731,6 +11160,12 @@
           if (todayRes.finished) {
             showToast('🎉 今日学词已全部巩固清零！');
           }
+        } else if (inDue) {
+          lastAttemptRollback = { wordId: w.id, prevStatus: getWordStatus(w), prevStat: { ...getWordStat(w) } };
+          const dRes = recordDueReviewOutcome(w.id, Boolean(isExact && !usedHintThisTurn));
+          if (dRes.finished) {
+            showToast('🏆 本批到期复习已完成！');
+          }
         } else {
           const bestTargetLower = String((diag.diffRes && diag.diffRes.bestTarget) || w.word || '').toLowerCase();
           const editDist = levenshtein(diag.cleanUser || '', bestTargetLower);
@@ -10754,7 +11189,7 @@
 
         let topFeedbackHtml = '';
         const shouldAutoNextSpell = Boolean(inToday && isExact && !usedHintThisTurn && appState.todayReview && appState.todayReview.autoNextOnRight);
-        if (isExact && usedHintThisTurn && (inGroupQuiz || inCheckpoint || dateRound.active || inToday)) {
+        if (isExact && usedHintThisTurn && (inGroupQuiz || inCheckpoint || dateRound.active || inToday || inDue)) {
           topFeedbackHtml = buildCompactStatusBanner({
             tone: 'info',
             lead: '💡 拼写正确（用了提示）',
@@ -11113,7 +11548,9 @@
         gs.quizQueue = (gs.quizQueue || []).filter(id => id !== w.id);
         gs.quizPassedIds = (gs.quizPassedIds || []).filter(id => id !== w.id);
         gs.quizMissedIds = (gs.quizMissedIds || []).filter(id => id !== w.id);
+        const wasNew = getWordStatus(w) === 'new';
         setWordStatus(w, 'mastered', { resetStat: true });
+        recordWordSrsOutcome(w, true, { isNewLearn: wasNew });
       }
 
       function unslashGroupWord(w) {
@@ -11219,9 +11656,10 @@
         for (const id of (gs.wordIds || [])) {
           const w = wordById.get(id);
           if (!w) continue;
+          const wasNew = getWordStatus(w) === 'new';
           appState.statuses[w.id] = 'mastered';
           appState.statusMeta[w.id] = now;
-          resetWordStat(w);
+          recordWordSrsOutcome(w, true, { isNewLearn: wasNew });
         }
         if (gs.stage !== 'done') {
           gs.completedGroupCount = (gs.completedGroupCount || 0) + 1;
@@ -11243,7 +11681,57 @@
         renderTodayReviewSubBadge();
       }
 
+      function buildReviewGateBannerHtml() {
+        const plan = getDailyPlanStats();
+        if (plan.dueCount <= 0 && plan.reviewCount === 0) return '';
+        if (plan.reviewGateBlocked) {
+          return '<div class="review-gate-card">' +
+            '<div style="font-size:13px;line-height:1.5;color:var(--ink);">' +
+              '<strong>🔒 建议先复习再开新词</strong>：今日已复习 <strong>' + plan.reviewCount + ' / ' + plan.reviewGoal + ' 词</strong>（还差 ' + plan.remainingToGoal + ' 词达标），当前到期旧词 <strong>' + plan.dueCount + ' 词</strong>。' +
+            '</div>' +
+            '<div class="btn-row">' +
+              '<button type="button" class="btn btn-primary btn-sm" id="btnGateGoDue">⏰ 先去复习到期词</button>' +
+              '<button type="button" class="btn btn-sm" id="btnGateBypassToday">今日先跳过</button>' +
+            '</div>' +
+          '</div>';
+        }
+        return '<div class="review-gate-card is-ok">' +
+          '<div style="font-size:13px;line-height:1.5;color:var(--emerald);font-weight:700;">' +
+            '✅ 今日复习进度：已复习 ' + plan.reviewCount + ' / ' + plan.reviewGoal + ' 词' + (plan.dueCount > 0 ? (' · 剩余到期 ' + plan.dueCount + ' 词') : ' · 到期词已全部清完') +
+          '</div>' +
+        '</div>';
+      }
+
+      function bindReviewGateBanner(container) {
+        if (!container) return;
+        const goBtn = container.querySelector('#btnGateGoDue');
+        if (goBtn) {
+          goBtn.addEventListener('click', () => {
+            setVocabSubMode('due');
+            if (dueSession.stage !== 'quiz') startDueReviewBatch();
+          });
+        }
+        const bypassBtn = container.querySelector('#btnGateBypassToday');
+        if (bypassBtn) {
+          bypassBtn.addEventListener('click', () => {
+            appState.todayGateBypassDate = getTodayKey();
+            markDirtyAndSync();
+            renderGroupSprintUi();
+            showToast('已允许今日直接学新词（仍建议抽空清完到期复习）');
+          });
+        }
+      }
+
       function startNextGroupSprint(alreadyMasteredAll = false) {
+        if (!alreadyMasteredAll) {
+          const plan = getDailyPlanStats();
+          if (plan.reviewGateBlocked) {
+            showToast('⏰ 今日复习还差 ' + plan.remainingToGoal + ' 词达标，先帮你打开到期复习（也可点跳过）');
+            setVocabSubMode('due');
+            if (dueSession.stage !== 'quiz') startDueReviewBatch();
+            return;
+          }
+        }
         const gs = appState.groupSprint || normalizeGroupSprint(appState);
         if (alreadyMasteredAll) {
           const now = Date.now();
@@ -11251,9 +11739,10 @@
           for (const id of (gs.wordIds || [])) {
             const w = wordById.get(id);
             if (!w) continue;
+            const wasNew = getWordStatus(w) === 'new';
             appState.statuses[w.id] = 'mastered';
             appState.statusMeta[w.id] = now;
-            resetWordStat(w);
+            recordWordSrsOutcome(w, true, { isNewLearn: wasNew });
           }
           gs.completedGroupCount = (gs.completedGroupCount || 0) + 1;
         }
@@ -11388,6 +11877,7 @@
         }
 
         pane.innerHTML =
+          buildReviewGateBannerHtml() +
           '<div class="train-card">' +
             '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
               '<div>' +
@@ -11479,6 +11969,7 @@
           renderGroupSprintUi();
           showToast('🔀 已重新抽取 ' + drawn.wordIds.length + ' 个未学词');
         });
+        bindReviewGateBanner(pane);
       }
 
       function renderGroupRecognizePane() {
@@ -11790,6 +12281,7 @@
           if (!Array.isArray(gs.checkpointPassedIds)) gs.checkpointPassedIds = [];
           if (!gs.checkpointPassedIds.includes(wordId)) gs.checkpointPassedIds.push(wordId);
           setWordStatus(w, 'mastered', { resetStat: true });
+          recordWordSrsOutcome(w, true);
           outcome = { transitionType: 'recover', nextStatus: 'mastered' };
         } else {
           if (opts.rollbackPass) {
@@ -11809,6 +12301,7 @@
             if (!Array.isArray(gs.checkpointDemotedIds)) gs.checkpointDemotedIds = [];
             if (!gs.checkpointDemotedIds.includes(wordId)) gs.checkpointDemotedIds.push(wordId);
             setWordStatus(w, 'forgotten', { resetStat: true });
+            recordWordSrsOutcome(w, false);
             demoted = true;
             outcome = { transitionType: 'demote', nextStatus: 'forgotten' };
           }
@@ -12372,28 +12865,291 @@
         }
       }
 
+      let dueSession = {
+        stage: 'overview', // 'overview' | 'quiz' | 'done'
+        queue: [],
+        passedIds: [],
+        missedIds: [],
+        totalTarget: 0,
+        qTypes: {}
+      };
+
+      function isDueReviewActive() {
+        return vocabSubMode === 'due' && dueSession.stage === 'quiz';
+      }
+
+      function renderDueSubBadge() {
+        const badge = document.getElementById('dueReviewSubBadge');
+        if (!badge) return;
+        const plan = getDailyPlanStats();
+        badge.textContent = plan.dueCount + '词';
+        badge.classList.toggle('is-due', plan.dueCount > 0 && plan.remainingToGoal > 0);
+      }
+
+      function renderDailyPlanBar() {
+        const bar = document.getElementById('dailyPlanBar');
+        if (!bar) return;
+        const plan = getDailyPlanStats();
+        const revDonePct = plan.reviewGoal ? Math.min(100, Math.round((plan.reviewCount / plan.reviewGoal) * 100)) : 100;
+        bar.innerHTML =
+          '<div class="dp-stats">' +
+            '<span>📊 今日配额</span>' +
+            '<span class="dp-pill is-new">🟢 新学 ' + plan.newCount + ' / ' + plan.newGoal + ' 词</span>' +
+            '<span class="dp-pill is-rev">🔁 复习 ' + plan.reviewCount + ' / ' + plan.reviewGoal + ' 词（' + revDonePct + '%）</span>' +
+            '<span class="dp-pill is-due">⏰ 到期待测 ' + plan.dueCount + ' 词</span>' +
+          '</div>' +
+          '<div class="dp-actions">' +
+            '<span class="dp-ratio-wrap" title="新学与复习每日目标比例">' +
+              '<span style="padding:0 4px;">新:旧</span>' +
+              [1, 2, 3].map(r => '<button type="button" class="dp-ratio-btn' + (plan.ratio === r ? ' active' : '') + '" data-dp-ratio="' + r + '">1:' + r + '</button>').join('') +
+            '</span>' +
+            (plan.dueCount > 0
+              ? '<button type="button" class="btn btn-primary btn-sm" id="btnDpGoDue">⏰ 立即复习 (' + plan.dueCount + ')</button>'
+              : '<span style="font-size:12px;font-weight:800;color:var(--emerald);">✅ 到期词已清完</span>') +
+          '</div>';
+        bar.querySelectorAll('[data-dp-ratio]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const nextR = Number(btn.getAttribute('data-dp-ratio')) || 2;
+            appState.dailyReviewRatio = nextR;
+            markDirtyAndSync();
+            renderDailyPlanBar();
+            renderDueSubBadge();
+            if (vocabSubMode === 'due') renderDueReviewUi();
+            if (vocabSubMode === 'group') renderGroupSprintUi();
+            showToast('已切换每日新旧比例为 1:' + nextR + '（复习目标 ' + (appState.dailyNewGoal * nextR) + ' 词）');
+          });
+        });
+        const goBtn = document.getElementById('btnDpGoDue');
+        if (goBtn) {
+          goBtn.addEventListener('click', () => {
+            setVocabSubMode('due');
+            if (dueSession.stage !== 'quiz') startDueReviewBatch();
+          });
+        }
+      }
+
+      function startDueReviewBatch(maxBatch) {
+        const plan = getDailyPlanStats();
+        const dueWords = plan.dueWords;
+        if (!dueWords.length) {
+          dueSession.stage = 'overview';
+          dueSession.queue = [];
+          renderDueReviewUi();
+          showToast('🎉 当前没有到期待复习的词了！');
+          return;
+        }
+        const batchCap = maxBatch || (plan.remainingToGoal > 0 ? Math.min(40, Math.max(10, plan.remainingToGoal)) : 30);
+        const picked = dueWords.slice(0, batchCap).map(w => w.id);
+        dueSession.stage = 'quiz';
+        dueSession.queue = shuffleWithFamilySpacing(picked);
+        dueSession.passedIds = [];
+        dueSession.missedIds = [];
+        dueSession.totalTarget = picked.length;
+        dueSession.qTypes = {};
+        renderDueReviewUi();
+      }
+
+      function recordDueReviewOutcome(wordId, isCorrect, opts = {}) {
+        const w = wordById.get(wordId);
+        if (!w) return { finished: false };
+        dueSession.queue = (dueSession.queue || []).filter(id => id !== wordId);
+        if (isCorrect) {
+          if (!dueSession.passedIds.includes(wordId)) dueSession.passedIds.push(wordId);
+          if (opts.clearMissed) {
+            dueSession.missedIds = (dueSession.missedIds || []).filter(id => id !== wordId);
+          }
+          const st = getWordStatus(w);
+          if (st !== 'mastered') {
+            setWordStatus(w, 'mastered');
+          }
+          recordWordSrsOutcome(w, true);
+        } else {
+          if (opts.rollbackPass) {
+            dueSession.passedIds = (dueSession.passedIds || []).filter(id => id !== wordId);
+          }
+          if (!dueSession.missedIds.includes(wordId)) dueSession.missedIds.push(wordId);
+          recordWordSrsOutcome(w, false);
+          if (getWordStatus(w) === 'mastered') {
+            const ws = getWordStat(w);
+            ws.wrongStreak = Number(ws.wrongStreak || 0) + 1;
+            ws.totalWrong = Number(ws.totalWrong || 0) + 1;
+            saveWordStat(w, ws);
+            if (ws.wrongStreak >= 2) setWordStatus(w, 'forgotten');
+          }
+          const insertAt = pickWideRandomOffset(dueSession.queue.length, 0.25, 0.9, 4);
+          dueSession.queue.splice(insertAt, 0, wordId);
+        }
+        const finished = dueSession.queue.length === 0;
+        if (finished) dueSession.stage = 'done';
+        markDirtyAndSync();
+        updateKPIs();
+        renderDueHeaderBar();
+        return { finished };
+      }
+
+      function renderDueHeaderBar() {
+        const bar = document.getElementById('vocabDueBar');
+        if (!bar) return;
+        const plan = getDailyPlanStats();
+        const doneCnt = (dueSession.passedIds || []).length;
+        const total = dueSession.totalTarget || (doneCnt + (dueSession.queue || []).length);
+        const pct = total ? Math.round((doneCnt / total) * 100) : 0;
+        bar.innerHTML =
+          '<div class="gs-bar-top">' +
+            '<div class="gs-title">' +
+              '<span>⏰ 到期遗忘曲线复习（1→3→7→15→30天）</span>' +
+              '<span class="date-badge">本批已过 ' + doneCnt + '/' + total + ' 词 · 今日已复习 ' + plan.reviewCount + '/' + plan.reviewGoal + '</span>' +
+            '</div>' +
+            '<div class="gs-steps">' +
+              '<button type="button" class="btn btn-sm" id="btnDueBackOverview">📋 复习总览</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="gs-progress-wrap">' +
+            '<div class="gs-progress-track"><div class="gs-progress-fill' + (pct >= 100 ? ' is-done' : '') + '" style="width:' + pct + '%;"></div></div>' +
+            '<span class="gs-progress-text">本批 ' + doneCnt + ' / ' + total + '（' + pct + '%）</span>' +
+          '</div>';
+        const backBtn = document.getElementById('btnDueBackOverview');
+        if (backBtn) {
+          backBtn.addEventListener('click', () => {
+            dueSession.stage = 'overview';
+            renderDueReviewUi();
+          });
+        }
+      }
+
+      function renderDueOverviewPane() {
+        const pane = document.getElementById('vocabDueOverviewPane');
+        if (!pane) return;
+        const plan = getDailyPlanStats();
+        const previewWords = plan.dueWords.slice(0, 24);
+        pane.innerHTML =
+          '<div class="train-card">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">' +
+              '<div>' +
+                '<div style="font-size:17px;font-weight:900;color:var(--ink);">⏰ 到期复习池（当前待测 ' + plan.dueCount + ' 词）</div>' +
+                '<div style="font-size:12.5px;color:var(--muted);margin-top:2px;">今日已复习 <strong>' + plan.reviewCount + '</strong> / ' + plan.reviewGoal + ' 词 · 今日已新学 <strong>' + plan.newCount + '</strong> / ' + plan.newGoal + ' 词（新旧比例 1:' + plan.ratio + '）</div>' +
+              '</div>' +
+              '<div class="btn-row">' +
+                (plan.dueCount > 0
+                  ? '<button type="button" class="btn btn-primary btn-sm" id="btnStartDueBatch">🚀 开始本批到期复习（' + Math.min(plan.dueCount, plan.remainingToGoal > 0 ? Math.max(10, plan.remainingToGoal) : 30) + ' 词）→</button>'
+                  : '') +
+                '<button type="button" class="btn btn-sm" id="btnDueGoGroup">🎯 去学 20 词新词</button>' +
+              '</div>' +
+            '</div>' +
+            (plan.dueCount > 0
+              ? '<div class="gs-word-chips" style="justify-content:flex-start;">' +
+                  previewWords.map(w => {
+                    const st = getWordStatus(w);
+                    const lv = getWordStat(w).srsLevel || 0;
+                    const tag = st === 'starred' ? '☆' : (st === 'forgotten' ? '🔴' : ('Lv' + lv));
+                    return '<span class="gs-wchip" data-speak="' + esc(w.speechText) + '" title="' + esc(w.meaning) + '" style="cursor:pointer;">🔊 ' + esc(w.word) + ' <span style="opacity:0.75;font-size:11px;">' + tag + '</span></span>';
+                  }).join('') +
+                  (plan.dueCount > previewWords.length ? '<span class="gs-wchip">… 还有 ' + (plan.dueCount - previewWords.length) + ' 词</span>' : '') +
+                '</div>'
+              : '<div class="round-complete-box" style="background:var(--surface);border-color:var(--border);">' +
+                  '<div style="font-size:15px;font-weight:800;color:var(--emerald);">🎉 当前没有到期的旧词！</div>' +
+                  '<div style="font-size:13px;color:var(--muted);">已学词均在 1→3→7→15→30 天记忆保护期内，现在可以放心去学新词。</div>' +
+                '</div>') +
+          '</div>';
+        const stBtn = document.getElementById('btnStartDueBatch');
+        if (stBtn) stBtn.addEventListener('click', () => startDueReviewBatch());
+        const grpBtn = document.getElementById('btnDueGoGroup');
+        if (grpBtn) grpBtn.addEventListener('click', () => setVocabSubMode('group'));
+      }
+
+      function renderDueDonePane() {
+        const pane = document.getElementById('vocabDueDonePane');
+        if (!pane) return;
+        const plan = getDailyPlanStats();
+        pane.innerHTML =
+          '<div class="train-card" style="text-align:center;padding:24px 16px;">' +
+            '<div style="font-size:20px;font-weight:900;color:var(--emerald);margin-bottom:6px;">🏆 本批到期复习已完成！</div>' +
+            '<div style="font-size:13.5px;color:var(--ink-2);margin-bottom:14px;">' +
+              '今日累计复习 <strong>' + plan.reviewCount + '</strong> / ' + plan.reviewGoal + ' 词 · 新学 <strong>' + plan.newCount + '</strong> / ' + plan.newGoal + ' 词 · 剩余到期 <strong>' + plan.dueCount + '</strong> 词' +
+            '</div>' +
+            '<div class="btn-row" style="justify-content:center;">' +
+              (plan.dueCount > 0 ? '<button type="button" class="btn btn-primary" id="btnDueContinueNext">⏰ 继续下一批到期词（' + plan.dueCount + ' 词）</button>' : '') +
+              '<button type="button" class="btn btn-emerald" id="btnDueDoneGoNew">🎯 去学 20 词新词</button>' +
+            '</div>' +
+          '</div>';
+        const contBtn = document.getElementById('btnDueContinueNext');
+        if (contBtn) contBtn.addEventListener('click', () => startDueReviewBatch());
+        const goNewBtn = document.getElementById('btnDueDoneGoNew');
+        if (goNewBtn) goNewBtn.addEventListener('click', () => setVocabSubMode('group'));
+      }
+
+      function renderDueReviewUi() {
+        const bar = document.getElementById('vocabDueBar');
+        const over = document.getElementById('vocabDueOverviewPane');
+        const done = document.getElementById('vocabDueDonePane');
+        const drillPane = document.getElementById('vocabDrillPane');
+        const filterWrap = document.getElementById('vocabFilterWrap');
+        renderDueSubBadge();
+        renderDailyPlanBar();
+
+        if (vocabSubMode !== 'due') {
+          if (bar) bar.classList.add('hidden');
+          if (over) over.classList.add('hidden');
+          if (done) done.classList.add('hidden');
+          return;
+        }
+        if (dueSession.stage === 'quiz' && dueSession.queue.length > 0) {
+          if (bar) bar.classList.remove('hidden');
+          if (over) over.classList.add('hidden');
+          if (done) done.classList.add('hidden');
+          if (filterWrap) filterWrap.classList.add('hidden');
+          if (drillPane) drillPane.classList.remove('hidden');
+          renderDueHeaderBar();
+          pickNextVocabCard(false);
+        } else if (dueSession.stage === 'done') {
+          if (bar) bar.classList.add('hidden');
+          if (over) over.classList.add('hidden');
+          if (done) done.classList.remove('hidden');
+          if (drillPane) drillPane.classList.add('hidden');
+          renderDueDonePane();
+        } else {
+          dueSession.stage = 'overview';
+          if (bar) bar.classList.add('hidden');
+          if (over) over.classList.remove('hidden');
+          if (done) done.classList.add('hidden');
+          if (drillPane) drillPane.classList.add('hidden');
+          renderDueOverviewPane();
+        }
+      }
+
       function setVocabSubMode(mode) {
-        vocabSubMode = ['group', 'checkpoint', 'today', 'drill'].includes(mode) ? mode : 'group';
+        vocabSubMode = ['due', 'group', 'checkpoint', 'today', 'drill'].includes(mode) ? mode : 'group';
         clearTimeout(todayAutoNextTimer);
         stopEnglishAudio();
         document.querySelectorAll('#vocabSubBar [data-vsub]').forEach(b => {
           b.classList.toggle('active', b.getAttribute('data-vsub') === vocabSubMode);
         });
+        renderDailyPlanBar();
+        renderDueSubBadge();
         renderCheckpointSubBadge();
         renderTodayReviewSubBadge();
-        if (vocabSubMode === 'group') {
+        if (vocabSubMode === 'due') {
+          renderGroupSprintUi();
+          renderCheckpointUi();
+          renderTodayReviewUi();
+          renderDueReviewUi();
+        } else if (vocabSubMode === 'group') {
+          renderDueReviewUi();
           renderCheckpointUi();
           renderTodayReviewUi();
           renderGroupSprintUi();
         } else if (vocabSubMode === 'checkpoint') {
+          renderDueReviewUi();
           renderGroupSprintUi();
           renderTodayReviewUi();
           renderCheckpointUi();
         } else if (vocabSubMode === 'today') {
+          renderDueReviewUi();
           renderGroupSprintUi();
           renderCheckpointUi();
           renderTodayReviewUi();
         } else {
+          renderDueReviewUi();
           renderGroupSprintUi();
           renderCheckpointUi();
           renderTodayReviewUi();
@@ -17246,9 +18002,12 @@
         if (appState.aiConfig && appState.aiConfig.apiKey) {
           setAiStatus('☁️ 已同步 API 配置（模型：' + appState.aiConfig.model + '），可直接随机抽词生成', 'ok');
         }
-        if (currentCard && (vocabSubMode === 'drill' || isGroupQuizActive() || isCheckpointTestActive() || isTodayReviewActive())) renderVocabCard(false);
+        if (currentCard && (vocabSubMode === 'drill' || isGroupQuizActive() || isCheckpointTestActive() || isTodayReviewActive() || isDueReviewActive())) renderVocabCard(false);
+        renderDailyPlanBar();
+        renderDueSubBadge();
         renderCheckpointSubBadge();
         renderTodayReviewSubBadge();
+        if (vocabSubMode === 'due') renderDueReviewUi();
         if (vocabSubMode === 'checkpoint') renderCheckpointUi();
         if (vocabSubMode === 'today') renderTodayReviewUi();
         renderGroupSprintUi();
@@ -17277,11 +18036,17 @@
         normalizeNotebookAndReading(normalized);
         normalizeGroupSprint(normalized);
         if (!normalized.todayWordOutcomes || typeof normalized.todayWordOutcomes !== 'object') normalized.todayWordOutcomes = {};
+        if (!Array.isArray(normalized.todayNewIds)) normalized.todayNewIds = [];
+        if (!Array.isArray(normalized.todayReviewIds)) normalized.todayReviewIds = [];
+        if (![1, 2, 3].includes(Number(normalized.dailyReviewRatio))) normalized.dailyReviewRatio = 2;
+        normalized.dailyNewGoal = Math.max(10, Number(normalized.dailyNewGoal || 20));
         if (normalized.todayDate !== getTodayKey()) {
           normalized.todayDate = getTodayKey();
           normalized.todayDone = 0;
           normalized.todayRight = 0;
           normalized.todayWordOutcomes = {};
+          normalized.todayNewIds = [];
+          normalized.todayReviewIds = [];
         }
         appState = normalized;
         localWasAutoMigratedV2 = false;
