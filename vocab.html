@@ -39994,6 +39994,10 @@
       if (JSON.stringify(a.statuses || {}) !== JSON.stringify(b.statuses || {})) return true;
       if (JSON.stringify(a.groupSprint || {}) !== JSON.stringify(b.groupSprint || {})) return true;
       if (JSON.stringify(a.todayReview || {}) !== JSON.stringify(b.todayReview || {})) return true;
+      if (JSON.stringify(a.dueReview || {}) !== JSON.stringify(b.dueReview || {})) return true;
+      if (JSON.stringify(a.todayNewIds || []) !== JSON.stringify(b.todayNewIds || [])) return true;
+      if (JSON.stringify(a.todayReviewIds || []) !== JSON.stringify(b.todayReviewIds || [])) return true;
+      if (Number(a.dailyReviewRatio || 2) !== Number(b.dailyReviewRatio || 2)) return true;
       if (JSON.stringify(a.dailyCheckin || null) !== JSON.stringify(b.dailyCheckin || null)) return true;
       if (JSON.stringify(a.sentDictation || {}) !== JSON.stringify(b.sentDictation || {})) return true;
       if (JSON.stringify(a.readingStats || {}) !== JSON.stringify(b.readingStats || {})) return true;
