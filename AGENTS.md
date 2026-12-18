@@ -92,6 +92,9 @@
    - Before starting any task, state the estimated wall-clock duration during the co-planning step.
 2. **Propose Faster Alternatives When > 3 Minutes**:
    - Whenever a task is expected to exceed ~3 minutes (e.g., multi-step browser UI clicking/pasting, or re-uploading large unchanged `.bin` bundles), proactively propose a faster alternative first (such as generating local `.docx` / `.html` files in ~10s for the user to drag-import in 5s, or skipping unchanged assets) before executing.
+3. **Chunked Writes & Anti-Stall Rule (≤ 200 Lines Per Tool Call)**:
+   - Never generate massive single-shot `write_file` or `edit_file` payloads (which can stall in `Preparing tool calls` for minutes). Keep each `write_file` / `edit_file` call compact (**≤ 150–200 lines**).
+   - For **≥ 15 new vocabulary entries** or **multi-module tasks** (e.g., Feishu course notes + subject pages + vocab/IPA enrollment + web build), always split execution into small sequential steps: write the file skeleton first, append in small batches (**15–20 entries per batch**), and finish one target before starting the next.
 
 
 
