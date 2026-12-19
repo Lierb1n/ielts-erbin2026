@@ -917,6 +917,7 @@ export function createSharedSyncMergeScript() {
     return {
       version: Number(vocabPref.version || vocabOther.version || 1),
       cleanSlateV2: Boolean(l.cleanSlateV2 || r.cleanSlateV2),
+      reviewPrefsV2: Boolean(l.reviewPrefsV2 || r.reviewPrefsV2),
       syncKey: String(l.syncKey || r.syncKey || '').trim(),
       updatedAt: outUpdated,
       vocabUpdatedAt: outVocabTs,
@@ -953,7 +954,7 @@ export function createSharedSyncMergeScript() {
       todayWordOutcomes: outTodayWordOutcomes,
       todayNewIds: outTodayNewIds,
       todayReviewIds: outTodayReviewIds,
-      dailyReviewRatio: [1, 2, 3].includes(Number(vocabPref.dailyReviewRatio)) ? Number(vocabPref.dailyReviewRatio) : ([1, 2, 3].includes(Number(vocabOther.dailyReviewRatio)) ? Number(vocabOther.dailyReviewRatio) : 2),
+      dailyReviewRatio: [1, 2, 3].includes(Number(vocabPref.dailyReviewRatio)) ? Number(vocabPref.dailyReviewRatio) : ([1, 2, 3].includes(Number(vocabOther.dailyReviewRatio)) ? Number(vocabOther.dailyReviewRatio) : 3),
       dailyNewGoal: Math.max(10, Number(vocabPref.dailyNewGoal || vocabOther.dailyNewGoal || 20)),
       todayGateBypassDate: (l.todayGateBypassDate === outTodayDate || r.todayGateBypassDate === outTodayDate) ? outTodayDate : '',
       sentenceHistory: outSentHist
@@ -1055,7 +1056,8 @@ export function createSharedSyncMergeScript() {
       if (JSON.stringify(a.dueReview || {}) !== JSON.stringify(b.dueReview || {})) return true;
       if (JSON.stringify(a.todayNewIds || []) !== JSON.stringify(b.todayNewIds || [])) return true;
       if (JSON.stringify(a.todayReviewIds || []) !== JSON.stringify(b.todayReviewIds || [])) return true;
-      if (Number(a.dailyReviewRatio || 2) !== Number(b.dailyReviewRatio || 2)) return true;
+      if (Number(a.dailyReviewRatio || 3) !== Number(b.dailyReviewRatio || 3)) return true;
+      if (Boolean(a.reviewPrefsV2) !== Boolean(b.reviewPrefsV2)) return true;
       if (JSON.stringify(a.dailyCheckin || null) !== JSON.stringify(b.dailyCheckin || null)) return true;
       if (JSON.stringify(a.sentDictation || {}) !== JSON.stringify(b.sentDictation || {})) return true;
       if (JSON.stringify(a.readingStats || {}) !== JSON.stringify(b.readingStats || {})) return true;

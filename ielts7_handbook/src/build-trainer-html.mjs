@@ -4898,7 +4898,7 @@ const CLIENT_SCRIPT = String.raw`
         const tr = appState && appState.todayReview;
         const inflectOn = dr && typeof dr.inflectEnabled === 'boolean'
           ? dr.inflectEnabled
-          : (tr ? Boolean(tr.inflectEnabled) : true);
+          : (tr ? Boolean(tr.inflectEnabled) : false);
         if (!inflectOn || !w || !w.word) return null;
         const raw = String(w.word).trim();
         if (!raw || /[^a-zA-Z]/.test(raw)) return null;
@@ -4907,7 +4907,7 @@ const CLIENT_SCRIPT = String.raw`
         const isVerb = /(?:^|\b)(?:v|vt|vi)\./i.test(posStr);
         const isNoun = /(?:^|\b)n\./i.test(posStr);
 
-        if (isVerb) {
+        if (isVerb && Math.random() < 0.2) {
           const tbl = TODAY_IRREGULAR_VERBS[base] || inflectRegularVerb(base);
           const choices = [
             { form: tbl.past, label: '过去式 (V2)' },
@@ -4926,7 +4926,7 @@ const CLIENT_SCRIPT = String.raw`
           };
         }
 
-        if (isNoun && Math.random() < 0.6) {
+        if (isNoun && Math.random() < 0.2) {
           const plural = pluralizeCountableNoun(w);
           if (plural && plural !== base) {
             return {
@@ -4944,9 +4944,9 @@ const CLIENT_SCRIPT = String.raw`
         date: getTodayKey(),
         stage: 'overview',
         reviewScope: 'due', // 'due' | 'weak'
-        inflectEnabled: true,
+        inflectEnabled: false,
         firstLetterHint: false,
-        autoNextOnRight: true,
+        autoNextOnRight: false,
         queue: [],
         passedIds: [],
         missedIds: [],
@@ -4959,9 +4959,9 @@ const CLIENT_SCRIPT = String.raw`
         const tk = getTodayKey();
         const cur = st && st.dueReview && typeof st.dueReview === 'object' ? st.dueReview : {};
         const reviewScope = cur.reviewScope === 'weak' ? 'weak' : 'due';
-        const inflectEnabled = typeof cur.inflectEnabled === 'boolean' ? cur.inflectEnabled : true;
+        const inflectEnabled = typeof cur.inflectEnabled === 'boolean' ? cur.inflectEnabled : false;
         const firstLetterHint = typeof cur.firstLetterHint === 'boolean' ? cur.firstLetterHint : false;
-        const autoNextOnRight = typeof cur.autoNextOnRight === 'boolean' ? cur.autoNextOnRight : true;
+        const autoNextOnRight = typeof cur.autoNextOnRight === 'boolean' ? cur.autoNextOnRight : false;
         if (cur.date && cur.date !== tk) {
           const fresh = {
             ...defaultDueReview(),
@@ -4997,9 +4997,9 @@ const CLIENT_SCRIPT = String.raw`
       const defaultTodayReview = () => ({
         date: getTodayKey(),
         stage: 'overview',
-        inflectEnabled: true,
+        inflectEnabled: false,
         firstLetterHint: false,
-        autoNextOnRight: true,
+        autoNextOnRight: false,
         progress: {},
         passedTypes: {},
         hardIds: [],
@@ -5075,9 +5075,9 @@ const CLIENT_SCRIPT = String.raw`
         const base = defaultTodayReview();
         const cur = st && st.todayReview && typeof st.todayReview === 'object' ? st.todayReview : {};
         const today = getTodayKey();
-        const inflectOn = typeof cur.inflectEnabled === 'boolean' ? cur.inflectEnabled : true;
+        const inflectOn = typeof cur.inflectEnabled === 'boolean' ? cur.inflectEnabled : false;
         const firstHintOn = typeof cur.firstLetterHint === 'boolean' ? cur.firstLetterHint : false;
-        const autoNextOn = typeof cur.autoNextOnRight === 'boolean' ? cur.autoNextOnRight : true;
+        const autoNextOn = typeof cur.autoNextOnRight === 'boolean' ? cur.autoNextOnRight : false;
         if (cur.date !== today) {
           const fresh = { ...base, date: today, inflectEnabled: inflectOn, firstLetterHint: firstHintOn, autoNextOnRight: autoNextOn };
           if (st && typeof st === 'object') st.todayReview = fresh;
@@ -5209,11 +5209,30 @@ const CLIENT_SCRIPT = String.raw`
         todayWordOutcomes: {},
         todayNewIds: [],
         todayReviewIds: [],
-        dailyReviewRatio: 2,
+        reviewPrefsV2: true,
+        dailyReviewRatio: 3,
         dailyNewGoal: 20,
         todayGateBypassDate: '',
         sentenceHistory: []
       });
+
+      function applyReviewPrefsV2(st) {
+        if (!st || typeof st !== 'object') return false;
+        if (st.reviewPrefsV2 === true) return false;
+        st.reviewPrefsV2 = true;
+        st.dailyReviewRatio = 3;
+        if (st.dueReview && typeof st.dueReview === 'object') {
+          st.dueReview.autoNextOnRight = false;
+          st.dueReview.inflectEnabled = false;
+          st.dueReview.updatedAt = Date.now();
+        }
+        if (st.todayReview && typeof st.todayReview === 'object') {
+          st.todayReview.autoNextOnRight = false;
+          st.todayReview.inflectEnabled = false;
+          st.todayReview.updatedAt = Date.now();
+        }
+        return true;
+      }
 
       function migrateToCleanSlateV2(st) {
         if (!st || typeof st !== 'object') return false;
@@ -5556,7 +5575,7 @@ const CLIENT_SCRIPT = String.raw`
           if (!appState.todayWordOutcomes || typeof appState.todayWordOutcomes !== 'object') appState.todayWordOutcomes = {};
           if (!Array.isArray(appState.todayNewIds)) appState.todayNewIds = [];
           if (!Array.isArray(appState.todayReviewIds)) appState.todayReviewIds = [];
-          if (![1, 2, 3].includes(Number(appState.dailyReviewRatio))) appState.dailyReviewRatio = 2;
+          if (![1, 2, 3].includes(Number(appState.dailyReviewRatio))) appState.dailyReviewRatio = 3;
           appState.dailyNewGoal = Math.max(10, Number(appState.dailyNewGoal || 20));
           if (appState.todayDate !== getTodayKey()) {
             appState.todayDate = getTodayKey();
@@ -5567,6 +5586,7 @@ const CLIENT_SCRIPT = String.raw`
             appState.todayReviewIds = [];
           }
           if (migrateToCleanSlateV2(appState)) localWasAutoMigratedV2 = true;
+          applyReviewPrefsV2(appState);
         }
       } catch (e) {}
       normalizeNotebookAndReading(appState);
@@ -5674,7 +5694,7 @@ const CLIENT_SCRIPT = String.raw`
         }
         if (!Array.isArray(appState.todayNewIds)) appState.todayNewIds = [];
         if (!Array.isArray(appState.todayReviewIds)) appState.todayReviewIds = [];
-        if (![1, 2, 3].includes(Number(appState.dailyReviewRatio))) appState.dailyReviewRatio = 2;
+        if (![1, 2, 3].includes(Number(appState.dailyReviewRatio))) appState.dailyReviewRatio = 3;
         appState.dailyNewGoal = Math.max(10, Number(appState.dailyNewGoal || 20));
       }
 
@@ -5746,7 +5766,7 @@ const CLIENT_SCRIPT = String.raw`
 
       function getDailyPlanStats() {
         ensureTodayCounters();
-        const ratio = Number(appState.dailyReviewRatio || 2);
+        const ratio = Number(appState.dailyReviewRatio || 3);
         const newGoal = Number(appState.dailyNewGoal || 20);
         const reviewGoal = newGoal * ratio;
         const newCount = (appState.todayNewIds || []).length;
@@ -8590,7 +8610,11 @@ const CLIENT_SCRIPT = String.raw`
           const passedCnt = (dueSession.passedIds || []).length;
           const totalBatch = dueSession.totalTarget || (passedCnt + (dueSession.queue || []).length);
           const lv = getWordStat(w).srsLevel || 0;
-          retryBadgeEl.textContent = currentIsRetry ? '🔄 本批错词回炉' : ('⏰ 到期复习 · Lv' + lv);
+          const nextLv = Math.min(SRS_INTERVAL_DAYS.length, Math.max(1, lv + 1));
+          const nextDays = SRS_INTERVAL_DAYS[nextLv - 1] || 30;
+          retryBadgeEl.textContent = currentIsRetry
+            ? '🔄 本批错词回炉 · 遗忘曲线重置'
+            : ('⏰ 遗忘曲线 Lv.' + lv + ' → 答对后 ' + nextDays + ' 天再复习');
           retryBadgeEl.classList.remove('hidden');
           document.getElementById('queueInfo').textContent =
             '⏰ 到期复习 · 已过 ' + passedCnt + '/' + totalBatch + ' · 队列余 ' + (dueSession.queue || []).length + ' 词';
@@ -11584,7 +11608,7 @@ const CLIENT_SCRIPT = String.raw`
             '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">' +
               '<div>' +
                 '<div style="font-size:17px;font-weight:900;color:var(--ink);">' + (isWeakScope ? ('🔴 遗忘与重灾区专攻（待攻克 ' + weakWords.length + ' 词）') : ('⏰ 到期复习池（当前待测 ' + plan.dueCount + ' 词）')) + '</div>' +
-                '<div style="font-size:12.5px;color:var(--muted);margin-top:2px;">融合规则：<strong>时态/复数变形</strong> + <strong>已掌握缓冲/连错降级/重灾区升级</strong> + <strong>1→3→7→15→30天记忆曲线</strong></div>' +
+                '<div style="font-size:12.5px;color:var(--muted);margin-top:2px;">融合规则：<strong>1→3→7→15→30天遗忘曲线</strong> + <strong>错词降级回炉</strong> + <strong>可选时态/复数变形</strong></div>' +
               '</div>' +
               '<div class="btn-row">' +
                 (hasPausedBatch
@@ -16652,7 +16676,7 @@ const CLIENT_SCRIPT = String.raw`
         if (!normalized.todayWordOutcomes || typeof normalized.todayWordOutcomes !== 'object') normalized.todayWordOutcomes = {};
         if (!Array.isArray(normalized.todayNewIds)) normalized.todayNewIds = [];
         if (!Array.isArray(normalized.todayReviewIds)) normalized.todayReviewIds = [];
-        if (![1, 2, 3].includes(Number(normalized.dailyReviewRatio))) normalized.dailyReviewRatio = 2;
+        if (![1, 2, 3].includes(Number(normalized.dailyReviewRatio))) normalized.dailyReviewRatio = 3;
         normalized.dailyNewGoal = Math.max(10, Number(normalized.dailyNewGoal || 20));
         if (normalized.todayDate !== getTodayKey()) {
           normalized.todayDate = getTodayKey();
@@ -16662,6 +16686,9 @@ const CLIENT_SCRIPT = String.raw`
           normalized.todayNewIds = [];
           normalized.todayReviewIds = [];
         }
+        applyReviewPrefsV2(normalized);
+        normalizeDueReview(normalized);
+        normalizeTodayReview(normalized);
         appState = normalized;
         localWasAutoMigratedV2 = false;
         ensureValidDateFilterDefaults();
