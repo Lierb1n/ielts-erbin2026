@@ -1414,8 +1414,41 @@
     }
 
     @media (max-width: 720px) {
-      body { padding: 10px 10px 32px; }
-      .card { padding: 12px; }
+      body { padding: 8px 8px calc(68px + env(safe-area-inset-bottom)); }
+      .top-bar { padding: 8px 10px; gap: 6px; margin-bottom: 8px; }
+      .brand-title { font-size: 15px; line-height: 1.25; }
+      .brand-sub { display: none; }
+      .top-actions { gap: 5px; }
+      .view-tabs {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 5px;
+        margin-bottom: 8px;
+      }
+      .view-tabs::-webkit-scrollbar { display: none; }
+      .view-tab {
+        flex: 0 0 auto;
+        min-height: 34px;
+        padding: 5px 10px;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .sub-tabs, .hw-sub-tabs {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 5px;
+      }
+      .sub-tabs::-webkit-scrollbar, .hw-sub-tabs::-webkit-scrollbar { display: none; }
+      .sub-tabs > *, .hw-sub-tabs > * { flex: 0 0 auto; white-space: nowrap; }
+      .card { padding: 10px; margin-bottom: 8px; }
+      .date-nav { gap: 6px; margin-bottom: 8px; }
+      .class-banner { padding: 8px 10px; gap: 6px; }
       .week-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .para-row { grid-template-columns: 1fr; }
       .wl-test-row { grid-template-columns: 1fr; }
