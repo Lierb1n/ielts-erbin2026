@@ -3867,8 +3867,7 @@
           <div class="ctrl-row">
             <span class="ctrl-label">混合题型</span>
             <button type="button" class="type-toggle on" data-qtype="en2zh">☑ 看英写中</button>
-            <button type="button" class="type-toggle on" data-qtype="zh2en">☑ 看中写英</button>
-            <button type="button" class="type-toggle on" data-qtype="listen">☑ 听音拼词</button>
+            <button type="button" class="type-toggle on" data-qtype="zh2en">☑ 听音看意拼词</button>
             <button type="button" class="type-toggle on" id="btnRetypeToggle" title="拼写出错或揭晓后顺手再敲对1遍，巩固肌肉记忆">☑ 错词再敲1遍</button>
             <button type="button" class="accent-toggle" id="btnAccent">🇬🇧 英音 en-GB</button>
           </div>
@@ -6702,7 +6701,7 @@
         accent: 'en-GB',
         scope: 'learned',
         dateFilter: defaultDateFilter(),
-        enabledTypes: { en2zh: true, zh2en: true, listen: true },
+        enabledTypes: { en2zh: true, zh2en: true, listen: false },
         retypeOnMiss: true,
         grammarFilter: 'latest',
         bindCount: 2,
@@ -9881,8 +9880,11 @@
       }
 
       function pickQuestionType() {
-        const active = Object.keys(appState.enabledTypes).filter(k => appState.enabledTypes[k]);
-        const list = active.length ? active : ['en2zh'];
+        const et = appState.enabledTypes || {};
+        const active = [];
+        if (et.en2zh) active.push('en2zh');
+        if (et.zh2en || et.listen) active.push('zh2en');
+        const list = active.length ? active : ['en2zh', 'zh2en'];
         return list[Math.floor(Math.random() * list.length)];
       }
 
@@ -9916,8 +9918,12 @@
           currentCard = w;
           currentIsRetry = (dueSession.missedIds || []).includes(nextId);
           document.getElementById('vocabForm').classList.remove('hidden');
-          const assignedType = dueSession.qTypes && dueSession.qTypes[nextId];
-          const enabledList = ['en2zh', 'zh2en', 'listen'].filter(t => appState.enabledTypes && appState.enabledTypes[t]);
+          const rawAssigned = dueSession.qTypes && dueSession.qTypes[nextId];
+          const assignedType = rawAssigned === 'listen' ? 'zh2en' : rawAssigned;
+          const et = appState.enabledTypes || {};
+          const enabledList = [];
+          if (et.en2zh) enabledList.push('en2zh');
+          if (et.zh2en || et.listen) enabledList.push('zh2en');
           const qPool = enabledList.length ? enabledList : ['en2zh', 'zh2en'];
           currentQType = qPool.includes(assignedType) ? assignedType : qPool[Math.floor(Math.random() * qPool.length)];
           dueSession.qTypes[nextId] = currentQType;
@@ -10158,8 +10164,8 @@
         const w = currentCard;
         const qMeta = {
           en2zh: { label: '题型 1 · 看英写中（阅读反应）', cls: 'qt-en2zh', ph: '请输入中文意思（或直接回车揭晓）...' },
-          zh2en: { label: '题型 2 · 看中写英（写作拼写）', cls: 'qt-zh2en', ph: '根据中文与词性拼写英文单词...' },
-          listen: { label: '题型 3 · 听音拼词（听力填空）', cls: 'qt-listen', ph: '听读音拼写英文单词...' }
+          zh2en: { label: '题型 2 · 听音看意拼词', cls: 'qt-zh2en', ph: '听读音并结合中文释义拼写英文...' },
+          listen: { label: '题型 2 · 听音看意拼词', cls: 'qt-zh2en', ph: '听读音并结合中文释义拼写英文...' }
         }[currentQType];
 
         const qBadge = document.getElementById('qTypeBadge');
@@ -10197,7 +10203,7 @@
             ? tr.passedTypes[w.id].length
             : Math.max(0, Math.min(2, Number((tr.progress && tr.progress[w.id]) || 0)));
           const targetN = getTodayTargetStages(tr, w.id);
-          const qtNames = { en2zh: '看英写中', zh2en: '看中写英', listen: '听音拼词' };
+          const qtNames = { en2zh: '看英写中', zh2en: '听音看意拼词', listen: '听音看意拼词' };
           retryBadgeEl.textContent = currentIsRetry
             ? ('🔄 错词升' + targetN + '关 · 进度 ' + passedCnt + '/' + targetN + ' · ' + qtNames[currentQType])
             : ('🎲 进度 ' + passedCnt + '/' + targetN + (targetN === 3 ? ' (错词3关)' : '') + ' · ' + qtNames[currentQType]);
@@ -10251,21 +10257,16 @@
               '<button type="button" class="audio-btn" id="btnSpeakMain" data-speak="' + esc(activeSpeech) + '" data-speak-repeat="1">🔊 朗读发音</button>' +
               '<button type="button" class="audio-btn" id="btnSpeakSlow" data-speak="' + esc(activeSpeech) + '" data-speak-rate="0.75" data-speak-repeat="1">🐢 0.75x 慢速</button>' +
             '</div>';
-        } else if (currentQType === 'zh2en') {
+        } else {
           const maskedMeaning = currentInflection
             ? maskMeaningForZh2En(maskMeaningForZh2En(w.meaning, w), { ...w, word: activeForm, accepted: currentInflection.accepted })
             : maskMeaningForZh2En(w.meaning, w);
           stage.innerHTML =
-            '<div class="prompt-pos">' + esc(w.pos) + '</div>' +
+            '<div class="prompt-pos-row"><span class="prompt-pos" style="margin:0;">' + esc(w.pos) + '</span><span class="accent-mini-tag">[' + (appState.accent === 'en-GB' ? '英音' : '美音') + ']</span></div>' +
             (currentInflection ? '<div class="tr-inflect-badge">⏱ 请拼写：' + esc(currentInflection.label) + '</div>' : '') +
             '<div class="prompt-meaning">' + formatMeaningHtml(esc(maskedMeaning)) + '</div>' +
-            '<div id="hintContainer"></div>';
-        } else {
-          stage.innerHTML =
-            '<div class="prompt-pos-row"><span class="prompt-pos" style="margin:0;">' + esc(w.pos) + '</span><span class="accent-mini-tag">[' + (appState.accent === 'en-GB' ? '英音' : '美音') + ']</span></div>' +
-            (currentInflection ? '<div class="tr-inflect-badge">⏱ 听音拼写：' + esc(currentInflection.label) + '</div>' : '') +
             '<div class="audio-row">' +
-              '<button type="button" class="audio-btn hero-audio" id="btnSpeakMain" data-speak="' + esc(activeSpeech) + '" data-speak-repeat="2">🔊 播放单词读音 (2遍)</button>' +
+              '<button type="button" class="audio-btn hero-audio" id="btnSpeakMain" data-speak="' + esc(activeSpeech) + '" data-speak-repeat="2">🔊 播放读音 (2遍)</button>' +
               '<button type="button" class="audio-btn" id="btnSpeakOnce" data-speak="' + esc(activeSpeech) + '" data-speak-repeat="1">🔁 重播 1 遍</button>' +
               '<button type="button" class="audio-btn" id="btnSpeakSlow" data-speak="' + esc(activeSpeech) + '" data-speak-rate="0.75" data-speak-repeat="1">🐢 0.75x 慢速</button>' +
             '</div>' +
@@ -10284,7 +10285,7 @@
             calloutBar.classList.add('hidden');
           }
         }
-        if (currentQType === 'zh2en') {
+        if (currentQType !== 'en2zh') {
           const hc = document.getElementById('hintContainer');
           if (hc) {
             if ((isTodayReviewActive() && appState.todayReview && appState.todayReview.firstLetterHint) || (isDueReviewActive() && getDueSession().firstLetterHint)) {
@@ -10337,7 +10338,7 @@
           if (nextGrpWord && nextGrpWord.speechText) preloadEnglishAudio(nextGrpWord.speechText);
         }
 
-        if (currentQType === 'listen' && autoSpeakAllowed) {
+        if (currentQType !== 'en2zh' && autoSpeakAllowed) {
           playEnglishAudio(activeSpeech, { repeat: 2, btn: btnMain, isAuto: true });
         }
 
