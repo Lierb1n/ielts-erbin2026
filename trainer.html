@@ -9389,6 +9389,13 @@
         return masked + '  (' + lettersCount + '字母)';
       }
 
+      function buildPhraseSkeletonHint(phrase) {
+        const parts = String(phrase || '').trim().split(/\s+/).filter(Boolean);
+        if (parts.length < 2) return '';
+        const skel = parts.map(p => (p.length <= 1 ? p : (p[0] + '...'))).join(' ');
+        return parts.length + '词短语 · ' + skel;
+      }
+
       // Confused Pairs Tracker & Sniper Queue
       const PAIR_KIND_LABELS = {
         synonym: '近义串词',
@@ -10277,10 +10284,17 @@
             calloutBar.classList.add('hidden');
           }
         }
-        if (((isTodayReviewActive() && appState.todayReview && appState.todayReview.firstLetterHint) || (isDueReviewActive() && getDueSession().firstLetterHint)) && currentQType === 'zh2en') {
+        if (currentQType === 'zh2en') {
           const hc = document.getElementById('hintContainer');
           if (hc) {
-            hc.innerHTML = '<div class="hint-box">💡 防撞词提示：' + esc(buildWordHint(activeForm, 1)) + '</div>';
+            if ((isTodayReviewActive() && appState.todayReview && appState.todayReview.firstLetterHint) || (isDueReviewActive() && getDueSession().firstLetterHint)) {
+              hc.innerHTML = '<div class="hint-box">💡 防撞词提示：' + esc(buildWordHint(activeForm, 1)) + '</div>';
+            } else {
+              const phraseHint = buildPhraseSkeletonHint(activeForm);
+              if (phraseHint) {
+                hc.innerHTML = '<div class="hint-box">💡 短语防撞词：' + esc(phraseHint) + '</div>';
+              }
+            }
           }
         }
 
