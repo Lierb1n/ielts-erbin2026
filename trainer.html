@@ -3886,7 +3886,11 @@
             <span class="cooling-badge hidden" id="coolingBadge"></span>
             <span class="retry-badge hidden" id="retryBadge">🔄 错题稍后随机重测</span>
           </div>
-          <span class="queue-info" id="queueInfo">第 1 题 · 错题队列 0</span>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="queue-info" id="queueInfo">第 1 题 · 错题队列 0</span>
+            <button type="button" class="btn btn-sm hidden" id="btnCardQuickSettings" title="题型与音色" style="padding:2px 7px;min-height:24px;font-size:12px;line-height:1.2;">⚙️</button>
+            <button type="button" class="btn btn-sm hidden" id="btnCardQuickOverview" title="返回总览" style="padding:2px 7px;min-height:24px;font-size:12px;line-height:1.2;">📋</button>
+          </div>
         </div>
 
         <div class="prompt-stage" id="promptStage">
@@ -10163,6 +10167,15 @@
             ? ('📅 ' + dateRound.label + ' · 已过 ' + dateRound.passedIds.size + '/' + dateRound.sourceIds.length + ' 词 · 队列余 ' + (dateRound.queue.length + 1) + ' 词')
             : ('第 ' + cardStep + ' 题 · 错题插队 ' + retryQueue.length);
         }
+        const quickSettingsBtn = document.getElementById('btnCardQuickSettings');
+        const quickOverviewBtn = document.getElementById('btnCardQuickOverview');
+        const showQuickIcons = isDueReviewActive() || isGroupQuizActive();
+        if (quickSettingsBtn) quickSettingsBtn.classList.toggle('hidden', !showQuickIcons);
+        if (quickOverviewBtn) {
+          quickOverviewBtn.classList.toggle('hidden', !showQuickIcons);
+          if (isDueReviewActive()) quickOverviewBtn.title = '返回复习总览';
+          else if (isGroupQuizActive()) quickOverviewBtn.title = '返回本组词表';
+        }
 
         const activeForm = currentInflection ? currentInflection.form : w.word;
         const activeSpeech = currentInflection ? currentInflection.speechText : w.speechText;
@@ -11325,6 +11338,37 @@
         });
       }
 
+      const cardQuickSettingsBtn = document.getElementById('btnCardQuickSettings');
+      if (cardQuickSettingsBtn) {
+        cardQuickSettingsBtn.addEventListener('click', () => {
+          const fp = document.getElementById('vocabFilterPanel');
+          const fw = document.getElementById('vocabFilterWrap');
+          const fb = document.getElementById('vocabFilterBar');
+          if (fw) fw.classList.remove('hidden');
+          if (fb) fb.classList.add('hidden');
+          if (fp) fp.classList.toggle('hidden');
+        });
+      }
+
+      const cardQuickOverviewBtn = document.getElementById('btnCardQuickOverview');
+      if (cardQuickOverviewBtn) {
+        cardQuickOverviewBtn.addEventListener('click', () => {
+          if (isDueReviewActive()) {
+            const ds = getDueSession();
+            ds.stage = 'overview';
+            ds.updatedAt = Date.now();
+            markDirtyAndSync();
+            renderDueReviewUi();
+          } else if (isGroupQuizActive()) {
+            const gs = appState.groupSprint || normalizeGroupSprint(appState);
+            gs.stage = 'preview';
+            gs.updatedAt = Date.now();
+            markDirtyAndSync();
+            renderGroupSprintUi();
+          }
+        });
+      }
+
       const vocabInputEl = document.getElementById('vocabInput');
       if (vocabInputEl) {
         vocabInputEl.addEventListener('focus', () => {
@@ -12287,6 +12331,7 @@
           if (drillPane) drillPane.classList.add('hidden');
           renderGroupRecognizePane();
         } else if (gs.stage === 'quiz') {
+          if (barEl) barEl.classList.add('hidden');
           if (prevEl) prevEl.classList.add('hidden');
           if (recogEl) recogEl.classList.add('hidden');
           if (doneEl) doneEl.classList.add('hidden');
@@ -13276,7 +13321,7 @@
           return;
         }
         if (dueSession.stage === 'quiz' && dueSession.queue.length > 0) {
-          if (bar) bar.classList.remove('hidden');
+          if (bar) bar.classList.add('hidden');
           if (over) over.classList.add('hidden');
           if (done) done.classList.add('hidden');
           if (filterWrap) filterWrap.classList.add('hidden');
