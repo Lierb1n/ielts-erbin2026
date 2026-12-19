@@ -6273,6 +6273,24 @@ const CLIENT_SCRIPT = String.raw`
       const audioInFlight = new Map(); // cacheKey -> Promise<string|null>
       let audioManifest = null;
       let audioManifestPromise = null;
+      let warmAudioCtx = null;
+
+      function warmAudioChannel() {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!warmAudioCtx) warmAudioCtx = new Ctx();
+          if (warmAudioCtx.state === 'suspended') {
+            warmAudioCtx.resume().catch(() => {});
+          }
+          const len = Math.max(1, Math.floor((warmAudioCtx.sampleRate || 44100) * 0.06));
+          const buf = warmAudioCtx.createBuffer(1, len, warmAudioCtx.sampleRate || 44100);
+          const src = warmAudioCtx.createBufferSource();
+          src.buffer = buf;
+          src.connect(warmAudioCtx.destination);
+          src.start(0);
+        } catch (e) {}
+      }
 
       function ensureAudioManifest() {
         if (audioManifest) return Promise.resolve(audioManifest);
@@ -6692,22 +6710,56 @@ const CLIENT_SCRIPT = String.raw`
           audioPlayer.onerror = () => triggerFallback();
 
           try {
+            warmAudioChannel();
+            audioPlayer.pause();
+            audioPlayer.preload = 'auto';
             audioPlayer.src = audioSrc;
             audioPlayer.defaultPlaybackRate = audioRate;
             audioPlayer.playbackRate = audioRate;
-            const p = audioPlayer.play();
-            if (p && typeof p.catch === 'function') {
-              p.catch(err => {
-                if (err && err.name === 'NotAllowedError' && opts.isAuto) {
-                  finishSpeaking();
-                  if (!autoPlayBlockedNotified) {
-                    autoPlayBlockedNotified = true;
-                    showToast('🔇 手机拦截了自动播音，请轻点一下「🔊 朗读」开启声音');
-                  }
-                } else {
-                  triggerFallback();
+            const doPlay = () => {
+              if (seq !== speakSeq || !audioPlayer) return;
+              try { audioPlayer.currentTime = 0; } catch (e) {}
+              try {
+                const p = audioPlayer.play();
+                if (p && typeof p.catch === 'function') {
+                  p.catch(err => {
+                    if (err && err.name === 'NotAllowedError' && opts.isAuto) {
+                      finishSpeaking();
+                      if (!autoPlayBlockedNotified) {
+                        autoPlayBlockedNotified = true;
+                        showToast('🔇 手机拦截了自动播音，请轻点一下「🔊 朗读」开启声音');
+                      }
+                    } else {
+                      triggerFallback();
+                    }
+                  });
                 }
-              });
+              } catch (e) {
+                triggerFallback();
+              }
+            };
+            const startAfterLoad = () => {
+              if (seq !== speakSeq) return;
+              if (opts.isAuto) {
+                speechTimer = setTimeout(doPlay, 110);
+              } else {
+                doPlay();
+              }
+            };
+            if (audioPlayer.readyState >= 2) {
+              startAfterLoad();
+            } else {
+              let fired = false;
+              const onReady = () => {
+                if (fired) return;
+                fired = true;
+                audioPlayer.removeEventListener('loadeddata', onReady);
+                audioPlayer.removeEventListener('canplay', onReady);
+                startAfterLoad();
+              };
+              audioPlayer.addEventListener('loadeddata', onReady);
+              audioPlayer.addEventListener('canplay', onReady);
+              audioPlayer.load();
             }
           } catch (e) {
             triggerFallback();
@@ -8729,6 +8781,15 @@ const CLIENT_SCRIPT = String.raw`
         document.getElementById('vocabResultBox').innerHTML = '';
 
         preloadEnglishAudio(activeSpeech);
+        if (isDueReviewActive()) {
+          const nextDueId = (getDueSession().queue || [])[1];
+          const nextDueWord = nextDueId ? wordById.get(nextDueId) : null;
+          if (nextDueWord && nextDueWord.speechText) preloadEnglishAudio(nextDueWord.speechText);
+        } else if (isGroupQuizActive()) {
+          const nextGrpId = (appState.groupSprint && appState.groupSprint.quizQueue || [])[0];
+          const nextGrpWord = nextGrpId ? wordById.get(nextGrpId) : null;
+          if (nextGrpWord && nextGrpWord.speechText) preloadEnglishAudio(nextGrpWord.speechText);
+        }
 
         if (currentQType === 'listen' && autoSpeakAllowed) {
           playEnglishAudio(activeSpeech, { repeat: 2, btn: btnMain, isAuto: true });
@@ -9109,6 +9170,13 @@ const CLIENT_SCRIPT = String.raw`
         document.getElementById('vocabForm').classList.add('hidden');
         document.getElementById('preSubmitRow').classList.add('hidden');
         document.getElementById('vocabInput').disabled = true;
+        if (!allowRetype) {
+          try {
+            if (document.activeElement && typeof document.activeElement.blur === 'function') {
+              document.activeElement.blur();
+            }
+          } catch (e) {}
+        }
 
         bindExplainCardHandlers(box);
         const retypeForm = document.getElementById('retypeForm');
@@ -10027,7 +10095,12 @@ const CLIENT_SCRIPT = String.raw`
           return;
         }
         if (vocabSubMode !== 'drill' && !isGroupQuizActive() && !isCheckpointTestActive() && !isTodayReviewActive() && !isDueReviewActive() && !(vocabSubMode === 'checkpoint' && appState.groupSprint && appState.groupSprint.checkpointStage === 'done') && !(vocabSubMode === 'today' && appState.todayReview && appState.todayReview.stage === 'done') && !(vocabSubMode === 'due' && getDueSession().stage === 'done')) return;
-        if (e.key === 'Enter' && cardSubmitted && tag !== 'BUTTON' && tag !== 'INPUT' && tag !== 'TEXTAREA') {
+        const activeEl = document.activeElement;
+        const retypeEl = document.getElementById('retypeInput');
+        const isTypingInRetype = Boolean(retypeEl && !retypeEl.disabled && activeEl === retypeEl);
+        const isTypingInActiveInput = Boolean(activeEl && !activeEl.disabled && ((tag === 'INPUT' && activeEl.id !== 'vocabInput') || tag === 'TEXTAREA'));
+        const isInsideModal = Boolean(activeEl && activeEl.closest && activeEl.closest('.modal-backdrop:not(.hidden), .drawer:not(.hidden)'));
+        if (e.key === 'Enter' && cardSubmitted && !isTypingInRetype && !isTypingInActiveInput && !isInsideModal) {
           if (vocabSubMode === 'due' && getDueSession().stage === 'done') {
             e.preventDefault();
             renderDueReviewUi();
@@ -11795,7 +11868,7 @@ const CLIENT_SCRIPT = String.raw`
           if (filterWrap) filterWrap.classList.add('hidden');
           if (drillPane) drillPane.classList.remove('hidden');
           renderDueHeaderBar();
-          if (!currentCard || currentCard.id !== dueSession.queue[0] || cardSubmitted) {
+          if (!currentCard || (!cardSubmitted && currentCard.id !== dueSession.queue[0])) {
             pickNextVocabCard(false);
           }
         } else if (dueSession.stage === 'done') {
@@ -16690,15 +16763,21 @@ const CLIENT_SCRIPT = String.raw`
         if (appState.aiConfig && appState.aiConfig.apiKey) {
           setAiStatus('☁️ 已同步 API 配置（模型：' + appState.aiConfig.model + '），可直接随机抽词生成', 'ok');
         }
-        if (currentCard && (vocabSubMode === 'drill' || isGroupQuizActive() || isCheckpointTestActive() || isTodayReviewActive() || isDueReviewActive())) renderVocabCard(false);
+        const inActiveVocabCard = Boolean(
+          currentCard &&
+          activeTab === 'vocab' &&
+          (vocabSubMode === 'drill' || isGroupQuizActive() || isCheckpointTestActive() || isTodayReviewActive() || isDueReviewActive())
+        );
         renderDailyPlanBar();
         renderDueSubBadge();
         renderCheckpointSubBadge();
         renderTodayReviewSubBadge();
-        if (vocabSubMode === 'due') renderDueReviewUi();
-        if (vocabSubMode === 'checkpoint') renderCheckpointUi();
-        if (vocabSubMode === 'today') renderTodayReviewUi();
-        renderGroupSprintUi();
+        if (!inActiveVocabCard) {
+          if (vocabSubMode === 'due') renderDueReviewUi();
+          if (vocabSubMode === 'checkpoint') renderCheckpointUi();
+          if (vocabSubMode === 'today') renderTodayReviewUi();
+          renderGroupSprintUi();
+        }
         loadPassageBtRecord((getCurrentPassage() || {}).id);
         if (activeTab === 'reading') {
           renderReadingNav();
@@ -16716,6 +16795,10 @@ const CLIENT_SCRIPT = String.raw`
 
       function applyMergedRemoteState(merged) {
         const prevDfJson = JSON.stringify(appState.dateFilter);
+        const wasInDueQuiz = vocabSubMode === 'due' && appState.dueReview && appState.dueReview.stage === 'quiz' && Array.isArray(appState.dueReview.queue) && appState.dueReview.queue.length > 0;
+        const prevDueCopy = wasInDueQuiz ? JSON.parse(JSON.stringify(appState.dueReview)) : null;
+        const wasInGroupQuiz = vocabSubMode === 'group' && appState.groupSprint && appState.groupSprint.stage === 'quiz';
+        const prevGroupCopy = wasInGroupQuiz ? JSON.parse(JSON.stringify(appState.groupSprint)) : null;
         const normalized = { ...defaultState(), ...merged };
         normalized.cleanSlateV2 = Boolean(merged.cleanSlateV2 || true);
         normalized.reviewPrefsV2 = Boolean(merged.reviewPrefsV2);
@@ -16739,6 +16822,14 @@ const CLIENT_SCRIPT = String.raw`
           normalized.todayReviewIds = [];
         }
         applyReviewPrefsV2(normalized);
+        if (wasInDueQuiz && prevDueCopy) {
+          normalized.dueReview = prevDueCopy;
+          normalized.dueReview.updatedAt = Math.max(Number(prevDueCopy.updatedAt || 0), Date.now());
+        }
+        if (wasInGroupQuiz && prevGroupCopy) {
+          normalized.groupSprint = prevGroupCopy;
+          normalized.groupSprint.updatedAt = Math.max(Number(prevGroupCopy.updatedAt || 0), Date.now());
+        }
         normalizeDueReview(normalized);
         normalizeTodayReview(normalized);
         appState = normalized;
