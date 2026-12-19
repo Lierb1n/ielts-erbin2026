@@ -1375,11 +1375,14 @@ const INDEX_HTML = `<!DOCTYPE html>
     }
 
     @media (max-width: 640px) {
-      .hero { padding: 16px; gap: 12px; }
-      .hero-icon { width: 52px; height: 52px; border-radius: 13px; }
-      h1 { font-size: 20px; }
+      .shell { padding: 10px 10px calc(68px + env(safe-area-inset-bottom)); }
+      .hero { padding: 12px; gap: 10px; margin-bottom: 10px; }
+      .hero-icon { width: 44px; height: 44px; border-radius: 12px; }
+      h1 { font-size: 18px; }
+      .sub { font-size: 12px; line-height: 1.4; }
+      .install-card { padding: 12px; margin-bottom: 10px; }
       .install-cols { grid-template-columns: 1fr; }
-      .nav-card { padding: 14px; gap: 12px; }
+      .nav-card { padding: 11px 12px; gap: 10px; }
     }
   </style>
 </head>

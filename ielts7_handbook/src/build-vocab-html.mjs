@@ -858,6 +858,36 @@ const html = `<!DOCTYPE html>
     .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
 
     @media (max-width: 780px) {
+      .hero { padding: 10px 12px; margin-bottom: 8px; }
+      .hero .eyebrow, .hero .subtitle { display: none; }
+      .hero h1 { font-size: 16px; margin: 2px 0 4px; }
+      .title-num-prefix { display: none; }
+      .hero .kpi-strip {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 4px;
+        margin-top: 6px;
+        width: 100%;
+      }
+      .hero .kpi { padding: 4px 2px; border-radius: 8px; }
+      .hero .kpi strong { font-size: 13px; }
+      .hero .kpi span { font-size: 9.5px; }
+      .filter-row {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 5px;
+        padding-bottom: 2px;
+      }
+      .filter-row::-webkit-scrollbar { display: none; }
+      .filter-btn { flex: 0 0 auto; white-space: nowrap; padding: 5px 9px; font-size: 12px; }
+      .controls-row { gap: 6px; }
+      .controls-row .search-box { flex: 1 1 100%; min-width: 0; }
+      .controls-row .mode-btn,
+      .controls-row .ghost-btn { padding: 5px 9px; font-size: 12px; white-space: nowrap; }
+      .bar-hint span:nth-child(2) { display: none; }
       .row-main { grid-template-columns: 1fr; gap: 6px; }
       .col-actions { justify-self: start; }
       .toolbar {
@@ -865,6 +895,7 @@ const html = `<!DOCTYPE html>
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
         background: #ffffff;
+        padding: 8px 10px;
       }
       .spell-box, .ipa-line { padding-left: 0; }
       .search-box { font-size: 16px; }
@@ -880,7 +911,7 @@ const html = `<!DOCTYPE html>
             <span class="eyebrow">IELTS UNIFIED VOCABULARY · 483 独立词条 · 02/03 实时双向同步</span>
             <button type="button" class="sync-pill sync-local" id="vocabSyncPill" title="与 03_雅思综合实战训练台 共享词汇状态与云同步口令（点击立即同步）">🔄 已与03本地同步</button>
           </div>
-          <h1>02_雅思动态词汇本</h1>
+          <h1><span class="title-num-prefix">02_</span>雅思动态词汇本</h1>
           <p class="subtitle">已与 03 实战训练台完全对齐（共 ${counts.all} 独立词条，100% 音标 + 精炼例句）· 任一端修改 ☆重灾区 / 遗忘 / 已掌握均自动同步</p>
         </div>
         <div class="kpi-strip">

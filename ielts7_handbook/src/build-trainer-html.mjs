@@ -1813,6 +1813,8 @@ const htmlTemplate = `<!DOCTYPE html>
       border-color: var(--crimson-bd);
       color: var(--crimson);
     }
+    .mob-kpi-toggle { display: none; }
+    .dp-mob-summary { display: none; }
     .daily-plan-bar {
       display: flex;
       align-items: center;
@@ -3160,43 +3162,126 @@ const htmlTemplate = `<!DOCTYPE html>
 
     @media (max-width: 640px) {
       .app-shell { padding: 6px 8px calc(64px + env(safe-area-inset-bottom)); }
-      .topbar { padding: 8px 9px; margin-bottom: 7px; }
-      .topbar-head { gap: 5px; margin-bottom: 6px; }
+      .topbar { padding: 7px 9px; margin-bottom: 6px; }
+      .topbar-head { gap: 4px; margin-bottom: 5px; }
       .brand-title h1 { font-size: 14px; }
+      .title-num-prefix { display: none; }
       .brand-badge { display: none; }
       .sync-bar { gap: 4px; }
-      .cloud-pill, .sync-btn { min-height: 28px; padding: 3px 7px; font-size: 11px; }
+      .mob-kpi-toggle { display: inline-flex; align-items: center; gap: 3px; }
+      .cloud-pill, .sync-btn { min-height: 27px; padding: 2px 7px; font-size: 11px; }
       .tab-ext { display: none; }
-      .kpi-strip { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; margin-bottom: 6px; }
+      .mob-hide { display: none; }
+      .kpi-strip { display: none; }
+      .kpi-strip.is-open { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; margin-bottom: 6px; }
       .kpi-pill { padding: 3px 2px; border-radius: 7px; }
       .kpi-pill strong { font-size: 12px; }
       .kpi-pill span { font-size: 9px; }
-      .mode-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
-      .mode-tab { min-height: 35px; padding: 3px 2px; font-size: 11.5px; gap: 2px; border-radius: 8px; }
+      .mode-tabs {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 5px;
+        padding-bottom: 1px;
+      }
+      .mode-tabs::-webkit-scrollbar { display: none; }
+      .mode-tab {
+        flex: 0 0 auto;
+        min-height: 32px;
+        padding: 4px 10px;
+        font-size: 12px;
+        gap: 2px;
+        border-radius: 8px;
+        white-space: nowrap;
+      }
+      .daily-plan-bar { padding: 5px 10px; margin-bottom: 6px; gap: 6px; }
+      .dp-mob-summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        border: none;
+        background: transparent;
+        padding: 2px 0;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--ink-2);
+        cursor: pointer;
+      }
+      .daily-plan-bar:not(.is-mob-open) .dp-stats,
+      .daily-plan-bar:not(.is-mob-open) .dp-actions { display: none; }
+      #btnDpGoDue { display: none; }
       .gs-preview-grid { grid-template-columns: 1fr; }
-      .submode-bar { gap: 6px; margin-bottom: 8px; }
-      .submode-btn { min-height: 38px; font-size: 12.5px; padding: 6px 8px; }
-      .reading-passage-body { font-size: 16px; padding: 14px 14px; line-height: 1.85; }
-      .rd-top-bar { padding: 7px 9px; gap: 6px; }
+      .panel { padding: 10px; margin-bottom: 8px; }
+      .ctrl-group { gap: 6px; }
+      .ctrl-row { gap: 5px; }
+      .submode-bar { gap: 6px; margin-bottom: 6px; }
+      .submode-btn { min-height: 34px; font-size: 12px; padding: 5px 8px; }
+      .reading-passage-body { font-size: 16px; padding: 12px 12px; line-height: 1.8; }
+      .rd-top-bar { padding: 6px 8px; gap: 5px; }
       .rd-nav-group { flex: 1 1 100%; }
-      .rd-select { font-size: 16px; min-height: 38px; }
+      .rd-select { font-size: 16px; min-height: 36px; }
       .rd-bt-textarea { font-size: 16px; }
-      .filter-summary-bar { padding: 5px 8px; margin-bottom: 7px; }
+      .filter-summary-bar { padding: 4px 8px; margin-bottom: 6px; }
       .filter-summary-text { font-size: 11.5px; }
       .filter-toggle-btn { min-height: 26px; padding: 3px 8px; font-size: 11px; }
       .choice-grid { grid-template-columns: 1fr; }
       .compare-grid { grid-template-columns: 1fr; }
-      .train-card { padding: 11px 10px; margin-bottom: 9px; }
-      .card-meta-top { margin-bottom: 7px; gap: 4px; }
-      .prompt-stage { padding: 10px 8px; margin-bottom: 9px; }
-      .prompt-word { font-size: 25px; margin-bottom: 4px; }
-      .audio-btn { min-height: 38px; padding: 6px 11px; font-size: 13px; }
-      .answer-input { min-height: 44px; padding: 8px 11px; }
+      .train-card { padding: 10px 9px; margin-bottom: 8px; }
+      .card-meta-top {
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 6px;
+        gap: 4px;
+      }
+      .card-meta-top .meta-badges {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        min-width: 0;
+        flex: 0 1 auto;
+      }
+      .card-meta-top #wordStatusBadge,
+      .card-meta-top #wordDateBadge,
+      .card-meta-top #retryBadge { display: none !important; }
+      .card-meta-top .qtype-badge {
+        font-size: 10.5px;
+        padding: 2px 7px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 145px;
+      }
+      .card-meta-top .queue-info {
+        font-size: 11px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-width: 0;
+      }
+      .prompt-stage { padding: 9px 8px; margin-bottom: 8px; }
+      .prompt-word { font-size: 24px; margin-bottom: 4px; }
+      .audio-row { display: flex; flex-wrap: nowrap; justify-content: center; gap: 5px; }
+      .audio-row .audio-btn {
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 34px;
+        padding: 5px 6px;
+        font-size: 12px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .audio-btn { min-height: 36px; padding: 6px 10px; font-size: 12.5px; }
+      .answer-input { min-height: 42px; padding: 8px 11px; }
       .mistake-compare-card, .word-detail-card, .retype-box { padding: 8px 10px; }
       .btn { min-height: 38px; padding: 6px 11px; font-size: 13.5px; }
       .accent-toggle { margin-left: 0; }
-      .sd-card { padding: 12px 11px 13px; }
-      .sd-card.is-focus .sd-inner { padding: 16px 12px; }
+      .sd-card { padding: 11px 10px 12px; }
+      .sd-card.is-focus .sd-inner { padding: 14px 10px; }
       .sd-zh { font-size: 17px; margin: 4px 0 10px; }
       .sd-slots { gap: 11px 6px; margin: 10px 0 12px; padding: 4px 0; }
       .sd-word-input, .sd-punct, .sd-plain-word { font-size: 17px; }
@@ -3326,10 +3411,11 @@ const htmlTemplate = `<!DOCTYPE html>
     <header class="topbar">
       <div class="topbar-head">
         <div class="brand-title">
-          <h1>03_雅思综合实战训练台</h1>
+          <h1><span class="title-num-prefix">03_</span>雅思综合实战训练台</h1>
           <span class="brand-badge">6.5→7.0 三端云同步版</span>
         </div>
         <div class="sync-bar">
+          <button type="button" class="sync-btn mob-kpi-toggle" id="btnMobKpiToggle" aria-expanded="false">📊 <span id="mobKpiBrief">0/0</span> ▾</button>
           <button type="button" class="cloud-pill cloud-local" id="btnCloudSync" title="点击配置私人口令开启三端云同步或切换本地模式">🔒 仅本地保存</button>
           <div class="backup-menu-wrap">
             <button type="button" class="sync-btn" id="btnBackupToggle" aria-expanded="false" aria-controls="backupDropdown">⚙️ <span class="tab-ext">进度</span>备份 ▾</button>
@@ -6244,6 +6330,8 @@ const CLIENT_SCRIPT = String.raw`
         document.getElementById('kpiForgotten').textContent = f;
         document.getElementById('kpiNew').textContent = n;
         document.getElementById('kpiMastered').textContent = m;
+        const mobKpiBriefEl = document.getElementById('mobKpiBrief');
+        if (mobKpiBriefEl) mobKpiBriefEl.textContent = m + '/' + VOCAB_DATA.length;
         const acc = appState.todayDone ? Math.round((appState.todayRight / appState.todayDone) * 100) : 0;
         document.getElementById('kpiToday').textContent = appState.todayDone + ' / ' + acc + '%';
         if (typeof renderSentDictBadge === 'function') renderSentDictBadge();
@@ -8729,14 +8817,15 @@ const CLIENT_SCRIPT = String.raw`
           const maskedMeaning = currentInflection
             ? maskMeaningForZh2En(maskMeaningForZh2En(w.meaning, w), { ...w, word: activeForm, accepted: currentInflection.accepted })
             : maskMeaningForZh2En(w.meaning, w);
+          const hasLeadingPos = /^(?:n|v|vt|vi|adj|adv|prep|conj|pron|num|int|art|aux|modal|det)\./i.test(String(maskedMeaning || '').trim());
           stage.innerHTML =
-            '<div class="prompt-pos-row"><span class="prompt-pos" style="margin:0;">' + esc(w.pos) + '</span><span class="accent-mini-tag">[' + (appState.accent === 'en-GB' ? '英音' : '美音') + ']</span></div>' +
+            '<div class="prompt-pos-row">' + (hasLeadingPos ? '' : '<span class="prompt-pos" style="margin:0;">' + esc(w.pos) + '</span>') + '<span class="accent-mini-tag">[' + (appState.accent === 'en-GB' ? '英音' : '美音') + ']</span></div>' +
             (currentInflection ? '<div class="tr-inflect-badge">⏱ 请拼写：' + esc(currentInflection.label) + '</div>' : '') +
             '<div class="prompt-meaning">' + formatMeaningHtml(esc(maskedMeaning)) + '</div>' +
             '<div class="audio-row">' +
-              '<button type="button" class="audio-btn hero-audio" id="btnSpeakMain" data-speak="' + esc(activeSpeech) + '" data-speak-repeat="2">🔊 播放读音 (2遍)</button>' +
-              '<button type="button" class="audio-btn" id="btnSpeakOnce" data-speak="' + esc(activeSpeech) + '" data-speak-repeat="1">🔁 重播 1 遍</button>' +
-              '<button type="button" class="audio-btn" id="btnSpeakSlow" data-speak="' + esc(activeSpeech) + '" data-speak-rate="0.75" data-speak-repeat="1">🐢 0.75x 慢速</button>' +
+              '<button type="button" class="audio-btn hero-audio" id="btnSpeakMain" data-speak="' + esc(activeSpeech) + '" data-speak-repeat="2">🔊 <span class="mob-hide">播放</span>读<span class="mob-hide">音 (</span>2遍<span class="mob-hide">)</span></button>' +
+              '<button type="button" class="audio-btn" id="btnSpeakOnce" data-speak="' + esc(activeSpeech) + '" data-speak-repeat="1">🔁 <span class="mob-hide">重播 </span>1<span class="mob-hide"> </span>遍</button>' +
+              '<button type="button" class="audio-btn" id="btnSpeakSlow" data-speak="' + esc(activeSpeech) + '" data-speak-rate="0.75" data-speak-repeat="1">🐢 0.75x<span class="mob-hide"> 慢速</span></button>' +
             '</div>' +
             '<div id="hintContainer"></div>';
         }
@@ -11545,12 +11634,18 @@ const CLIENT_SCRIPT = String.raw`
         badge.classList.toggle('is-due', plan.dueCount > 0 && plan.remainingToGoal > 0);
       }
 
+      let dailyPlanMobExpanded = false;
       function renderDailyPlanBar() {
         const bar = document.getElementById('dailyPlanBar');
         if (!bar) return;
         const plan = getDailyPlanStats();
         const revDonePct = plan.reviewGoal ? Math.min(100, Math.round((plan.reviewCount / plan.reviewGoal) * 100)) : 100;
+        bar.classList.toggle('is-mob-open', dailyPlanMobExpanded);
         bar.innerHTML =
+          '<button type="button" class="dp-mob-summary" id="btnDpMobToggle" aria-expanded="' + (dailyPlanMobExpanded ? 'true' : 'false') + '">' +
+            '<span>📊 今日 新' + plan.newCount + '/' + plan.newGoal + ' · 复' + plan.reviewCount + '/' + plan.reviewGoal + ' · 1:' + plan.ratio + '</span>' +
+            '<span>' + (dailyPlanMobExpanded ? '▴' : '▾') + '</span>' +
+          '</button>' +
           '<div class="dp-stats">' +
             '<span>📊 今日配额</span>' +
             '<span class="dp-pill is-new">🟢 新学 ' + plan.newCount + ' / ' + plan.newGoal + ' 词</span>' +
@@ -11578,6 +11673,16 @@ const CLIENT_SCRIPT = String.raw`
             showToast('已切换每日新旧比例为 1:' + nextR + '（复习目标 ' + (appState.dailyNewGoal * nextR) + ' 词）');
           });
         });
+        const dpMobBtn = document.getElementById('btnDpMobToggle');
+        if (dpMobBtn) {
+          dpMobBtn.addEventListener('click', () => {
+            dailyPlanMobExpanded = !dailyPlanMobExpanded;
+            bar.classList.toggle('is-mob-open', dailyPlanMobExpanded);
+            dpMobBtn.setAttribute('aria-expanded', dailyPlanMobExpanded ? 'true' : 'false');
+            const arrow = dpMobBtn.querySelector('span:last-child');
+            if (arrow) arrow.textContent = dailyPlanMobExpanded ? '▴' : '▾';
+          });
+        }
         const goBtn = document.getElementById('btnDpGoDue');
         if (goBtn) {
           goBtn.addEventListener('click', () => {
@@ -12718,6 +12823,17 @@ const CLIENT_SCRIPT = String.raw`
         const prompt = buildExaminerPrompt();
         copyTextSafely(prompt, '🤖 AI 考官精批指令');
       });
+
+      const mobKpiBtn = document.getElementById('btnMobKpiToggle');
+      const kpiStripEl = document.querySelector('.topbar .kpi-strip');
+      if (mobKpiBtn && kpiStripEl) {
+        mobKpiBtn.addEventListener('click', () => {
+          const isOpen = kpiStripEl.classList.toggle('is-open');
+          mobKpiBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          const brief = document.getElementById('mobKpiBrief');
+          mobKpiBtn.innerHTML = '📊 <span id="mobKpiBrief">' + (brief ? brief.textContent : '0/0') + '</span> ' + (isOpen ? '▴' : '▾');
+        });
+      }
 
       const backupToggleBtn = document.getElementById('btnBackupToggle');
       const backupDropdownEl = document.getElementById('backupDropdown');
