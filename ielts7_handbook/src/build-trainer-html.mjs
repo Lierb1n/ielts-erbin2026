@@ -5219,18 +5219,21 @@ const CLIENT_SCRIPT = String.raw`
       function applyReviewPrefsV2(st) {
         if (!st || typeof st !== 'object') return false;
         if (st.reviewPrefsV2 === true) return false;
+        const now = Date.now();
         st.reviewPrefsV2 = true;
         st.dailyReviewRatio = 3;
         if (st.dueReview && typeof st.dueReview === 'object') {
           st.dueReview.autoNextOnRight = false;
           st.dueReview.inflectEnabled = false;
-          st.dueReview.updatedAt = Date.now();
+          st.dueReview.updatedAt = now;
         }
         if (st.todayReview && typeof st.todayReview === 'object') {
           st.todayReview.autoNextOnRight = false;
           st.todayReview.inflectEnabled = false;
-          st.todayReview.updatedAt = Date.now();
+          st.todayReview.updatedAt = now;
         }
+        st.vocabUpdatedAt = Math.max(Number(st.vocabUpdatedAt || 0), now);
+        st.updatedAt = Math.max(Number(st.updatedAt || 0), now);
         return true;
       }
 
@@ -5568,6 +5571,7 @@ const CLIENT_SCRIPT = String.raw`
           const parsed = JSON.parse(raw);
           appState = { ...defaultState(), ...parsed };
           appState.cleanSlateV2 = Boolean(parsed.cleanSlateV2);
+          appState.reviewPrefsV2 = Boolean(parsed.reviewPrefsV2);
           appState.syncKey = String(appState.syncKey || '').trim();
           if (typeof appState.retypeOnMiss !== 'boolean') appState.retypeOnMiss = true;
           if (!appState.confusedPairs || typeof appState.confusedPairs !== 'object') appState.confusedPairs = {};
@@ -5586,7 +5590,9 @@ const CLIENT_SCRIPT = String.raw`
             appState.todayReviewIds = [];
           }
           if (migrateToCleanSlateV2(appState)) localWasAutoMigratedV2 = true;
-          applyReviewPrefsV2(appState);
+          if (applyReviewPrefsV2(appState)) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+          }
         }
       } catch (e) {}
       normalizeNotebookAndReading(appState);
@@ -16667,6 +16673,7 @@ const CLIENT_SCRIPT = String.raw`
         const prevDfJson = JSON.stringify(appState.dateFilter);
         const normalized = { ...defaultState(), ...merged };
         normalized.cleanSlateV2 = Boolean(merged.cleanSlateV2 || true);
+        normalized.reviewPrefsV2 = Boolean(merged.reviewPrefsV2);
         if (typeof normalized.retypeOnMiss !== 'boolean') normalized.retypeOnMiss = true;
         if (!normalized.confusedPairs || typeof normalized.confusedPairs !== 'object') normalized.confusedPairs = {};
         normalized.dateFilter = normalizeClientDateFilter(normalized.dateFilter);
