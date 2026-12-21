@@ -1109,6 +1109,7 @@ const htmlTemplate = `<!DOCTYPE html>
       user-select: none;
       transition: filter .15s;
     }
+    .view-tabs { display: none !important; }
     @media (max-width: 720px) {
       .hw-sp-daily-row { grid-template-columns: 1fr; }
     }
@@ -1442,10 +1443,12 @@ const htmlTemplate = `<!DOCTYPE html>
       gap: 6px;
       margin-top: 6px;
     }
+    .view-tabs { display: none !important; }
     @media (max-width: 720px) {
       .cam-err-grid { grid-template-columns: 1fr; }
       .cam-form-row2 { grid-template-columns: 1fr; }
     }
+    .view-tabs { display: none !important; }
     @media (max-width: 720px) {
       .hw-compare-cols { grid-template-columns: 1fr; }
     }
@@ -1455,6 +1458,7 @@ const htmlTemplate = `<!DOCTYPE html>
       .hw-side-box { position: static; }
     }
 
+    .view-tabs { display: none !important; }
     @media (max-width: 720px) {
       body { padding: 8px 8px calc(68px + env(safe-area-inset-bottom)); }
       .top-bar { padding: 8px 10px; gap: 6px; margin-bottom: 8px; }

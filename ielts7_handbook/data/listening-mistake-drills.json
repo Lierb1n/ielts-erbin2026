@@ -1,0 +1,387 @@
+{
+  "version": 1,
+  "completedChapters": ["C21T1P1", "C13T1P1", "C9T2P1"],
+  "note": "100% strictly sourced from completed Feishu listening notes (no uncompleted tests)",
+  "items": [
+    {
+      "id": "m_c21t1p1_01",
+      "pool": "mine",
+      "source": "C21-T1-P1",
+      "audioKey": "C21T1P1.1",
+      "sentence": "Oh hi, I'd like to find out about sailing courses for beginners.",
+      "blanks": ["find out", "courses"],
+      "zh": "哦你好，我想了解一下初学者的帆船课程。",
+      "reason": "高频混淆：find out 误听成 find that（C13 同错）+ 复数 courses"
+    },
+    {
+      "id": "m_c21t1p1_02",
+      "pool": "mine",
+      "source": "C21-T1-P1",
+      "audioKey": "C21T1P1.1",
+      "sentence": "Okay, well you might be interested in our taster days.",
+      "blanks": ["taster"],
+      "zh": "好的，你可能会对我们的体验日感兴趣。",
+      "reason": "生词漏听：taster day（体验日）连读弱化"
+    },
+    {
+      "id": "m_c21t1p1_03",
+      "pool": "mine",
+      "source": "C21-T1-P1",
+      "audioKey": "C21T1P1.1",
+      "sentence": "It's basically an introduction day to sailing to find out whether you enjoy it and want to carry on with it.",
+      "blanks": ["basically", "whether"],
+      "zh": "基本上就是一天的帆船入门体验，看看你是否喜欢并想继续学下去。",
+      "reason": "连读与生词：basically 吞音 + whether you 听漏"
+    },
+    {
+      "id": "m_c21t1p1_04",
+      "pool": "mine",
+      "source": "C21-T1-P1",
+      "audioKey": "C21T1P1.1",
+      "sentence": "And are there any other suitable courses?",
+      "blanks": ["suitable"],
+      "zh": "还有其他合适的课程吗？",
+      "reason": "弱读连读：are there any other 整串滑过 + suitable 生词"
+    },
+    {
+      "id": "m_c21t1p1_05",
+      "pool": "mine",
+      "source": "C21-T1-P1",
+      "audioKey": "C21T1P1.1",
+      "sentence": "This is a mix of theory and practical skills, so you learn about things like the weather, which is obviously really important, and also the tides.",
+      "blanks": ["practical", "tides"],
+      "zh": "这是理论与实践技能的结合，你会学到天气（显然很重要）以及潮汐等知识。",
+      "reason": "生词辨音：practical 听漏 + tides（潮汐）误听成 times"
+    },
+    {
+      "id": "m_c21t1p1_06",
+      "pool": "mine",
+      "source": "C21-T1-P1",
+      "audioKey": "C21T1P1.1",
+      "sentence": "You go out into the harbour in special training dinghies for beginners.",
+      "blanks": ["harbour", "dinghies"],
+      "zh": "你会乘专门为初学者准备的训练小艇驶入港口。",
+      "reason": "场景生词：harbour（港口）+ dinghies（小艇）"
+    },
+    {
+      "id": "m_c21t1p1_07",
+      "pool": "mine",
+      "source": "C21-T1-P1",
+      "audioKey": "C21T1P1.1",
+      "sentence": "You've got plenty of time to decide.",
+      "blanks": ["plenty"],
+      "zh": "你有充足的时间来决定。",
+      "reason": "连读弱读：you've got plenty of 误听成 plan to"
+    },
+    {
+      "id": "m_c21t1p1_08",
+      "pool": "mine",
+      "source": "C21-T1-P1",
+      "audioKey": "C21T1P1.1",
+      "sentence": "Yes, everything is included, and you also get a really good dictionary explaining all the sailing terminology.",
+      "blanks": ["terminology"],
+      "zh": "是的，一切都包含在内，还会送你一本很棒的解释所有帆船术语的词典。",
+      "reason": "高频词混淆：terminology（术语）误听成 technology"
+    },
+    {
+      "id": "m_c21t1p1_09",
+      "pool": "mine",
+      "source": "C21-T1-P1",
+      "audioKey": "C21T1P1.1",
+      "sentence": "And on completion of the course, you get a certificate.",
+      "blanks": ["completion", "certificate"],
+      "zh": "课程结束后，你会获得一张证书。",
+      "reason": "拼写与生词：completion（完成）+ certificate（证书）"
+    },
+    {
+      "id": "m_c21t1p1_10",
+      "pool": "mine",
+      "source": "C21-T1-P1",
+      "audioKey": "C21T1P1.2",
+      "sentence": "Great, the other thing I should tell you is that we provide wetsuits and life jackets, but you need to bring swimming trunks and some old trainers.",
+      "blanks": ["wetsuits", "trunks"],
+      "zh": "太好了，还有一点要告诉你，我们提供潜水服和救生衣，但你需要自带泳裤和一双旧运动鞋。",
+      "reason": "场景生词：wetsuits（潜水服）+ trunks（泳裤）"
+    },
+    {
+      "id": "m_c21t1p1_11",
+      "pool": "mine",
+      "source": "C21-T1-P1",
+      "audioKey": "C21T1P1.2",
+      "sentence": "You might want to bring your own toiletries, things like shampoo.",
+      "blanks": ["toiletries"],
+      "zh": "你可能需要自带洗漱用品，比如洗发水之类的。",
+      "reason": "场景生词：toiletries（洗漱用品）拼写与复数"
+    },
+    {
+      "id": "m_c21t1p1_12",
+      "pool": "mine",
+      "source": "C21-T1-P1",
+      "audioKey": "C21T1P1.2",
+      "sentence": "Yes, you can get sandwiches, cakes and snacks there.",
+      "blanks": ["snacks"],
+      "zh": "是的，你在那里可以买到三明治、蛋糕和小吃。",
+      "reason": "元音混淆：snacks（小吃）误听成 snakes（蛇）"
+    },
+    {
+      "id": "m_c21t1p1_13",
+      "pool": "mine",
+      "source": "C21-T1-P1",
+      "audioKey": "C21T1P1.2",
+      "sentence": "The food's pretty reasonable.",
+      "blanks": ["reasonable"],
+      "zh": "那里的食物价格相当合理。",
+      "reason": "词干漏听：reasonable（价格合理的）"
+    },
+    {
+      "id": "m_c21t1p1_14",
+      "pool": "mine",
+      "source": "C21-T1-P1",
+      "audioKey": "C21T1P1.2",
+      "sentence": "I recommend you watch some videos we use for training.",
+      "blanks": ["recommend"],
+      "zh": "我建议你看一些我们用于训练的视频。",
+      "reason": "高频词漏听：recommend（推荐/建议）"
+    },
+    {
+      "id": "m_c13t1p1_01",
+      "pool": "mine",
+      "source": "C13-T1-P1",
+      "audioKey": "C13T1P1",
+      "sentence": "They focus on seasonal products, and as well as teaching you how to cook them, they also show you how to choose them.",
+      "blanks": ["choose"],
+      "zh": "他们专注于应季食材，除了教你怎么做，还教你如何挑选。",
+      "reason": "同义替换 + 尾句漏听：select → choose"
+    },
+    {
+      "id": "m_c13t1p1_02",
+      "pool": "mine",
+      "source": "C13-T1-P1",
+      "audioKey": "C13T1P1",
+      "sentence": "And could I get a private lesson there?",
+      "blanks": ["private"],
+      "zh": "我能在那里上私教课吗？",
+      "reason": "考点词漏听：private lesson（私教课）"
+    },
+    {
+      "id": "m_c13t1p1_03",
+      "pool": "mine",
+      "source": "C13-T1-P1",
+      "audioKey": "C13T1P1",
+      "sentence": "And this company has a special deal for clients where they offer a discount of 20 percent if you return for a further class.",
+      "blanks": ["clients", "discount"],
+      "zh": "这家公司对客户有特别优惠，如果你再来上后续课程可以打八折。",
+      "reason": "连读与生词：clients 听漏 + discount 拼写"
+    },
+    {
+      "id": "m_c13t1p1_04",
+      "pool": "mine",
+      "source": "C13-T1-P1",
+      "audioKey": "C13T1P1",
+      "sentence": "They concentrate on teaching you to prepare healthy food, and they have quite a lot of specialist staff.",
+      "blanks": ["concentrate", "specialist"],
+      "zh": "他们专注于教你做健康食品，而且有很多专业人员。",
+      "reason": "搭配与生词：concentrate on + specialist staff"
+    },
+    {
+      "id": "m_c13t1p1_05",
+      "pool": "mine",
+      "source": "C13-T1-P1",
+      "audioKey": "C13T1P1",
+      "sentence": "Well, I don't think they particularly focus on low calorie diets or weight loss.",
+      "blanks": ["particularly", "calorie"],
+      "zh": "嗯，我觉得他们并不是特别专注于低热量饮食或减肥。",
+      "reason": "词汇混淆：calorie（卡路里）误听成 color"
+    },
+    {
+      "id": "m_c13t1p1_06",
+      "pool": "mine",
+      "source": "C13-T1-P1",
+      "audioKey": "C13T1P1",
+      "sentence": "It's more to do with recipes that look at specific needs, like including ingredients that will help build up your bones and make them stronger.",
+      "blanks": ["ingredients", "bones"],
+      "zh": "更多是关于针对特定需求的食谱，比如加入能强健骨骼的食材。",
+      "reason": "复数与生词：ingredients（食材）+ bones（骨骼）"
+    },
+    {
+      "id": "m_c13t1p1_07",
+      "pool": "mine",
+      "source": "C13-T1-P1",
+      "audioKey": "C13T1P1",
+      "sentence": "It's free and you don't need to book or anything, just turn up at 7.30.",
+      "blanks": ["turn up"],
+      "zh": "这是免费的，你不需要预约什么的，7点半直接来就行。",
+      "reason": "短语混淆：turn up at 误听成 telephone to"
+    },
+    {
+      "id": "m_c13t1p1_08",
+      "pool": "mine",
+      "source": "C13-T1-P1",
+      "audioKey": "C13T1P1",
+      "sentence": "They've got a very good reputation.",
+      "blanks": ["reputation"],
+      "zh": "他们的口碑非常好。",
+      "reason": "词干漏听：reputation（名声/口碑）"
+    },
+    {
+      "id": "m_c13t1p1_09",
+      "pool": "mine",
+      "source": "C13-T1-P1",
+      "audioKey": "C13T1P1",
+      "sentence": "They do a bit of meat and fish cookery, but they mostly specialise in vegetarian dishes.",
+      "blanks": ["vegetarian"],
+      "zh": "他们也做一点肉类和鱼类烹饪，但主要专长是素菜。",
+      "reason": "高频考点词拼写：vegetarian（素食的）"
+    },
+    {
+      "id": "m_c13t1p1_10",
+      "pool": "mine",
+      "source": "C13-T1-P1",
+      "audioKey": "C13T1P1",
+      "sentence": "They cover all the different skills: buying them, sharpening, chopping techniques.",
+      "blanks": ["sharpening", "techniques"],
+      "zh": "他们涵盖所有不同的技巧：买刀、磨刀、切菜技术。",
+      "reason": "近似音混淆：sharpening（磨刀）误听成 shopping"
+    },
+    {
+      "id": "m_c13t1p1_11",
+      "pool": "mine",
+      "source": "C13-T1-P1",
+      "audioKey": "C13T1P1",
+      "sentence": "It gets booked up quickly though, so you'd need to check it was available.",
+      "blanks": ["booked up", "available"],
+      "zh": "不过课程很快就会约满，所以你得确认一下有没有名额。",
+      "reason": "短语与拼写：booked up（约满）+ available"
+    },
+    {
+      "id": "m_c9t2p1_01",
+      "pool": "mine",
+      "source": "C9-T2-P1",
+      "audioKey": "C9T2P1",
+      "sentence": "I'm doing a course in nursing.",
+      "blanks": ["nursing"],
+      "zh": "我正在读护理课程。",
+      "reason": "近似音混淆：nursing 误听成 nothing"
+    },
+    {
+      "id": "m_c9t2p1_02",
+      "pool": "mine",
+      "source": "C9-T2-P1",
+      "audioKey": "C9T2P1",
+      "sentence": "The other alternative is to opt for a single bedsit, which actually has more space and better facilities.",
+      "blanks": ["bedsit"],
+      "zh": "另一个选择是选单人起居卧室两用房，空间更大、设施也更好。",
+      "reason": "生词漏听：bedsit（单间公寓）"
+    },
+    {
+      "id": "m_c9t2p1_03",
+      "pool": "mine",
+      "source": "C9-T2-P1",
+      "audioKey": "C9T2P1",
+      "sentence": "Well, I love the theatre.",
+      "blanks": ["theatre"],
+      "zh": "嗯，我非常喜欢剧院。",
+      "reason": "拼写与辨音：theatre（英式拼写）"
+    },
+    {
+      "id": "m_c9t2p1_04",
+      "pool": "mine",
+      "source": "C9-T2-P1",
+      "audioKey": "C9T2P1",
+      "sentence": "Well, the first thing is I'd prefer a hall where there are other mature students if possible.",
+      "blanks": ["mature"],
+      "zh": "嗯，首先如果可能的话，我更希望宿舍里有其他大龄/成熟的学生。",
+      "reason": "同义替换陷阱：older → mature"
+    },
+    {
+      "id": "m_c9t2p1_05",
+      "pool": "mine",
+      "source": "C9-T2-P1",
+      "audioKey": "C9T2P1",
+      "sentence": "Well, I would like somewhere with a shared area, a TV room, for example, or something like that.",
+      "blanks": ["shared"],
+      "zh": "嗯，我希望住的地方有一个共享区域，比如电视室之类的。",
+      "reason": "元音拼写混淆：shared 误拼成 shired"
+    },
+    {
+      "id": "t_c21t1p1_01",
+      "pool": "trap",
+      "source": "C21-T1-P1",
+      "audioKey": "C21T1P1.1",
+      "sentence": "Yes, I had a look online, but I'm not sure which course would be best.",
+      "blanks": ["course"],
+      "zh": "是的，我在网上看了一下，但不确定哪个课程最合适。",
+      "reason": "同篇易错：weak form + would be 连读"
+    },
+    {
+      "id": "t_c21t1p1_02",
+      "pool": "trap",
+      "source": "C21-T1-P1",
+      "audioKey": "C21T1P1.1",
+      "sentence": "It's 120 pounds for the day, but it's reduced to 110 pounds each if there are two of you.",
+      "blanks": ["reduced"],
+      "zh": "一天120英镑，但如果你们有两个人，每人可以降到110英镑。",
+      "reason": "同篇易错：数字干扰 + reduced 过去分词"
+    },
+    {
+      "id": "t_c21t1p1_03",
+      "pool": "trap",
+      "source": "C21-T1-P1",
+      "audioKey": "C21T1P1.1",
+      "sentence": "He or she will make sure you understand everything you need to know about safety.",
+      "blanks": ["safety"],
+      "zh": "他或她会确保你了解所有关于安全你需要知道的事情。",
+      "reason": "同篇易错：He or she will 快速弱读"
+    },
+    {
+      "id": "t_c21t1p1_04",
+      "pool": "trap",
+      "source": "C21-T1-P1",
+      "audioKey": "C21T1P1.2",
+      "sentence": "They're available online.",
+      "blanks": ["available"],
+      "zh": "它们在网上就能看到。",
+      "reason": "同篇易错：They're 弱读 + available 高频拼写"
+    },
+    {
+      "id": "t_c13t1p1_01",
+      "pool": "trap",
+      "source": "C13-T1-P1",
+      "audioKey": "C13T1P1",
+      "sentence": "I'm not sure exactly, but they'll be quite small.",
+      "blanks": ["exactly"],
+      "zh": "我不太确定具体数字，但班级应该相当小。",
+      "reason": "同篇易错：exactly 副词吞音 + they'll 缩略"
+    },
+    {
+      "id": "t_c13t1p1_02",
+      "pool": "trap",
+      "source": "C13-T1-P1",
+      "audioKey": "C13T1P1",
+      "sentence": "And every Thursday evening they have a lecture at the school.",
+      "blanks": ["lecture"],
+      "zh": "每周四晚上学校都会有一场讲座。",
+      "reason": "同篇易错：Part 1 必考词 lecture"
+    },
+    {
+      "id": "t_c13t1p1_03",
+      "pool": "trap",
+      "source": "C13-T1-P1",
+      "audioKey": "C13T1P1",
+      "sentence": "That's got a rather strange name, it's called The Arretsa Centre.",
+      "blanks": ["Arretsa"],
+      "zh": "它的名字相当奇特，叫做 Arretsa 中心。",
+      "reason": "同篇易错：专名双写字母听写（A-R-R-E-T-S-A）"
+    },
+    {
+      "id": "t_c13t1p1_04",
+      "pool": "trap",
+      "source": "C13-T1-P1",
+      "audioKey": "C13T1P1",
+      "sentence": "And they also offer a special two-hour course in how to use a knife.",
+      "blanks": ["knife"],
+      "zh": "他们还提供一门专门的两小时用刀技巧课程。",
+      "reason": "同篇易错：knife 静音字母 k + 连读"
+    }
+  ]
+}

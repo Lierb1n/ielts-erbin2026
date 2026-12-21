@@ -862,33 +862,27 @@ const APPLE_LIQUID_GLASS_STYLE = `
 const DOCK_TABS = [
   {
     key: 'trainer',
-    label: '训练台',
-    href: './trainer.html',
+    label: '刷词',
+    href: './trainer.html#vocab',
     icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.75l2.25 5.5 5.5 2.25-5.5 2.25L12 18.25l-2.25-5.5-5.5-2.25 5.5-2.25L12 2.75z"/><path d="M19 16.5l1 2.25 2.25 1-2.25 1L19 23l-1-2.25-2.25-1 2.25-1L19 16.5z"/></svg>'
   },
   {
+    key: 'listening',
+    label: '错句',
+    href: './trainer.html#listening',
+    icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>'
+  },
+  {
+    key: 'paraphrase',
+    label: '同义',
+    href: './trainer.html#paraphrase',
+    icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>'
+  },
+  {
     key: 'checkin',
-    label: '打卡',
+    label: '清单',
     href: './checkin.html',
     icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><line x1="3.5" y1="9.5" x2="20.5" y2="9.5"/><line x1="8" y1="2.5" x2="8" y2="6.5"/><line x1="16" y1="2.5" x2="16" y2="6.5"/><path d="M8.5 14.5l2.5 2.5 4.5-4.5"/></svg>'
-  },
-  {
-    key: 'vocab',
-    label: '词汇本',
-    href: './vocab.html',
-    icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22V5.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 2.5V5.5z"/></svg>'
-  },
-  {
-    key: 'grammar',
-    label: '语法',
-    href: './grammar.html',
-    icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="#ffffff"/><circle cx="15" cy="12" r="2" fill="#ffffff"/><circle cx="10" cy="18" r="2" fill="#ffffff"/></svg>'
-  },
-  {
-    key: 'index',
-    label: '总览',
-    href: './index.html',
-    icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>'
   }
 ];
 
@@ -1704,6 +1698,10 @@ const homeworkWordDictBuf = fs.readFileSync(path.join(ROOT, 'data', 'homework-wo
 const readingTopicVocabBuf = fs.readFileSync(path.join(ROOT, 'data', 'reading-topic-vocab.json'));
 const simonIntensiveBuf = fs.readFileSync(path.join(ROOT, 'data', 'simon-intensive.json'));
 const camListeningBuf = fs.readFileSync(path.join(ROOT, 'data', 'cam-listening.json'));
+const listeningMistakesPath = path.join(ROOT, 'data', 'listening-mistake-drills.json');
+const listeningMistakesBuf = fs.existsSync(listeningMistakesPath)
+  ? fs.readFileSync(listeningMistakesPath)
+  : Buffer.from('{"version":1,"completedChapters":[],"items":[]}', 'utf8');
 
 const coreFiles = [
   { name: 'index.html', data: Buffer.from(INDEX_HTML, 'utf8') },
@@ -1717,6 +1715,7 @@ const coreFiles = [
   { name: 'data/reading-topic-vocab.json', data: readingTopicVocabBuf },
   { name: 'data/simon-intensive.json', data: simonIntensiveBuf },
   { name: 'data/cam-listening.json', data: camListeningBuf },
+  { name: 'data/listening-mistake-drills.json', data: listeningMistakesBuf },
   { name: 'manifest.json', data: Buffer.from(MANIFEST_JSON, 'utf8') },
   { name: 'favicon.png', data: faviconPng },
   { name: 'apple-touch-icon.png', data: appleTouchIconPng },
@@ -1760,6 +1759,18 @@ if (fs.existsSync(siteDataDir)) {
       console.log(`✔ Pruned stray file from site/data: ${entry.name}`);
     }
   }
+}
+
+// Copy persistent Cambridge real-audio clips to site/audio/clips/
+const srcClipsDir = path.join(ROOT, 'data', 'audio-clips');
+const dstClipsDir = path.join(SITE_DIR, 'audio', 'clips');
+if (fs.existsSync(srcClipsDir)) {
+  fs.mkdirSync(dstClipsDir, { recursive: true });
+  const clipFiles = fs.readdirSync(srcClipsDir).filter(f => f.endsWith('.mp3'));
+  for (const cf of clipFiles) {
+    fs.copyFileSync(path.join(srcClipsDir, cf), path.join(dstClipsDir, cf));
+  }
+  console.log(`✔ Copied ${clipFiles.length} Cambridge real-audio clips to site/audio/clips`);
 }
 
 const zipBuffer = buildZipBuffer(siteFiles);

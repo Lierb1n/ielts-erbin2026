@@ -1813,6 +1813,132 @@ const htmlTemplate = `<!DOCTYPE html>
       border-color: var(--crimson-bd);
       color: var(--crimson);
     }
+    .topbar .mode-tabs { display: none !important; }
+    .cb-wrap { display: flex; flex-direction: column; gap: 10px; }
+    .cb-pools { display: flex; gap: 8px; }
+    .cb-pool-btn {
+      flex: 1 1 0;
+      min-height: 40px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--ink-2);
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .cb-pool-btn.active {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(0, 113, 227, 0.22);
+    }
+    .cb-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .cb-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .cb-audio-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .cb-play-btn {
+      min-height: 40px;
+      padding: 6px 16px;
+      border-radius: 11px;
+      border: 1.5px solid var(--amber-bd);
+      background: var(--amber-soft);
+      color: #92400e;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .cb-play-btn.is-playing { background: #fde68a; }
+    .cb-speed-group { display: inline-flex; gap: 4px; margin-left: auto; }
+    .cb-sent {
+      font-size: 18px;
+      line-height: 2.05;
+      color: var(--ink);
+      font-weight: 600;
+      padding: 14px 14px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .cb-blank-input {
+      display: inline-block;
+      min-width: 78px;
+      padding: 1px 6px;
+      margin: 0 3px;
+      border: none;
+      border-bottom: 2.5px solid var(--cobalt);
+      background: #ffffff;
+      border-radius: 6px 6px 0 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--cobalt);
+      text-align: center;
+      outline: none;
+      vertical-align: baseline;
+    }
+    .cb-blank-input:focus { background: #eef6ff; }
+    .cb-blank-input.is-ok { border-bottom-color: var(--emerald); color: var(--emerald); background: var(--emerald-soft); }
+    .cb-blank-input.is-err { border-bottom-color: var(--crimson); color: var(--crimson); background: var(--crimson-soft); }
+    .cb-reveal {
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .cb-reason {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-bd);
+      color: #92400e;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .cb-zh { font-size: 14px; color: var(--ink-2); line-height: 1.55; }
+    .cb-diff-row { font-size: 13.5px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .cb-ans-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 12.5px;
+    }
+    .cb-ans-pill.ok { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald-bd); }
+    .cb-ans-pill.err { background: var(--crimson-soft); color: var(--crimson); border: 1px solid var(--crimson-bd); }
+    .cb-done-box { text-align: center; padding: 24px 16px; }
+    @media (max-width: 640px) {
+      .cb-card { padding: 12px; }
+      .cb-sent { font-size: 16px; line-height: 2.0; padding: 11px 10px; }
+      .cb-blank-input { font-size: 16px; min-width: 70px; }
+    }
     .mob-kpi-toggle { display: none; }
     .dp-mob-summary { display: none; }
     .daily-plan-bar {
@@ -3423,6 +3549,7 @@ const htmlTemplate = `<!DOCTYPE html>
               <button type="button" class="sync-btn primary" id="btnExportJson">💾 导出进度文件</button>
               <button type="button" class="sync-btn" id="btnImportJson">📥 导入进度文件</button>
               <button type="button" class="sync-btn" id="btnCopySync">📋 复制进度给反重力</button>
+              <button type="button" class="sync-btn" id="btnBackupCheckUpdate">🔄 检查更新</button>
             </div>
           </div>
           <input type="file" id="fileImportInput" accept=".json,application/json" hidden />
@@ -3759,12 +3886,21 @@ const htmlTemplate = `<!DOCTYPE html>
 
     <!-- MODULE 1B: LISTENING DICTATION & WEAK-FORM LINKING DRILLS -->
     <section id="tabListening" class="hidden">
-      <div class="submode-bar" id="listenSubBar">
+      <div id="camBlankPane" class="cb-wrap">
+        <div class="cb-pools" id="cbPoolBar">
+          <button type="button" class="cb-pool-btn active" data-cbpool="mine">🔴 我的错句 (<span id="cbCntMine">0</span>)</button>
+          <button type="button" class="cb-pool-btn" data-cbpool="trap">🟡 同篇易错 (<span id="cbCntTrap">0</span>)</button>
+        </div>
+        <div class="cb-card" id="cbCard">
+          <div style="text-align:center;color:var(--muted);padding:18px;font-size:13.5px;">正在加载剑雅真题原声错句库...</div>
+        </div>
+      </div>
+      <div class="submode-bar hidden" id="listenSubBar">
         <button type="button" class="submode-btn active" data-lsub="drills">🎧 剑21连读精听（36句）</button>
         <button type="button" class="submode-btn" data-lsub="sentences">⌨️ 已掌握词·生活听写 <span class="cp-sub-badge" id="sentDictSubBadge">0句</span></button>
       </div>
 
-      <div id="listenDrillsPane">
+      <div id="listenDrillsPane" class="hidden">
       <div class="filter-summary-bar" id="listenFilterBar">
         <span class="filter-summary-text" id="listenFilterSummary">🎧 全部 4 类 · 盲听挖空 · 1.0x · 已攻克 0/36</span>
         <button type="button" class="filter-toggle-btn" id="btnToggleListenFilter" aria-expanded="false" aria-controls="listenFilterPanel">设置 ▾</button>
@@ -13111,43 +13247,354 @@ const CLIENT_SCRIPT = String.raw`
       document.getElementById('btnModalClose').addEventListener('click', () => { modal.hidden = true; });
       modal.addEventListener('click', e => { if (e.target === modal) modal.hidden = true; });
 
-      // Tab Switching
+      // Hash-aware Tab Switching + Dock Active Sync
+      function syncDockActive(tabName) {
+        document.querySelectorAll('#appleAppDock .alg-tab').forEach(a => {
+          const href = a.getAttribute('href') || '';
+          const match =
+            (tabName === 'vocab' && href.includes('#vocab')) ||
+            (tabName === 'listening' && href.includes('#listening')) ||
+            (tabName === 'paraphrase' && href.includes('#paraphrase'));
+          a.classList.toggle('active', match);
+          if (match) a.setAttribute('aria-current', 'page');
+          else a.removeAttribute('aria-current');
+        });
+      }
+
+      function activateTrainerTab(targetTab, pushHash = false) {
+        const valid = ['vocab', 'reading', 'listening', 'paraphrase', 'grammar', 'speaking'];
+        const nextTab = valid.includes(targetTab) ? targetTab : 'vocab';
+        stopEnglishAudio();
+        if (typeof stopCamBlankAudio === 'function') stopCamBlankAudio();
+        activeTab = nextTab;
+        document.querySelectorAll('.mode-tab').forEach(t => {
+          const on = t.getAttribute('data-tab') === nextTab;
+          t.classList.toggle('active', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        document.getElementById('tabVocab').classList.toggle('hidden', nextTab !== 'vocab');
+        document.getElementById('tabReading').classList.toggle('hidden', nextTab !== 'reading');
+        document.getElementById('tabListening').classList.toggle('hidden', nextTab !== 'listening');
+        document.getElementById('tabParaphrase').classList.toggle('hidden', nextTab !== 'paraphrase');
+        document.getElementById('tabGrammar').classList.toggle('hidden', nextTab !== 'grammar');
+        document.getElementById('tabSpeaking').classList.toggle('hidden', nextTab !== 'speaking');
+        syncDockActive(nextTab);
+        if (pushHash && (nextTab === 'vocab' || nextTab === 'listening' || nextTab === 'paraphrase')) {
+          try { history.replaceState(null, '', '#' + nextTab); } catch {}
+        }
+        if (nextTab === 'reading') {
+          renderReadingNav();
+          renderReadingPassage();
+          if (readingSubMode === 'myfeed') renderReadingFeed();
+        } else if (nextTab === 'listening') {
+          if (typeof initCamBlankPane === 'function') initCamBlankPane();
+        } else if (nextTab === 'paraphrase' && !currentParaItem) {
+          pickNextParaphrase(false);
+        } else if (nextTab === 'grammar' && !currentGrammarTask) {
+          renderGrammarTask(false);
+        } else if (nextTab === 'speaking' && !currentSpeakingCard) {
+          renderSpeakingCard();
+        }
+      }
+
       document.querySelectorAll('.mode-tab').forEach(tab => {
         tab.addEventListener('click', () => {
-          stopEnglishAudio();
-          activeTab = tab.getAttribute('data-tab');
-          document.querySelectorAll('.mode-tab').forEach(t => {
-            const on = t === tab;
-            t.classList.toggle('active', on);
-            t.setAttribute('aria-selected', on ? 'true' : 'false');
-          });
-          document.getElementById('tabVocab').classList.toggle('hidden', activeTab !== 'vocab');
-          document.getElementById('tabReading').classList.toggle('hidden', activeTab !== 'reading');
-          document.getElementById('tabListening').classList.toggle('hidden', activeTab !== 'listening');
-          document.getElementById('tabParaphrase').classList.toggle('hidden', activeTab !== 'paraphrase');
-          document.getElementById('tabGrammar').classList.toggle('hidden', activeTab !== 'grammar');
-          document.getElementById('tabSpeaking').classList.toggle('hidden', activeTab !== 'speaking');
-          if (activeTab === 'reading') {
-            renderReadingNav();
-            renderReadingPassage();
-            if (readingSubMode === 'myfeed') renderReadingFeed();
-          } else if (activeTab === 'listening') {
-            if (typeof renderSentDictBadge === 'function') renderSentDictBadge();
-            if (listenSubMode === 'sentences') {
-              renderSentDictCard(false);
-            } else if (!currentListenItem) {
-              pickNextListening(false);
-              renderListenDrawer();
-            }
-          } else if (activeTab === 'paraphrase' && !currentParaItem) {
-            pickNextParaphrase(false);
-          } else if (activeTab === 'grammar' && !currentGrammarTask) {
-            renderGrammarTask(false);
-          } else if (activeTab === 'speaking' && !currentSpeakingCard) {
-            renderSpeakingCard();
-          }
+          activateTrainerTab(tab.getAttribute('data-tab'), true);
         });
       });
+
+      const backupUpdBtn = document.getElementById('btnBackupCheckUpdate');
+      if (backupUpdBtn) {
+        backupUpdBtn.addEventListener('click', () => {
+          const dockUpd = document.getElementById('appleCheckUpdateBtn');
+          if (dockUpd) dockUpd.click();
+          else if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.getRegistration().then(reg => {
+              if (reg) reg.update().then(() => showToast('已检查最新版本'));
+              else showToast('当前已是最新版本');
+            }).catch(() => showToast('检查更新失败'));
+          } else {
+            showToast('当前已是最新版本');
+          }
+        });
+      }
+
+      // ================================================================
+      // CAMBRIDGE REAL-AUDIO MISTAKE BLANK-FILL (2-POOL ZERO SPOILER)
+      // ================================================================
+      let cbDataset = null;
+      let cbPool = 'mine'; // 'mine' | 'trap'
+      let cbSpeed = 1.0;
+      let cbCurrent = null;
+      let cbRevealed = false;
+      let cbQueue = [];
+      let cbAudioEl = typeof Audio !== 'undefined' ? new Audio() : null;
+
+      function getCbClearedSet() {
+        if (!Array.isArray(appState.camBlankCleared)) appState.camBlankCleared = [];
+        return new Set(appState.camBlankCleared);
+      }
+
+      function stopCamBlankAudio() {
+        if (cbAudioEl) {
+          try { cbAudioEl.pause(); cbAudioEl.currentTime = 0; } catch {}
+        }
+        const pb = document.getElementById('cbPlayBtn');
+        if (pb) pb.classList.remove('is-playing');
+      }
+
+      function playCamBlankAudio(item) {
+        if (!item || !cbAudioEl) return;
+        stopCamBlankAudio();
+        const url = './audio/clips/' + encodeURIComponent(item.id) + '.mp3';
+        cbAudioEl.src = url;
+        cbAudioEl.playbackRate = cbSpeed;
+        const pb = document.getElementById('cbPlayBtn');
+        if (pb) pb.classList.add('is-playing');
+        cbAudioEl.onended = () => { if (pb) pb.classList.remove('is-playing'); };
+        cbAudioEl.onerror = () => {
+          if (pb) pb.classList.remove('is-playing');
+          speakEnglishText(item.sentence, { rate: cbSpeed, repeat: 1 });
+        };
+        cbAudioEl.play().catch(() => {
+          if (pb) pb.classList.remove('is-playing');
+        });
+      }
+
+      function cbNorm(s) {
+        return String(s || '').toLowerCase().trim().replace(/[^a-z0-9\s'-]/g, '').replace(/\s+/g, ' ');
+      }
+
+      function cbPoolItems(pool) {
+        const items = (cbDataset && Array.isArray(cbDataset.items)) ? cbDataset.items : [];
+        return items.filter(it => it.pool === pool);
+      }
+
+      function updateCbPoolCounts() {
+        const cleared = getCbClearedSet();
+        const mineAll = cbPoolItems('mine');
+        const trapAll = cbPoolItems('trap');
+        const mineLeft = mineAll.filter(x => !cleared.has(x.id)).length;
+        const trapLeft = trapAll.filter(x => !cleared.has(x.id)).length;
+        const cM = document.getElementById('cbCntMine');
+        const cT = document.getElementById('cbCntTrap');
+        if (cM) cM.textContent = mineLeft + '/' + mineAll.length;
+        if (cT) cT.textContent = trapLeft + '/' + trapAll.length;
+        document.querySelectorAll('#cbPoolBar .cb-pool-btn').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-cbpool') === cbPool);
+        });
+      }
+
+      function rebuildCbQueue() {
+        const cleared = getCbClearedSet();
+        cbQueue = cbPoolItems(cbPool).filter(x => !cleared.has(x.id));
+      }
+
+      function renderCbSentenceWithBlanks(item, revealed, answers) {
+        let html = esc(item.sentence);
+        const blanks = item.blanks || [];
+        blanks.forEach((b, idx) => {
+          const escapedB = esc(b).replace(/[.*+?^\\$\\{\\}()|[\\]\\\\]/g, '\\\\$&');
+          const re = new RegExp('\\b' + escapedB + '\\b', 'i');
+          const val = answers && answers[idx] != null ? answers[idx] : '';
+          const ok = revealed && cbNorm(val) === cbNorm(b);
+          const cls = revealed ? (ok ? ' is-ok' : ' is-err') : '';
+          const widthCh = Math.max(6, b.length + 2);
+          const inputHtml = '<input type="text" class="cb-blank-input' + cls + '" data-cbidx="' + idx + '" value="' + esc(revealed ? (ok ? val : val || '') : val) + '" placeholder="' + (idx + 1) + '" style="width:' + widthCh + 'ch;" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"' + (revealed ? ' readonly' : '') + ' />';
+          if (re.test(html)) html = html.replace(re, inputHtml);
+          else html += ' ' + inputHtml;
+        });
+        return html;
+      }
+
+      function renderCbCard(autoPlay) {
+        updateCbPoolCounts();
+        const card = document.getElementById('cbCard');
+        if (!card) return;
+        if (!cbDataset || !(cbDataset.items || []).length) {
+          card.innerHTML = '<div class="cb-done-box">暂无已裁切的错句数据，请先在电脑运行 <code>clip-listening-mistakes.mjs</code>。</div>';
+          return;
+        }
+        if (!cbCurrent) {
+          if (!cbQueue.length) rebuildCbQueue();
+          cbCurrent = cbQueue[0] || null;
+        }
+        if (!cbCurrent) {
+          const trapAll = cbPoolItems('trap');
+          const cleared = getCbClearedSet();
+          const trapLeft = trapAll.filter(x => !cleared.has(x.id)).length;
+          if (cbPool === 'mine') {
+            card.innerHTML =
+              '<div class="cb-done-box">' +
+                '<div style="font-size:20px;font-weight:900;color:var(--emerald);margin-bottom:8px;">🎉 我的错句已全部清零！</div>' +
+                '<div style="font-size:13.5px;color:var(--muted);margin-bottom:16px;">已完成章节：' + esc((cbDataset.completedChapters || []).join(' / ')) + '</div>' +
+                '<div class="btn-row" style="justify-content:center;gap:8px;">' +
+                  (trapLeft > 0 ? '<button type="button" class="btn btn-primary" id="cbGoTrapBtn">继续刷同篇易错 (' + trapLeft + '句) →</button>' : '') +
+                  '<button type="button" class="btn" id="cbResetPoolBtn">↺ 重新刷一遍</button>' +
+                '</div>' +
+              '</div>';
+            const gt = document.getElementById('cbGoTrapBtn');
+            if (gt) gt.addEventListener('click', () => { cbPool = 'trap'; cbCurrent = null; cbRevealed = false; rebuildCbQueue(); renderCbCard(true); });
+          } else {
+            card.innerHTML =
+              '<div class="cb-done-box">' +
+                '<div style="font-size:20px;font-weight:900;color:var(--emerald);margin-bottom:8px;">🏆 同篇易错也全部通关！</div>' +
+                '<div class="btn-row" style="justify-content:center;gap:8px;">' +
+                  '<button type="button" class="btn" id="cbResetPoolBtn">↺ 重新刷一遍</button>' +
+                '</div>' +
+              '</div>';
+          }
+          const rb = document.getElementById('cbResetPoolBtn');
+          if (rb) rb.addEventListener('click', () => {
+            const ids = new Set(cbPoolItems(cbPool).map(x => x.id));
+            appState.camBlankCleared = (appState.camBlankCleared || []).filter(id => !ids.has(id));
+            markDirtyAndSync();
+            cbCurrent = null; cbRevealed = false; rebuildCbQueue(); renderCbCard(true);
+          });
+          return;
+        }
+
+        const item = cbCurrent;
+        const total = cbPoolItems(cbPool).length;
+        const done = total - cbQueue.length;
+        card.innerHTML =
+          '<div class="cb-head">' +
+            '<span class="status-badge st-new">' + esc(item.source) + ' · 真题原声</span>' +
+            '<span class="queue-info">已清 ' + done + '/' + total + ' · 余 ' + cbQueue.length + '</span>' +
+          '</div>' +
+          '<div class="cb-audio-bar">' +
+            '<button type="button" class="cb-play-btn" id="cbPlayBtn">🔊 播放真题原声</button>' +
+            '<div class="cb-speed-group">' +
+              [0.8, 1.0, 1.15].map(sp => '<button type="button" class="chip-btn speed-pill' + (cbSpeed === sp ? ' active' : '') + '" data-cbspeed="' + sp + '">' + sp + 'x</button>').join('') +
+            '</div>' +
+          '</div>' +
+          '<div class="cb-sent">' + renderCbSentenceWithBlanks(item, false, null) + '</div>' +
+          '<div class="btn-row" id="cbPreRow">' +
+            '<button type="button" class="btn btn-primary" id="cbSubmitBtn">核对 (Enter)</button>' +
+            '<button type="button" class="btn" id="cbSkipBtn">不会 / 看答案</button>' +
+          '</div>' +
+          '<div id="cbRevealSlot"></div>';
+
+        const inputs = Array.from(card.querySelectorAll('.cb-blank-input'));
+        document.getElementById('cbPlayBtn').addEventListener('click', () => playCamBlankAudio(item));
+        card.querySelectorAll('[data-cbspeed]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            cbSpeed = Number(btn.getAttribute('data-cbspeed')) || 1.0;
+            card.querySelectorAll('[data-cbspeed]').forEach(b => b.classList.toggle('active', b === btn));
+            playCamBlankAudio(item);
+          });
+        });
+
+        function submitCb(forceSkip) {
+          if (cbRevealed) { advanceCb(); return; }
+          cbRevealed = true;
+          const userVals = inputs.map(inp => inp.value.trim());
+          const results = (item.blanks || []).map((b, i) => !forceSkip && cbNorm(userVals[i]) === cbNorm(b));
+          const allOk = results.length > 0 && results.every(Boolean);
+          inputs.forEach((inp, i) => {
+            inp.readOnly = true;
+            inp.classList.add(results[i] ? 'is-ok' : 'is-err');
+          });
+          document.getElementById('cbPreRow').classList.add('hidden');
+          const diffHtml = (item.blanks || []).map((b, i) =>
+            results[i]
+              ? '<span class="cb-ans-pill ok">✓ ' + esc(b) + '</span>'
+              : '<span class="cb-ans-pill err">✗ ' + esc(userVals[i] || '空') + ' → ' + esc(b) + '</span>'
+          ).join('');
+          const slot = document.getElementById('cbRevealSlot');
+          slot.innerHTML =
+            '<div class="cb-reveal">' +
+              '<div class="cb-diff-row">' + diffHtml + '</div>' +
+              '<div class="cb-zh">' + esc(item.zh || '') + '</div>' +
+              (item.reason ? '<div class="cb-reason">🎯 错因：' + esc(item.reason) + '</div>' : '') +
+              '<div class="btn-row" style="margin-top:4px;">' +
+                '<button type="button" class="btn" id="cbReplayBtn">🔊 重听原声</button>' +
+                '<button type="button" class="btn" id="cbRequeueBtn">🔄 稍后回炉</button>' +
+                '<button type="button" class="btn btn-primary" id="cbNextBtn" style="margin-left:auto;">下一句 (Enter) →</button>' +
+              '</div>' +
+            '</div>';
+          if (allOk) {
+            if (!Array.isArray(appState.camBlankCleared)) appState.camBlankCleared = [];
+            if (!appState.camBlankCleared.includes(item.id)) appState.camBlankCleared.push(item.id);
+            cbQueue = cbQueue.filter(x => x.id !== item.id);
+            markDirtyAndSync();
+            updateCbPoolCounts();
+          } else {
+            // Re-queue 2 slots later
+            cbQueue = cbQueue.filter(x => x.id !== item.id);
+            cbQueue.splice(Math.min(2, cbQueue.length), 0, item);
+          }
+          document.getElementById('cbReplayBtn').addEventListener('click', () => playCamBlankAudio(item));
+          document.getElementById('cbRequeueBtn').addEventListener('click', () => {
+            appState.camBlankCleared = (appState.camBlankCleared || []).filter(id => id !== item.id);
+            if (!cbQueue.some(x => x.id === item.id)) cbQueue.splice(Math.min(2, cbQueue.length), 0, item);
+            markDirtyAndSync();
+            advanceCb();
+          });
+          document.getElementById('cbNextBtn').addEventListener('click', advanceCb);
+          document.getElementById('cbNextBtn').focus();
+        }
+
+        function advanceCb() {
+          stopCamBlankAudio();
+          cbRevealed = false;
+          cbCurrent = cbQueue[0] || null;
+          renderCbCard(true);
+        }
+
+        document.getElementById('cbSubmitBtn').addEventListener('click', () => submitCb(false));
+        document.getElementById('cbSkipBtn').addEventListener('click', () => submitCb(true));
+        inputs.forEach((inp, idx) => {
+          inp.addEventListener('keydown', e => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              submitCb(false);
+            } else if ((e.key === ' ' && !item.blanks[idx].includes(' ')) && inputs[idx + 1]) {
+              e.preventDefault();
+              inputs[idx + 1].focus();
+            }
+          });
+        });
+        if (inputs[0]) inputs[0].focus();
+        if (autoPlay) playCamBlankAudio(item);
+      }
+
+      function initCamBlankPane() {
+        document.querySelectorAll('#cbPoolBar .cb-pool-btn').forEach(btn => {
+          if (btn._cbBound) return;
+          btn._cbBound = true;
+          btn.addEventListener('click', () => {
+            cbPool = btn.getAttribute('data-cbpool') || 'mine';
+            cbCurrent = null; cbRevealed = false;
+            rebuildCbQueue();
+            renderCbCard(true);
+          });
+        });
+        if (cbDataset) { renderCbCard(false); return; }
+        fetch('./data/listening-mistake-drills.json', { cache: 'no-cache' })
+          .then(r => r.json())
+          .then(data => {
+            cbDataset = data || { completedChapters: [], items: [] };
+            rebuildCbQueue();
+            renderCbCard(false);
+          })
+          .catch(() => {
+            const card = document.getElementById('cbCard');
+            if (card) card.innerHTML = '<div class="cb-done-box">无法加载错句库，请检查网络或刷新重试。</div>';
+          });
+      }
+
+      window.addEventListener('hashchange', () => {
+        const h = (location.hash || '').replace(/^#/, '');
+        if (h === 'vocab' || h === 'listening' || h === 'paraphrase') {
+          activateTrainerTab(h, false);
+        }
+      });
+      setTimeout(() => {
+        const h = (location.hash || '').replace(/^#/, '');
+        if (h === 'listening' || h === 'paraphrase') activateTrainerTab(h, false);
+        else syncDockActive('vocab');
+      }, 0);
 
       // ================================================================
       // MODULE 1C: CONTEXTUAL MICRO-READING LAB (PASSAGES & WEAK FEED)
