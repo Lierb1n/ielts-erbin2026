@@ -1766,7 +1766,72 @@
       .cb-sent { font-size: 16px; line-height: 2.0; padding: 11px 10px; }
       .cb-blank-input { font-size: 16px; min-width: 70px; }
     }
+    .rm-wrap { display: flex; flex-direction: column; gap: 10px; }
+    .rm-para {
+      font-size: 15.5px;
+      line-height: 1.85;
+      color: var(--ink);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .rm-hl-ok {
+      background: #dcfce7;
+      color: #14532d;
+      border-radius: 4px;
+      padding: 1px 3px;
+      font-weight: 700;
+    }
+    .rm-hl-err {
+      background: #fee2e2;
+      color: #7f1d1d;
+      border-radius: 4px;
+      padding: 1px 3px;
+      text-decoration: underline wavy #dc2626;
+    }
+    .rm-qbox {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #ffffff;
+      margin-bottom: 10px;
+    }
+    .rm-qtext { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.6; margin-bottom: 10px; }
+    .rm-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .rm-opt-btn {
+      min-height: 42px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .rm-opt-btn:hover { border-color: var(--cobalt); color: var(--cobalt); }
+    .rm-opt-btn.is-ok { background: var(--emerald-soft); border-color: var(--emerald-bd); color: var(--emerald); }
+    .rm-opt-btn.is-err { background: var(--crimson-soft); border-color: var(--crimson-bd); color: var(--crimson); }
+    .rm-meta-box {
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.6;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+    }
+    .rm-meta-box.is-syn { background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; }
+    .rm-meta-box.is-loc { background: #fef3c7; border-color: #fde68a; color: #78350f; }
+    @media (max-width: 640px) {
+      .rm-para { font-size: 14.5px; line-height: 1.75; padding: 11px 11px; }
+      .rm-qtext { font-size: 14px; }
+      .rm-opt-btn { font-size: 12px; padding: 4px 2px; }
+    }
     @media (min-width: 1600px) {
+      .rm-para { font-size: 17.5px; line-height: 1.9; padding: 18px 22px; }
+      .rm-qtext { font-size: 17px; }
+      .rm-opt-btn { min-height: 48px; font-size: 15px; }
       .train-card, .cb-card { padding: 24px 26px; }
       .prompt-stage { padding: 26px 20px; margin-bottom: 16px; }
       .prompt-word { font-size: 36px; }
@@ -3906,7 +3971,7 @@
         padding: 5px;
         border-radius: 999px;
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(3, 1fr);
         gap: 3px;
         align-items: center;
         will-change: transform;
@@ -3993,7 +4058,7 @@
       <span class="alg-brand" aria-hidden="true">IELTS</span>
       <span class="alg-brand-sub">冲刺工作台</span>
     </div>
-    <div class="alg-nav"><a class="alg-tab active" href="./trainer.html#vocab" title="刷词" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.75l2.25 5.5 5.5 2.25-5.5 2.25L12 18.25l-2.25-5.5-5.5-2.25 5.5-2.25L12 2.75z"/><path d="M19 16.5l1 2.25 2.25 1-2.25 1L19 23l-1-2.25-2.25-1 2.25-1L19 16.5z"/></svg><span>刷词</span></a><a class="alg-tab" href="./trainer.html#listening" title="错句"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg><span>错句</span></a><a class="alg-tab" href="./trainer.html#paraphrase" title="同义"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg><span>同义</span></a><a class="alg-tab" href="./checkin.html" title="清单"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><line x1="3.5" y1="9.5" x2="20.5" y2="9.5"/><line x1="8" y1="2.5" x2="8" y2="6.5"/><line x1="16" y1="2.5" x2="16" y2="6.5"/><path d="M8.5 14.5l2.5 2.5 4.5-4.5"/></svg><span>清单</span></a></div>
+    <div class="alg-nav"><a class="alg-tab active" href="./trainer.html#vocab" title="刷词" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.75l2.25 5.5 5.5 2.25-5.5 2.25L12 18.25l-2.25-5.5-5.5-2.25 5.5-2.25L12 2.75z"/><path d="M19 16.5l1 2.25 2.25 1-2.25 1L19 23l-1-2.25-2.25-1 2.25-1L19 16.5z"/></svg><span>刷词</span></a><a class="alg-tab" href="./trainer.html#listening" title="错句"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg><span>错句</span></a><a class="alg-tab" href="./trainer.html#reading" title="阅读"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22V5.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 2.5V5.5z"/></svg><span>阅读</span></a></div>
     <div class="alg-foot">
       <div class="alg-goal-card">
         <div class="alg-goal-title">🎯 Band 6.5 → 7.0</div>
@@ -4026,6 +4091,7 @@
         </div>
         <div class="sync-bar">
           <button type="button" class="sync-btn mob-kpi-toggle" id="btnMobKpiToggle" aria-expanded="false">📊 <span id="mobKpiBrief">0/0</span> ▾</button>
+          <a class="sync-btn" href="./checkin.html?view=schedule" title="查看13周课表" style="text-decoration:none;">🗓️ 课表</a>
           <button type="button" class="cloud-pill cloud-local" id="btnCloudSync" title="点击配置私人口令开启三端云同步或切换本地模式">🔒 仅本地保存</button>
           <div class="backup-menu-wrap">
             <button type="button" class="sync-btn" id="btnBackupToggle" aria-expanded="false" aria-controls="backupDropdown">⚙️ <span class="tab-ext">进度</span>备份 ▾</button>
@@ -4191,7 +4257,16 @@
 
     <!-- MODULE 1C: CONTEXTUAL MICRO-READING LAB -->
     <section id="tabReading" class="hidden">
-      <div class="rd-top-bar">
+      <div id="readMistakeShell" class="rm-wrap">
+        <div class="cb-pools" id="rmSubBar">
+          <button type="button" class="cb-pool-btn active" data-rmsub="mistakes">🔴 阅读错题重做 (<span id="rmCntLeft">0</span>)</button>
+          <button type="button" class="cb-pool-btn" data-rmsub="paraphrase">🔀 同义替换</button>
+        </div>
+        <div class="cb-card" id="rmCard">
+          <div style="text-align:center;color:var(--muted);padding:18px;font-size:13.5px;">正在加载飞书阅读错题库...</div>
+        </div>
+      </div>
+      <div class="rd-top-bar hidden">
         <div class="rd-seg" id="readingSubBar">
           <button type="button" class="rd-seg-btn active" data-rsub="passages">📖 微短文 (16)</button>
           <button type="button" class="rd-seg-btn" data-rsub="myfeed">🧩 生词连句</button>
@@ -4206,7 +4281,7 @@
         </div>
       </div>
 
-      <div id="readingPassagesPane">
+      <div id="readingPassagesPane" class="hidden">
         <div class="ai-gen-panel hidden" id="aiGenPanel">
           <div class="ctrl-group">
             <div class="ctrl-row" id="aiPoolRow">
@@ -5806,6 +5881,20 @@
       outCamBlankCleared = unionStrings(lCbCleared, rCbCleared);
     }
 
+    var lRmReset = Number(l.readingMistakeResetAt || 0);
+    var rRmReset = Number(r.readingMistakeResetAt || 0);
+    var lRmCleared = Array.isArray(l.readingMistakeCleared) ? l.readingMistakeCleared : [];
+    var rRmCleared = Array.isArray(r.readingMistakeCleared) ? r.readingMistakeCleared : [];
+    var outRmResetAt = Math.max(lRmReset, rRmReset);
+    var outRmCleared = [];
+    if (rRmReset > lRmReset) {
+      outRmCleared = unionStrings(rRmCleared, []);
+    } else if (lRmReset > rRmReset) {
+      outRmCleared = unionStrings(lRmCleared, []);
+    } else {
+      outRmCleared = unionStrings(lRmCleared, rRmCleared);
+    }
+
     var outVocabTs = Math.max(lVocabTs, rVocabTs);
     var outCheckTs = Math.max(lCheckTs, rCheckTs);
     var outUpdated = Math.max(lUpdated, rUpdated, outVocabTs, outCheckTs);
@@ -5841,6 +5930,8 @@
       listeningStats: mergeSimpleStats(l.listeningStats, r.listeningStats, rVocabNewer, false),
       camBlankCleared: outCamBlankCleared,
       camBlankResetAt: outCamBlankResetAt,
+      readingMistakeCleared: outRmCleared,
+      readingMistakeResetAt: outRmResetAt,
       paraphraseStats: mergeSimpleStats(l.paraphraseStats, r.paraphraseStats, rVocabNewer, false),
       speakingNotes: outSpNotes,
       customZhSynonyms: outSyns,
@@ -14820,7 +14911,7 @@
           const match =
             (tabName === 'vocab' && href.includes('#vocab')) ||
             (tabName === 'listening' && href.includes('#listening')) ||
-            (tabName === 'paraphrase' && href.includes('#paraphrase'));
+            ((tabName === 'reading' || tabName === 'paraphrase') && href.includes('#reading'));
           a.classList.toggle('active', match);
           if (match) a.setAttribute('aria-current', 'page');
           else a.removeAttribute('aria-current');
@@ -14839,23 +14930,28 @@
           t.setAttribute('aria-selected', on ? 'true' : 'false');
         });
         document.getElementById('tabVocab').classList.toggle('hidden', nextTab !== 'vocab');
-        document.getElementById('tabReading').classList.toggle('hidden', nextTab !== 'reading');
+        document.getElementById('tabReading').classList.toggle('hidden', nextTab !== 'reading' && nextTab !== 'paraphrase');
         document.getElementById('tabListening').classList.toggle('hidden', nextTab !== 'listening');
         document.getElementById('tabParaphrase').classList.toggle('hidden', nextTab !== 'paraphrase');
         document.getElementById('tabGrammar').classList.toggle('hidden', nextTab !== 'grammar');
         document.getElementById('tabSpeaking').classList.toggle('hidden', nextTab !== 'speaking');
+        const rmCardEl = document.getElementById('rmCard');
+        if (rmCardEl) rmCardEl.classList.toggle('hidden', nextTab === 'paraphrase');
+        document.querySelectorAll('#rmSubBar .cb-pool-btn').forEach(b => {
+          const sub = b.getAttribute('data-rmsub');
+          b.classList.toggle('active', (nextTab === 'paraphrase' && sub === 'paraphrase') || (nextTab === 'reading' && sub === 'mistakes'));
+        });
         syncDockActive(nextTab);
-        if (pushHash && (nextTab === 'vocab' || nextTab === 'listening' || nextTab === 'paraphrase')) {
+        if (pushHash && (nextTab === 'vocab' || nextTab === 'listening' || nextTab === 'reading')) {
           try { history.replaceState(null, '', '#' + nextTab); } catch {}
         }
         if (nextTab === 'reading') {
-          renderReadingNav();
-          renderReadingPassage();
-          if (readingSubMode === 'myfeed') renderReadingFeed();
+          if (typeof initReadingMistakePane === 'function') initReadingMistakePane();
         } else if (nextTab === 'listening') {
           if (typeof initCamBlankPane === 'function') initCamBlankPane();
-        } else if (nextTab === 'paraphrase' && !currentParaItem) {
-          pickNextParaphrase(false);
+        } else if (nextTab === 'paraphrase') {
+          if (typeof initReadingMistakePane === 'function') initReadingMistakePane();
+          if (!currentParaItem) pickNextParaphrase(false);
         } else if (nextTab === 'grammar' && !currentGrammarTask) {
           renderGrammarTask(false);
         } else if (nextTab === 'speaking' && !currentSpeakingCard) {
@@ -15188,15 +15284,244 @@
         }
       }
 
+      // ================================================================
+      // READING MISTAKE RE-DO (FULL PARAGRAPH + GREEN/RED HIGHLIGHT)
+      // ================================================================
+      let rmDataset = null;
+      let rmQueue = [];
+      let rmCurrent = null;
+      let rmRevealed = false;
+
+      function getRmClearedSet() {
+        if (!Array.isArray(appState.readingMistakeCleared)) appState.readingMistakeCleared = [];
+        return new Set(appState.readingMistakeCleared);
+      }
+
+      function rmNorm(s) {
+        return String(s || '').toLowerCase().trim().replace(/[^a-z0-9\s'-]/g, '').replace(/\s+/g, ' ');
+      }
+
+      function updateRmCount() {
+        const items = (rmDataset && Array.isArray(rmDataset.items)) ? rmDataset.items : [];
+        const cleared = getRmClearedSet();
+        const left = items.filter(x => !cleared.has(x.id)).length;
+        const el = document.getElementById('rmCntLeft');
+        if (el) el.textContent = left + '/' + items.length;
+      }
+
+      function rebuildRmQueue() {
+        const cleared = getRmClearedSet();
+        const items = (rmDataset && Array.isArray(rmDataset.items)) ? rmDataset.items : [];
+        const passages = (rmDataset && Array.isArray(rmDataset.completedPassages)) ? rmDataset.completedPassages : [];
+        const rank = new Map();
+        passages.forEach((p, idx) => rank.set(String(p || '').toUpperCase(), idx));
+        const indexed = items
+          .map((item, origIdx) => ({ item, origIdx, pIdx: rank.has(String(item.code || '').toUpperCase()) ? rank.get(String(item.code || '').toUpperCase()) : -1 }))
+          .filter(x => !cleared.has(x.item.id));
+        indexed.sort((a, b) => {
+          const da = String(a.item.addedAt || '');
+          const db = String(b.item.addedAt || '');
+          if (da !== db) return db.localeCompare(da);
+          if (a.pIdx !== b.pIdx) return b.pIdx - a.pIdx;
+          return a.origIdx - b.origIdx;
+        });
+        rmQueue = indexed.map(x => x.item);
+      }
+
+      function highlightSentenceInPara(paraText, ansSent, wrongSent) {
+        let html = esc(paraText || '');
+        const wrapMatch = (target, cls) => {
+          if (!target) return;
+          const clean = String(target).replace(/\s+/g, ' ').trim();
+          if (clean.length < 18) return;
+          const key = clean.slice(0, Math.min(48, clean.length));
+          const escKey = esc(key);
+          const idx = html.toLowerCase().indexOf(escKey.toLowerCase());
+          if (idx === -1) return;
+          const endDot = html.indexOf('.', idx + escKey.length);
+          const end = endDot !== -1 ? Math.min(html.length, endDot + 1) : Math.min(html.length, idx + esc(clean).length);
+          html = html.slice(0, idx) + '<mark class="' + cls + '">' + html.slice(idx, end) + '</mark>' + html.slice(end);
+        };
+        if (wrongSent && wrongSent !== ansSent && rmNorm(wrongSent).slice(0, 28) !== rmNorm(ansSent).slice(0, 28)) {
+          wrapMatch(wrongSent, 'rm-hl-err');
+        }
+        wrapMatch(ansSent, 'rm-hl-ok');
+        return html;
+      }
+
+      function renderRmCard() {
+        updateRmCount();
+        const card = document.getElementById('rmCard');
+        if (!card) return;
+        if (!rmDataset || !(rmDataset.items || []).length) {
+          card.innerHTML = '<div class="cb-done-box">暂无飞书阅读错题数据，请先运行 <code>sync-reading-mistakes.mjs</code>。</div>';
+          return;
+        }
+        if (!rmCurrent) {
+          if (!rmQueue.length) rebuildRmQueue();
+          rmCurrent = rmQueue[0] || null;
+        }
+        if (!rmCurrent) {
+          card.innerHTML =
+            '<div class="cb-done-box">' +
+              '<div style="font-size:20px;font-weight:900;color:var(--emerald);margin-bottom:8px;">🎉 阅读错题已全部清零！</div>' +
+              '<div style="font-size:13.5px;color:var(--muted);margin-bottom:16px;">已覆盖篇目：' + esc((rmDataset.completedPassages || []).join(' / ')) + '</div>' +
+              '<button type="button" class="btn btn-primary" id="rmResetBtn">↺ 重新刷一遍</button>' +
+            '</div>';
+          const rb = document.getElementById('rmResetBtn');
+          if (rb) rb.addEventListener('click', () => {
+            appState.readingMistakeCleared = [];
+            appState.readingMistakeResetAt = Date.now();
+            markDirtyAndSync();
+            rmCurrent = null; rmRevealed = false; rebuildRmQueue(); renderRmCard();
+          });
+          return;
+        }
+        const item = rmCurrent;
+        const total = rmDataset.items.length;
+        const done = total - rmQueue.length;
+        const typeLabel = item.type === 'tfng' ? 'T/F/NG' : (item.type === 'ynng' ? 'Y/N/NG' : (item.type === 'heading' ? '标题匹配' : '填空'));
+        let inputHtml = '';
+        if (item.type === 'tfng' || item.type === 'ynng') {
+          const opts = item.type === 'ynng' ? ['YES', 'NO', 'NOT GIVEN'] : ['TRUE', 'FALSE', 'NOT GIVEN'];
+          inputHtml = '<div class="rm-opts" id="rmOptRow">' + opts.map(o => '<button type="button" class="rm-opt-btn" data-rmopt="' + o + '">' + o + '</button>').join('') + '</div>';
+        } else {
+          inputHtml =
+            '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+              '<input type="text" id="rmFillInput" class="answer-input" style="flex:1 1 200px;" placeholder="' + (item.type === 'heading' ? '输入标题字母（如 G）...' : '输入原文答案词 (Enter 提交)...') + '" autocomplete="off" autocapitalize="off" spellcheck="false" />' +
+              '<button type="button" class="btn btn-primary" id="rmSubmitBtn">核对</button>' +
+              '<button type="button" class="btn" id="rmSkipBtn">看解析</button>' +
+            '</div>';
+        }
+        card.innerHTML =
+          '<div class="cb-head">' +
+            '<span class="status-badge st-new">' + esc(item.source + ' · ' + item.qNum + ' · ' + typeLabel) + '</span>' +
+            '<span class="queue-info">已清 ' + done + '/' + total + ' · 余 ' + rmQueue.length + '</span>' +
+          '</div>' +
+          '<div class="rm-para" id="rmParaBox">' + esc(item.paragraph || '') + '</div>' +
+          '<div class="rm-qbox">' +
+            '<div class="rm-qtext">' + esc(item.question) + '</div>' +
+            '<div id="rmInputZone">' + inputHtml + '</div>' +
+          '</div>' +
+          '<div id="rmRevealSlot"></div>';
+
+        function revealRm(userVal, forceSkip) {
+          if (rmRevealed) { advanceRm(); return; }
+          rmRevealed = true;
+          const nu = rmNorm(userVal);
+          const ok = !forceSkip && (item.accepted || []).some(a => rmNorm(a) === nu);
+          const paraBox = document.getElementById('rmParaBox');
+          if (paraBox) paraBox.innerHTML = highlightSentenceInPara(item.paragraph, item.answerSentence, item.wrongSentence);
+          const fillEl = document.getElementById('rmFillInput');
+          if (fillEl) fillEl.disabled = true;
+          document.querySelectorAll('#rmOptRow .rm-opt-btn').forEach(b => {
+            b.disabled = true;
+            const val = b.getAttribute('data-rmopt');
+            if ((item.accepted || []).some(a => rmNorm(a) === rmNorm(val))) b.classList.add('is-ok');
+            else if (rmNorm(val) === nu && !ok) b.classList.add('is-err');
+          });
+          const slot = document.getElementById('rmRevealSlot');
+          slot.innerHTML =
+            '<div class="cb-reveal">' +
+              '<div class="cb-diff-row">' +
+                (ok
+                  ? '<span class="cb-ans-pill ok">✓ 答对了：' + esc(item.displayAnswer) + '</span>'
+                  : '<span class="cb-ans-pill err">✗ 你的作答：' + esc(userVal || '跳过') + ' → 正确：' + esc(item.displayAnswer) + '</span>') +
+                (item.userPrevAnswer ? '<span style="font-size:12px;color:var(--muted);">（上次错写：' + esc(item.userPrevAnswer) + '）</span>' : '') +
+              '</div>' +
+              (item.synonyms ? '<div class="rm-meta-box is-syn"><strong>🔀 同义替换：</strong>' + esc(item.synonyms) + '</div>' : '') +
+              (item.locCompare ? '<div class="rm-meta-box is-loc"><strong>📍 定位对照：</strong>' + esc(item.locCompare) + '</div>' : '') +
+              (item.analysis ? '<div class="rm-meta-box"><strong>💡 深度解析：</strong>' + esc(item.analysis) + '</div>' : '') +
+              (item.originZh ? '<div class="cb-zh"><strong>原文译文：</strong>' + esc(item.originZh) + '</div>' : '') +
+              '<div class="btn-row" style="margin-top:4px;">' +
+                '<button type="button" class="btn" id="rmRequeueBtn">🔄 稍后回炉</button>' +
+                '<button type="button" class="btn btn-primary" id="rmNextBtn" style="margin-left:auto;">下一题 (Enter) →</button>' +
+              '</div>' +
+            '</div>';
+          if (ok) {
+            if (!Array.isArray(appState.readingMistakeCleared)) appState.readingMistakeCleared = [];
+            if (!appState.readingMistakeCleared.includes(item.id)) appState.readingMistakeCleared.push(item.id);
+            rmQueue = rmQueue.filter(x => x.id !== item.id);
+            markDirtyAndSync();
+            updateRmCount();
+          } else {
+            rmQueue = rmQueue.filter(x => x.id !== item.id);
+            rmQueue.splice(cbRandomRequeueOffset(rmQueue.length), 0, item);
+          }
+          document.getElementById('rmRequeueBtn').addEventListener('click', () => {
+            appState.readingMistakeCleared = (appState.readingMistakeCleared || []).filter(id => id !== item.id);
+            appState.readingMistakeResetAt = Date.now();
+            if (!rmQueue.some(x => x.id === item.id)) rmQueue.splice(cbRandomRequeueOffset(rmQueue.length), 0, item);
+            markDirtyAndSync();
+            advanceRm();
+          });
+          document.getElementById('rmNextBtn').addEventListener('click', advanceRm);
+          document.getElementById('rmNextBtn').focus();
+        }
+
+        function advanceRm() {
+          rmRevealed = false;
+          rmCurrent = rmQueue[0] || null;
+          renderRmCard();
+        }
+
+        document.querySelectorAll('#rmOptRow .rm-opt-btn').forEach(b => {
+          b.addEventListener('click', () => revealRm(b.getAttribute('data-rmopt'), false));
+        });
+        const sb = document.getElementById('rmSubmitBtn');
+        const sk = document.getElementById('rmSkipBtn');
+        const fi = document.getElementById('rmFillInput');
+        if (sb) sb.addEventListener('click', () => revealRm(fi ? fi.value.trim() : '', false));
+        if (sk) sk.addEventListener('click', () => revealRm('', true));
+        if (fi) {
+          fi.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); revealRm(fi.value.trim(), false); } });
+          fi.focus();
+        }
+      }
+
+      function initReadingMistakePane() {
+        document.querySelectorAll('#rmSubBar .cb-pool-btn').forEach(btn => {
+          if (btn._rmBound) return;
+          btn._rmBound = true;
+          btn.addEventListener('click', () => {
+            const sub = btn.getAttribute('data-rmsub');
+            if (sub === 'paraphrase') activateTrainerTab('paraphrase', false);
+            else activateTrainerTab('reading', true);
+          });
+        });
+        if (rmDataset) { renderRmCard(); return; }
+        fetch('./data/reading-mistake-drills.json', { cache: 'no-cache' })
+          .then(r => r.json())
+          .then(data => {
+            rmDataset = data || { completedPassages: [], items: [] };
+            rebuildRmQueue();
+            renderRmCard();
+          })
+          .catch(() => {
+            const card = document.getElementById('rmCard');
+            if (card) card.innerHTML = '<div class="cb-done-box">无法加载阅读错题库，请检查网络或刷新重试。</div>';
+          });
+      }
+
+      function refreshReadingMistakeAfterSync() {
+        updateRmCount();
+        if (!rmDataset) return;
+        rebuildRmQueue();
+        if (activeTab === 'reading' && !rmRevealed && (!rmCurrent || getRmClearedSet().has(rmCurrent.id))) {
+          rmCurrent = rmQueue[0] || null;
+          renderRmCard();
+        }
+      }
+
       window.addEventListener('hashchange', () => {
         const h = (location.hash || '').replace(/^#/, '');
-        if (h === 'vocab' || h === 'listening' || h === 'paraphrase') {
+        if (h === 'vocab' || h === 'listening' || h === 'reading' || h === 'paraphrase') {
           activateTrainerTab(h, false);
         }
       });
       setTimeout(() => {
         const h = (location.hash || '').replace(/^#/, '');
-        if (h === 'listening' || h === 'paraphrase') activateTrainerTab(h, false);
+        if (h === 'listening' || h === 'reading' || h === 'paraphrase') activateTrainerTab(h, false);
         else syncDockActive('vocab');
       }, 0);
 
@@ -19056,6 +19381,7 @@
         refreshReadingVocabUi();
         renderParaGlossaryDrawer();
         if (typeof refreshCamBlankAfterSync === 'function') refreshCamBlankAfterSync();
+        if (typeof refreshReadingMistakeAfterSync === 'function') refreshReadingMistakeAfterSync();
         syncAiCfgInputs();
         if (appState.aiConfig && appState.aiConfig.apiKey) {
           setAiStatus('☁️ 已同步 API 配置（模型：' + appState.aiConfig.model + '），可直接随机抽词生成', 'ok');

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ielts7-pwa-c46c256e11f6';
+const CACHE_NAME = 'ielts7-pwa-eccc08dd454d';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -52,7 +52,7 @@ self.addEventListener('fetch', (event) => {
   if (event.request.headers.has('range')) return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.endsWith('/sw.js') || url.pathname.includes('/audio/') || url.pathname.endsWith('/listening-mistake-drills.json')) return;
+  if (url.pathname.endsWith('/sw.js') || url.pathname.includes('/audio/') || url.pathname.endsWith('/listening-mistake-drills.json') || url.pathname.endsWith('/reading-mistake-drills.json')) return;
 
   const isHtmlRequest =
     event.request.mode === 'navigate' ||
