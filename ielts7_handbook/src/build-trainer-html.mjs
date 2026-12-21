@@ -5086,7 +5086,6 @@ const CLIENT_SCRIPT = String.raw`
       const defaultTodayReview = () => ({
         date: getTodayKey(),
         stage: 'overview',
-        quickMode: true,
         inflectEnabled: false,
         firstLetterHint: false,
         autoNextOnRight: false,
@@ -5137,9 +5136,7 @@ const CLIENT_SCRIPT = String.raw`
       }
 
       function getTodayTargetStages(tr, wordId) {
-        const isHard = Boolean(tr && Array.isArray(tr.hardIds) && tr.hardIds.includes(wordId));
-        if (!tr || tr.quickMode !== false) return isHard ? 2 : 1;
-        return isHard ? 3 : 2;
+        return (tr && Array.isArray(tr.hardIds) && tr.hardIds.includes(wordId)) ? 3 : 2;
       }
 
       function pickWideRandomOffset(queueLen, minFrac = 0.25, maxFrac = 0.9, minAbs = 4) {
@@ -5167,19 +5164,17 @@ const CLIENT_SCRIPT = String.raw`
         const base = defaultTodayReview();
         const cur = st && st.todayReview && typeof st.todayReview === 'object' ? st.todayReview : {};
         const today = getTodayKey();
-        const quickOn = typeof cur.quickMode === 'boolean' ? cur.quickMode : true;
         const inflectOn = typeof cur.inflectEnabled === 'boolean' ? cur.inflectEnabled : false;
         const firstHintOn = typeof cur.firstLetterHint === 'boolean' ? cur.firstLetterHint : false;
         const autoNextOn = typeof cur.autoNextOnRight === 'boolean' ? cur.autoNextOnRight : false;
         if (cur.date !== today) {
-          const fresh = { ...base, date: today, quickMode: quickOn, inflectEnabled: inflectOn, firstLetterHint: firstHintOn, autoNextOnRight: autoNextOn };
+          const fresh = { ...base, date: today, inflectEnabled: inflectOn, firstLetterHint: firstHintOn, autoNextOnRight: autoNextOn };
           if (st && typeof st === 'object') st.todayReview = fresh;
           return fresh;
         }
         const tr = {
           date: today,
           stage: ['overview', 'quiz', 'done'].includes(cur.stage) ? cur.stage : 'overview',
-          quickMode: quickOn,
           inflectEnabled: inflectOn,
           firstLetterHint: firstHintOn,
           autoNextOnRight: autoNextOn,
@@ -6375,11 +6370,13 @@ const CLIENT_SCRIPT = String.raw`
         try { return localStorage.getItem('ielts7_vocab_autospeak') !== '0'; } catch { return true; }
       })();
       let lastAutoSpokenRecogId = null;
+      let bedtimeRevealed = false;
+      let lastAutoSpokenBedtimeId = null;
 
       function toggleAutoSpeakVocab() {
         autoSpeakVocab = !autoSpeakVocab;
         try { localStorage.setItem('ielts7_vocab_autospeak', autoSpeakVocab ? '1' : '0'); } catch {}
-        document.querySelectorAll('#btnToggleAutoSpeak, #btnRecogAutoSpeak').forEach(b => {
+        document.querySelectorAll('#btnToggleAutoSpeak, #btnRecogAutoSpeak, #btnBedtimeAutoSpeak').forEach(b => {
           b.textContent = autoSpeakVocab ? '🔊 自动读音：开' : '🔇 自动读音：关';
         });
         showToast(autoSpeakVocab ? '🔊 已开启背单词自动读音' : '🔇 已关闭背单词自动读音');
@@ -11363,7 +11360,7 @@ const CLIENT_SCRIPT = String.raw`
           tr.clearedIds = tr.clearedIds.filter(id => id !== wordId);
           if (!tr.queue.includes(wordId)) tr.queue.push(wordId);
           if (!tr.hardIds.includes(wordId)) tr.hardIds.push(wordId);
-          targetStages = (tr.quickMode !== false) ? 2 : 3;
+          targetStages = 3;
           const stepped = prevPassed.slice(0, Math.max(0, prevPassed.length - 1));
           tr.passedTypes[wordId] = stepped;
           tr.progress[wordId] = stepped.length;
@@ -11482,16 +11479,6 @@ const CLIENT_SCRIPT = String.raw`
         showToast(tr.autoNextOnRight ? '⏩ 已开启：答对后自动切下一题' : '已关闭：答对后需按回车进入下一题');
       }
 
-      function toggleTodayQuickModeSetting() {
-        const tr = syncTodayReviewPool(appState);
-        tr.quickMode = tr.quickMode === false;
-        tr.updatedAt = Date.now();
-        markDirtyAndSync();
-        if (isTodayReviewActive()) renderTodayReviewHeaderBar();
-        else renderTodayReviewUi();
-        showToast(tr.quickMode ? '⚡ 已切换：1 关快测（答对一次即清零，答错升 2 关）' : '🎯 已切换：2 关严测（连过 2 关清零，答错升 3 关）');
-      }
-
       function renderTodayReviewHeaderBar() {
         const bar = document.getElementById('vocabTodayBar');
         if (!bar) return;
@@ -11500,17 +11487,13 @@ const CLIENT_SCRIPT = String.raw`
         const clearedCnt = (tr.clearedIds || []).length;
         const total = remCnt + clearedCnt;
         const pct = total ? Math.round((clearedCnt / total) * 100) : 0;
-        const isQuick = tr.quickMode !== false;
         bar.innerHTML =
           '<div class="gs-bar-top">' +
             '<div class="gs-title">' +
-              '<span>' + (isQuick ? '🌙 今日已刷快测（1关清零 · 错词升2关）' : '📅 今日已刷严测（2关清零 · 错词升3关）') + '</span>' +
-              '<span class="date-badge">✅ 已清零 ' + clearedCnt + ' · ⏳ 剩余 ' + remCnt + '</span>' +
+              '<span>🌙 今日已刷回炉</span>' +
+              '<span class="date-badge">✅ 已过 ' + clearedCnt + ' · ⏳ 剩余 ' + remCnt + '</span>' +
             '</div>' +
             '<div class="gs-steps">' +
-              '<button type="button" class="tr-toggle-btn' + (isQuick ? ' on' : '') + '" id="btnTrToggleQuickBar">' +
-                (isQuick ? '⚡ 模式：1关快测' : '🎯 模式：2关严测') +
-              '</button>' +
               '<button type="button" class="tr-toggle-btn' + (tr.inflectEnabled ? ' on' : '') + '" id="btnTrToggleInflectBar">' +
                 (tr.inflectEnabled ? '⏱ 时态/复数：开' : '⏱ 时态/复数：关') +
               '</button>' +
@@ -11527,8 +11510,6 @@ const CLIENT_SCRIPT = String.raw`
             '<div class="gs-progress-track"><div class="gs-progress-fill' + (pct >= 100 ? ' is-done' : '') + '" style="width:' + pct + '%;"></div></div>' +
             '<span class="gs-progress-text">已清零 ' + clearedCnt + ' / ' + total + '（' + pct + '%）</span>' +
           '</div>';
-        const qkBar = document.getElementById('btnTrToggleQuickBar');
-        if (qkBar) qkBar.addEventListener('click', toggleTodayQuickModeSetting);
         const tog = document.getElementById('btnTrToggleInflectBar');
         if (tog) tog.addEventListener('click', toggleTodayInflectionSetting);
         const fh = document.getElementById('btnTrToggleFirstHintBar');
@@ -11547,133 +11528,162 @@ const CLIENT_SCRIPT = String.raw`
         }
       }
 
-      function renderTodayReviewOverviewPane() {
+      function renderBedtimeFlashcardPane(autoSpeak = false) {
         const pane = document.getElementById('vocabTodayOverviewPane');
         if (!pane) return;
         const tr = syncTodayReviewPool(appState);
-        const remWords = (tr.queue || []).map(id => wordById.get(id)).filter(Boolean);
+        const remIds = (tr.queue || []).filter(id => wordById.has(id));
         const clearedCnt = (tr.clearedIds || []).length;
-        const total = remWords.length + clearedCnt;
+        const fuzzyCnt = (tr.hardIds || []).length;
+        const total = remIds.length + clearedCnt;
         const pct = total ? Math.round((clearedCnt / total) * 100) : 0;
-        const isQuick = tr.quickMode !== false;
 
-        pane.innerHTML =
-          '<div class="train-card">' +
-            '<div class="gs-bar-top" style="margin-bottom:8px;">' +
-              '<div class="gs-title">' +
-                '<span>🌙 今日已刷回炉（' + esc(tr.date) + ' · 含新学与已复习词）</span>' +
-                '<span class="date-badge">⏳ 待清零 ' + remWords.length + ' 词 · ✅ 已清零 ' + clearedCnt + ' 词</span>' +
+        if (!remIds.length) {
+          pane.innerHTML =
+            '<div class="train-card" style="text-align:center;padding:24px 16px;">' +
+              '<div style="font-size:20px;font-weight:900;color:var(--emerald);margin-bottom:6px;">' + (total > 0 ? '🌙 今晚睡前速览已完成！' : '📭 今日暂无已刷词记录') + '</div>' +
+              '<div style="font-size:13.5px;color:var(--ink-2);line-height:1.6;margin-bottom:14px;">' +
+                (total > 0
+                  ? ('今日（' + esc(tr.date) + '）共过完 <strong>' + clearedCnt + '</strong> 词' + (fuzzyCnt > 0 ? (' · 其中 <strong>' + fuzzyCnt + '</strong> 词标为模糊，明天优先进入 ⏰ 复习') : ' · 全部稳稳记住！'))
+                  : '先去「⏰ 复习」或「🎯 20词学新词」刷几组词，睡前这里会自动汇总。') +
               '</div>' +
-              '<div class="btn-row">' +
-                '<button type="button" class="tr-toggle-btn' + (isQuick ? ' on' : '') + '" id="btnTrToggleQuickOver">' +
-                  (isQuick ? '⚡ 模式：1关快测' : '🎯 模式：2关严测') +
-                '</button>' +
-                '<button type="button" class="tr-toggle-btn' + (tr.inflectEnabled ? ' on' : '') + '" id="btnTrToggleInflectOver">' +
-                  (tr.inflectEnabled ? '⏱ 时态/复数：开' : '⏱ 时态/复数：关') +
-                '</button>' +
-                '<button type="button" class="tr-toggle-btn' + (tr.firstLetterHint ? ' on' : '') + '" id="btnTrToggleFirstHintOver">' +
-                  (tr.firstLetterHint ? '💡 首字母防撞词：开' : '💡 首字母防撞词：关') +
-                '</button>' +
-                '<button type="button" class="tr-toggle-btn' + (tr.autoNextOnRight ? ' on' : '') + '" id="btnTrToggleAutoNextOver">' +
-                  (tr.autoNextOnRight ? '⏩ 答对自动切题：开' : '⏩ 答对自动切题：关') +
-                '</button>' +
-                (remWords.length
-                  ? '<button type="button" class="btn btn-primary btn-sm" id="btnTrStartQuiz">🚀 ' + (clearedCnt > 0 ? '继续高效巩固' : '开始高效巩固') + '（' + remWords.length + ' 词）→</button>'
-                  : '') +
-                '<button type="button" class="btn btn-sm" id="btnTrGoGroup">🎯 回到 20 词学新词</button>' +
+              '<div class="btn-row" style="justify-content:center;">' +
+                '<button type="button" class="btn btn-primary" id="btnBedtimeBackDue">← 返回到期复习</button>' +
+                (clearedCnt > 0 ? '<button type="button" class="btn btn-sm" id="btnBedtimeRestart">🔁 再过一遍（' + total + ' 词）</button>' : '') +
               '</div>' +
-            '</div>' +
-            '<div class="gs-progress-wrap" style="margin-bottom:10px;">' +
-              '<div class="gs-progress-track"><div class="gs-progress-fill' + (pct >= 100 && total > 0 ? ' is-done' : '') + '" style="width:' + pct + '%;"></div></div>' +
-              '<span class="gs-progress-text">' + clearedCnt + ' / ' + total + ' 词</span>' +
-            '</div>' +
-            '<div style="font-size:13px;color:var(--ink-2);line-height:1.6;margin-bottom:10px;">' +
-              (isQuick
-                ? '当前为 <strong>⚡ 1 关快测</strong>（答对一次即清零；答错升为 2 关并重置遗忘曲线明天重测）。可随时切换 <strong>🎯 2 关严测</strong>。熟词可点 <strong>⚡ 秒清</strong>。'
-                : '当前为 <strong>🎯 2 关严测</strong>（1 关「看英写中」+ 随机 1 关「看中写英 / 听音拼词」清零；答错升为 3 关并重置遗忘曲线）。熟词可点 <strong>⚡ 秒清</strong>。') +
-            '</div>' +
-            (remWords.length
-              ? '<div class="gs-word-chips" style="justify-content:flex-start;">' +
-                  remWords.map(w => {
-                    const stIdx = Number((tr.progress && tr.progress[w.id]) || 0);
-                    const tgtN = getTodayTargetStages(tr, w.id);
-                    return '<span class="gs-wchip' + (tgtN === 3 || stIdx > 0 ? ' is-peeked' : '') + '" style="display:inline-flex;align-items:center;gap:4px;">' +
-                      '<span data-speak="' + esc(w.speechText) + '" title="' + esc(w.meaning) + '" style="cursor:pointer;">🔊 ' + esc(w.word) + ' <span style="opacity:0.8;font-weight:800;">[' + stIdx + '/' + tgtN + ']</span></span>' +
-                      '<button type="button" class="tr-chip-clear-btn" data-tr-quickclear="' + esc(w.id) + '" title="已熟秒清">⚡</button>' +
-                    '</span>';
-                  }).join('') +
-                '</div>'
-              : '<div class="round-complete-box" style="background:var(--surface);border-color:var(--border);">' +
-                  '<div style="font-size:15px;font-weight:800;color:var(--ink);">' + (clearedCnt > 0 ? '🎉 今日已全部清零！' : '📭 今日暂无已学词记录') + '</div>' +
-                  '<div style="font-size:13px;color:var(--muted);">' + (clearedCnt > 0 ? '今日学过的词已全部巩固清零；继续去通关新组后新词会自动加入这里。' : '先去「🎯 20词分组学新词」完成 1 组（或今日标记任何词），这里会自动收集。') + '</div>' +
-                '</div>') +
-            buildTodayClearedDrawerHtml(tr) +
-          '</div>';
-
-        const qkOver = document.getElementById('btnTrToggleQuickOver');
-        if (qkOver) qkOver.addEventListener('click', toggleTodayQuickModeSetting);
-        const tog = document.getElementById('btnTrToggleInflectOver');
-        if (tog) tog.addEventListener('click', toggleTodayInflectionSetting);
-        const fhOver = document.getElementById('btnTrToggleFirstHintOver');
-        if (fhOver) fhOver.addEventListener('click', toggleTodayFirstHintSetting);
-        const anOver = document.getElementById('btnTrToggleAutoNextOver');
-        if (anOver) anOver.addEventListener('click', toggleTodayAutoNextSetting);
-        const startBtn = document.getElementById('btnTrStartQuiz');
-        if (startBtn) {
-          startBtn.addEventListener('click', () => {
-            tr.stage = 'quiz';
-            tr.updatedAt = Date.now();
-            markDirtyAndSync();
-            renderTodayReviewUi();
-          });
+            '</div>';
+          document.getElementById('btnBedtimeBackDue').addEventListener('click', () => setVocabSubMode('due'));
+          const restartBtn = document.getElementById('btnBedtimeRestart');
+          if (restartBtn) {
+            restartBtn.addEventListener('click', () => {
+              tr.clearedIds = [];
+              tr.hardIds = [];
+              tr.queue = [];
+              syncTodayReviewPool(appState);
+              tr.updatedAt = Date.now();
+              bedtimeRevealed = false;
+              lastAutoSpokenBedtimeId = null;
+              markDirtyAndSync();
+              renderTodayReviewUi(true);
+            });
+          }
+          return;
         }
-        const goGrp = document.getElementById('btnTrGoGroup');
-        if (goGrp) goGrp.addEventListener('click', () => setVocabSubMode('group'));
-        pane.querySelectorAll('[data-tr-quickclear]').forEach(btn => {
-          btn.addEventListener('click', e => {
-            e.stopPropagation();
-            const wid = btn.getAttribute('data-tr-quickclear');
-            const wObj = wordById.get(wid);
-            quickClearTodayWord(wid);
-            renderTodayReviewUi();
-            if (wObj) showToast('⚡ 已秒清「' + wObj.word + '」');
-          });
-        });
-        bindTodayClearedDrawerHandlers(pane);
-      }
 
-      function renderTodayReviewDonePane() {
-        const pane = document.getElementById('vocabTodayDonePane');
-        if (!pane) return;
-        const tr = syncTodayReviewPool(appState);
-        const clearedCnt = (tr.clearedIds || []).length;
+        const w = wordById.get(remIds[0]);
+        if (!w) {
+          tr.queue = tr.queue.filter(id => id !== remIds[0]);
+          renderBedtimeFlashcardPane(autoSpeak);
+          return;
+        }
+        const curNum = Math.min(total, clearedCnt + 1);
         pane.innerHTML =
-          '<div class="train-card">' +
-            '<div class="round-complete-box">' +
-              '<div class="round-complete-title">🎉 今日学词高效巩固全部清零！</div>' +
-              '<div style="font-size:13.8px;color:var(--ink-2);line-height:1.6;">' +
-                '今日（' + esc(tr.date) + '）共 <strong>' + clearedCnt + '</strong> 词全部通关清零！继续学新组时，新学词汇会自动追加到本队列。' +
+          '<article class="train-card">' +
+            '<div class="card-meta-top">' +
+              '<div class="meta-badges">' +
+                '<span class="qtype-badge qt-en2zh">🌙 睡前速览（零打字）</span>' +
+                '<span class="date-badge">第 ' + curNum + ' / ' + total + ' 词</span>' +
               '</div>' +
-              '<div class="btn-row" style="margin-top:6px;">' +
-                '<button type="button" class="btn btn-success" id="btnTrDoneToGroup">🚀 去学下一组新词 →</button>' +
-                '<button type="button" class="btn btn-sm" id="btnTrDoneOverview">📋 返回今日总览</button>' +
+              '<button type="button" class="btn btn-sm" id="btnBedtimeBackDueTop">← 返回复习</button>' +
+            '</div>' +
+            '<div class="gs-progress-wrap" style="margin:6px 0 10px;">' +
+              '<div class="gs-progress-track"><div class="gs-progress-fill' + (pct >= 100 ? ' is-done' : '') + '" style="width:' + pct + '%;"></div></div>' +
+              '<span class="gs-progress-text">' + clearedCnt + ' / ' + total + '（' + pct + '%）</span>' +
+            '</div>' +
+            '<div class="gs-recog-stage" id="bedtimeCardStage" style="' + (!bedtimeRevealed ? 'cursor:pointer;' : '') + '">' +
+              '<div class="gs-recog-word">' + esc(w.word) + '</div>' +
+              '<div style="display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">' +
+                '<span style="font-family:var(--font-mono);font-size:13px;color:var(--muted);">' + esc(w.ipa) + '</span>' +
+                (!bedtimeRevealed ? '<span class="prompt-pos" style="margin:0;">' + esc(w.pos) + '</span>' : '') +
+              '</div>' +
+              '<div class="audio-row">' +
+                '<button type="button" class="audio-btn" id="btnBedtimeSpeak" data-speak="' + esc(w.speechText) + '" data-speak-repeat="1">🔊 朗读</button>' +
+                '<button type="button" class="audio-btn" data-speak="' + esc(w.speechText) + '" data-speak-rate="0.75" data-speak-repeat="1">🐢 0.75x</button>' +
+                '<button type="button" class="audio-btn" id="btnBedtimeAutoSpeak">' + (autoSpeakVocab ? '🔊 自动读音：开' : '🔇 自动读音：关') + '</button>' +
               '</div>' +
             '</div>' +
-            buildTodayClearedDrawerHtml(tr) +
-          '</div>';
+            (!bedtimeRevealed
+              ? '<div class="btn-row" style="justify-content:center;margin-top:6px;">' +
+                  '<button type="button" class="btn btn-primary" id="btnBedtimeReveal">👀 翻看释义</button>' +
+                  '<button type="button" class="btn btn-success" id="btnBedtimeFastPass">✅ 很熟，下一词</button>' +
+                '</div>'
+              : '<div class="result-box" style="margin-top:8px;">' +
+                  '<div class="word-detail-card">' +
+                    '<div class="word-detail-top">' +
+                      '<div class="detail-meaning">' + formatMeaningHtml(esc(w.meaning)) + '</div>' +
+                    '</div>' +
+                    ((w.mnemonic || w.collocation || w.example_en)
+                      ? '<div class="word-detail-divider"></div><div class="word-detail-body">' +
+                          (w.mnemonic ? '<div class="det-line"><span class="det-tag tag-mem">💡 记忆法</span><span>' + esc(w.mnemonic) + '</span></div>' : '') +
+                          (w.collocation ? '<div class="det-line"><span class="det-tag tag-col">🔗 搭配</span><span><strong>' + esc(w.collocation) + '</strong>' + (w.collocationTrans ? '（' + esc(w.collocationTrans) + '）' : '') + '</span></div>' : '') +
+                          (w.example_en ? '<div class="det-line"><span class="det-tag tag-ex">📝 例句</span><div><div>' + highlightExampleTarget(w.example_en, w.word) + '</div><div style="color:var(--muted);font-size:13px;">' + esc(w.example_zh) + '</div></div></div>' : '') +
+                        '</div>'
+                      : '') +
+                  '</div>' +
+                  '<div class="btn-row" style="justify-content:center;margin-top:10px;">' +
+                    '<button type="button" class="btn btn-success" id="btnBedtimeRemember">✅ 记住了（下一词）</button>' +
+                    '<button type="button" class="btn btn-primary" id="btnBedtimeFuzzy">❓ 模糊（明天重测）</button>' +
+                  '</div>' +
+                '</div>') +
+          '</article>';
 
-        document.getElementById('btnTrDoneToGroup').addEventListener('click', () => setVocabSubMode('group'));
-        document.getElementById('btnTrDoneOverview').addEventListener('click', () => {
-          tr.stage = 'overview';
+        preloadEnglishAudio(w.speechText);
+        const nextWord = remIds[1] ? wordById.get(remIds[1]) : null;
+        if (nextWord && nextWord.speechText) preloadEnglishAudio(nextWord.speechText);
+
+        const autoBtn = document.getElementById('btnBedtimeAutoSpeak');
+        if (autoBtn) autoBtn.addEventListener('click', toggleAutoSpeakVocab);
+        document.getElementById('btnBedtimeBackDueTop').addEventListener('click', () => setVocabSubMode('due'));
+
+        if (!bedtimeRevealed && autoSpeak && autoSpeakVocab && lastAutoSpokenBedtimeId !== w.id) {
+          lastAutoSpokenBedtimeId = w.id;
+          playEnglishAudio(w.speechText, { repeat: 1, btn: document.getElementById('btnBedtimeSpeak'), isAuto: true });
+        }
+
+        const flipCard = () => {
+          bedtimeRevealed = true;
+          renderBedtimeFlashcardPane(false);
+        };
+        const advanceCard = (isFuzzy) => {
+          tr.queue = (tr.queue || []).filter(id => id !== w.id);
+          if (!tr.clearedIds.includes(w.id)) tr.clearedIds.push(w.id);
+          if (isFuzzy) {
+            if (!tr.hardIds.includes(w.id)) tr.hardIds.push(w.id);
+            recordWordSrsOutcome(w, false);
+            showToast('📌 已标模糊「' + w.word + '」，明天优先进入 ⏰ 复习');
+          } else {
+            tr.hardIds = (tr.hardIds || []).filter(id => id !== w.id);
+          }
           tr.updatedAt = Date.now();
+          bedtimeRevealed = false;
+          lastAutoSpokenBedtimeId = null;
           markDirtyAndSync();
-          renderTodayReviewUi();
-        });
-        bindTodayClearedDrawerHandlers(pane);
+          renderDueSubBadge();
+          renderTodayReviewUi(true);
+        };
+
+        if (!bedtimeRevealed) {
+          const stageEl = document.getElementById('bedtimeCardStage');
+          if (stageEl) {
+            stageEl.addEventListener('click', e => {
+              if (e.target.closest('button')) return;
+              flipCard();
+            });
+          }
+          const revBtn = document.getElementById('btnBedtimeReveal');
+          if (revBtn) revBtn.addEventListener('click', flipCard);
+          const fastBtn = document.getElementById('btnBedtimeFastPass');
+          if (fastBtn) fastBtn.addEventListener('click', () => advanceCard(false));
+        } else {
+          const remBtn = document.getElementById('btnBedtimeRemember');
+          if (remBtn) remBtn.addEventListener('click', () => advanceCard(false));
+          const fuzBtn = document.getElementById('btnBedtimeFuzzy');
+          if (fuzBtn) fuzBtn.addEventListener('click', () => advanceCard(true));
+        }
       }
 
-      function renderTodayReviewUi() {
-        const tr = syncTodayReviewPool(appState);
+      function renderTodayReviewUi(autoSpeak = false) {
+        syncTodayReviewPool(appState);
         const bar = document.getElementById('vocabTodayBar');
         const over = document.getElementById('vocabTodayOverviewPane');
         const done = document.getElementById('vocabTodayDonePane');
@@ -11688,28 +11698,12 @@ const CLIENT_SCRIPT = String.raw`
           return;
         }
 
-        if (tr.stage === 'quiz' && tr.queue.length > 0) {
-          if (bar) bar.classList.remove('hidden');
-          if (over) over.classList.add('hidden');
-          if (done) done.classList.add('hidden');
-          if (filterWrap) filterWrap.classList.add('hidden');
-          if (drillPane) drillPane.classList.remove('hidden');
-          renderTodayReviewHeaderBar();
-          pickNextVocabCard(false);
-        } else if (tr.stage === 'done' && tr.queue.length === 0 && tr.clearedIds.length > 0) {
-          if (bar) bar.classList.add('hidden');
-          if (over) over.classList.add('hidden');
-          if (done) done.classList.remove('hidden');
-          if (drillPane) drillPane.classList.add('hidden');
-          renderTodayReviewDonePane();
-        } else {
-          tr.stage = 'overview';
-          if (bar) bar.classList.add('hidden');
-          if (over) over.classList.remove('hidden');
-          if (done) done.classList.add('hidden');
-          if (drillPane) drillPane.classList.add('hidden');
-          renderTodayReviewOverviewPane();
-        }
+        if (bar) bar.classList.add('hidden');
+        if (done) done.classList.add('hidden');
+        if (drillPane) drillPane.classList.add('hidden');
+        if (filterWrap) filterWrap.classList.add('hidden');
+        if (over) over.classList.remove('hidden');
+        renderBedtimeFlashcardPane(autoSpeak);
       }
 
       function getDueSession() {
@@ -11964,7 +11958,7 @@ const CLIENT_SCRIPT = String.raw`
             '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">' +
               '<button type="button" class="chip-btn' + (!isWeakScope ? ' active violet' : '') + '" data-due-scope="due">⏰ 到期遗忘曲线 (' + plan.dueCount + ')</button>' +
               '<button type="button" class="chip-btn' + (isWeakScope ? ' active violet' : '') + '" data-due-scope="weak">🔴 遗忘与重灾区专攻 (' + weakWords.length + ')</button>' +
-              (todayTotal > 0 ? '<button type="button" class="chip-btn" id="btnDueTodayNew">' + (todayRem > 0 ? ('🌙 今日已刷回炉 (' + todayRem + '/' + todayTotal + ')') : ('🌙 今日已刷已清零 (' + todayTotal + ')')) + '</button>' : '') +
+              (todayTotal > 0 ? '<button type="button" class="chip-btn" id="btnDueTodayNew">' + (todayRem > 0 ? ('🌙 睡前速览 (' + todayRem + '/' + todayTotal + ')') : ('🌙 睡前速览 (' + todayTotal + '词已过完)')) + '</button>' : '') +
               '<button type="button" class="tr-toggle-btn' + (ds.inflectEnabled ? ' on' : '') + '" id="btnDueToggleInflect">' + (ds.inflectEnabled ? '⏱ 时态/复数变形：开' : '⏱ 时态/复数变形：关') + '</button>' +
               '<button type="button" class="tr-toggle-btn' + (ds.firstLetterHint ? ' on' : '') + '" id="btnDueToggleFirstHint">' + (ds.firstLetterHint ? '💡 首字母防撞词：开' : '💡 首字母防撞词：关') + '</button>' +
               '<button type="button" class="tr-toggle-btn' + (ds.autoNextOnRight ? ' on' : '') + '" id="btnDueToggleAutoNext">' + (ds.autoNextOnRight ? '⏩ 答对自动切题：开' : '⏩ 答对自动切题：关') + '</button>' +
@@ -12059,7 +12053,7 @@ const CLIENT_SCRIPT = String.raw`
             '</div>' +
             '<div class="btn-row" style="justify-content:center;">' +
               (plan.dueCount > 0 ? '<button type="button" class="btn btn-primary" id="btnDueContinueNext">⏰ 继续下一批到期词（' + plan.dueCount + ' 词）</button>' : '') +
-              (todayTotal > 0 ? '<button type="button" class="btn btn-sm" id="btnDueDoneTodayNew">' + (todayRem > 0 ? ('🌙 今日已刷回炉（' + todayRem + ' 词）') : ('🌙 今日已刷已清零（' + todayTotal + ' 词）')) + '</button>' : '') +
+              (todayTotal > 0 ? '<button type="button" class="btn btn-sm" id="btnDueDoneTodayNew">' + (todayRem > 0 ? ('🌙 睡前速览（' + todayRem + ' 词）') : ('🌙 睡前速览（' + todayTotal + ' 词已过完）')) + '</button>' : '') +
               '<button type="button" class="btn btn-emerald" id="btnDueDoneGoNew">🎯 去学 20 词新词</button>' +
             '</div>' +
           '</div>';
@@ -12131,10 +12125,12 @@ const CLIENT_SCRIPT = String.raw`
           renderTodayReviewUi();
           renderDueReviewUi();
         } else if (vocabSubMode === 'today') {
+          bedtimeRevealed = false;
+          lastAutoSpokenBedtimeId = null;
           renderGroupSprintUi();
           renderCheckpointUi();
           renderDueReviewUi();
-          renderTodayReviewUi();
+          renderTodayReviewUi(true);
         } else {
           renderDueReviewUi();
           renderCheckpointUi();
