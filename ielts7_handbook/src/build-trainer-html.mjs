@@ -11818,8 +11818,10 @@ const CLIENT_SCRIPT = String.raw`
         dueSession.qTypes = {};
         dueSession.updatedAt = Date.now();
         cardStep = 0;
+        currentCard = null;
+        cardSubmitted = false;
         markDirtyAndSync();
-        renderDueReviewUi();
+        renderDueReviewUi(true);
       }
 
       function resumeOrStartDueReview() {
@@ -11827,8 +11829,12 @@ const CLIENT_SCRIPT = String.raw`
         if (ds.queue && ds.queue.length > 0) {
           ds.stage = 'quiz';
           ds.updatedAt = Date.now();
+          if (!currentCard || !ds.queue.includes(currentCard.id)) {
+            currentCard = null;
+            cardSubmitted = false;
+          }
           markDirtyAndSync();
-          renderDueReviewUi();
+          renderDueReviewUi(true);
         } else {
           startDueReviewBatch();
         }
@@ -12065,7 +12071,7 @@ const CLIENT_SCRIPT = String.raw`
         if (goNewBtn) goNewBtn.addEventListener('click', () => setVocabSubMode('group'));
       }
 
-      function renderDueReviewUi() {
+      function renderDueReviewUi(autoSpeak = false) {
         const dueSession = getDueSession();
         const bar = document.getElementById('vocabDueBar');
         const over = document.getElementById('vocabDueOverviewPane');
@@ -12089,7 +12095,7 @@ const CLIENT_SCRIPT = String.raw`
           if (drillPane) drillPane.classList.remove('hidden');
           renderDueHeaderBar();
           if (!currentCard || (!cardSubmitted && currentCard.id !== dueSession.queue[0])) {
-            pickNextVocabCard(false);
+            pickNextVocabCard(autoSpeak);
           }
         } else if (dueSession.stage === 'done') {
           if (bar) bar.classList.add('hidden');
