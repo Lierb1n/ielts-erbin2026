@@ -6618,6 +6618,7 @@
       const defaultTodayReview = () => ({
         date: getTodayKey(),
         stage: 'overview',
+        quickMode: true,
         inflectEnabled: false,
         firstLetterHint: false,
         autoNextOnRight: false,
@@ -6668,7 +6669,9 @@
       }
 
       function getTodayTargetStages(tr, wordId) {
-        return (tr && Array.isArray(tr.hardIds) && tr.hardIds.includes(wordId)) ? 3 : 2;
+        const isHard = Boolean(tr && Array.isArray(tr.hardIds) && tr.hardIds.includes(wordId));
+        if (!tr || tr.quickMode !== false) return isHard ? 2 : 1;
+        return isHard ? 3 : 2;
       }
 
       function pickWideRandomOffset(queueLen, minFrac = 0.25, maxFrac = 0.9, minAbs = 4) {
@@ -6696,17 +6699,19 @@
         const base = defaultTodayReview();
         const cur = st && st.todayReview && typeof st.todayReview === 'object' ? st.todayReview : {};
         const today = getTodayKey();
+        const quickOn = typeof cur.quickMode === 'boolean' ? cur.quickMode : true;
         const inflectOn = typeof cur.inflectEnabled === 'boolean' ? cur.inflectEnabled : false;
         const firstHintOn = typeof cur.firstLetterHint === 'boolean' ? cur.firstLetterHint : false;
         const autoNextOn = typeof cur.autoNextOnRight === 'boolean' ? cur.autoNextOnRight : false;
         if (cur.date !== today) {
-          const fresh = { ...base, date: today, inflectEnabled: inflectOn, firstLetterHint: firstHintOn, autoNextOnRight: autoNextOn };
+          const fresh = { ...base, date: today, quickMode: quickOn, inflectEnabled: inflectOn, firstLetterHint: firstHintOn, autoNextOnRight: autoNextOn };
           if (st && typeof st === 'object') st.todayReview = fresh;
           return fresh;
         }
         const tr = {
           date: today,
           stage: ['overview', 'quiz', 'done'].includes(cur.stage) ? cur.stage : 'overview',
+          quickMode: quickOn,
           inflectEnabled: inflectOn,
           firstLetterHint: firstHintOn,
           autoNextOnRight: autoNextOn,
@@ -6750,10 +6755,22 @@
         const startTs = new Date(parts[0], parts[1] - 1, parts[2], 0, 0, 0, 0).getTime();
         const meta = (st && st.statusMeta && typeof st.statusMeta === 'object') ? st.statusMeta : {};
         const todayIds = [];
+        const seenToday = new Set();
         for (const [id, ts] of Object.entries(meta)) {
-          if (wordById.has(id) && Number(ts || 0) >= startTs) todayIds.push({ id, ts: Number(ts || 0) });
+          if (wordById.has(id) && Number(ts || 0) >= startTs) {
+            todayIds.push({ id, ts: Number(ts || 0) });
+            seenToday.add(id);
+          }
         }
         todayIds.sort((a, b) => b.ts - a.ts);
+        if (st && st.todayDate === getTodayKey()) {
+          for (const id of [...(st.todayNewIds || []), ...(st.todayReviewIds || [])]) {
+            if (wordById.has(id) && !seenToday.has(id)) {
+              seenToday.add(id);
+              todayIds.push({ id, ts: startTs });
+            }
+          }
+        }
         const clearedSet = new Set(tr.clearedIds);
         const queueSet = new Set(tr.queue);
         let added = 0;
@@ -12878,7 +12895,7 @@
           tr.clearedIds = tr.clearedIds.filter(id => id !== wordId);
           if (!tr.queue.includes(wordId)) tr.queue.push(wordId);
           if (!tr.hardIds.includes(wordId)) tr.hardIds.push(wordId);
-          targetStages = 3;
+          targetStages = (tr.quickMode !== false) ? 2 : 3;
           const stepped = prevPassed.slice(0, Math.max(0, prevPassed.length - 1));
           tr.passedTypes[wordId] = stepped;
           tr.progress[wordId] = stepped.length;
@@ -12997,6 +13014,16 @@
         showToast(tr.autoNextOnRight ? '⏩ 已开启：答对后自动切下一题' : '已关闭：答对后需按回车进入下一题');
       }
 
+      function toggleTodayQuickModeSetting() {
+        const tr = syncTodayReviewPool(appState);
+        tr.quickMode = tr.quickMode === false;
+        tr.updatedAt = Date.now();
+        markDirtyAndSync();
+        if (isTodayReviewActive()) renderTodayReviewHeaderBar();
+        else renderTodayReviewUi();
+        showToast(tr.quickMode ? '⚡ 已切换：1 关快测（答对一次即清零，答错升 2 关）' : '🎯 已切换：2 关严测（连过 2 关清零，答错升 3 关）');
+      }
+
       function renderTodayReviewHeaderBar() {
         const bar = document.getElementById('vocabTodayBar');
         if (!bar) return;
@@ -13005,13 +13032,17 @@
         const clearedCnt = (tr.clearedIds || []).length;
         const total = remCnt + clearedCnt;
         const pct = total ? Math.round((clearedCnt / total) * 100) : 0;
+        const isQuick = tr.quickMode !== false;
         bar.innerHTML =
           '<div class="gs-bar-top">' +
             '<div class="gs-title">' +
-              '<span>📅 今日高效巩固（2关清零 · 错词升3关 · 全池随机）</span>' +
+              '<span>' + (isQuick ? '🌙 今日已刷快测（1关清零 · 错词升2关）' : '📅 今日已刷严测（2关清零 · 错词升3关）') + '</span>' +
               '<span class="date-badge">✅ 已清零 ' + clearedCnt + ' · ⏳ 剩余 ' + remCnt + '</span>' +
             '</div>' +
             '<div class="gs-steps">' +
+              '<button type="button" class="tr-toggle-btn' + (isQuick ? ' on' : '') + '" id="btnTrToggleQuickBar">' +
+                (isQuick ? '⚡ 模式：1关快测' : '🎯 模式：2关严测') +
+              '</button>' +
               '<button type="button" class="tr-toggle-btn' + (tr.inflectEnabled ? ' on' : '') + '" id="btnTrToggleInflectBar">' +
                 (tr.inflectEnabled ? '⏱ 时态/复数：开' : '⏱ 时态/复数：关') +
               '</button>' +
@@ -13028,6 +13059,8 @@
             '<div class="gs-progress-track"><div class="gs-progress-fill' + (pct >= 100 ? ' is-done' : '') + '" style="width:' + pct + '%;"></div></div>' +
             '<span class="gs-progress-text">已清零 ' + clearedCnt + ' / ' + total + '（' + pct + '%）</span>' +
           '</div>';
+        const qkBar = document.getElementById('btnTrToggleQuickBar');
+        if (qkBar) qkBar.addEventListener('click', toggleTodayQuickModeSetting);
         const tog = document.getElementById('btnTrToggleInflectBar');
         if (tog) tog.addEventListener('click', toggleTodayInflectionSetting);
         const fh = document.getElementById('btnTrToggleFirstHintBar');
@@ -13054,15 +13087,19 @@
         const clearedCnt = (tr.clearedIds || []).length;
         const total = remWords.length + clearedCnt;
         const pct = total ? Math.round((clearedCnt / total) * 100) : 0;
+        const isQuick = tr.quickMode !== false;
 
         pane.innerHTML =
           '<div class="train-card">' +
             '<div class="gs-bar-top" style="margin-bottom:8px;">' +
               '<div class="gs-title">' +
-                '<span>📅 今日学词高效巩固（' + esc(tr.date) + '）</span>' +
+                '<span>🌙 今日已刷回炉（' + esc(tr.date) + ' · 含新学与已复习词）</span>' +
                 '<span class="date-badge">⏳ 待清零 ' + remWords.length + ' 词 · ✅ 已清零 ' + clearedCnt + ' 词</span>' +
               '</div>' +
               '<div class="btn-row">' +
+                '<button type="button" class="tr-toggle-btn' + (isQuick ? ' on' : '') + '" id="btnTrToggleQuickOver">' +
+                  (isQuick ? '⚡ 模式：1关快测' : '🎯 模式：2关严测') +
+                '</button>' +
                 '<button type="button" class="tr-toggle-btn' + (tr.inflectEnabled ? ' on' : '') + '" id="btnTrToggleInflectOver">' +
                   (tr.inflectEnabled ? '⏱ 时态/复数：开' : '⏱ 时态/复数：关') +
                 '</button>' +
@@ -13083,7 +13120,9 @@
               '<span class="gs-progress-text">' + clearedCnt + ' / ' + total + ' 词</span>' +
             '</div>' +
             '<div style="font-size:13px;color:var(--ink-2);line-height:1.6;margin-bottom:10px;">' +
-              '机制：采用<strong>高效 2 关制</strong>（1 关「看英写中」+ 随机 1 关「看中写英 / 听音拼词」即可清零）；<strong>一旦答错自动升级为 3 关且仅退 1 阶</strong>。看中写英内置<strong>原形软拦截 + 近义词（含时态）软保护</strong>不扣进度；熟词可点 <strong>⚡ 秒清</strong>。' +
+              (isQuick
+                ? '当前为 <strong>⚡ 1 关快测</strong>（答对一次即清零；答错升为 2 关并重置遗忘曲线明天重测）。可随时切换 <strong>🎯 2 关严测</strong>。熟词可点 <strong>⚡ 秒清</strong>。'
+                : '当前为 <strong>🎯 2 关严测</strong>（1 关「看英写中」+ 随机 1 关「看中写英 / 听音拼词」清零；答错升为 3 关并重置遗忘曲线）。熟词可点 <strong>⚡ 秒清</strong>。') +
             '</div>' +
             (remWords.length
               ? '<div class="gs-word-chips" style="justify-content:flex-start;">' +
@@ -13103,6 +13142,8 @@
             buildTodayClearedDrawerHtml(tr) +
           '</div>';
 
+        const qkOver = document.getElementById('btnTrToggleQuickOver');
+        if (qkOver) qkOver.addEventListener('click', toggleTodayQuickModeSetting);
         const tog = document.getElementById('btnTrToggleInflectOver');
         if (tog) tog.addEventListener('click', toggleTodayInflectionSetting);
         const fhOver = document.getElementById('btnTrToggleFirstHintOver');
@@ -13455,7 +13496,7 @@
             '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">' +
               '<button type="button" class="chip-btn' + (!isWeakScope ? ' active violet' : '') + '" data-due-scope="due">⏰ 到期遗忘曲线 (' + plan.dueCount + ')</button>' +
               '<button type="button" class="chip-btn' + (isWeakScope ? ' active violet' : '') + '" data-due-scope="weak">🔴 遗忘与重灾区专攻 (' + weakWords.length + ')</button>' +
-              (todayTotal > 0 ? '<button type="button" class="chip-btn" id="btnDueTodayNew">' + (todayRem > 0 ? ('🌙 今日新词回炉 (' + todayRem + '/' + todayTotal + ')') : ('🌙 今日新词已清零 (' + todayTotal + ')')) + '</button>' : '') +
+              (todayTotal > 0 ? '<button type="button" class="chip-btn" id="btnDueTodayNew">' + (todayRem > 0 ? ('🌙 今日已刷回炉 (' + todayRem + '/' + todayTotal + ')') : ('🌙 今日已刷已清零 (' + todayTotal + ')')) + '</button>' : '') +
               '<button type="button" class="tr-toggle-btn' + (ds.inflectEnabled ? ' on' : '') + '" id="btnDueToggleInflect">' + (ds.inflectEnabled ? '⏱ 时态/复数变形：开' : '⏱ 时态/复数变形：关') + '</button>' +
               '<button type="button" class="tr-toggle-btn' + (ds.firstLetterHint ? ' on' : '') + '" id="btnDueToggleFirstHint">' + (ds.firstLetterHint ? '💡 首字母防撞词：开' : '💡 首字母防撞词：关') + '</button>' +
               '<button type="button" class="tr-toggle-btn' + (ds.autoNextOnRight ? ' on' : '') + '" id="btnDueToggleAutoNext">' + (ds.autoNextOnRight ? '⏩ 答对自动切题：开' : '⏩ 答对自动切题：关') + '</button>' +
@@ -13550,7 +13591,7 @@
             '</div>' +
             '<div class="btn-row" style="justify-content:center;">' +
               (plan.dueCount > 0 ? '<button type="button" class="btn btn-primary" id="btnDueContinueNext">⏰ 继续下一批到期词（' + plan.dueCount + ' 词）</button>' : '') +
-              (todayTotal > 0 ? '<button type="button" class="btn btn-sm" id="btnDueDoneTodayNew">' + (todayRem > 0 ? ('🌙 今日新词回炉（' + todayRem + ' 词）') : ('🌙 今日新词已清零（' + todayTotal + ' 词）')) + '</button>' : '') +
+              (todayTotal > 0 ? '<button type="button" class="btn btn-sm" id="btnDueDoneTodayNew">' + (todayRem > 0 ? ('🌙 今日已刷回炉（' + todayRem + ' 词）') : ('🌙 今日已刷已清零（' + todayTotal + ' 词）')) + '</button>' : '') +
               '<button type="button" class="btn btn-emerald" id="btnDueDoneGoNew">🎯 去学 20 词新词</button>' +
             '</div>' +
           '</div>';
