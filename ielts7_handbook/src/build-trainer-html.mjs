@@ -13387,7 +13387,26 @@ const CLIENT_SCRIPT = String.raw`
 
       function rebuildCbQueue() {
         const cleared = getCbClearedSet();
-        cbQueue = cbPoolItems(cbPool).filter(x => !cleared.has(x.id));
+        const chapters = (cbDataset && Array.isArray(cbDataset.completedChapters)) ? cbDataset.completedChapters : [];
+        const chapterRank = new Map();
+        chapters.forEach((ch, idx) => {
+          chapterRank.set(String(ch || '').replace(/[^a-zA-Z0-9]/g, '').toUpperCase(), idx);
+        });
+        const all = cbPoolItems(cbPool);
+        const indexed = all
+          .map((item, origIdx) => {
+            const normSrc = String(item.source || item.audioKey || '').replace(/[^a-zA-Z0-9]/g, '').toUpperCase().replace(/\.\d+$/, '');
+            return { item, origIdx, chIdx: chapterRank.has(normSrc) ? chapterRank.get(normSrc) : -1 };
+          })
+          .filter(x => !cleared.has(x.item.id));
+        indexed.sort((a, b) => {
+          const da = String(a.item.addedAt || '');
+          const db = String(b.item.addedAt || '');
+          if (da !== db) return db.localeCompare(da);
+          if (a.chIdx !== b.chIdx) return b.chIdx - a.chIdx;
+          return a.origIdx - b.origIdx;
+        });
+        cbQueue = indexed.map(x => x.item);
       }
 
       function renderCbSentenceWithBlanks(item, revealed, answers) {
