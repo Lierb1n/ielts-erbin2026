@@ -5774,6 +5774,20 @@
       outTodayReviewIds = unionStrings(lRevIds, []);
     }
 
+    var lCbReset = Number(l.camBlankResetAt || 0);
+    var rCbReset = Number(r.camBlankResetAt || 0);
+    var lCbCleared = Array.isArray(l.camBlankCleared) ? l.camBlankCleared : [];
+    var rCbCleared = Array.isArray(r.camBlankCleared) ? r.camBlankCleared : [];
+    var outCamBlankResetAt = Math.max(lCbReset, rCbReset);
+    var outCamBlankCleared = [];
+    if (rCbReset > lCbReset) {
+      outCamBlankCleared = unionStrings(rCbCleared, []);
+    } else if (lCbReset > rCbReset) {
+      outCamBlankCleared = unionStrings(lCbCleared, []);
+    } else {
+      outCamBlankCleared = unionStrings(lCbCleared, rCbCleared);
+    }
+
     var outVocabTs = Math.max(lVocabTs, rVocabTs);
     var outCheckTs = Math.max(lCheckTs, rCheckTs);
     var outUpdated = Math.max(lUpdated, rUpdated, outVocabTs, outCheckTs);
@@ -5807,6 +5821,8 @@
       readingStats: mergeReadingStats(l.readingStats, r.readingStats, rVocabNewer),
       aiConfig: mergeAiConfig(l.aiConfig, r.aiConfig, rVocabNewer),
       listeningStats: mergeSimpleStats(l.listeningStats, r.listeningStats, rVocabNewer, false),
+      camBlankCleared: outCamBlankCleared,
+      camBlankResetAt: outCamBlankResetAt,
       paraphraseStats: mergeSimpleStats(l.paraphraseStats, r.paraphraseStats, rVocabNewer, false),
       speakingNotes: outSpNotes,
       customZhSynonyms: outSyns,
@@ -14999,6 +15015,7 @@
           if (rb) rb.addEventListener('click', () => {
             const ids = new Set(cbPoolItems(cbPool).map(x => x.id));
             appState.camBlankCleared = (appState.camBlankCleared || []).filter(id => !ids.has(id));
+            appState.camBlankResetAt = Date.now();
             markDirtyAndSync();
             cbCurrent = null; cbRevealed = false; rebuildCbQueue(); renderCbCard(true);
           });
@@ -15078,6 +15095,7 @@
           document.getElementById('cbReplayBtn').addEventListener('click', () => playCamBlankAudio(item));
           document.getElementById('cbRequeueBtn').addEventListener('click', () => {
             appState.camBlankCleared = (appState.camBlankCleared || []).filter(id => id !== item.id);
+            appState.camBlankResetAt = Date.now();
             if (!cbQueue.some(x => x.id === item.id)) cbQueue.splice(Math.min(2, cbQueue.length), 0, item);
             markDirtyAndSync();
             advanceCb();
@@ -15133,6 +15151,16 @@
             const card = document.getElementById('cbCard');
             if (card) card.innerHTML = '<div class="cb-done-box">无法加载错句库，请检查网络或刷新重试。</div>';
           });
+      }
+
+      function refreshCamBlankAfterSync() {
+        updateCbPoolCounts();
+        if (!cbDataset) return;
+        rebuildCbQueue();
+        if (activeTab === 'listening' && !cbRevealed && (!cbCurrent || getCbClearedSet().has(cbCurrent.id))) {
+          cbCurrent = cbQueue[0] || null;
+          renderCbCard(false);
+        }
       }
 
       window.addEventListener('hashchange', () => {
@@ -19002,6 +19030,7 @@
         renderBtUpgradeDrawer();
         refreshReadingVocabUi();
         renderParaGlossaryDrawer();
+        if (typeof refreshCamBlankAfterSync === 'function') refreshCamBlankAfterSync();
         syncAiCfgInputs();
         if (appState.aiConfig && appState.aiConfig.apiKey) {
           setAiStatus('☁️ 已同步 API 配置（模型：' + appState.aiConfig.model + '），可直接随机抽词生成', 'ok');
