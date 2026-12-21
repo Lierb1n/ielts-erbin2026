@@ -11352,6 +11352,7 @@ const CLIENT_SCRIPT = String.raw`
           tr.progress[wordId] = stepped.length;
           passedStage = stepped.length;
           tr.stage = 'quiz';
+          recordWordSrsOutcome(w, false);
         }
 
         const finished = tr.queue.length === 0;
@@ -11899,6 +11900,9 @@ const CLIENT_SCRIPT = String.raw`
         const hasPausedBatch = Array.isArray(ds.queue) && ds.queue.length > 0;
         const previewWords = activePool.slice(0, 24);
         const nextCap = isWeakScope ? Math.min(40, activePool.length) : Math.min(plan.dueCount, plan.remainingToGoal > 0 ? Math.max(10, plan.remainingToGoal) : 30);
+        const todayTr = syncTodayReviewPool(appState);
+        const todayRem = (todayTr.queue || []).length;
+        const todayTotal = todayRem + (todayTr.clearedIds || []).length;
         pane.innerHTML =
           '<div class="train-card">' +
             '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">' +
@@ -11919,6 +11923,7 @@ const CLIENT_SCRIPT = String.raw`
             '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">' +
               '<button type="button" class="chip-btn' + (!isWeakScope ? ' active violet' : '') + '" data-due-scope="due">⏰ 到期遗忘曲线 (' + plan.dueCount + ')</button>' +
               '<button type="button" class="chip-btn' + (isWeakScope ? ' active violet' : '') + '" data-due-scope="weak">🔴 遗忘与重灾区专攻 (' + weakWords.length + ')</button>' +
+              (todayTotal > 0 ? '<button type="button" class="chip-btn" id="btnDueTodayNew">' + (todayRem > 0 ? ('🌙 今日新词回炉 (' + todayRem + '/' + todayTotal + ')') : ('🌙 今日新词已清零 (' + todayTotal + ')')) + '</button>' : '') +
               '<button type="button" class="tr-toggle-btn' + (ds.inflectEnabled ? ' on' : '') + '" id="btnDueToggleInflect">' + (ds.inflectEnabled ? '⏱ 时态/复数变形：开' : '⏱ 时态/复数变形：关') + '</button>' +
               '<button type="button" class="tr-toggle-btn' + (ds.firstLetterHint ? ' on' : '') + '" id="btnDueToggleFirstHint">' + (ds.firstLetterHint ? '💡 首字母防撞词：开' : '💡 首字母防撞词：关') + '</button>' +
               '<button type="button" class="tr-toggle-btn' + (ds.autoNextOnRight ? ' on' : '') + '" id="btnDueToggleAutoNext">' + (ds.autoNextOnRight ? '⏩ 答对自动切题：开' : '⏩ 答对自动切题：关') + '</button>' +
@@ -11994,12 +11999,17 @@ const CLIENT_SCRIPT = String.raw`
         if (stBtn) stBtn.addEventListener('click', () => startDueReviewBatch());
         const grpBtn = document.getElementById('btnDueGoGroup');
         if (grpBtn) grpBtn.addEventListener('click', () => setVocabSubMode('group'));
+        const todayNewBtn = document.getElementById('btnDueTodayNew');
+        if (todayNewBtn) todayNewBtn.addEventListener('click', () => setVocabSubMode('today'));
       }
 
       function renderDueDonePane() {
         const pane = document.getElementById('vocabDueDonePane');
         if (!pane) return;
         const plan = getDailyPlanStats();
+        const todayTr = syncTodayReviewPool(appState);
+        const todayRem = (todayTr.queue || []).length;
+        const todayTotal = todayRem + (todayTr.clearedIds || []).length;
         pane.innerHTML =
           '<div class="train-card" style="text-align:center;padding:24px 16px;">' +
             '<div style="font-size:20px;font-weight:900;color:var(--emerald);margin-bottom:6px;">🏆 本批到期复习已完成！</div>' +
@@ -12008,11 +12018,14 @@ const CLIENT_SCRIPT = String.raw`
             '</div>' +
             '<div class="btn-row" style="justify-content:center;">' +
               (plan.dueCount > 0 ? '<button type="button" class="btn btn-primary" id="btnDueContinueNext">⏰ 继续下一批到期词（' + plan.dueCount + ' 词）</button>' : '') +
+              (todayTotal > 0 ? '<button type="button" class="btn btn-sm" id="btnDueDoneTodayNew">' + (todayRem > 0 ? ('🌙 今日新词回炉（' + todayRem + ' 词）') : ('🌙 今日新词已清零（' + todayTotal + ' 词）')) + '</button>' : '') +
               '<button type="button" class="btn btn-emerald" id="btnDueDoneGoNew">🎯 去学 20 词新词</button>' +
             '</div>' +
           '</div>';
         const contBtn = document.getElementById('btnDueContinueNext');
         if (contBtn) contBtn.addEventListener('click', () => startDueReviewBatch());
+        const doneTodayBtn = document.getElementById('btnDueDoneTodayNew');
+        if (doneTodayBtn) doneTodayBtn.addEventListener('click', () => setVocabSubMode('today'));
         const goNewBtn = document.getElementById('btnDueDoneGoNew');
         if (goNewBtn) goNewBtn.addEventListener('click', () => setVocabSubMode('group'));
       }
@@ -12060,11 +12073,12 @@ const CLIENT_SCRIPT = String.raw`
       }
 
       function setVocabSubMode(mode) {
-        vocabSubMode = mode === 'group' ? 'group' : 'due';
+        vocabSubMode = mode === 'group' ? 'group' : (mode === 'today' ? 'today' : 'due');
         clearTimeout(todayAutoNextTimer);
         stopEnglishAudio();
+        const activeTabKey = vocabSubMode === 'today' ? 'due' : vocabSubMode;
         document.querySelectorAll('#vocabSubBar [data-vsub]').forEach(b => {
-          b.classList.toggle('active', b.getAttribute('data-vsub') === vocabSubMode);
+          b.classList.toggle('active', b.getAttribute('data-vsub') === activeTabKey);
         });
         renderDailyPlanBar();
         renderDueSubBadge();
@@ -12075,6 +12089,11 @@ const CLIENT_SCRIPT = String.raw`
           renderCheckpointUi();
           renderTodayReviewUi();
           renderDueReviewUi();
+        } else if (vocabSubMode === 'today') {
+          renderGroupSprintUi();
+          renderCheckpointUi();
+          renderDueReviewUi();
+          renderTodayReviewUi();
         } else {
           renderDueReviewUi();
           renderCheckpointUi();
