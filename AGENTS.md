@@ -86,6 +86,9 @@
 3. **Feishu-to-App Automatic Vocab Sync Workflow**:
    - Whenever syncing new vocabulary from Feishu (`node ielts7_handbook\src\feishu-api.mjs --pull-new`), automatically collect new entries from `词汇搭配积累 (words)` AND purple (`text_color === 6`, 完全不认识) words/phrases across all `🎧 听力精听 (listening)` subpages.
    - Enroll all newly discovered words into the Web App vocab book strictly following Section 3 & Section 6 standards: 100% standard British spelling, 100% British IPA in `data/ipa-dict.js`, Collins COBUILD authoritative meanings/forms/synonyms/grammar/collocations/examples, concise ≤15-char mnemonic, Studio Neural British audio, and `verify-web.mjs` pass before deploying.
+4. **Top-Down Problem Summary Standard（核心问题总结置顶原则）**:
+   - Every Feishu practice review or homework analysis document across **all subjects (Reading, Listening, Writing, Speaking)** **MUST** place a concise **`一、🎯 核心问题与提分总结`** section right at the **very top** of the document (immediately below the header metadata quote), **BEFORE** the question-by-question breakdown (`Q1–Q13` / `Q1–Q10`) or full passages.
+   - For Reading VIP analyses, every incorrect question **MUST** also include **`你的定位句/误选出处`** and **`正确 vs 你的定位对照`** alongside the standard 6-field VIP breakdown (题干与参考译文、你的作答、定位词、对应原文与译文、同义替换、深度解析).
 
 ## 9. Pre-Task Time Estimation & Speed-First Rule
 1. **Estimate Duration Up Front**:
