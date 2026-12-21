@@ -38,6 +38,11 @@
    - **Per-Sentence Translation Input & Minimal Word/PDF Export**: Include a `✍️ 翻译记录` input box beneath every sentence (`sentTrans`, debounced auto-save + Supabase sync) and export buttons for **`.docx` Word** and **PDF** containing ONLY `CxTxPx —— 文章标题` followed by each English sentence and the user's recorded translation.
    - **Concise UI Labels**: Avoid redundant parenthetical descriptions in headings, tabs, and input labels.
    - **Cross-Page Interaction Parity Standard**: Whenever adding or modifying shared UI interactions (click-to-lookup, audio playback, study cards, etc.), automatically inspect and match the existing reference implementation in `trainer.html` (`build-trainer-html.mjs`) before implementing.
+9. **3-Device Responsive Viewport Standard (iPhone ~390px / Laptop ~1440px / 27" 2K Desktop 2560px)**:
+   - Every UI/CSS edit MUST explicitly account for all three user devices via tiered breakpoints: **mobile (`≤ 768px`)**, **laptop (`1200px–1599px`, card + input + submit fit in one viewport)**, and **27" 2K desktop (`≥ 1600px`, scaled spacing/typography so the viewport feels balanced rather than sparse)**.
+   - Bottom/side dock `grid-template-columns` MUST always match the exact active tab count (`repeat(N, 1fr)`).
+10. **Anti-Fake-Memory Randomized Requeue Rule（反假记忆随机回炉原则）**:
+   - All mistake/retry queues across every practice module MUST re-insert missed items at a **randomized spacing window (4–9 items later, bounded by remaining queue length)** rather than a fixed 2-or-3-item offset, to prevent short-term echo / fake memory.
 
 ## 4. Collaboration & Proactive Partner Mindset
 - **先商量、共谋划，确认后再执行（Discuss & Co-Plan Before Acting）**: 每当用户提出新的想法、需求、功能优化、内容或样式调整时，**不要直接修改文件或执行部署**；先简明讨论方案并主动提出优化建议或替代思路，等用户明确确认（「可以 / 确认 / 就这么干 / 直接做」）后再动手执行。（纯问答、只读排查或用户明确指示直接执行的步骤除外。）

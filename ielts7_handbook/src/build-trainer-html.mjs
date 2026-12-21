@@ -1939,6 +1939,16 @@ const htmlTemplate = `<!DOCTYPE html>
       .cb-sent { font-size: 16px; line-height: 2.0; padding: 11px 10px; }
       .cb-blank-input { font-size: 16px; min-width: 70px; }
     }
+    @media (min-width: 1600px) {
+      .train-card, .cb-card { padding: 24px 26px; }
+      .prompt-stage { padding: 26px 20px; margin-bottom: 16px; }
+      .prompt-word { font-size: 36px; }
+      .prompt-meaning { font-size: 22px; }
+      .answer-input { min-height: 54px; font-size: 18px; }
+      .cb-sent { font-size: 21px; line-height: 2.1; padding: 20px 22px; }
+      .cb-blank-input { font-size: 20px; min-width: 92px; }
+      .btn, .audio-btn, .cb-play-btn { min-height: 44px; font-size: 15px; }
+    }
     .mob-kpi-toggle { display: none; }
     .dp-mob-summary { display: none; }
     .daily-plan-bar {
@@ -13385,6 +13395,13 @@ const CLIENT_SCRIPT = String.raw`
         });
       }
 
+      function cbRandomRequeueOffset(len) {
+        if (len <= 1) return len;
+        const lo = Math.min(4, len);
+        const hi = Math.min(9, len);
+        return lo + Math.floor(Math.random() * (hi - lo + 1));
+      }
+
       function rebuildCbQueue() {
         const cleared = getCbClearedSet();
         const chapters = (cbDataset && Array.isArray(cbDataset.completedChapters)) ? cbDataset.completedChapters : [];
@@ -13540,15 +13557,15 @@ const CLIENT_SCRIPT = String.raw`
             markDirtyAndSync();
             updateCbPoolCounts();
           } else {
-            // Re-queue 2 slots later
+            // Re-queue randomly 4–9 items later to avoid short-term echo memory
             cbQueue = cbQueue.filter(x => x.id !== item.id);
-            cbQueue.splice(Math.min(2, cbQueue.length), 0, item);
+            cbQueue.splice(cbRandomRequeueOffset(cbQueue.length), 0, item);
           }
           document.getElementById('cbReplayBtn').addEventListener('click', () => playCamBlankAudio(item));
           document.getElementById('cbRequeueBtn').addEventListener('click', () => {
             appState.camBlankCleared = (appState.camBlankCleared || []).filter(id => id !== item.id);
             appState.camBlankResetAt = Date.now();
-            if (!cbQueue.some(x => x.id === item.id)) cbQueue.splice(Math.min(2, cbQueue.length), 0, item);
+            if (!cbQueue.some(x => x.id === item.id)) cbQueue.splice(cbRandomRequeueOffset(cbQueue.length), 0, item);
             markDirtyAndSync();
             advanceCb();
           });

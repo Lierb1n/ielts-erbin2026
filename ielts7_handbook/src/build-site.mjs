@@ -675,17 +675,25 @@ const APPLE_LIQUID_GLASS_STYLE = `
 
     @media (min-width: 1280px) {
       .app-shell {
-        max-width: 1360px !important;
+        max-width: 1180px !important;
         padding-left: 20px;
         padding-right: 20px;
       }
 
       .shell {
-        max-width: 1360px !important;
+        max-width: 1180px !important;
       }
 
       body.alg-hub-page .shell {
         max-width: 1080px !important;
+      }
+    }
+
+    @media (min-width: 1600px) {
+      .app-shell,
+      .shell {
+        max-width: 1520px !important;
+        padding-top: 18px;
       }
     }
 
@@ -778,7 +786,7 @@ const APPLE_LIQUID_GLASS_STYLE = `
         padding: 5px;
         border-radius: 999px;
         display: grid;
-        grid-template-columns: repeat(5, 1fr);
+        grid-template-columns: repeat(4, 1fr);
         gap: 3px;
         align-items: center;
         will-change: transform;
