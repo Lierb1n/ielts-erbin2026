@@ -980,7 +980,9 @@ export const WORD_IPA = {
   'replicate': '/ˈreplɪkeɪt/',
   'commodity': '/kəˈmɒdəti/',
   'ambient': '/ˈæmbiənt/',
-  'dysentery': '/ˈdɪsəntri/'
+  'dysentery': '/ˈdɪsəntri/',
+  'avenue': '/ˈævənjuː/',
+  'pianist': '/ˈpiːənɪst/'
 };
 
 export function getIpa(wordStr = '') {
