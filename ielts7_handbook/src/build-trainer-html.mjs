@@ -6354,6 +6354,19 @@ const CLIENT_SCRIPT = String.raw`
       let cachedVoices = [];
       let audioLoadTimer = null;
       let autoPlayBlockedNotified = false;
+      let autoSpeakVocab = (() => {
+        try { return localStorage.getItem('ielts7_vocab_autospeak') !== '0'; } catch { return true; }
+      })();
+      let lastAutoSpokenRecogId = null;
+
+      function toggleAutoSpeakVocab() {
+        autoSpeakVocab = !autoSpeakVocab;
+        try { localStorage.setItem('ielts7_vocab_autospeak', autoSpeakVocab ? '1' : '0'); } catch {}
+        document.querySelectorAll('#btnToggleAutoSpeak, #btnRecogAutoSpeak').forEach(b => {
+          b.textContent = autoSpeakVocab ? '🔊 自动读音：开' : '🔇 自动读音：关';
+        });
+        showToast(autoSpeakVocab ? '🔊 已开启背单词自动读音' : '🔇 已关闭背单词自动读音');
+      }
 
       const MAX_AUDIO_CACHE = 30;
       const audioBlobCache = new Map(); // cacheKey -> blobUrl
@@ -8812,6 +8825,7 @@ const CLIENT_SCRIPT = String.raw`
             '<div class="audio-row">' +
               '<button type="button" class="audio-btn" id="btnSpeakMain" data-speak="' + esc(activeSpeech) + '" data-speak-repeat="1">🔊 朗读发音</button>' +
               '<button type="button" class="audio-btn" id="btnSpeakSlow" data-speak="' + esc(activeSpeech) + '" data-speak-rate="0.75" data-speak-repeat="1">🐢 0.75x 慢速</button>' +
+              '<button type="button" class="audio-btn" id="btnToggleAutoSpeak">' + (autoSpeakVocab ? '🔊 自动读音：开' : '🔇 自动读音：关') + '</button>' +
             '</div>';
         } else {
           const maskedMeaning = currentInflection
@@ -8826,6 +8840,7 @@ const CLIENT_SCRIPT = String.raw`
               '<button type="button" class="audio-btn hero-audio" id="btnSpeakMain" data-speak="' + esc(activeSpeech) + '" data-speak-repeat="2">🔊 <span class="mob-hide">播放</span>读<span class="mob-hide">音 (</span>2遍<span class="mob-hide">)</span></button>' +
               '<button type="button" class="audio-btn" id="btnSpeakOnce" data-speak="' + esc(activeSpeech) + '" data-speak-repeat="1">🔁 <span class="mob-hide">重播 </span>1<span class="mob-hide"> </span>遍</button>' +
               '<button type="button" class="audio-btn" id="btnSpeakSlow" data-speak="' + esc(activeSpeech) + '" data-speak-rate="0.75" data-speak-repeat="1">🐢 0.75x<span class="mob-hide"> 慢速</span></button>' +
+              '<button type="button" class="audio-btn" id="btnToggleAutoSpeak">' + (autoSpeakVocab ? '🔊 自动读音：开' : '🔇 自动读音：关') + '</button>' +
             '</div>' +
             '<div id="hintContainer"></div>';
         }
@@ -8895,8 +8910,11 @@ const CLIENT_SCRIPT = String.raw`
           if (nextGrpWord && nextGrpWord.speechText) preloadEnglishAudio(nextGrpWord.speechText);
         }
 
-        if (currentQType !== 'en2zh' && autoSpeakAllowed) {
-          playEnglishAudio(activeSpeech, { repeat: 2, btn: btnMain, isAuto: true });
+        const btnAutoToggle = document.getElementById('btnToggleAutoSpeak');
+        if (btnAutoToggle) btnAutoToggle.addEventListener('click', toggleAutoSpeakVocab);
+
+        if (autoSpeakAllowed && autoSpeakVocab) {
+          playEnglishAudio(activeSpeech, { repeat: currentQType === 'en2zh' ? 1 : 2, btn: btnMain, isAuto: true });
         }
 
         if (window.innerWidth > 720) inp.focus();
@@ -10708,8 +10726,9 @@ const CLIENT_SCRIPT = String.raw`
           }
           gs.stage = 'recognize';
           recogRevealed = false;
+          lastAutoSpokenRecogId = null;
           markDirtyAndSync();
-          renderGroupSprintUi();
+          renderGroupSprintUi(true);
         };
         document.getElementById('btnGsStartRecog').addEventListener('click', startFn);
         document.getElementById('btnGsStartRecogBottom').addEventListener('click', startFn);
@@ -10733,7 +10752,7 @@ const CLIENT_SCRIPT = String.raw`
         bindReviewGateBanner(pane);
       }
 
-      function renderGroupRecognizePane() {
+      function renderGroupRecognizePane(autoSpeak = false) {
         const pane = document.getElementById('vocabGroupRecognizePane');
         if (!pane) return;
         const gs = appState.groupSprint || normalizeGroupSprint(appState);
@@ -10752,9 +10771,10 @@ const CLIENT_SCRIPT = String.raw`
             initGroupQuizQueue(gs);
             gs.stage = 'quiz';
             recogRevealed = false;
+            lastAutoSpokenRecogId = null;
             markDirtyAndSync();
             showToast('⚡ 认读完成！进入 ③ 随机看英写中 / 看中写英验收（' + activeIds.length + ' 词）');
-            renderGroupSprintUi();
+            renderGroupSprintUi(true);
             return;
           }
           gs.recogQueue = shuffleArrayCopy(rem);
@@ -10789,6 +10809,7 @@ const CLIENT_SCRIPT = String.raw`
               '<div class="audio-row">' +
                 '<button type="button" class="audio-btn" id="btnRecogSpeak" data-speak="' + esc(w.speechText) + '" data-speak-repeat="1">🔊 朗读发音</button>' +
                 '<button type="button" class="audio-btn" id="btnRecogSlow" data-speak="' + esc(w.speechText) + '" data-speak-rate="0.75" data-speak-repeat="1">🐢 0.75x 慢速</button>' +
+                '<button type="button" class="audio-btn" id="btnRecogAutoSpeak">' + (autoSpeakVocab ? '🔊 自动读音：开' : '🔇 自动读音：关') + '</button>' +
               '</div>' +
             '</div>' +
             (!recogRevealed
@@ -10820,13 +10841,24 @@ const CLIENT_SCRIPT = String.raw`
           '</article>';
 
         preloadEnglishAudio(w.speechText);
+        const nextRecogWord = gs.recogQueue[1] ? wordById.get(gs.recogQueue[1]) : null;
+        if (nextRecogWord && nextRecogWord.speechText) preloadEnglishAudio(nextRecogWord.speechText);
+
+        const recogAutoBtn = document.getElementById('btnRecogAutoSpeak');
+        if (recogAutoBtn) recogAutoBtn.addEventListener('click', toggleAutoSpeakVocab);
+
+        if (!recogRevealed && autoSpeak && autoSpeakVocab && lastAutoSpokenRecogId !== w.id) {
+          lastAutoSpokenRecogId = w.id;
+          playEnglishAudio(w.speechText, { repeat: 1, btn: document.getElementById('btnRecogSpeak'), isAuto: true });
+        }
 
         const advanceRecog = () => {
           const curId = gs.recogQueue.shift();
           if (curId && !gs.recogDoneIds.includes(curId)) gs.recogDoneIds.push(curId);
           recogRevealed = false;
+          lastAutoSpokenRecogId = null;
           markDirtyAndSync();
-          renderGroupSprintUi();
+          renderGroupSprintUi(true);
         };
 
         const knownBtn = document.getElementById('btnRecogKnown');
@@ -10938,11 +10970,12 @@ const CLIENT_SCRIPT = String.raw`
           }
         }
         gs.stage = nextStage;
+        lastAutoSpokenRecogId = null;
         markDirtyAndSync();
-        renderGroupSprintUi();
+        renderGroupSprintUi(true);
       });
 
-      function renderGroupSprintUi() {
+      function renderGroupSprintUi(autoSpeak = false) {
         const gs = appState.groupSprint || normalizeGroupSprint(appState);
         const barEl = document.getElementById('vocabGroupBar');
         const prevEl = document.getElementById('vocabGroupPreviewPane');
@@ -10974,14 +11007,14 @@ const CLIENT_SCRIPT = String.raw`
           if (recogEl) recogEl.classList.remove('hidden');
           if (doneEl) doneEl.classList.add('hidden');
           if (drillPane) drillPane.classList.add('hidden');
-          renderGroupRecognizePane();
+          renderGroupRecognizePane(autoSpeak);
         } else if (gs.stage === 'quiz') {
           if (barEl) barEl.classList.add('hidden');
           if (prevEl) prevEl.classList.add('hidden');
           if (recogEl) recogEl.classList.add('hidden');
           if (doneEl) doneEl.classList.add('hidden');
           if (drillPane) drillPane.classList.remove('hidden');
-          pickNextVocabCard(false);
+          pickNextVocabCard(autoSpeak);
         } else {
           if (prevEl) prevEl.classList.add('hidden');
           if (recogEl) recogEl.classList.add('hidden');
