@@ -13467,6 +13467,7 @@ const CLIENT_SCRIPT = String.raw`
           if (rb) rb.addEventListener('click', () => {
             const ids = new Set(cbPoolItems(cbPool).map(x => x.id));
             appState.camBlankCleared = (appState.camBlankCleared || []).filter(id => !ids.has(id));
+            appState.camBlankResetAt = Date.now();
             markDirtyAndSync();
             cbCurrent = null; cbRevealed = false; rebuildCbQueue(); renderCbCard(true);
           });
@@ -13546,6 +13547,7 @@ const CLIENT_SCRIPT = String.raw`
           document.getElementById('cbReplayBtn').addEventListener('click', () => playCamBlankAudio(item));
           document.getElementById('cbRequeueBtn').addEventListener('click', () => {
             appState.camBlankCleared = (appState.camBlankCleared || []).filter(id => id !== item.id);
+            appState.camBlankResetAt = Date.now();
             if (!cbQueue.some(x => x.id === item.id)) cbQueue.splice(Math.min(2, cbQueue.length), 0, item);
             markDirtyAndSync();
             advanceCb();
@@ -13601,6 +13603,16 @@ const CLIENT_SCRIPT = String.raw`
             const card = document.getElementById('cbCard');
             if (card) card.innerHTML = '<div class="cb-done-box">无法加载错句库，请检查网络或刷新重试。</div>';
           });
+      }
+
+      function refreshCamBlankAfterSync() {
+        updateCbPoolCounts();
+        if (!cbDataset) return;
+        rebuildCbQueue();
+        if (activeTab === 'listening' && !cbRevealed && (!cbCurrent || getCbClearedSet().has(cbCurrent.id))) {
+          cbCurrent = cbQueue[0] || null;
+          renderCbCard(false);
+        }
       }
 
       window.addEventListener('hashchange', () => {
@@ -17470,6 +17482,7 @@ const CLIENT_SCRIPT = String.raw`
         renderBtUpgradeDrawer();
         refreshReadingVocabUi();
         renderParaGlossaryDrawer();
+        if (typeof refreshCamBlankAfterSync === 'function') refreshCamBlankAfterSync();
         syncAiCfgInputs();
         if (appState.aiConfig && appState.aiConfig.apiKey) {
           setAiStatus('☁️ 已同步 API 配置（模型：' + appState.aiConfig.model + '），可直接随机抽词生成', 'ok');

@@ -910,6 +910,20 @@ export function createSharedSyncMergeScript() {
       outTodayReviewIds = unionStrings(lRevIds, []);
     }
 
+    var lCbReset = Number(l.camBlankResetAt || 0);
+    var rCbReset = Number(r.camBlankResetAt || 0);
+    var lCbCleared = Array.isArray(l.camBlankCleared) ? l.camBlankCleared : [];
+    var rCbCleared = Array.isArray(r.camBlankCleared) ? r.camBlankCleared : [];
+    var outCamBlankResetAt = Math.max(lCbReset, rCbReset);
+    var outCamBlankCleared = [];
+    if (rCbReset > lCbReset) {
+      outCamBlankCleared = unionStrings(rCbCleared, []);
+    } else if (lCbReset > rCbReset) {
+      outCamBlankCleared = unionStrings(lCbCleared, []);
+    } else {
+      outCamBlankCleared = unionStrings(lCbCleared, rCbCleared);
+    }
+
     var outVocabTs = Math.max(lVocabTs, rVocabTs);
     var outCheckTs = Math.max(lCheckTs, rCheckTs);
     var outUpdated = Math.max(lUpdated, rUpdated, outVocabTs, outCheckTs);
@@ -943,6 +957,8 @@ export function createSharedSyncMergeScript() {
       readingStats: mergeReadingStats(l.readingStats, r.readingStats, rVocabNewer),
       aiConfig: mergeAiConfig(l.aiConfig, r.aiConfig, rVocabNewer),
       listeningStats: mergeSimpleStats(l.listeningStats, r.listeningStats, rVocabNewer, false),
+      camBlankCleared: outCamBlankCleared,
+      camBlankResetAt: outCamBlankResetAt,
       paraphraseStats: mergeSimpleStats(l.paraphraseStats, r.paraphraseStats, rVocabNewer, false),
       speakingNotes: outSpNotes,
       customZhSynonyms: outSyns,

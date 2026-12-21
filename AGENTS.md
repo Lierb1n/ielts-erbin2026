@@ -74,6 +74,8 @@
    - Every free-writing `<textarea>` or `<input>` anywhere in the app (daily check-in, homework, sentence translations, speaking drafts, intensive reading notes) **MUST** persist to `fullState`, merge cleanly in `ielts7_handbook/src/sync-client.mjs`, auto-save with ~400ms debounce on `input` + immediate save on `change`, and flush via `keepalive` on tab hide/close so users can stop mid-sentence on one device and seamlessly resume on another.
 2. **Mandatory Submission Export (Word & PDF)**:
    - Every free-writing daily check-in or homework module **MUST** include **📄 导出 Word (`.docx`)** and **🖨️ 导出 PDF** buttons exporting clean prompts and user answers for submission.
+3. **Mandatory 3-Device Sync Whitelist Audit for Every New Module/Field**:
+   - Whenever adding any new practice module, progress counter, or `appState` field in any page, **MUST** immediately register its merge logic inside `ielts7_handbook/src/sync-client.mjs` (`mergeStatesCore`, handling both additive progress union and reset timestamps so resets never resurrect) AND wire its UI refresh hook after cloud pull before deploying. Never ship a new feature without verifying end-to-end 3-device progress sync.
 
 ## 8. Feishu Cloud Doc Native Rich-Text & Mobile Formatting Rule
 1. **Zero Raw Markdown Symbols**:
