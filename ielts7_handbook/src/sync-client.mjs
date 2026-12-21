@@ -924,6 +924,20 @@ export function createSharedSyncMergeScript() {
       outCamBlankCleared = unionStrings(lCbCleared, rCbCleared);
     }
 
+    var lRmReset = Number(l.readingMistakeResetAt || 0);
+    var rRmReset = Number(r.readingMistakeResetAt || 0);
+    var lRmCleared = Array.isArray(l.readingMistakeCleared) ? l.readingMistakeCleared : [];
+    var rRmCleared = Array.isArray(r.readingMistakeCleared) ? r.readingMistakeCleared : [];
+    var outRmResetAt = Math.max(lRmReset, rRmReset);
+    var outRmCleared = [];
+    if (rRmReset > lRmReset) {
+      outRmCleared = unionStrings(rRmCleared, []);
+    } else if (lRmReset > rRmReset) {
+      outRmCleared = unionStrings(lRmCleared, []);
+    } else {
+      outRmCleared = unionStrings(lRmCleared, rRmCleared);
+    }
+
     var outVocabTs = Math.max(lVocabTs, rVocabTs);
     var outCheckTs = Math.max(lCheckTs, rCheckTs);
     var outUpdated = Math.max(lUpdated, rUpdated, outVocabTs, outCheckTs);
@@ -959,6 +973,8 @@ export function createSharedSyncMergeScript() {
       listeningStats: mergeSimpleStats(l.listeningStats, r.listeningStats, rVocabNewer, false),
       camBlankCleared: outCamBlankCleared,
       camBlankResetAt: outCamBlankResetAt,
+      readingMistakeCleared: outRmCleared,
+      readingMistakeResetAt: outRmResetAt,
       paraphraseStats: mergeSimpleStats(l.paraphraseStats, r.paraphraseStats, rVocabNewer, false),
       speakingNotes: outSpNotes,
       customZhSynonyms: outSyns,
