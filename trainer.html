@@ -685,6 +685,47 @@
       display: inline-block;
     }
 
+    .hint-box-en2zh {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: normal;
+      line-height: 1.55;
+      color: var(--ink);
+      text-align: left;
+      width: min(100%, 580px);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 12px auto 0;
+      padding: 10px 14px;
+    }
+
+    .hint-box-en2zh .hint-step {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hint-box-en2zh .hint-step-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--violet);
+      background: rgba(124, 58, 237, 0.12);
+      border-radius: 999px;
+      padding: 1px 7px;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 1600px) {
+      .hint-box-en2zh {
+        width: min(100%, 680px);
+        font-size: 15px;
+        padding: 12px 16px;
+      }
+    }
+
     /* Input & Action Buttons (16px+ prevents iPhone zoom) */
     .answer-form {
       display: flex;
@@ -7612,6 +7653,12 @@
           stat.wrongStreak = 0;
           stat.retryStep = 0;
           if (!appState.todayNewIds.includes(w.id)) appState.todayNewIds.push(w.id);
+        } else if (isCorrect && opts.usedHint) {
+          // Used hint: pass current card without advancing SRS level (re-test in 1 day)
+          stat.srsLevel = Number(stat.srsLevel || 0);
+          stat.lastReviewedAt = now;
+          stat.nextReviewAt = now + DAY_MS;
+          if (!appState.todayReviewIds.includes(w.id)) appState.todayReviewIds.push(w.id);
         } else if (isCorrect) {
           const nextLv = Math.min(SRS_INTERVAL_DAYS.length, Math.max(1, Number(stat.srsLevel || 0) + 1));
           const days = SRS_INTERVAL_DAYS[nextLv - 1] || 30;
@@ -9797,6 +9844,32 @@
         return parts.length + '词短语 · ' + skel;
       }
 
+      function buildEn2ZhHint(wordObj, level) {
+        const steps = [];
+        const colloc = String((wordObj && wordObj.collocation) || '').trim();
+        const exEn = String((wordObj && wordObj.example_en) || '').trim();
+        if (colloc) steps.push({ label: '搭配词组', text: colloc });
+        if (exEn) steps.push({ label: '英文例句', text: exEn });
+        if (!steps.length) {
+          return {
+            html: '<div class="hint-box hint-box-en2zh"><span class="hint-step"><span class="hint-step-tag">提示</span><span>暂无搭配词组或英文例句，可先尝试猜义或跳过看答案</span></span></div>',
+            shownLevel: 0,
+            maxLevel: 0,
+            hasMore: false
+          };
+        }
+        const shownLevel = Math.min(steps.length, Math.max(1, Number(level || 1)));
+        const rows = steps.slice(0, shownLevel).map(s =>
+          '<div class="hint-step"><span class="hint-step-tag">' + esc(s.label) + '</span><span>' + esc(s.text) + '</span></div>'
+        ).join('');
+        return {
+          html: '<div class="hint-box hint-box-en2zh">' + rows + '</div>',
+          shownLevel,
+          maxLevel: steps.length,
+          hasMore: shownLevel < steps.length
+        };
+      }
+
       // Confused Pairs Tracker & Sniper Queue
       const PAIR_KIND_LABELS = {
         synonym: '近义串词',
@@ -10691,7 +10764,8 @@
               '<button type="button" class="audio-btn" id="btnSpeakMain" data-speak="' + esc(activeSpeech) + '" data-speak-repeat="1">🔊 朗读发音</button>' +
               '<button type="button" class="audio-btn" id="btnSpeakSlow" data-speak="' + esc(activeSpeech) + '" data-speak-rate="0.75" data-speak-repeat="1">🐢 0.75x 慢速</button>' +
               '<button type="button" class="audio-btn" id="btnToggleAutoSpeak">' + (autoSpeakVocab ? '🔊 自动读音：开' : '🔇 自动读音：关') + '</button>' +
-            '</div>';
+            '</div>' +
+            '<div id="hintContainer"></div>';
         } else {
           const maskedMeaning = currentInflection
             ? maskMeaningForZh2En(maskMeaningForZh2En(w.meaning, w), { ...w, word: activeForm, accepted: currentInflection.accepted })
@@ -10750,7 +10824,12 @@
         }
 
         document.getElementById('vocabForm').classList.remove('hidden');
-        document.getElementById('btnHint').classList.toggle('hidden', currentQType === 'en2zh');
+        const _hintBtn = document.getElementById('btnHint');
+        if (_hintBtn) {
+          _hintBtn.classList.remove('hidden');
+          _hintBtn.disabled = false;
+          _hintBtn.textContent = currentQType === 'en2zh' ? '💡 提示（搭配 / 例句）' : '💡 提示首字母与词长';
+        }
         const groupSlashBtn = document.getElementById('btnGroupSlashCard');
         if (groupSlashBtn) {
           disarmSlashButton(groupSlashBtn, '⚡ 太熟斩词');
@@ -10915,7 +10994,7 @@
 
         saveWordStat(w, stat);
         if (isCorrect) {
-          recordWordSrsOutcome(w, true, { isNewLearn: prevStatus === 'new' });
+          recordWordSrsOutcome(w, true, { isNewLearn: prevStatus === 'new', usedHint });
         } else if (!softMiss && !(prevStatus === 'mastered' && minorSlip)) {
           recordWordSrsOutcome(w, false);
         }
@@ -11519,6 +11598,7 @@
           let outcome = null;
           let todayRes = null;
           let dueRes = null;
+          const usedHintThisTurn = hintLevel > 0;
           if (inGroupQuiz) {
             lastAttemptRollback = { wordId: w.id, prevStatus: getWordStatus(w), prevStat: { ...getWordStat(w) } };
             const gRes = recordGroupQuizOutcome(w.id, evalRes.hit);
@@ -11539,13 +11619,13 @@
             }
           } else if (inDue) {
             lastAttemptRollback = { wordId: w.id, prevStatus: getWordStatus(w), prevStat: { ...getWordStat(w) } };
-            dueRes = recordDueReviewOutcome(w.id, evalRes.hit, { isSpelling: false, usedHint: false });
+            dueRes = recordDueReviewOutcome(w.id, evalRes.hit, { isSpelling: false, usedHint: usedHintThisTurn });
             outcome = dueRes.outcome || null;
             if (dueRes.finished) {
               showToast('🏆 本批复习已完成！');
             }
           } else {
-            outcome = applyMasteryOutcome(w, { isCorrect: evalRes.hit, isSpelling: false, usedHint: false });
+            outcome = applyMasteryOutcome(w, { isCorrect: evalRes.hit, isSpelling: false, usedHint: usedHintThisTurn });
             if (dateRound.active) {
               if (evalRes.hit) markCurrentRoundWordPassed(w.id);
               else requeueCurrentRoundWord(w.id);
@@ -11556,13 +11636,17 @@
             ? (todayRes.cleared ? '🎉 今日该词已过关并清除！' : ('✅ 通过 (' + todayRes.passedStage + '/' + todayRes.targetStages + ') · 全池随机继续'))
             : '';
           const shouldAutoNext = Boolean(
-            (inToday && evalRes.hit && appState.todayReview && appState.todayReview.autoNextOnRight) ||
-            (inDue && evalRes.hit && getDueSession().autoNextOnRight)
+            !usedHintThisTurn && (
+              (inToday && evalRes.hit && appState.todayReview && appState.todayReview.autoNextOnRight) ||
+              (inDue && evalRes.hit && getDueSession().autoNextOnRight)
+            )
           );
           const vHtml = evalRes.hit
             ? buildCompactStatusBanner({
                 tone: 'ok',
-                lead: inToday ? (todayOkLead + (shouldAutoNext ? ' · ⏩ 自动下一题' : '')) : (inCheckpoint ? '✅ 回炉通过 · 稳固保留 🟢 已掌握' : (evalRes.customHit ? '✅ 已记住你的近义表达' : (evalRes.synonymHit ? '✅ 同义语义命中' : '✅ 命中核心语义'))),
+                lead: usedHintThisTurn
+                  ? '✅ 答对（用了提示 · 遗忘曲线暂不升级，1 天后再测）'
+                  : (inToday ? (todayOkLead + (shouldAutoNext ? ' · ⏩ 自动下一题' : '')) : (inCheckpoint ? '✅ 回炉通过 · 稳固保留 🟢 已掌握' : (evalRes.customHit ? '✅ 已记住你的近义表达' : (evalRes.synonymHit ? '✅ 同义语义命中' : '✅ 命中核心语义')))),
                 rightText: '你的回答：' + userVal.trim(),
                 outcome
               })
@@ -11953,8 +12037,25 @@
         });
       }
       document.getElementById('btnHint').addEventListener('click', () => {
-        hintLevel = Math.min(2, hintLevel + 1);
         const hc = document.getElementById('hintContainer');
+        const btn = document.getElementById('btnHint');
+        if (currentQType === 'en2zh') {
+          if (!hc || !currentCard) return;
+          const res = buildEn2ZhHint(currentCard, hintLevel + 1);
+          hintLevel = res.shownLevel;
+          hc.innerHTML = res.html;
+          if (btn) {
+            if (res.hasMore) {
+              btn.textContent = '💡 再看英文例句';
+              btn.disabled = false;
+            } else {
+              btn.textContent = res.maxLevel === 0 ? '暂无提示' : '✅ 已显示全部提示';
+              btn.disabled = true;
+            }
+          }
+          return;
+        }
+        hintLevel = Math.min(2, hintLevel + 1);
         if (hc && currentCard) {
           const hintTarget = currentInflection ? currentInflection.form : currentCard.word;
           hc.innerHTML = '<div class="hint-box">' + esc(buildWordHint(hintTarget, hintLevel)) + '</div>';
