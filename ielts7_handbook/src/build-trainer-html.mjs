@@ -7283,7 +7283,7 @@ const CLIENT_SCRIPT = String.raw`
       function normalizeSpellStr(raw) {
         return String(raw || '')
           .trim()
-          .replace(/[’‘ʼ´\\x60]/g, "'")
+          .replace(/[’‘ʼ´\x60]/g, "'")
           .replace(/[–—−]/g, '-')
           .replace(/[“”]/g, '"')
           .replace(/\s+/g, ' ');
