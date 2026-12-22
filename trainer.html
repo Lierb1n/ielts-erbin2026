@@ -10672,9 +10672,8 @@
         const showQuickIcons = isDueReviewActive() || isGroupQuizActive();
         if (quickSettingsBtn) quickSettingsBtn.classList.toggle('hidden', !showQuickIcons);
         if (quickOverviewBtn) {
-          quickOverviewBtn.classList.toggle('hidden', !showQuickIcons);
-          if (isDueReviewActive()) quickOverviewBtn.title = '返回复习总览';
-          else if (isGroupQuizActive()) quickOverviewBtn.title = '返回本组词表';
+          quickOverviewBtn.classList.toggle('hidden', !isGroupQuizActive());
+          if (isGroupQuizActive()) quickOverviewBtn.title = '返回本组词表';
         }
 
         const activeForm = currentInflection ? currentInflection.form : w.word;
@@ -13635,18 +13634,17 @@
         const isWeakScope = dueSession.reviewScope === 'weak';
         const poolWords = isWeakScope ? getWeakReviewWords() : plan.dueWords;
         if (!poolWords.length) {
-          dueSession.stage = 'overview';
+          dueSession.stage = 'done';
           dueSession.queue = [];
           dueSession.updatedAt = Date.now();
           markDirtyAndSync();
           renderDueReviewUi();
-          showToast(isWeakScope ? '🎉 当前没有需要攻克的遗忘或重灾区词！' : '🎉 当前没有到期待复习的词了！');
+          showToast(isWeakScope ? '🎉 当前没有需要攻克的遗忘或重灾区词！' : '🎉 今日到期待测已全部清零！');
           return;
         }
-        const batchCap = maxBatch || (isWeakScope ? Math.min(40, poolWords.length) : (plan.remainingToGoal > 0 ? Math.min(40, Math.max(10, plan.remainingToGoal)) : 30));
-        const picked = poolWords.slice(0, batchCap).map(w => w.id);
+        const picked = maxBatch ? poolWords.slice(0, maxBatch).map(w => w.id) : poolWords.map(w => w.id);
         dueSession.stage = 'quiz';
-        dueSession.queue = shuffleWithFamilySpacing(picked);
+        dueSession.queue = picked;
         dueSession.passedIds = [];
         dueSession.missedIds = [];
         dueSession.totalTarget = picked.length;
@@ -13704,8 +13702,7 @@
           dueSession.queue.splice(insertAt, 0, wordId);
         }
         const finished = dueSession.queue.length === 0;
-        if (finished) dueSession.stage = 'done';
-        else if (dueSession.stage === 'done') dueSession.stage = 'quiz';
+        if (dueSession.stage === 'done' && !finished) dueSession.stage = 'quiz';
         dueSession.updatedAt = Date.now();
         markDirtyAndSync();
         updateKPIs();
@@ -13922,29 +13919,48 @@
           if (done) done.classList.add('hidden');
           return;
         }
-        if (dueSession.stage === 'quiz' && dueSession.queue.length > 0) {
+        if (dueSession.stage === 'quiz' && (dueSession.queue.length > 0 || cardSubmitted)) {
           if (bar) bar.classList.add('hidden');
           if (over) over.classList.add('hidden');
           if (done) done.classList.add('hidden');
           if (filterWrap) filterWrap.classList.add('hidden');
           if (drillPane) drillPane.classList.remove('hidden');
           renderDueHeaderBar();
-          if (!currentCard || (!cardSubmitted && currentCard.id !== dueSession.queue[0])) {
+          if (!currentCard || (!cardSubmitted && dueSession.queue.length > 0 && currentCard.id !== dueSession.queue[0])) {
             pickNextVocabCard(autoSpeak);
           }
-        } else if (dueSession.stage === 'done') {
+        } else if (dueSession.stage === 'done' && !cardSubmitted) {
           if (bar) bar.classList.add('hidden');
           if (over) over.classList.add('hidden');
           if (done) done.classList.remove('hidden');
           if (drillPane) drillPane.classList.add('hidden');
           renderDueDonePane();
         } else {
-          dueSession.stage = 'overview';
-          if (bar) bar.classList.add('hidden');
-          if (over) over.classList.remove('hidden');
-          if (done) done.classList.add('hidden');
-          if (drillPane) drillPane.classList.add('hidden');
-          renderDueOverviewPane();
+          const isWeakScope = dueSession.reviewScope === 'weak';
+          const poolWords = isWeakScope ? getWeakReviewWords() : getDailyPlanStats().dueWords;
+          if (poolWords.length > 0) {
+            dueSession.stage = 'quiz';
+            dueSession.queue = poolWords.map(w => w.id);
+            dueSession.totalTarget = dueSession.queue.length;
+            dueSession.passedIds = [];
+            dueSession.missedIds = [];
+            if (bar) bar.classList.add('hidden');
+            if (over) over.classList.add('hidden');
+            if (done) done.classList.add('hidden');
+            if (filterWrap) filterWrap.classList.add('hidden');
+            if (drillPane) drillPane.classList.remove('hidden');
+            renderDueHeaderBar();
+            if (!currentCard || (!cardSubmitted && currentCard.id !== dueSession.queue[0])) {
+              pickNextVocabCard(autoSpeak);
+            }
+          } else {
+            dueSession.stage = 'done';
+            if (bar) bar.classList.add('hidden');
+            if (over) over.classList.add('hidden');
+            if (done) done.classList.remove('hidden');
+            if (drillPane) drillPane.classList.add('hidden');
+            renderDueDonePane();
+          }
         }
       }
 
@@ -15035,9 +15051,11 @@
         appState.backlogFlattenedAt = now;
         if (appState.dueReview) {
           appState.dueReview.queue = [];
-          appState.dueReview.stage = 'overview';
+          appState.dueReview.stage = 'quiz';
           appState.dueReview.updatedAt = now;
         }
+        currentCard = null;
+        cardSubmitted = false;
         markDirtyAndSync();
         updateKPIs();
         renderDailyPlanBar();
