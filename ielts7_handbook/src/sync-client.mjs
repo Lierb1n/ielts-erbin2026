@@ -988,6 +988,7 @@ export function createSharedSyncMergeScript() {
       todayReviewIds: outTodayReviewIds,
       dailyReviewRatio: [1, 2, 3].includes(Number(vocabPref.dailyReviewRatio)) ? Number(vocabPref.dailyReviewRatio) : ([1, 2, 3].includes(Number(vocabOther.dailyReviewRatio)) ? Number(vocabOther.dailyReviewRatio) : 3),
       dailyNewGoal: Math.max(10, Number(vocabPref.dailyNewGoal || vocabOther.dailyNewGoal || 20)),
+      backlogFlattenedAt: Math.max(Number(l.backlogFlattenedAt || 0), Number(r.backlogFlattenedAt || 0)),
       todayGateBypassDate: (l.todayGateBypassDate === outTodayDate || r.todayGateBypassDate === outTodayDate) ? outTodayDate : '',
       sentenceHistory: outSentHist
     };
