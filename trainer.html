@@ -4099,7 +4099,7 @@
               <button type="button" class="sync-btn primary" id="btnExportJson">💾 导出进度文件</button>
               <button type="button" class="sync-btn" id="btnImportJson">📥 导入进度文件</button>
               <button type="button" class="sync-btn" id="btnCopySync">📋 复制进度给反重力</button>
-              <button type="button" class="sync-btn" id="btnFlattenBacklog">🗓️ 展平积压欠账 (50词/天)</button>
+              <button type="button" class="sync-btn" id="btnFlattenBacklog">🗓️ 展平积压欠账 (60词/天)</button>
               <button type="button" class="sync-btn" id="btnBackupCheckUpdate">🔄 检查更新</button>
             </div>
           </div>
@@ -4128,7 +4128,7 @@
     <!-- MODULE 1: MIXED VOCABULARY TRAINER -->
     <section id="tabVocab">
       <div class="daily-plan-bar" id="dailyPlanBar"></div>
-      <div class="submode-bar" id="vocabSubBar">
+      <div class="submode-bar hidden" id="vocabSubBar">
         <button type="button" class="submode-btn active" data-vsub="due">⏰ 复习 <span class="cp-sub-badge" id="dueReviewSubBadge">0词</span></button>
         <button type="button" class="submode-btn" data-vsub="group">🎯 20词学新词</button>
       </div>
@@ -5946,6 +5946,7 @@
       todayReviewIds: outTodayReviewIds,
       dailyReviewRatio: [1, 2, 3].includes(Number(vocabPref.dailyReviewRatio)) ? Number(vocabPref.dailyReviewRatio) : ([1, 2, 3].includes(Number(vocabOther.dailyReviewRatio)) ? Number(vocabOther.dailyReviewRatio) : 3),
       dailyNewGoal: Math.max(10, Number(vocabPref.dailyNewGoal || vocabOther.dailyNewGoal || 20)),
+      backlogFlattenedAt: Math.max(Number(l.backlogFlattenedAt || 0), Number(r.backlogFlattenedAt || 0)),
       todayGateBypassDate: (l.todayGateBypassDate === outTodayDate || r.todayGateBypassDate === outTodayDate) ? outTodayDate : '',
       sentenceHistory: outSentHist
     };
@@ -10542,8 +10543,20 @@
         const streakBadge = document.getElementById('streakBadge');
         if (!streakBadge) return;
         streakBadge.classList.remove('is-warn');
-        if (isGroupQuizActive() || isCheckpointTestActive() || isTodayReviewActive() || isDueReviewActive()) {
+        if (isGroupQuizActive() || isCheckpointTestActive() || isTodayReviewActive()) {
           streakBadge.classList.add('hidden');
+        } else if (isDueReviewActive()) {
+          if ((st === 'starred' || st === 'forgotten') && stat.streak > 0) {
+            const targetLabel = st === 'starred' ? '脱离重灾区' : '晋级已掌握';
+            streakBadge.textContent = '🔥 升级进度 ' + stat.streak + '/2（再对' + Math.max(0, 2 - stat.streak) + '次' + targetLabel + '）';
+            streakBadge.classList.remove('hidden');
+          } else if (st === 'mastered' && stat.wrongStreak > 0) {
+            streakBadge.textContent = '🛡️ 待复核 (' + stat.wrongStreak + '/2) · 答对即稳固';
+            streakBadge.classList.add('is-warn');
+            streakBadge.classList.remove('hidden');
+          } else {
+            streakBadge.classList.add('hidden');
+          }
         } else if (st === 'mastered' && stat.wrongStreak > 0) {
           streakBadge.textContent = '🛡️ 待复核 (' + stat.wrongStreak + '/2) · 答对即稳固';
           streakBadge.classList.add('is-warn');
@@ -10808,7 +10821,7 @@
             stat.en2zhPassed += 1;
           }
 
-          if (prevStatus === 'starred' && stat.streak >= 2) {
+          if (prevStatus === 'starred' && !usedHint && stat.streak >= 2) {
             nextStatus = 'forgotten';
             stat.streak = 0;
             stat.spellStreak = 0;
@@ -10817,7 +10830,7 @@
             stat.retryStep = 0;
             transitionType = 'promote';
             transitionMsg = '🎉 连对 2 次！已移出 ☆重灾区 → 🔴 高频遗忘';
-          } else if (prevStatus === 'forgotten' && !usedHint && stat.streak >= 1) {
+          } else if (prevStatus === 'forgotten' && !usedHint && stat.streak >= 2) {
             nextStatus = 'mastered';
             stat.streak = 0;
             stat.spellStreak = 0;
@@ -10826,7 +10839,12 @@
             stat.retryStep = 0;
             stat.totalWrong = 0;
             transitionType = 'promote';
-            transitionMsg = '🏆 回答正确，已移入 🟢 已掌握！';
+            transitionMsg = '🏆 连对 2 次！已移出 🔴 高频遗忘 → 🟢 已掌握！';
+          } else if (!usedHint && (prevStatus === 'starred' || prevStatus === 'forgotten') && stat.streak === 1) {
+            transitionType = 'promote_step';
+            transitionMsg = prevStatus === 'starred'
+              ? '🔥 升级进度 1/2：再无提示答对 1 次即可脱离 ☆重灾区 → 🔴 遗忘'
+              : '🔥 升级进度 1/2：再无提示答对 1 次即可晋级 🟢 已掌握';
           } else if (prevStatus === 'new' && stat.streak >= 1) {
             nextStatus = 'mastered';
             stat.streak = 0;
@@ -13550,27 +13568,21 @@
         const bar = document.getElementById('dailyPlanBar');
         if (!bar) return;
         const plan = getDailyPlanStats();
-        const revDonePct = plan.reviewGoal ? Math.min(100, Math.round((plan.reviewCount / plan.reviewGoal) * 100)) : 100;
         bar.classList.toggle('is-mob-open', dailyPlanMobExpanded);
         bar.innerHTML =
           '<button type="button" class="dp-mob-summary" id="btnDpMobToggle" aria-expanded="' + (dailyPlanMobExpanded ? 'true' : 'false') + '">' +
-            '<span>📊 今日 新' + plan.newCount + '/' + plan.newGoal + ' · 复' + plan.reviewCount + '/' + plan.reviewGoal + ' · 1:' + plan.ratio + '</span>' +
+            '<span>📊 今日已复 ' + plan.reviewCount + ' 词 · 到期待测 ' + plan.dueCount + ' 词</span>' +
             '<span>' + (dailyPlanMobExpanded ? '▴' : '▾') + '</span>' +
           '</button>' +
           '<div class="dp-stats">' +
-            '<span>📊 今日配额</span>' +
-            '<span class="dp-pill is-new">🟢 新学 ' + plan.newCount + ' / ' + plan.newGoal + ' 词</span>' +
-            '<span class="dp-pill is-rev">🔁 复习 ' + plan.reviewCount + ' / ' + plan.reviewGoal + ' 词（' + revDonePct + '%）</span>' +
+            '<span>📊 复习进度</span>' +
+            '<span class="dp-pill is-rev">🔁 今日已复 ' + plan.reviewCount + ' 词</span>' +
             '<span class="dp-pill is-due">⏰ 到期待测 ' + plan.dueCount + ' 词</span>' +
           '</div>' +
           '<div class="dp-actions">' +
-            '<span class="dp-ratio-wrap" title="新学与复习每日目标比例">' +
-              '<span style="padding:0 4px;">新:旧</span>' +
-              [1, 2, 3].map(r => '<button type="button" class="dp-ratio-btn' + (plan.ratio === r ? ' active' : '') + '" data-dp-ratio="' + r + '">1:' + r + '</button>').join('') +
-            '</span>' +
             (plan.dueCount > 0
               ? '<button type="button" class="btn btn-primary btn-sm" id="btnDpGoDue">⏰ 立即复习 (' + plan.dueCount + ')</button>'
-              : '<span style="font-size:12px;font-weight:800;color:var(--emerald);">✅ 到期词已清完</span>') +
+              : '<span style="font-size:12px;font-weight:800;color:var(--emerald);">✅ 今日到期已清完</span>') +
           '</div>';
         bar.querySelectorAll('[data-dp-ratio]').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -13716,7 +13728,7 @@
           '<div class="gs-bar-top">' +
             '<div class="gs-title">' +
               '<span>' + scopeTag + '</span>' +
-              '<span class="date-badge">本批已过 ' + doneCnt + '/' + total + ' 词 · 今日已复习 ' + plan.reviewCount + '/' + plan.reviewGoal + '</span>' +
+              '<span class="date-badge">本批已过 ' + doneCnt + '/' + total + ' 词 · 今日已复 ' + plan.reviewCount + ' 词</span>' +
             '</div>' +
             '<div class="gs-steps">' +
               '<button type="button" class="btn btn-sm" id="btnDueToggleSettings">' + (filterOpen ? '⚙️ 收起题型' : '⚙️ 题型与音色') + '</button>' +
@@ -14995,47 +15007,58 @@
         });
       });
 
+      function flattenOverdueBacklog(perDay = 60, silent = false) {
+        const now = Date.now();
+        const allDue = getDueReviewWords(now);
+        const backlog = allDue.filter(w => {
+          const st = getWordStatus(w);
+          if (st === 'starred' || st === 'forgotten') return false;
+          const stat = getWordStat(w);
+          if (Number(stat.lastReviewedAt || 0) >= now - 2 * DAY_MS) return false;
+          return true;
+        });
+        if (backlog.length <= perDay) {
+          if (!silent) showToast('当前历史积压不足 ' + perDay + ' 词（' + backlog.length + ' 词），无需展平！');
+          return 0;
+        }
+        const days = Math.ceil(backlog.length / perDay);
+        if (!silent && !confirm('将 ' + backlog.length + ' 个历史积压词按每天 ' + perDay + ' 词均匀摊到未来 ' + days + ' 天（重灾/遗忘/近48小时新学词保持今天到期，且不设上限），确认执行？')) {
+          return 0;
+        }
+        for (let i = 0; i < backlog.length; i++) {
+          const w = backlog[i];
+          const stat = getWordStat(w);
+          const dayOffset = Math.floor(i / perDay);
+          stat.nextReviewAt = dayOffset === 0 ? (now - 1000) : (now + dayOffset * DAY_MS);
+          saveWordStat(w, stat);
+        }
+        appState.backlogFlattenedAt = now;
+        if (appState.dueReview) {
+          appState.dueReview.queue = [];
+          appState.dueReview.stage = 'overview';
+          appState.dueReview.updatedAt = now;
+        }
+        markDirtyAndSync();
+        updateKPIs();
+        renderDailyPlanBar();
+        renderDueSubBadge();
+        if (typeof renderDueReviewUi === 'function' && vocabSubMode === 'due') renderDueReviewUi();
+        showToast('✅ 已将 ' + backlog.length + ' 个积压词按 ' + perDay + ' 词/天展平至未来 ' + days + ' 天（近期新词与重灾词保留今天到期）！');
+        return backlog.length;
+      }
+
       const flattenBtn = document.getElementById('btnFlattenBacklog');
       if (flattenBtn) {
         flattenBtn.addEventListener('click', () => {
-          const now = Date.now();
-          const PER_DAY = 50;
-          const allDue = getDueReviewWords(now);
-          const backlog = allDue.filter(w => {
-            const st = getWordStatus(w);
-            if (st === 'starred' || st === 'forgotten') return false;
-            const stat = getWordStat(w);
-            if (Number(stat.lastReviewedAt || 0) >= now - 2 * DAY_MS) return false;
-            return true;
-          });
-          if (backlog.length <= PER_DAY) {
-            showToast('当前历史积压不足 ' + PER_DAY + ' 词（' + backlog.length + ' 词），无需展平！');
-            return;
-          }
-          const days = Math.ceil(backlog.length / PER_DAY);
-          if (!confirm('将 ' + backlog.length + ' 个历史积压词按每天 ' + PER_DAY + ' 词均匀摊到未来 ' + days + ' 天（重灾/遗忘/近48小时新学词保持今天到期），确认执行？')) {
-            return;
-          }
-          for (let i = 0; i < backlog.length; i++) {
-            const w = backlog[i];
-            const stat = getWordStat(w);
-            const dayOffset = Math.floor(i / PER_DAY);
-            stat.nextReviewAt = dayOffset === 0 ? (now - 1000) : (now + dayOffset * DAY_MS);
-            saveWordStat(w, stat);
-          }
-          if (appState.dueReview) {
-            appState.dueReview.queue = [];
-            appState.dueReview.stage = 'overview';
-            appState.dueReview.updatedAt = now;
-          }
-          markDirtyAndSync();
-          updateKPIs();
-          renderDailyPlanBar();
-          renderDueSubBadge();
-          if (typeof renderDueReviewUi === 'function' && vocabSubMode === 'due') renderDueReviewUi();
-          showToast('✅ 已将 ' + backlog.length + ' 个积压词按 50 词/天摊平至未来 ' + days + ' 天并同步云端！');
+          flattenOverdueBacklog(60, false);
         });
       }
+
+      setTimeout(() => {
+        if (!appState.backlogFlattenedAt) {
+          flattenOverdueBacklog(60, true);
+        }
+      }, 1500);
 
       const backupUpdBtn = document.getElementById('btnBackupCheckUpdate');
       if (backupUpdBtn) {
