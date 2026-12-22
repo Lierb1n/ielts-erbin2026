@@ -4058,7 +4058,7 @@
       <span class="alg-brand" aria-hidden="true">IELTS</span>
       <span class="alg-brand-sub">冲刺工作台</span>
     </div>
-    <div class="alg-nav"><a class="alg-tab" href="./trainer.html#listening" title="错句"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg><span>错句</span></a><a class="alg-tab" href="./trainer.html#reading" title="阅读"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22V5.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 2.5V5.5z"/></svg><span>阅读</span></a><a class="alg-tab active" href="./trainer.html#vocab" title="刷词" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.75l2.25 5.5 5.5 2.25-5.5 2.25L12 18.25l-2.25-5.5-5.5-2.25 5.5-2.25L12 2.75z"/><path d="M19 16.5l1 2.25 2.25 1-2.25 1L19 23l-1-2.25-2.25-1 2.25-1L19 16.5z"/></svg><span>刷词</span></a></div>
+    <div class="alg-nav"><a class="alg-tab active" href="./trainer.html#vocab" title="刷词" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.75l2.25 5.5 5.5 2.25-5.5 2.25L12 18.25l-2.25-5.5-5.5-2.25 5.5-2.25L12 2.75z"/><path d="M19 16.5l1 2.25 2.25 1-2.25 1L19 23l-1-2.25-2.25-1 2.25-1L19 16.5z"/></svg><span>刷词</span></a><a class="alg-tab" href="./trainer.html#listening" title="错句"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg><span>错句</span></a><a class="alg-tab" href="./trainer.html#reading" title="阅读"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22V5.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 2.5V5.5z"/></svg><span>阅读</span></a></div>
     <div class="alg-foot">
       <div class="alg-goal-card">
         <div class="alg-goal-title">🎯 Band 6.5 → 7.0</div>
@@ -7652,9 +7652,14 @@
           }
         }
         list.sort((a, b) => {
-          const pa = (a.st === 'starred' ? 0 : (a.st === 'forgotten' ? 1 : 2));
-          const pb = (b.st === 'starred' ? 0 : (b.st === 'forgotten' ? 1 : 2));
+          const sa = getWordStat(a.w);
+          const sb = getWordStat(b.w);
+          const pa = (a.st === 'starred' ? 0 : (a.st === 'forgotten' ? 1 : (sa.srsLevel <= 1 || sa.totalWrong > 0 ? 2 : 3)));
+          const pb = (b.st === 'starred' ? 0 : (b.st === 'forgotten' ? 1 : (sb.srsLevel <= 1 || sb.totalWrong > 0 ? 2 : 3)));
           if (pa !== pb) return pa - pb;
+          if (pa === 2) {
+            return Number(sb.lastReviewedAt || 0) - Number(sa.lastReviewedAt || 0) || (a.dueAt - b.dueAt);
+          }
           return a.dueAt - b.dueAt;
         });
         return list.map(x => x.w);
@@ -7668,7 +7673,7 @@
         ensureTodayCounters();
         const ratio = Number(appState.dailyReviewRatio || 3);
         const newGoal = Number(appState.dailyNewGoal || 20);
-        const reviewGoal = newGoal * ratio;
+        const reviewGoal = Math.max(100, newGoal * ratio);
         const newCount = (appState.todayNewIds || []).length;
         const reviewCount = (appState.todayReviewIds || []).length;
         const dueWords = getDueReviewWords();
@@ -10555,6 +10560,27 @@
         }
       }
 
+      let vocabZhMeaningMapCache = null;
+      function hasVocabSynonymConflict(wordObj) {
+        if (!wordObj) return false;
+        if (wordObj.relations && Array.isArray(wordObj.relations.synonyms) && wordObj.relations.synonyms.length > 0) {
+          return true;
+        }
+        if (!vocabZhMeaningMapCache) {
+          vocabZhMeaningMapCache = new Map();
+          for (const vw of VOCAB_DATA) {
+            const rawM = String(vw.meaning || '').replace(/\b(?:n|v|vt|vi|adj|adv|prep|conj|pron|num|int|art|aux|modal|det)\.\s*/gi, '');
+            const toks = rawM.split(/[；;，,、/\s]+/).map(t => t.replace(/[（()）\[\]]/g, '').trim()).filter(t => t.length >= 2);
+            for (const tk of new Set(toks)) {
+              vocabZhMeaningMapCache.set(tk, (vocabZhMeaningMapCache.get(tk) || 0) + 1);
+            }
+          }
+        }
+        const m = String(wordObj.meaning || '').replace(/\b(?:n|v|vt|vi|adj|adv|prep|conj|pron|num|int|art|aux|modal|det)\.\s*/gi, '');
+        const myToks = m.split(/[；;，,、/\s]+/).map(t => t.replace(/[（()）\[\]]/g, '').trim()).filter(t => t.length >= 2);
+        return myToks.some(tk => (vocabZhMeaningMapCache.get(tk) || 0) >= 2);
+      }
+
       function renderVocabCard(autoSpeakAllowed, retryOffset = 3) {
         const w = currentCard;
         const qMeta = {
@@ -10739,7 +10765,7 @@
         const btnAutoToggle = document.getElementById('btnToggleAutoSpeak');
         if (btnAutoToggle) btnAutoToggle.addEventListener('click', toggleAutoSpeakVocab);
 
-        if (autoSpeakAllowed && autoSpeakVocab) {
+        if (autoSpeakAllowed && autoSpeakVocab && hasVocabSynonymConflict(w)) {
           playEnglishAudio(activeSpeech, { repeat: currentQType === 'en2zh' ? 1 : 2, btn: btnMain, isAuto: true });
         }
 
@@ -11127,6 +11153,9 @@
         }
 
         bindExplainCardHandlers(box);
+        if (autoSpeakVocab && w && w.speechText) {
+          playEnglishAudio(w.speechText, { repeat: 1, btn: document.getElementById('btnRevealSpeak'), isAuto: true });
+        }
         const retypeForm = document.getElementById('retypeForm');
         if (retypeForm) {
           const retypeInput = document.getElementById('retypeInput');
@@ -15521,8 +15550,8 @@
       });
       setTimeout(() => {
         const h = (location.hash || '').replace(/^#/, '');
-        if (h === 'vocab' || h === 'reading' || h === 'paraphrase') activateTrainerTab(h, false);
-        else activateTrainerTab('listening', false);
+        if (h === 'listening' || h === 'reading' || h === 'paraphrase') activateTrainerTab(h, false);
+        else activateTrainerTab('vocab', false);
       }, 0);
 
       // ================================================================
