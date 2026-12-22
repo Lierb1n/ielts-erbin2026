@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "completedChapters": ["C21T1P1", "C13T1P1", "C9T2P1"],
+  "completedChapters": ["C21T1P1", "C13T1P1", "C9T2P1", "C13T2P1"],
   "note": "100% strictly sourced from completed Feishu listening notes (no uncompleted tests)",
   "items": [
     {
@@ -382,6 +382,127 @@
       "blanks": ["knife"],
       "zh": "他们还提供一门专门的两小时用刀技巧课程。",
       "reason": "同篇易错：knife 静音字母 k + 连读"
+    },
+    {
+      "id": "m_c13t2p1_01",
+      "pool": "mine",
+      "source": "C13-T2-P1",
+      "audioKey": "C13T2P1",
+      "addedAt": "2026-12-22",
+      "sentence": "That costs 260 dollars and that covers you not just for ordinary cycling but also for races both here in the city and also in other parts of Australia.",
+      "blanks": ["races"],
+      "zh": "全额会员费是260美元，不仅涵盖日常骑行，还包括本市及澳大利亚其他地区的比赛。",
+      "reason": "高频词漏听：races（比赛，注意复数 -s）"
+    },
+    {
+      "id": "m_c13t2p1_02",
+      "pool": "mine",
+      "source": "C13-T2-P1",
+      "audioKey": "C13T2P1",
+      "addedAt": "2026-12-22",
+      "sentence": "They also provide insurance in case you have an accident, though we hope you won't need that, of course.",
+      "blanks": ["insurance"],
+      "zh": "他们还提供保险以防发生意外，当然我们希望你用不上。",
+      "reason": "P1 高频词漏听：insurance（保险）"
+    },
+    {
+      "id": "m_c13t2p1_03",
+      "pool": "mine",
+      "source": "C13-T2-P1",
+      "audioKey": "C13T2P1",
+      "addedAt": "2026-12-22",
+      "sentence": "If you can do about 25 kilometres an hour, you'd probably be level B.",
+      "blanks": ["25"],
+      "zh": "如果你能骑到大约每小时25公里，那你大概属于B级。",
+      "reason": "数字干扰：并列三档速度误听为 50（正确 Level B = 25）"
+    },
+    {
+      "id": "m_c13t2p1_04",
+      "pool": "mine",
+      "source": "C13-T2-P1",
+      "audioKey": "C13T2P1",
+      "addedAt": "2026-12-22",
+      "sentence": "There's one on Tuesdays, and for that one you meet at 5.30 am, and the meeting point's the stadium.",
+      "blanks": ["stadium"],
+      "zh": "周二有一场，早上5点半集合，集合地点是体育场。",
+      "reason": "串位失分：漏听 stadium，误把周四 park 往前填"
+    },
+    {
+      "id": "m_c13t2p1_05",
+      "pool": "mine",
+      "source": "C13-T2-P1",
+      "audioKey": "C13T2P1",
+      "addedAt": "2026-12-22",
+      "sentence": "It starts at the same time, but they meet at the main gate to the park.",
+      "blanks": ["park"],
+      "zh": "时间一样，但集合地点是公园正门。",
+      "reason": "干扰项陷阱：误填问句里的 shopping mall（正确 park）"
+    },
+    {
+      "id": "m_c13t2p1_06",
+      "pool": "mine",
+      "source": "C13-T2-P1",
+      "audioKey": "C13T2P1",
+      "addedAt": "2026-12-22",
+      "sentence": "And does each ride have a leader?",
+      "blanks": ["leader"],
+      "zh": "每次骑行都会有领队吗？",
+      "reason": "基础词漏听：leader（领队）"
+    },
+    {
+      "id": "m_c13t2p1_07",
+      "pool": "mine",
+      "source": "C13-T2-P1",
+      "audioKey": "C13T2P1",
+      "addedAt": "2026-12-22",
+      "sentence": "If you check the club website, you'll see that the route for each ride is clearly marked.",
+      "blanks": ["route"],
+      "zh": "如果你查看俱乐部网站，会看到每次骑行的路线都标得很清楚。",
+      "reason": "P1 高频词漏听：route（路线，英音 /ruːt/）"
+    },
+    {
+      "id": "m_c13t2p1_08",
+      "pool": "mine",
+      "source": "C13-T2-P1",
+      "audioKey": "C13T2P1",
+      "addedAt": "2026-12-22",
+      "sentence": "And in winter, it's well before sunrise when we set out, so you need to make sure your bike's got lights.",
+      "blanks": ["lights"],
+      "zh": "冬天我们天亮前很久就出发了，所以你得确保自行车有车灯。",
+      "reason": "拼写混淆：lights 误拼为 lics（静音组合 -ght + 复数 -s）"
+    },
+    {
+      "id": "t_c13t2p1_01",
+      "pool": "trap",
+      "source": "C13-T2-P1",
+      "audioKey": "C13T2P1",
+      "addedAt": "2026-12-22",
+      "sentence": "So, in that case you'd be better with the Recreational membership.",
+      "blanks": ["Recreational"],
+      "zh": "所以那种情况下，你更适合选择休闲会员。",
+      "reason": "同篇易错：recreational 长词拼写"
+    },
+    {
+      "id": "t_c13t2p1_02",
+      "pool": "trap",
+      "source": "C13-T2-P1",
+      "audioKey": "C13T2P1",
+      "addedAt": "2026-12-22",
+      "sentence": "It's paid quarterly, and you can upgrade it later to the Full membership if you want to, of course.",
+      "blanks": ["quarterly"],
+      "zh": "这是按季度付费的，当然如果你愿意，以后也可以升级为全额会员。",
+      "reason": "同篇易错：quarterly（按季度）高频付款方式词"
+    },
+    {
+      "id": "t_c13t2p1_03",
+      "pool": "trap",
+      "source": "C13-T2-P1",
+      "audioKey": "C13T2P1",
+      "addedAt": "2026-12-22",
+      "sentence": "And then level C are the novices, who stay at about 15 kilometres per hour.",
+      "blanks": ["novices"],
+      "zh": "然后C级是新手组，速度保持在每小时约15公里。",
+      "reason": "同篇易错：novices（新手）+ 数字 15"
     }
   ]
 }
