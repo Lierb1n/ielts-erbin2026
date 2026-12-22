@@ -3625,6 +3625,7 @@ const htmlTemplate = `<!DOCTYPE html>
               <button type="button" class="sync-btn primary" id="btnExportJson">💾 导出进度文件</button>
               <button type="button" class="sync-btn" id="btnImportJson">📥 导入进度文件</button>
               <button type="button" class="sync-btn" id="btnCopySync">📋 复制进度给反重力</button>
+              <button type="button" class="sync-btn" id="btnFlattenBacklog">🗓️ 展平积压欠账 (50词/天)</button>
               <button type="button" class="sync-btn" id="btnBackupCheckUpdate">🔄 检查更新</button>
             </div>
           </div>
@@ -13421,6 +13422,48 @@ const CLIENT_SCRIPT = String.raw`
           activateTrainerTab(tab.getAttribute('data-tab'), true);
         });
       });
+
+      const flattenBtn = document.getElementById('btnFlattenBacklog');
+      if (flattenBtn) {
+        flattenBtn.addEventListener('click', () => {
+          const now = Date.now();
+          const PER_DAY = 50;
+          const allDue = getDueReviewWords(now);
+          const backlog = allDue.filter(w => {
+            const st = getWordStatus(w);
+            if (st === 'starred' || st === 'forgotten') return false;
+            const stat = getWordStat(w);
+            if (Number(stat.lastReviewedAt || 0) >= now - 2 * DAY_MS) return false;
+            return true;
+          });
+          if (backlog.length <= PER_DAY) {
+            showToast('当前历史积压不足 ' + PER_DAY + ' 词（' + backlog.length + ' 词），无需展平！');
+            return;
+          }
+          const days = Math.ceil(backlog.length / PER_DAY);
+          if (!confirm('将 ' + backlog.length + ' 个历史积压词按每天 ' + PER_DAY + ' 词均匀摊到未来 ' + days + ' 天（重灾/遗忘/近48小时新学词保持今天到期），确认执行？')) {
+            return;
+          }
+          for (let i = 0; i < backlog.length; i++) {
+            const w = backlog[i];
+            const stat = getWordStat(w);
+            const dayOffset = Math.floor(i / PER_DAY);
+            stat.nextReviewAt = dayOffset === 0 ? (now - 1000) : (now + dayOffset * DAY_MS);
+            saveWordStat(w, stat);
+          }
+          if (appState.dueReview) {
+            appState.dueReview.queue = [];
+            appState.dueReview.stage = 'overview';
+            appState.dueReview.updatedAt = now;
+          }
+          markDirtyAndSync();
+          updateKPIs();
+          renderDailyPlanBar();
+          renderDueSubBadge();
+          if (typeof renderDueReviewUi === 'function' && vocabSubMode === 'due') renderDueReviewUi();
+          showToast('✅ 已将 ' + backlog.length + ' 个积压词按 50 词/天摊平至未来 ' + days + ' 天并同步云端！');
+        });
+      }
 
       const backupUpdBtn = document.getElementById('btnBackupCheckUpdate');
       if (backupUpdBtn) {
