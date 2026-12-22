@@ -6080,9 +6080,14 @@ const CLIENT_SCRIPT = String.raw`
           }
         }
         list.sort((a, b) => {
-          const pa = (a.st === 'starred' ? 0 : (a.st === 'forgotten' ? 1 : 2));
-          const pb = (b.st === 'starred' ? 0 : (b.st === 'forgotten' ? 1 : 2));
+          const sa = getWordStat(a.w);
+          const sb = getWordStat(b.w);
+          const pa = (a.st === 'starred' ? 0 : (a.st === 'forgotten' ? 1 : (sa.srsLevel <= 1 || sa.totalWrong > 0 ? 2 : 3)));
+          const pb = (b.st === 'starred' ? 0 : (b.st === 'forgotten' ? 1 : (sb.srsLevel <= 1 || sb.totalWrong > 0 ? 2 : 3)));
           if (pa !== pb) return pa - pb;
+          if (pa === 2) {
+            return Number(sb.lastReviewedAt || 0) - Number(sa.lastReviewedAt || 0) || (a.dueAt - b.dueAt);
+          }
           return a.dueAt - b.dueAt;
         });
         return list.map(x => x.w);
@@ -6096,7 +6101,7 @@ const CLIENT_SCRIPT = String.raw`
         ensureTodayCounters();
         const ratio = Number(appState.dailyReviewRatio || 3);
         const newGoal = Number(appState.dailyNewGoal || 20);
-        const reviewGoal = newGoal * ratio;
+        const reviewGoal = Math.max(100, newGoal * ratio);
         const newCount = (appState.todayNewIds || []).length;
         const reviewCount = (appState.todayReviewIds || []).length;
         const dueWords = getDueReviewWords();
@@ -8983,6 +8988,27 @@ const CLIENT_SCRIPT = String.raw`
         }
       }
 
+      let vocabZhMeaningMapCache = null;
+      function hasVocabSynonymConflict(wordObj) {
+        if (!wordObj) return false;
+        if (wordObj.relations && Array.isArray(wordObj.relations.synonyms) && wordObj.relations.synonyms.length > 0) {
+          return true;
+        }
+        if (!vocabZhMeaningMapCache) {
+          vocabZhMeaningMapCache = new Map();
+          for (const vw of VOCAB_DATA) {
+            const rawM = String(vw.meaning || '').replace(/\b(?:n|v|vt|vi|adj|adv|prep|conj|pron|num|int|art|aux|modal|det)\.\s*/gi, '');
+            const toks = rawM.split(/[；;，,、/\s]+/).map(t => t.replace(/[（()）\[\]]/g, '').trim()).filter(t => t.length >= 2);
+            for (const tk of new Set(toks)) {
+              vocabZhMeaningMapCache.set(tk, (vocabZhMeaningMapCache.get(tk) || 0) + 1);
+            }
+          }
+        }
+        const m = String(wordObj.meaning || '').replace(/\b(?:n|v|vt|vi|adj|adv|prep|conj|pron|num|int|art|aux|modal|det)\.\s*/gi, '');
+        const myToks = m.split(/[；;，,、/\s]+/).map(t => t.replace(/[（()）\[\]]/g, '').trim()).filter(t => t.length >= 2);
+        return myToks.some(tk => (vocabZhMeaningMapCache.get(tk) || 0) >= 2);
+      }
+
       function renderVocabCard(autoSpeakAllowed, retryOffset = 3) {
         const w = currentCard;
         const qMeta = {
@@ -9167,7 +9193,7 @@ const CLIENT_SCRIPT = String.raw`
         const btnAutoToggle = document.getElementById('btnToggleAutoSpeak');
         if (btnAutoToggle) btnAutoToggle.addEventListener('click', toggleAutoSpeakVocab);
 
-        if (autoSpeakAllowed && autoSpeakVocab) {
+        if (autoSpeakAllowed && autoSpeakVocab && hasVocabSynonymConflict(w)) {
           playEnglishAudio(activeSpeech, { repeat: currentQType === 'en2zh' ? 1 : 2, btn: btnMain, isAuto: true });
         }
 
@@ -9555,6 +9581,9 @@ const CLIENT_SCRIPT = String.raw`
         }
 
         bindExplainCardHandlers(box);
+        if (autoSpeakVocab && w && w.speechText) {
+          playEnglishAudio(w.speechText, { repeat: 1, btn: document.getElementById('btnRevealSpeak'), isAuto: true });
+        }
         const retypeForm = document.getElementById('retypeForm');
         if (retypeForm) {
           const retypeInput = document.getElementById('retypeInput');
@@ -13949,8 +13978,8 @@ const CLIENT_SCRIPT = String.raw`
       });
       setTimeout(() => {
         const h = (location.hash || '').replace(/^#/, '');
-        if (h === 'vocab' || h === 'reading' || h === 'paraphrase') activateTrainerTab(h, false);
-        else activateTrainerTab('listening', false);
+        if (h === 'listening' || h === 'reading' || h === 'paraphrase') activateTrainerTab(h, false);
+        else activateTrainerTab('vocab', false);
       }, 0);
 
       // ================================================================
