@@ -5204,9 +5204,18 @@ const CLIENT_SCRIPT = String.raw`
         return { s, ing, past, pp: past };
       }
 
+      const NON_PLURAL_CALENDAR_SET = new Set([
+        'january', 'february', 'march', 'april', 'may', 'june',
+        'july', 'august', 'september', 'october', 'november', 'december',
+        'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'
+      ]);
+
       function pluralizeCountableNoun(w) {
-        const base = String((w && w.word) || '').toLowerCase().trim();
+        const raw = String((w && w.word) || '').trim();
+        const base = raw.toLowerCase();
         if (!base || /[^a-z]/.test(base) || base.length < 2) return '';
+        // Skip months, weekdays & capitalized proper nouns (e.g. May -> mays)
+        if (/^[A-Z]/.test(raw) || NON_PLURAL_CALENDAR_SET.has(base)) return '';
         if (UNCOUNTABLE_NOUN_SET.has(base)) return '';
         const metaTxt = String((w && w.related) || '') + ' ' + String((w && w.meaning) || '');
         if (/(?:\[U\]|不可数)/.test(metaTxt) && !/(?:\[C|可数)/.test(metaTxt)) return '';
