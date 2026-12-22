@@ -13949,8 +13949,8 @@ const CLIENT_SCRIPT = String.raw`
       });
       setTimeout(() => {
         const h = (location.hash || '').replace(/^#/, '');
-        if (h === 'listening' || h === 'reading' || h === 'paraphrase') activateTrainerTab(h, false);
-        else syncDockActive('vocab');
+        if (h === 'vocab' || h === 'reading' || h === 'paraphrase') activateTrainerTab(h, false);
+        else activateTrainerTab('listening', false);
       }, 0);
 
       // ================================================================

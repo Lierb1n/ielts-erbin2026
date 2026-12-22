@@ -869,12 +869,6 @@ const APPLE_LIQUID_GLASS_STYLE = `
 
 const DOCK_TABS = [
   {
-    key: 'trainer',
-    label: '刷词',
-    href: './trainer.html#vocab',
-    icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.75l2.25 5.5 5.5 2.25-5.5 2.25L12 18.25l-2.25-5.5-5.5-2.25 5.5-2.25L12 2.75z"/><path d="M19 16.5l1 2.25 2.25 1-2.25 1L19 23l-1-2.25-2.25-1 2.25-1L19 16.5z"/></svg>'
-  },
-  {
     key: 'listening',
     label: '错句',
     href: './trainer.html#listening',
@@ -885,6 +879,12 @@ const DOCK_TABS = [
     label: '阅读',
     href: './trainer.html#reading',
     icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22V5.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 2.5V5.5z"/></svg>'
+  },
+  {
+    key: 'trainer',
+    label: '刷词',
+    href: './trainer.html#vocab',
+    icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.75l2.25 5.5 5.5 2.25-5.5 2.25L12 18.25l-2.25-5.5-5.5-2.25 5.5-2.25L12 2.75z"/><path d="M19 16.5l1 2.25 2.25 1-2.25 1L19 23l-1-2.25-2.25-1 2.25-1L19 16.5z"/></svg>'
   }
 ];
 
@@ -1506,7 +1506,7 @@ const MANIFEST_JSON = JSON.stringify({
   name: 'IELTS 冲刺训练台',
   short_name: 'IELTS',
   description: '雅思 6.5→7.0 听说读写综合实战训练台、动态词汇本与语法体系手册（三端实时同步）',
-  start_url: './trainer.html',
+  start_url: './trainer.html#listening',
   scope: './',
   display: 'standalone',
   display_override: ['standalone', 'minimal-ui'],
