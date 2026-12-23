@@ -622,7 +622,6 @@ const htmlTemplate = `<!DOCTYPE html>
     }
     .day-cell:hover { border-color: var(--cobalt); transform: translateY(-1px); }
     .day-cell.is-today { border: 2px solid var(--cobalt); background: var(--cobalt-soft); }
-    .day-cell.is-checked { border-color: var(--emerald-bd); background: var(--emerald-soft); }
     .day-cell-date { font-size: 11px; font-weight: 800; color: var(--muted); display: flex; justify-content: space-between; }
     .day-cell-title { font-size: 11px; font-weight: 700; color: var(--ink); line-height: 1.3; }
 
@@ -1577,9 +1576,9 @@ const htmlTemplate = `<!DOCTYPE html>
       <div class="card">
         <div class="sec-head">
           <h2 class="sec-title">🗓️ 7分直播畅学班 13 周总课表</h2>
-          <span class="pill pill-emerald" id="schedDoneCount">已打卡 0 天</span>
+          <span class="pill" id="schedTotalBadge">共 13 周</span>
         </div>
-        <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">点击任意日期卡片即可直达该日打卡与对应学习资料。</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">点击任意日期卡片即可查看当日课程与学习资料。</div>
         <div id="scheduleWeeksWrap"></div>
       </div>
     </section>
@@ -3199,16 +3198,12 @@ const htmlTemplate = `<!DOCTYPE html>
 
       function renderScheduleView() {
         const today = getTodayKey();
-        const logs = fullState.dailyCheckin.logs || {};
-        let checkedDays = 0;
         const weeks = new Map();
         for (const item of SCHEDULE) {
           if (!weeks.has(item.week)) weeks.set(item.week, []);
           weeks.get(item.week).push(item);
-          const l = logs[item.date];
-          if (l && (l.vocabDone || l.listeningDone || l.readingMicroDone || l.speakingMicroDone || l.writingMicroDone || l.extraDone || l.classDone || l.hwDone)) checkedDays++;
         }
-        document.getElementById('schedDoneCount').textContent = '已打卡 ' + checkedDays + ' / ' + SCHEDULE.length + ' 天';
+        document.getElementById('schedTotalBadge').textContent = '共 ' + weeks.size + ' 周 · ' + SCHEDULE.length + ' 天';
 
         let html = '';
         for (const [wk, days] of weeks.entries()) {
@@ -3216,11 +3211,9 @@ const htmlTemplate = `<!DOCTYPE html>
             '<div class="week-title"><span>Week ' + wk + '</span><span style="font-size:12px;color:var(--muted);">' + days[0].date.slice(5) + ' ~ ' + days[days.length - 1].date.slice(5) + '</span></div>' +
             '<div class="week-grid">' +
               days.map(d => {
-                const l = logs[d.date];
-                const isDone = Boolean(l && (l.vocabDone || l.listeningDone || l.readingMicroDone || l.speakingMicroDone || l.writingMicroDone || l.extraDone || l.classDone || l.hwDone));
                 const meta = SUBJECT_META[d.subject] || SUBJECT_META.review;
-                return '<button type="button" class="day-cell' + (d.date === today ? ' is-today' : '') + (isDone ? ' is-checked' : '') + '" data-jumpdate="' + d.date + '">' +
-                  '<div class="day-cell-date"><span>' + d.date.slice(5) + ' ' + d.weekday + '</span><span>' + (isDone ? '✅' : meta.icon) + '</span></div>' +
+                return '<button type="button" class="day-cell' + (d.date === today ? ' is-today' : '') + '" data-jumpdate="' + d.date + '">' +
+                  '<div class="day-cell-date"><span>' + d.date.slice(5) + ' ' + d.weekday + '</span><span>' + meta.icon + '</span></div>' +
                   '<div class="day-cell-title">' + esc(d.title) + '</div>' +
                 '</button>';
               }).join('') +
