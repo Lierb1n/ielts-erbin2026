@@ -6105,7 +6105,7 @@ const CLIENT_SCRIPT = String.raw`
         } else {
           stat.srsLevel = 0;
           stat.lastReviewedAt = now;
-          stat.nextReviewAt = now + 12 * 60 * 60 * 1000;
+          stat.nextReviewAt = now;
         }
         saveWordStat(w, stat);
       }
@@ -6115,6 +6115,7 @@ const CLIENT_SCRIPT = String.raw`
         const st = getWordStatus(w);
         if (st === 'new') return Infinity;
         const stat = getWordStat(w);
+        if (stat.srsLevel === 0 && stat.wrongStreak > 0) return now - 1;
         if (stat.nextReviewAt > 0) return stat.nextReviewAt;
         if (st === 'forgotten' || st === 'starred') return now - 1;
         const metaTs = Number((appState.statusMeta && appState.statusMeta[w.id]) || 0);
@@ -12420,6 +12421,7 @@ const CLIENT_SCRIPT = String.raw`
         const todayTr = syncTodayReviewPool(appState);
         const todayRem = (todayTr.queue || []).length;
         const todayTotal = todayRem + (todayTr.clearedIds || []).length;
+        const weakCount = getWeakReviewWords().length;
         pane.innerHTML =
           '<div class="train-card" style="text-align:center;padding:24px 16px;">' +
             '<div style="font-size:20px;font-weight:900;color:var(--emerald);margin-bottom:6px;">🏆 本批到期复习已完成！</div>' +
@@ -12428,12 +12430,23 @@ const CLIENT_SCRIPT = String.raw`
             '</div>' +
             '<div class="btn-row" style="justify-content:center;">' +
               (plan.dueCount > 0 ? '<button type="button" class="btn btn-primary" id="btnDueContinueNext">⏰ 继续下一批到期词（' + plan.dueCount + ' 词）</button>' : '') +
+              (weakCount > 0 ? '<button type="button" class="btn btn-sm" id="btnDueDoneWeak">🔴 攻克遗忘与重灾区（' + weakCount + ' 词）</button>' : '') +
               (todayTotal > 0 ? '<button type="button" class="btn btn-sm" id="btnDueDoneTodayNew">' + (todayRem > 0 ? ('🌙 睡前速览（' + todayRem + ' 词）') : ('🌙 睡前速览（' + todayTotal + ' 词已过完）')) + '</button>' : '') +
               '<button type="button" class="btn btn-emerald" id="btnDueDoneGoNew">🎯 去学 20 词新词</button>' +
             '</div>' +
           '</div>';
         const contBtn = document.getElementById('btnDueContinueNext');
         if (contBtn) contBtn.addEventListener('click', () => startDueReviewBatch());
+        const weakBtn = document.getElementById('btnDueDoneWeak');
+        if (weakBtn) weakBtn.addEventListener('click', () => {
+          const ds = getDueSession();
+          ds.reviewScope = 'weak';
+          ds.queue = [];
+          ds.passedIds = [];
+          ds.missedIds = [];
+          ds.totalTarget = 0;
+          startDueReviewBatch();
+        });
         const doneTodayBtn = document.getElementById('btnDueDoneTodayNew');
         if (doneTodayBtn) doneTodayBtn.addEventListener('click', () => setVocabSubMode('today'));
         const goNewBtn = document.getElementById('btnDueDoneGoNew');
