@@ -1,0 +1,2449 @@
+{
+  "zhenjing538": [
+    {
+      "id": "zj-1",
+      "num": 1,
+      "word": "resemble",
+      "meaning": "v.像，与……相似",
+      "synonyms": [
+        "like",
+        "look",
+        "be similar to"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-2",
+      "num": 2,
+      "word": "recognize",
+      "meaning": "v.认出，识别；承 认",
+      "synonyms": [
+        "perceive",
+        "acknowledge",
+        "realize",
+        "appreciate",
+        "admit",
+        "identify",
+        "comprehend",
+        "understand"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-3",
+      "num": 3,
+      "word": "adjust",
+      "meaning": "v.调整，使适合",
+      "synonyms": [
+        "change",
+        "modify",
+        "shift",
+        "alter"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-4",
+      "num": 4,
+      "word": "approach",
+      "meaning": "n.方法",
+      "synonyms": [
+        "method",
+        "way"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-5",
+      "num": 5,
+      "word": "fundamental",
+      "meaning": "adj.基本的，基础 的",
+      "synonyms": [
+        "rudimentary",
+        "preliminary",
+        "basic"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-6",
+      "num": 6,
+      "word": "rely on",
+      "meaning": "依靠，依赖",
+      "synonyms": [
+        "depend on"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-7",
+      "num": 7,
+      "word": "domestic",
+      "meaning": "adj.家庭的；国内 的",
+      "synonyms": [
+        "home",
+        "local",
+        "national"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-8",
+      "num": 8,
+      "word": "measure",
+      "meaning": "v.测量",
+      "synonyms": [
+        "calculate",
+        "assess",
+        "evaluate"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-9",
+      "num": 9,
+      "word": "trait",
+      "meaning": "n.特性，特征",
+      "synonyms": [
+        "characteristic",
+        "feature",
+        "property"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-10",
+      "num": 10,
+      "word": "coin",
+      "meaning": "v.创造",
+      "synonyms": [
+        "first used",
+        "invent"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-11",
+      "num": 11,
+      "word": "artificial",
+      "meaning": "adj.人造的，仿造 的",
+      "synonyms": [
+        "synthetic",
+        "man-made"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-12",
+      "num": 12,
+      "word": "prompt",
+      "meaning": "v.促进，激起",
+      "synonyms": [
+        "initiate",
+        "immediately"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-13",
+      "num": 13,
+      "word": "exchange",
+      "meaning": "v.交换",
+      "synonyms": [
+        "share",
+        "apply A to B"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-14",
+      "num": 14,
+      "word": "underlie",
+      "meaning": "v.成为……基础",
+      "synonyms": [
+        "based on",
+        "ground",
+        "root"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-15",
+      "num": 15,
+      "word": "ignore",
+      "meaning": "v.忽视，不顾",
+      "synonyms": [
+        "neglect",
+        "overlook",
+        "underestimate"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-16",
+      "num": 16,
+      "word": "fertiliser",
+      "meaning": "n.化肥，肥料",
+      "synonyms": [
+        "chemical",
+        "toxic",
+        "unnatural"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-17",
+      "num": 17,
+      "word": "that",
+      "meaning": "pron.那；那个",
+      "synonyms": [
+        "this",
+        "it",
+        "they",
+        "those",
+        "these",
+        "such"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-18",
+      "num": 18,
+      "word": "and",
+      "meaning": "conj.和，而且",
+      "synonyms": [
+        "or",
+        "as well as",
+        "both...and",
+        "not only...but",
+        "also",
+        "other than",
+        "in addition",
+        "besides"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-19",
+      "num": 19,
+      "word": "rather than",
+      "meaning": "而非，不是",
+      "synonyms": [
+        "but",
+        "yet",
+        "however",
+        "whereas",
+        "nonetheless",
+        "nevertheless",
+        "although",
+        "notwithstanding"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-20",
+      "num": 20,
+      "word": "thanks to",
+      "meaning": "由于，幸亏",
+      "synonyms": [
+        "according to",
+        "because of",
+        "on account of",
+        "as a result of",
+        "leading to",
+        "because",
+        "since",
+        "for"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-21",
+      "num": 21,
+      "word": "diversity",
+      "meaning": "n.多样性，差异",
+      "synonyms": [
+        "variety",
+        "difference"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-22",
+      "num": 22,
+      "word": "detect",
+      "meaning": "v.查明，发现",
+      "synonyms": [
+        "find",
+        "look for",
+        "seek",
+        "search"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-24",
+      "num": 24,
+      "word": "avoid",
+      "meaning": "v.避免",
+      "synonyms": [
+        "escape",
+        "evitable"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-25",
+      "num": 25,
+      "word": "budget",
+      "meaning": "n.预算",
+      "synonyms": [
+        "fund",
+        "financial"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-26",
+      "num": 26,
+      "word": "adapt to",
+      "meaning": "使适应",
+      "synonyms": [
+        "fit",
+        "suit"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-27",
+      "num": 27,
+      "word": "alternative",
+      "meaning": "adj.供替代的，供 选择的 n.替代品",
+      "synonyms": [
+        "substitute"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-28",
+      "num": 28,
+      "word": "compensate",
+      "meaning": "n.补偿，赔偿",
+      "synonyms": [
+        "make up",
+        "offset"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-29",
+      "num": 29,
+      "word": "component",
+      "meaning": "n.成分，要素",
+      "synonyms": [
+        "proportion"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-30",
+      "num": 30,
+      "word": "military",
+      "meaning": "adj.军事的",
+      "synonyms": [
+        "weapon",
+        "army"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-31",
+      "num": 31,
+      "word": "criteria",
+      "meaning": "n.标准",
+      "synonyms": [
+        "standard"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-32",
+      "num": 32,
+      "word": "curriculum",
+      "meaning": "n.课程",
+      "synonyms": [
+        "syllabus",
+        "course of study"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-33",
+      "num": 33,
+      "word": "feasible",
+      "meaning": "adj.可行的",
+      "synonyms": [
+        "realistic",
+        "viable"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-34",
+      "num": 34,
+      "word": "constrain",
+      "meaning": "v.束缚，限制",
+      "synonyms": [
+        "stop",
+        "control"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-35",
+      "num": 35,
+      "word": "deficiency",
+      "meaning": "n.缺陷，缺点",
+      "synonyms": [
+        "shortage",
+        "defect",
+        "weakness"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-36",
+      "num": 36,
+      "word": "supplement",
+      "meaning": "v.补充",
+      "synonyms": [
+        "provision"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-37",
+      "num": 37,
+      "word": "distinguish",
+      "meaning": "v.区别，辨别",
+      "synonyms": [
+        "separate",
+        "differentiate"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-38",
+      "num": 38,
+      "word": "analyze",
+      "meaning": "v.分析，解释",
+      "synonyms": [
+        "examine",
+        "diagnose"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-39",
+      "num": 39,
+      "word": "emphasize",
+      "meaning": "v.强调，着重",
+      "synonyms": [
+        "focus on",
+        "stress"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-41",
+      "num": 41,
+      "word": "imitate",
+      "meaning": "v.模仿",
+      "synonyms": [
+        "mimic",
+        "copy"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-42",
+      "num": 42,
+      "word": "impair",
+      "meaning": "v.削弱，减少",
+      "synonyms": [
+        "damage",
+        "diminish",
+        "decrease"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-43",
+      "num": 43,
+      "word": "hinder",
+      "meaning": "v.阻碍",
+      "synonyms": [
+        "impede",
+        "prevent",
+        "deter",
+        "obstacle"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-44",
+      "num": 44,
+      "word": "legitimate",
+      "meaning": "adj.合法的",
+      "synonyms": [
+        "legal"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-45",
+      "num": 45,
+      "word": "limitation",
+      "meaning": "n.限制",
+      "synonyms": [
+        "restriction"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-46",
+      "num": 46,
+      "word": "convention",
+      "meaning": "n.手法；习俗",
+      "synonyms": [
+        "method",
+        "tradition"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-47",
+      "num": 47,
+      "word": "demanding",
+      "meaning": "adj.苛求的",
+      "synonyms": [
+        "troublesome"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-48",
+      "num": 48,
+      "word": "determine",
+      "meaning": "v.决定",
+      "synonyms": [
+        "decide"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-50",
+      "num": 50,
+      "word": "ancient",
+      "meaning": "adj.古代的;古老的",
+      "synonyms": [
+        "aged",
+        "old"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-51",
+      "num": 51,
+      "word": "beneficial",
+      "meaning": "adj.有益的",
+      "synonyms": [
+        "helpful",
+        "advantageous",
+        "wholesome"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-52",
+      "num": 52,
+      "word": "chronic",
+      "meaning": "adj.慢性的，长期 性的",
+      "synonyms": [
+        "lasting"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-53",
+      "num": 53,
+      "word": "conscious",
+      "meaning": "adj.有意识的，神 志清醒的",
+      "synonyms": [
+        "aware",
+        "knowing"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-54",
+      "num": 54,
+      "word": "minimize",
+      "meaning": "v. 最小化，使…… 减少到最少",
+      "synonyms": [
+        "reduce",
+        "lessen"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-55",
+      "num": 55,
+      "word": "immunity",
+      "meaning": "n.免疫力",
+      "synonyms": [
+        "resistance"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-56",
+      "num": 56,
+      "word": "Imperative",
+      "meaning": "adj.必要的，紧急 的",
+      "synonyms": [
+        "compelling",
+        "necessary",
+        "urgent"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-57",
+      "num": 57,
+      "word": "secrete",
+      "meaning": "v.分泌",
+      "synonyms": [
+        "discharge",
+        "exude"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-58",
+      "num": 58,
+      "word": "exaggerate",
+      "meaning": "v.夸大，夸张",
+      "synonyms": [
+        "overstate"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-59",
+      "num": 59,
+      "word": "transmit",
+      "meaning": "v.传达，传输",
+      "synonyms": [
+        "pass",
+        "send",
+        "transfer"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-60",
+      "num": 60,
+      "word": "extinct",
+      "meaning": "v.灭绝",
+      "synonyms": [
+        "die out",
+        "lost"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-61",
+      "num": 61,
+      "word": "exclusive",
+      "meaning": "adj.独有的；排外 的；专一的",
+      "synonyms": [
+        "only"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-62",
+      "num": 62,
+      "word": "guarantee",
+      "meaning": "v.保证，担保",
+      "synonyms": [
+        "assure"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-63",
+      "num": 63,
+      "word": "inherit",
+      "meaning": "v.继承",
+      "synonyms": [
+        "receive"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-64",
+      "num": 64,
+      "word": "witness",
+      "meaning": "n.见证，证据；目 击者",
+      "synonyms": [
+        "view",
+        "see"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-65",
+      "num": 65,
+      "word": "magnetic",
+      "meaning": "adj.有磁性的",
+      "synonyms": [
+        "attractive"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-66",
+      "num": 66,
+      "word": "loss",
+      "meaning": "n.减少；亏损；失 败；遗失的",
+      "synonyms": [
+        "waste",
+        "gone"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-67",
+      "num": 67,
+      "word": "option",
+      "meaning": "n.选择",
+      "synonyms": [
+        "choice"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-68",
+      "num": 68,
+      "word": "prefer to",
+      "meaning": "更喜欢",
+      "synonyms": [
+        "rather"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-69",
+      "num": 69,
+      "word": "priority",
+      "meaning": "n.优先权",
+      "synonyms": [
+        "preference",
+        "preferential"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-70",
+      "num": 70,
+      "word": "primary",
+      "meaning": "adj.主要的",
+      "synonyms": [
+        "principle",
+        "main"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-71",
+      "num": 71,
+      "word": "principle",
+      "meaning": "n.原理",
+      "synonyms": [
+        "rule"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-72",
+      "num": 72,
+      "word": "potential",
+      "meaning": "n.潜能 adj.潜在的",
+      "synonyms": [
+        "possibility"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-73",
+      "num": 73,
+      "word": "quantity",
+      "meaning": "n.量，数量",
+      "synonyms": [
+        "number"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-75",
+      "num": 75,
+      "word": "sophisticate",
+      "meaning": "v.使复杂",
+      "synonyms": [
+        "complicate"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-77",
+      "num": 77,
+      "word": "survive",
+      "meaning": "v.存活，幸存",
+      "synonyms": [
+        "remain"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-78",
+      "num": 78,
+      "word": "swift",
+      "meaning": "adj.迅速的，敏捷 的，立刻的",
+      "synonyms": [
+        "quick",
+        "rapid"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-79",
+      "num": 79,
+      "word": "unexpectedly",
+      "meaning": "adv.出乎意料的",
+      "synonyms": [
+        "surprising"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-80",
+      "num": 80,
+      "word": "surrounding",
+      "meaning": "n.环境",
+      "synonyms": [
+        "setting",
+        "environment"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-81",
+      "num": 81,
+      "word": "attempt",
+      "meaning": "n.试图，尝试",
+      "synonyms": [
+        "try",
+        "test"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-82",
+      "num": 82,
+      "word": "expertise",
+      "meaning": "n.专门技术",
+      "synonyms": [
+        "knowledge",
+        "skill"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-83",
+      "num": 83,
+      "word": "faculty",
+      "meaning": "n.能力，才能；全 体教员",
+      "synonyms": [
+        "ability"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-84",
+      "num": 84,
+      "word": "donate",
+      "meaning": "v.捐赠",
+      "synonyms": [
+        "contribute"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-85",
+      "num": 85,
+      "word": "dynamics",
+      "meaning": "n.动力学",
+      "synonyms": [
+        "energy",
+        "force",
+        "move"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-86",
+      "num": 86,
+      "word": "incentive",
+      "meaning": "n.刺激,鼓励;动机",
+      "synonyms": [
+        "motive",
+        "stimulus"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-87",
+      "num": 87,
+      "word": "mortality",
+      "meaning": "n.死亡率",
+      "synonyms": [
+        "death"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-88",
+      "num": 88,
+      "word": "peripheral",
+      "meaning": "adj.外围的，次要 的",
+      "synonyms": [
+        "unimportant",
+        "minor"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-89",
+      "num": 89,
+      "word": "vicinity",
+      "meaning": "n.邻近，附近",
+      "synonyms": [
+        "neighbourhood",
+        "nearby"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-90",
+      "num": 90,
+      "word": "threaten",
+      "meaning": "v.威胁，危及",
+      "synonyms": [
+        "endanger",
+        "jeopardize",
+        "risk",
+        "hazard"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-91",
+      "num": 91,
+      "word": "practice",
+      "meaning": "n.实行；练习",
+      "synonyms": [
+        "method",
+        "exercise"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-92",
+      "num": 92,
+      "word": "bacteria",
+      "meaning": "n.细菌",
+      "synonyms": [
+        "virus",
+        "germ",
+        "microbe"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-93",
+      "num": 93,
+      "word": "be subject to",
+      "meaning": "受…...支配",
+      "synonyms": [
+        "face"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-94",
+      "num": 94,
+      "word": "be liable to",
+      "meaning": "易于……",
+      "synonyms": [
+        "potential"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-95",
+      "num": 95,
+      "word": "innate",
+      "meaning": "adj.天生的；内在 的，直觉的",
+      "synonyms": [
+        "built-in",
+        "inborn"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-96",
+      "num": 96,
+      "word": "pattern",
+      "meaning": "n.模式",
+      "synonyms": [
+        "formation"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-97",
+      "num": 97,
+      "word": "therapy",
+      "meaning": "n.治疗，理疗",
+      "synonyms": [
+        "treatment"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-98",
+      "num": 98,
+      "word": "original",
+      "meaning": "adj.原始的,最初的",
+      "synonyms": [
+        "initial",
+        "fist"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-99",
+      "num": 99,
+      "word": "confidential",
+      "meaning": "adj.机密的,秘密的",
+      "synonyms": [
+        "undisclosed",
+        "secret",
+        "hidden"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-100",
+      "num": 100,
+      "word": "cognitive",
+      "meaning": "adj.认知的",
+      "synonyms": [
+        "mental"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-101",
+      "num": 101,
+      "word": "comply with",
+      "meaning": "照做，遵守",
+      "synonyms": [
+        "obey"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-102",
+      "num": 102,
+      "word": "consult",
+      "meaning": "v.查阅,商量,请教, 咨询",
+      "synonyms": [
+        "ask for advice"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-103",
+      "num": 103,
+      "word": "superior",
+      "meaning": "adj..上级的;优秀 的",
+      "synonyms": [
+        "higher",
+        "upper"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-104",
+      "num": 104,
+      "word": "co-operation",
+      "meaning": "n.合作，协作",
+      "synonyms": [
+        "support",
+        "work together"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-105",
+      "num": 105,
+      "word": "co-ordinate",
+      "meaning": "v.使……协调",
+      "synonyms": [
+        "organize",
+        "harmonize"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-106",
+      "num": 106,
+      "word": "differ",
+      "meaning": "v.使……相异； 使……不同",
+      "synonyms": [
+        "vary"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-107",
+      "num": 107,
+      "word": "cue",
+      "meaning": "n.线索",
+      "synonyms": [
+        "hint",
+        "clue"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-108",
+      "num": 108,
+      "word": "signal",
+      "meaning": "n.信号",
+      "synonyms": [
+        "symbol",
+        "mark",
+        "sign"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-109",
+      "num": 109,
+      "word": "abandon",
+      "meaning": "v.放弃，遗弃",
+      "synonyms": [
+        "quit",
+        "give up",
+        "forsake",
+        "derelict"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-110",
+      "num": 110,
+      "word": "halt",
+      "meaning": "n.停止",
+      "synonyms": [
+        "stop",
+        "quit"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-111",
+      "num": 111,
+      "word": "fragile",
+      "meaning": "adj.脆弱的",
+      "synonyms": [
+        "vulnerable"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-112",
+      "num": 112,
+      "word": "retain",
+      "meaning": "v.记住",
+      "synonyms": [
+        "maintain"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-113",
+      "num": 113,
+      "word": "vanish",
+      "meaning": "n.消失，绝迹",
+      "synonyms": [
+        "disappear"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-114",
+      "num": 114,
+      "word": "delivery",
+      "meaning": "n.递送",
+      "synonyms": [
+        "send"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-115",
+      "num": 115,
+      "word": "erode",
+      "meaning": "v.侵蚀",
+      "synonyms": [
+        "rust",
+        "damage"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-116",
+      "num": 116,
+      "word": "induce",
+      "meaning": "v.引起，引诱",
+      "synonyms": [
+        "cause",
+        "lead to"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-117",
+      "num": 117,
+      "word": "stable",
+      "meaning": "adj.稳定的",
+      "synonyms": [
+        "constant",
+        "unchanged"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-118",
+      "num": 118,
+      "word": "integrate",
+      "meaning": "v.使……成整体",
+      "synonyms": [
+        "combine",
+        "whole"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-119",
+      "num": 119,
+      "word": "equal",
+      "meaning": "adj. 平等的; 相等 的；胜任的",
+      "synonyms": [
+        "fair",
+        "even"
+      ],
+      "cat": "第1类超高频"
+    },
+    {
+      "id": "zj-120",
+      "num": 120,
+      "word": "grant",
+      "meaning": "v.拨款；授予",
+      "synonyms": [
+        "offer"
+      ],
+      "cat": "第1类超高频"
+    }
+  ],
+  "yangtuo": [
+    {
+      "id": "yt-1",
+      "num": 1,
+      "meaning": "限制",
+      "words": [
+        "limit",
+        "restrict",
+        "confine",
+        "define",
+        "narrow",
+        "tighten",
+        "constrict",
+        "cap"
+      ]
+    },
+    {
+      "id": "yt-2",
+      "num": 2,
+      "meaning": "集中，聚焦于",
+      "words": [
+        "focus on",
+        "concentrate on",
+        "aim",
+        "spotlight",
+        "be engrossed in",
+        "lay/place/put emphasis on",
+        "deal only with",
+        "highlight"
+      ]
+    },
+    {
+      "id": "yt-3",
+      "num": 3,
+      "meaning": "现代的，最新的",
+      "words": [
+        "contemporary",
+        "modern",
+        "current",
+        "present",
+        "recent",
+        "up-to-date",
+        "latest"
+      ]
+    },
+    {
+      "id": "yt-4",
+      "num": 4,
+      "meaning": "增长",
+      "words": [
+        "grow",
+        "increase",
+        "expand",
+        "rise",
+        "improve",
+        "soar",
+        "climb",
+        "extend",
+        "rocket"
+      ]
+    },
+    {
+      "id": "yt-5",
+      "num": 5,
+      "meaning": "悲观的，忧郁的",
+      "words": [
+        "pessimistic",
+        "gloomy",
+        "depressed",
+        "depressing",
+        "hopeless",
+        "sad",
+        "blue",
+        "unhappy",
+        "low-spirited",
+        "mournful",
+        "dismal",
+        "miserable"
+      ]
+    },
+    {
+      "id": "yt-6",
+      "num": 6,
+      "meaning": "加速，前进",
+      "words": [
+        "accelerate",
+        "speed up",
+        "advance",
+        "hasten",
+        "quicken",
+        "develop",
+        "hurry"
+      ]
+    },
+    {
+      "id": "yt-8",
+      "num": 8,
+      "meaning": "重要的,必要的,必不可少的，关键的，有意义的，important,significant,seminal,weighty,critical,momentous,vital,essential,crucial,indispensable,necessary,key,pivotal,chief,principal,leading,historic,(反义词",
+      "words": [
+        "unimportant",
+        "trivial",
+        "minor",
+        "irrelevant"
+      ]
+    },
+    {
+      "id": "yt-20",
+      "num": 20,
+      "meaning": "下降，跌落",
+      "words": [
+        "fall",
+        "decline",
+        "descend",
+        "dive",
+        "drop",
+        "plummet",
+        "plunge",
+        "sink",
+        "go down",
+        "slump",
+        "cut",
+        "dip"
+      ]
+    },
+    {
+      "id": "yt-21",
+      "num": 21,
+      "meaning": "依靠",
+      "words": [
+        "depend on",
+        "count on",
+        "lean on"
+      ]
+    },
+    {
+      "id": "yt-24",
+      "num": 24,
+      "meaning": "冒险",
+      "words": [
+        "hazard",
+        "danger",
+        "risk",
+        "threat",
+        "jeopardy",
+        "peril"
+      ]
+    },
+    {
+      "id": "yt-26",
+      "num": 26,
+      "meaning": "无法达到的，不可能的",
+      "words": [
+        "impossible",
+        "out of the question",
+        "unachievable",
+        "unobtainable",
+        "impracticable",
+        "unattainable"
+      ]
+    },
+    {
+      "id": "yt-28",
+      "num": 28,
+      "meaning": "忽视",
+      "words": [
+        "ignore",
+        "overlook",
+        "neglect",
+        "pass over",
+        "turn a blind eye to",
+        "disregard"
+      ]
+    },
+    {
+      "id": "yt-29",
+      "num": 29,
+      "meaning": "改变",
+      "words": [
+        "change",
+        "modify",
+        "alter",
+        "shift",
+        "vary",
+        "convert",
+        "mutate",
+        "reorganize"
+      ]
+    },
+    {
+      "id": "yt-32",
+      "num": 32,
+      "meaning": "意识到",
+      "words": [
+        "appreciate",
+        "be aware of",
+        "realize",
+        "recognize"
+      ]
+    },
+    {
+      "id": "yt-36",
+      "num": 36,
+      "meaning": "不可避免的",
+      "words": [
+        "inevitable",
+        "unavoidable",
+        "certain",
+        "sure",
+        "inescapable"
+      ]
+    },
+    {
+      "id": "yt-40",
+      "num": 40,
+      "meaning": "损害",
+      "words": [
+        "damage",
+        "harm",
+        "hurt",
+        "impair",
+        "ruin",
+        "destroy",
+        "weaken",
+        "spoil",
+        "kill"
+      ]
+    },
+    {
+      "id": "yt-41",
+      "num": 41,
+      "meaning": "闲暇",
+      "words": [
+        "leisure",
+        "recreation",
+        "spare time",
+        "ease",
+        "relaxation",
+        "rest"
+      ]
+    },
+    {
+      "id": "yt-42",
+      "num": 42,
+      "meaning": "阻碍",
+      "words": [
+        "inhibit",
+        "hinder",
+        "impede",
+        "obstruct",
+        "stop",
+        "hamper",
+        "forbid",
+        "obstacle",
+        "bar",
+        "barrier",
+        "block",
+        "hurdle"
+      ]
+    },
+    {
+      "id": "yt-44",
+      "num": 44,
+      "meaning": "乡村",
+      "words": [
+        "rural",
+        "country",
+        "agricultural",
+        "countryside",
+        "farmland"
+      ]
+    },
+    {
+      "id": "yt-45",
+      "num": 45,
+      "meaning": "压力",
+      "words": [
+        "stress",
+        "burden",
+        "pressure",
+        "tension",
+        "strain"
+      ]
+    },
+    {
+      "id": "yt-46",
+      "num": 46,
+      "meaning": "区别的",
+      "words": [
+        "distinct",
+        "different",
+        "detached",
+        "discrete"
+      ]
+    },
+    {
+      "id": "yt-47",
+      "num": 47,
+      "meaning": "同意",
+      "words": [
+        "agree",
+        "in favour of",
+        "consent",
+        "comply",
+        "approval"
+      ]
+    },
+    {
+      "id": "yt-48",
+      "num": 48,
+      "meaning": "好处",
+      "words": [
+        "benefit",
+        "improvement",
+        "advantage",
+        "profit",
+        "aid"
+      ]
+    },
+    {
+      "id": "yt-49",
+      "num": 49,
+      "meaning": "微小的",
+      "words": [
+        "small",
+        "tiny",
+        "miniature",
+        "minute",
+        "trivial",
+        "insignificant",
+        "negligible",
+        "minor",
+        "marginal"
+      ]
+    },
+    {
+      "id": "yt-51",
+      "num": 51,
+      "meaning": "计量",
+      "words": [
+        "measure",
+        "gauge",
+        "calculate",
+        "calibrate",
+        "weigh",
+        "compute",
+        "quantify"
+      ]
+    },
+    {
+      "id": "yt-53",
+      "num": 53,
+      "meaning": "立即",
+      "words": [
+        "rapid",
+        "quick",
+        "fast",
+        "swift",
+        "in no time",
+        "immediately",
+        "at once",
+        "right away",
+        "without delay",
+        "instantly",
+        "express"
+      ]
+    },
+    {
+      "id": "yt-54",
+      "num": 54,
+      "meaning": "大的，可观的",
+      "words": [
+        "large",
+        "big",
+        "considerable",
+        "enormous",
+        "gigantic",
+        "great",
+        "huge",
+        "substantial",
+        "vast",
+        "massive"
+      ]
+    },
+    {
+      "id": "yt-55",
+      "num": 55,
+      "meaning": "流行的，占主导地位的",
+      "words": [
+        "dominant",
+        "popular",
+        "ruling",
+        "fashionable",
+        "prevalent",
+        "prevailing"
+      ]
+    },
+    {
+      "id": "yt-56",
+      "num": 56,
+      "meaning": "海岸",
+      "words": [
+        "coast",
+        "shore",
+        "beach",
+        "seaside",
+        "seaboard"
+      ]
+    },
+    {
+      "id": "yt-57",
+      "num": 57,
+      "meaning": "技术",
+      "words": [
+        "skill",
+        "expertise",
+        "craft",
+        "skillfulness",
+        "technique",
+        "competence",
+        "proficiency",
+        "knowledge"
+      ]
+    },
+    {
+      "id": "yt-58",
+      "num": 58,
+      "meaning": "交换",
+      "words": [
+        "exchange",
+        "interchange",
+        "swap",
+        "switch",
+        "barter",
+        "trade"
+      ]
+    },
+    {
+      "id": "yt-59",
+      "num": 59,
+      "meaning": "复制",
+      "words": [
+        "reproduce",
+        "copy",
+        "duplicate",
+        "replicate",
+        "imitate",
+        "emulate",
+        "mimic",
+        "repeat"
+      ]
+    },
+    {
+      "id": "yt-63",
+      "num": 63,
+      "meaning": "放射",
+      "words": [
+        "emit",
+        "give off",
+        "discharge",
+        "send out",
+        "cast out",
+        "emission",
+        "leak",
+        "release",
+        "expand"
+      ]
+    },
+    {
+      "id": "yt-64",
+      "num": 64,
+      "meaning": "财富，富裕",
+      "words": [
+        "wealth",
+        "plenty",
+        "abundance",
+        "richness",
+        "affluence",
+        "fortune",
+        "money",
+        "prosperity"
+      ]
+    },
+    {
+      "id": "yt-65",
+      "num": 65,
+      "meaning": "偶遇，面对",
+      "words": [
+        "encounter",
+        "face",
+        "confront",
+        "run across",
+        "chance upon",
+        "come upon"
+      ]
+    },
+    {
+      "id": "yt-66",
+      "num": 66,
+      "meaning": "错误观念",
+      "words": [
+        "misconception",
+        "mistaken view",
+        "fallacy",
+        "error",
+        "misapprehension",
+        "misunderstanding",
+        "delusion"
+      ]
+    },
+    {
+      "id": "yt-67",
+      "num": 67,
+      "meaning": "可接近的，可达到的",
+      "words": [
+        "accessible",
+        "approachable",
+        "available",
+        "attainable",
+        "obtainable",
+        "reachable",
+        "affable"
+      ]
+    },
+    {
+      "id": "yt-68",
+      "num": 68,
+      "meaning": "破坏",
+      "words": [
+        "destruction",
+        "ruin",
+        "annihilation",
+        "demolition",
+        "devastation",
+        "eradication",
+        "extermination",
+        "wreckage",
+        "havoc",
+        "destroy",
+        "loss",
+        "reduction"
+      ]
+    },
+    {
+      "id": "yt-72",
+      "num": 72,
+      "meaning": "追踪",
+      "words": [
+        "follow",
+        "track",
+        "trail",
+        "stalk",
+        "shadow",
+        "hound",
+        "chase",
+        "dog",
+        "pursue"
+      ]
+    },
+    {
+      "id": "yt-75",
+      "num": 75,
+      "meaning": "暴力",
+      "words": [
+        "violence",
+        "abuse",
+        "maltreatment",
+        "cruelty"
+      ]
+    },
+    {
+      "id": "yt-77",
+      "num": 77,
+      "meaning": "微小的，不重要的，普通的",
+      "words": [
+        "slight",
+        "modest",
+        "small",
+        "insignificant",
+        "minor",
+        "trivial",
+        "fair",
+        "limited",
+        "unexceptional"
+      ]
+    },
+    {
+      "id": "yt-79",
+      "num": 79,
+      "meaning": "生产",
+      "words": [
+        "produce",
+        "provide",
+        "supply",
+        "yield"
+      ]
+    },
+    {
+      "id": "yt-82",
+      "num": 82,
+      "meaning": "撒谎",
+      "words": [
+        "distort reality",
+        "dishonest",
+        "deform",
+        "bend",
+        "twist",
+        "cheating",
+        "lying"
+      ]
+    },
+    {
+      "id": "yt-83",
+      "num": 83,
+      "meaning": "有名的,著名的famous,well-known,celebrated,prominent,renowned,distinguished,acclaimed,noted,notable,long-established,eminent授予，分配",
+      "words": [
+        "grant",
+        "give",
+        "allocate",
+        "allot",
+        "award",
+        "assign",
+        "confer",
+        "bestow"
+      ]
+    },
+    {
+      "id": "yt-87",
+      "num": 87,
+      "meaning": "藐视",
+      "words": [
+        "disdain",
+        "contempt",
+        "arrogance",
+        "scorn",
+        "derision"
+      ]
+    },
+    {
+      "id": "yt-88",
+      "num": 88,
+      "meaning": "极端的**",
+      "words": [
+        "intense",
+        "extreme",
+        "excessive",
+        "fierce",
+        "great",
+        "severe"
+      ]
+    },
+    {
+      "id": "yt-89",
+      "num": 89,
+      "meaning": "祖先",
+      "words": [
+        "ancestor",
+        "forefather",
+        "predecessor"
+      ]
+    },
+    {
+      "id": "yt-90",
+      "num": 90,
+      "meaning": "贫穷的",
+      "words": [
+        "poor",
+        "impoverished",
+        "poverty-stricken",
+        "on the breadline",
+        "needy",
+        "indigent",
+        "penurious",
+        "destitute"
+      ]
+    },
+    {
+      "id": "yt-93",
+      "num": 93,
+      "meaning": "合理的、能接受的",
+      "words": [
+        "justified",
+        "reasonable",
+        "acceptable",
+        "logical",
+        "sensible plausible",
+        "practical",
+        "sound",
+        "rational",
+        "well-organized"
+      ]
+    },
+    {
+      "id": "yt-94",
+      "num": 94,
+      "meaning": "构成",
+      "words": [
+        "consist of",
+        "be composed of",
+        "be made up of",
+        "comprise",
+        "contain",
+        "include",
+        "involve",
+        "amount to",
+        "feature"
+      ]
+    },
+    {
+      "id": "yt-95",
+      "num": 95,
+      "meaning": "常规的，习惯的",
+      "words": [
+        "standard",
+        "universal",
+        "usual",
+        "established",
+        "accepted",
+        "customary",
+        "orthodox",
+        "regular"
+      ]
+    },
+    {
+      "id": "yt-97",
+      "num": 97,
+      "meaning": "多种多样",
+      "words": [
+        "varied",
+        "different",
+        "various",
+        "diverse",
+        "heterogeneous",
+        "assorted",
+        "miscellaneous",
+        "mixed"
+      ]
+    },
+    {
+      "id": "yt-98",
+      "num": 98,
+      "meaning": "栖息",
+      "words": [
+        "habitat",
+        "house",
+        "home",
+        "abode",
+        "domicile",
+        "dwelling",
+        "residence"
+      ]
+    },
+    {
+      "id": "yt-100",
+      "num": 100,
+      "meaning": "分散",
+      "words": [
+        "spread",
+        "advance",
+        "broaden",
+        "expand",
+        "extend",
+        "sprawl",
+        "stretch",
+        "widen",
+        "develop",
+        "proliferation",
+        "sweep"
+      ]
+    },
+    {
+      "id": "yt-101",
+      "num": 101,
+      "meaning": "影响，效果",
+      "words": [
+        "impact",
+        "effect",
+        "consequences",
+        "significance",
+        "impression",
+        "influence",
+        "repercussions"
+      ]
+    },
+    {
+      "id": "yt-106",
+      "num": 106,
+      "meaning": "沮丧",
+      "words": [
+        "depression",
+        "low spirits",
+        "dejection",
+        "despair",
+        "gloominess",
+        "sadness",
+        "the blues",
+        "downheartedness",
+        "despondency",
+        "melancholy"
+      ]
+    },
+    {
+      "id": "yt-107",
+      "num": 107,
+      "meaning": "变弱、衰退",
+      "words": [
+        "wear off",
+        "fade",
+        "wane",
+        "subside",
+        "decrease",
+        "diminish",
+        "disappear",
+        "dwindle",
+        "peter out"
+      ]
+    },
+    {
+      "id": "yt-112",
+      "num": 112,
+      "meaning": "富足",
+      "words": [
+        "abound",
+        "be plentiful",
+        "flourish",
+        "proliferate",
+        "swarm",
+        "thrive",
+        "rich",
+        "abundant",
+        "abounding",
+        "ample",
+        "copious",
+        "fertile"
+      ]
+    },
+    {
+      "id": "yt-115",
+      "num": 115,
+      "meaning": "紧",
+      "words": [
+        "tension",
+        "tightness",
+        "pressure",
+        "rigidity",
+        "stiffness",
+        "stress",
+        "strain",
+        "unease",
+        "suspense",
+        "nervousness"
+      ]
+    },
+    {
+      "id": "yt-116",
+      "num": 116,
+      "meaning": "保存",
+      "words": [
+        "preserve",
+        "save",
+        "protect",
+        "defend",
+        "conserve",
+        "keep",
+        "safeguard",
+        "shelter",
+        "shield",
+        "maintain",
+        "sustain",
+        "reserve"
+      ]
+    },
+    {
+      "id": "yt-119",
+      "num": 119,
+      "meaning": "摧毁",
+      "words": [
+        "demolish",
+        "destroy",
+        "knock down",
+        "dismantle",
+        "tear down",
+        "raze",
+        "level",
+        "flatten"
+      ]
+    },
+    {
+      "id": "yt-120",
+      "num": 120,
+      "meaning": "揭开，揭露",
+      "words": [
+        "disclose",
+        "make known",
+        "broadcast",
+        "communicate",
+        "reveal",
+        "bring to light",
+        "expose",
+        "uncover",
+        "unveil",
+        "publicize",
+        "openly"
+      ]
+    },
+    {
+      "id": "yt-121",
+      "num": 121,
+      "meaning": "缓解，放松",
+      "words": [
+        "ease",
+        "relieve",
+        "alleviate",
+        "calm",
+        "comfort",
+        "lessen",
+        "lighten",
+        "relax"
+      ]
+    },
+    {
+      "id": "yt-122",
+      "num": 122,
+      "meaning": "灵活多样的",
+      "words": [
+        "flexible",
+        "variable",
+        "pliable",
+        "elastic",
+        "adjustable",
+        "adaptable",
+        "pliant"
+      ]
+    },
+    {
+      "id": "yt-123",
+      "num": 123,
+      "meaning": "侵犯",
+      "words": [
+        "infringe",
+        "break",
+        "contravene",
+        "disobey",
+        "violate",
+        "transgress",
+        "encroach upon",
+        "invade"
+      ]
+    },
+    {
+      "id": "yt-125",
+      "num": 125,
+      "meaning": "干预，阻碍",
+      "words": [
+        "interfere",
+        "intervene",
+        "intrude",
+        "meddle",
+        "tamper",
+        "impede",
+        "inhibit"
+      ]
+    },
+    {
+      "id": "yt-126",
+      "num": 126,
+      "meaning": "过度的",
+      "words": [
+        "lavish",
+        "extravagant",
+        "exaggerated",
+        "excessive",
+        "immoderate",
+        "wasteful",
+        "wild",
+        "prodigal",
+        "grand",
+        "generous",
+        "abundant"
+      ]
+    },
+    {
+      "id": "yt-127",
+      "num": 127,
+      "meaning": "潜伏的；潜在的potential,dormant,hidden,latent,likely,promising,future,possible,inherent128.热情",
+      "words": [
+        "zeal",
+        "enthusiasm",
+        "fervour",
+        "zest",
+        "eagerness",
+        "ardour",
+        "fanaticism",
+        "gusto",
+        "passion",
+        "spirit",
+        "keenness"
+      ]
+    },
+    {
+      "id": "yt-130",
+      "num": 130,
+      "meaning": "未知",
+      "words": [
+        "unknown",
+        "little known",
+        "rarely known",
+        "undiscovered",
+        "unexplored",
+        "anonymous",
+        "nameless",
+        "unidentified"
+      ]
+    },
+    {
+      "id": "yt-131",
+      "num": 131,
+      "meaning": "新奇",
+      "words": [
+        "innovation",
+        "novelty",
+        "newness",
+        "variation",
+        "freshness",
+        "oddity"
+      ]
+    },
+    {
+      "id": "yt-132",
+      "num": 132,
+      "meaning": "无害的,无罪的",
+      "words": [
+        "innocent",
+        "not guilty",
+        "guiltless",
+        "honest",
+        "naive",
+        "blameless",
+        "uninvolved"
+      ]
+    },
+    {
+      "id": "yt-133",
+      "num": 133,
+      "meaning": "关联",
+      "words": [
+        "link",
+        "correlation",
+        "connection",
+        "association",
+        "tie-up",
+        "relation",
+        "attachment",
+        "affinity"
+      ]
+    },
+    {
+      "id": "yt-134",
+      "num": 134,
+      "meaning": "预言",
+      "words": [
+        "predict",
+        "expect",
+        "foretell",
+        "forecast",
+        "prophesy",
+        "portend",
+        "divine",
+        "lonely",
+        "remote",
+        "hidden",
+        "secluded",
+        "outlying"
+      ]
+    },
+    {
+      "id": "yt-136",
+      "num": 136,
+      "meaning": "反馈",
+      "words": [
+        "feedback",
+        "comment",
+        "remark",
+        "explanation",
+        "accomplishment",
+        "performance",
+        "effort",
+        "fulfillment",
+        "lose",
+        "decrease",
+        "contract",
+        "diminish"
+      ]
+    },
+    {
+      "id": "yt-140",
+      "num": 140,
+      "meaning": "缺点",
+      "words": [
+        "drawback",
+        "shortage",
+        "defect",
+        "minus",
+        "disadvantage",
+        "deficiency",
+        "problem"
+      ]
+    },
+    {
+      "id": "yt-141",
+      "num": 141,
+      "meaning": "阻碍，困难difficulty,pitfall,problem,hazard,peril,trap,danger,drawback,snag142.预订",
+      "words": [
+        "book",
+        "reserve",
+        "arrange for",
+        "charter",
+        "schedule",
+        "arrange",
+        "make reservations"
+      ]
+    },
+    {
+      "id": "yt-143",
+      "num": 143,
+      "meaning": "远大抱负的",
+      "words": [
+        "ambitious",
+        "enterprising",
+        "aspiring",
+        "eager",
+        "striving",
+        "zealous",
+        "intent"
+      ]
+    },
+    {
+      "id": "yt-144",
+      "num": 144,
+      "meaning": "编辑(类)compile，edit,write,puttogether,accumulate,amass,collect,gather,organize,garner,cull145.有害的",
+      "words": [
+        "detrimental",
+        "damaging",
+        "adverse",
+        "deleterious",
+        "disadvantageous",
+        "harmful",
+        "unfavourable",
+        "engrossing",
+        "intriguing",
+        "appealing",
+        "engaging",
+        "gripping"
+      ]
+    },
+    {
+      "id": "yt-147",
+      "num": 147,
+      "meaning": "更小可能",
+      "words": [
+        "less likely",
+        "reduced chance",
+        "decreased likelihood"
+      ]
+    }
+  ]
+}
