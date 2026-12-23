@@ -6520,6 +6520,10 @@ const CLIENT_SCRIPT = String.raw`
       let currentCard = null;
       let currentQType = 'en2zh';
       let currentSyn4 = null;
+      let synDictMap = null;
+      fetch('./data/synonym-dict.json').then(r => (r.ok ? r.json() : null)).then(d => {
+        if (d && typeof d === 'object') synDictMap = d;
+      }).catch(() => {});
       let currentInflection = null;
       let lastTodayRollback = null;
       let todayAutoNextTimer = null;
@@ -8969,7 +8973,9 @@ const CLIENT_SCRIPT = String.raw`
       function buildSyn4Question(w) {
         const syns = extractWordSynonyms(w);
         if (!syns.length) return null;
-        const correct = syns[Math.floor(Math.random() * Math.min(syns.length, 4))];
+        const deckSyns = syns.filter(s => wordByLower.has(s.toLowerCase()));
+        const pickPool = deckSyns.length ? deckSyns : syns;
+        const correct = pickPool[Math.floor(Math.random() * Math.min(pickPool.length, 4))];
         const targetPos = getPrimaryPosTag(w.pos);
         const exclude = new Set([String(w.word || '').toLowerCase(), ...syns.map(s => s.toLowerCase())]);
         if (w.relations && Array.isArray(w.relations.family)) {
@@ -9941,20 +9947,31 @@ const CLIENT_SCRIPT = String.raw`
               '</div>' +
               (sLines ? '<div class="word-detail-divider"></div><div class="word-detail-body">' + sLines + '</div>' : '');
           } else {
-            const meta = lookupKnownWordMeta(String(synPairWord).toLowerCase());
-            const slug = encodeURIComponent(String(synPairWord).toLowerCase().trim().replace(/\s+/g, '-'));
-            const otherSyns = Array.isArray(synPairAll) ? synPairAll.filter(s => s.toLowerCase() !== String(synPairWord).toLowerCase()) : [];
+            const lkSyn = String(synPairWord).toLowerCase().trim();
+            const extDict = (synDictMap && synDictMap[lkSyn]) || null;
+            const meta = extDict || lookupKnownWordMeta(lkSyn);
+            const slug = encodeURIComponent(lkSyn.replace(/\s+/g, '-'));
+            const otherSyns = Array.isArray(synPairAll) ? synPairAll.filter(s => s.toLowerCase() !== lkSyn) : [];
+            const rawMeaning = meta && meta.meaning ? String(meta.meaning).trim() : '';
+            const posPrefix = meta && meta.pos ? String(meta.pos).trim() : '';
+            const fullMeaning = rawMeaning
+              ? (posPrefix && !/^(?:v|n|adj|adv|prep|conj|pron|phr)\./i.test(rawMeaning) ? (posPrefix + ' ' + rawMeaning) : rawMeaning)
+              : '';
+            const ipaStr = extDict && extDict.ipa ? String(extDict.ipa).trim() : '';
+            const collocStr = extDict && extDict.collocation ? String(extDict.collocation).trim() : '';
             synColInner =
               '<span class="syn4-col-tag is-syn">正确替换词</span>' +
               '<div class="word-detail-top">' +
                 '<div class="detail-header">' +
                   '<span class="detail-word">' + esc(synPairWord) + '</span>' +
+                  (ipaStr ? '<span class="detail-ipa">' + esc(ipaStr) + '</span>' : '') +
                   '<button type="button" class="audio-btn btn-sm" data-speak="' + esc(synPairWord) + '">🔊 朗读</button>' +
                 '</div>' +
-                (meta && meta.meaning ? '<div class="detail-meaning">' + formatMeaningHtml(esc(meta.meaning)) + '</div>' : '') +
+                (fullMeaning ? '<div class="detail-meaning">' + formatMeaningHtml(esc(fullMeaning)) + '</div>' : '') +
               '</div>' +
               '<div class="word-detail-divider"></div>' +
               '<div class="word-detail-body">' +
+                (collocStr ? '<div class="det-line"><span class="det-tag tag-col">🔗 雅思搭配</span><span><strong>' + esc(collocStr) + '</strong></span></div>' : '') +
                 (otherSyns.length ? '<div class="det-line"><span class="det-tag tag-rel">🔀 同组替换</span><span>' + esc(otherSyns.join(' / ')) + '</span></div>' : '') +
                 '<div class="det-line"><span class="det-tag tag-col">权威词典</span><span style="display:inline-flex;gap:10px;font-weight:700;">' +
                   '<a href="https://www.collinsdictionary.com/dictionary/english/' + slug + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">柯林斯 ↗</a>' +

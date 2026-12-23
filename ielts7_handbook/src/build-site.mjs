@@ -1580,6 +1580,7 @@ const CORE_ASSETS = [
   './data/homework-word-dict.json',
   './data/reading-topic-vocab.json',
   './data/synonym-packs.json',
+  './data/synonym-dict.json',
   './data/simon-intensive.json',
   './data/cam-listening.json',
   './manifest.json',
@@ -1700,6 +1701,7 @@ const homeworkAssignmentsBuf = fs.readFileSync(path.join(ROOT, 'data', 'homework
 const homeworkWordDictBuf = fs.readFileSync(path.join(ROOT, 'data', 'homework-word-dict.json'));
 const readingTopicVocabBuf = fs.readFileSync(path.join(ROOT, 'data', 'reading-topic-vocab.json'));
 const synonymPacksBuf = fs.readFileSync(path.join(ROOT, 'data', 'synonym-packs.json'));
+const synonymDictBuf = fs.readFileSync(path.join(ROOT, 'data', 'synonym-dict.json'));
 const simonIntensiveBuf = fs.readFileSync(path.join(ROOT, 'data', 'simon-intensive.json'));
 const camListeningBuf = fs.readFileSync(path.join(ROOT, 'data', 'cam-listening.json'));
 const listeningMistakesPath = path.join(ROOT, 'data', 'listening-mistake-drills.json');
@@ -1722,6 +1724,7 @@ const coreFiles = [
   { name: 'data/homework-word-dict.json', data: homeworkWordDictBuf },
   { name: 'data/reading-topic-vocab.json', data: readingTopicVocabBuf },
   { name: 'data/synonym-packs.json', data: synonymPacksBuf },
+  { name: 'data/synonym-dict.json', data: synonymDictBuf },
   { name: 'data/simon-intensive.json', data: simonIntensiveBuf },
   { name: 'data/cam-listening.json', data: camListeningBuf },
   { name: 'data/listening-mistake-drills.json', data: listeningMistakesBuf },
