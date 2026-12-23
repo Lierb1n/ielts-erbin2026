@@ -982,7 +982,15 @@ export const WORD_IPA = {
   'ambient': '/ˈæmbiənt/',
   'dysentery': '/ˈdɪsəntri/',
   'avenue': '/ˈævənjuː/',
-  'pianist': '/ˈpiːənɪst/'
+  'pianist': '/ˈpiːənɪst/',
+  'consecutive': '/kənˈsekjətɪv/',
+  'adjacent': '/əˈdʒeɪsnt/',
+  'demolish': '/dɪˈmɒlɪʃ/',
+  'relocate': '/ˌriːləʊˈkeɪt/',
+  'marginally': '/ˈmɑːdʒɪnəli/',
+  'moderately': '/ˈmɒdərətli/',
+  'stagnant': '/ˈstæɡnənt/',
+  'dispose of': '/dɪˈspəʊz ɒv/'
 };
 
 export function getIpa(wordStr = '') {
