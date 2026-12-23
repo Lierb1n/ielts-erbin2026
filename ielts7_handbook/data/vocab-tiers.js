@@ -65,7 +65,9 @@ export const READING_ONLY_WORDS = new Set([
   'pinpoint', 'conscious', 'boundary', 'stimulus', 'clarity',
   'regain', 'reclaim', 'restoration', 'harsh', 'autonomy',
   'headquarters', 'horizon', 'initial appraisal', 'corrupt',
-  'imperative', 'advisable', 'as though'
+  'imperative', 'advisable', 'as though',
+  // 2026-12-23 Listening L3 extension words (recognition only)
+  'sunshade', 'overlook', 'all round'
 ]);
 
 /**

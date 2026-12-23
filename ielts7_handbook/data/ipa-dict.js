@@ -990,7 +990,30 @@ export const WORD_IPA = {
   'marginally': '/ˈmɑːdʒɪnəli/',
   'moderately': '/ˈmɒdərətli/',
   'stagnant': '/ˈstæɡnənt/',
-  'dispose of': '/dɪˈspəʊz ɒv/'
+  'dispose of': '/dɪˈspəʊz ɒv/',
+
+  // 2026-12-23 畅学听力 L3（基础填空 - 表格篇）高频词 (21)
+  'accommodation': '/əˌkɒməˈdeɪʃən/',
+  'receptionist': '/rɪˈsepʃənɪst/',
+  'reception desk': '/rɪˈsepʃən desk/',
+  'garage': '/ˈɡærɑːʒ/',
+  'garden': '/ˈɡɑːdən/',
+  'balcony': '/ˈbælkəni/',
+  'cabinet': '/ˈkæbɪnət/',
+  'screen': '/skriːn/',
+  'cleaner': '/ˈkliːnə/',
+  'china': '/ˈtʃaɪnə/',
+  'crack': '/kræk/',
+  'split': '/splɪt/',
+  'plate': '/pleɪt/',
+  'forest': '/ˈfɒrɪst/',
+  'noisy': '/ˈnɔɪzi/',
+  'flight': '/flaɪt/',
+  'cope with': '/kəʊp wɪð/',
+  'extent': '/ɪkˈstent/',
+  'sunshade': '/ˈsʌnʃeɪd/',
+  'overlook': '/ˌəʊvəˈlʊk/',
+  'all round': '/ɔːl raʊnd/'
 };
 
 export function getIpa(wordStr = '') {
