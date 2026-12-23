@@ -107,6 +107,14 @@
    - Never generate massive single-shot `write_file` or `edit_file` payloads (which can stall in `Preparing tool calls` for minutes). Keep each `write_file` / `edit_file` call compact (**≤ 150–200 lines**).
    - For **≥ 15 new vocabulary entries** or **multi-module tasks** (e.g., Feishu course notes + subject pages + vocab/IPA enrollment + web build), always split execution into small sequential steps: write the file skeleton first, append in small batches (**15–20 entries per batch**), and finish one target before starting the next.
 
+## 10. Pre-Edit Mandatory Self-Check Rule（修改前强制自检原则）
+- **先自检边界与历史数据影响，再动手改代码**：每次提出或执行代码/规则/数据结构修改前，必须先逐项自检以下 5 类潜在副作用，并在方案讨论中如实列出风险与防护措施，严禁“拍脑袋加兜底条件”导致线上数据异常：
+  1. **历史数据/存量状态兼容**：新条件是否会误伤过去已持久化的旧数据（如已展平到未来日期的 `nextReviewAt`、历史 `wrongStreak`/`srsLevel`、已缓存的会话队列 `dueReview.queue`）？
+  2. **关联模块联动**：改动的函数被哪些模块调用（如 `flattenOverdueBacklog`、`weak` 专攻模式、`todayReview`、`sync-client.mjs` 云端合并），是否会产生隐性冲突或互相覆盖？
+  3. **边界状态**：空队列、中途提交态（`cardSubmitted === true`）、跨天零点、单次失误保护（`softMiss` / `minorSlip`）下是否表现正常？
+  4. **三端同步与回弹**：本地改完后，旧设备的云端快照是否会把旧队列/旧状态覆盖回来（必须确保 `updatedAt` 与云端合并逻辑一致）？
+  5. **可回滚性**：确认改动前已执行 `snapshot-prev.mjs`，必要时可一键无损回退。
+
 
 
 
