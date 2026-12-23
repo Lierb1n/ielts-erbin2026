@@ -6115,7 +6115,11 @@ const CLIENT_SCRIPT = String.raw`
         const st = getWordStatus(w);
         if (st === 'new') return Infinity;
         const stat = getWordStat(w);
-        if (stat.srsLevel === 0 && stat.wrongStreak > 0) return now - 1;
+        if (stat.srsLevel === 0 && stat.wrongStreak > 0) {
+          const td = new Date(now);
+          td.setHours(0, 0, 0, 0);
+          if (stat.lastReviewedAt >= td.getTime()) return now - 1;
+        }
         if (stat.nextReviewAt > 0) return stat.nextReviewAt;
         if (st === 'forgotten' || st === 'starred') return now - 1;
         const metaTs = Number((appState.statusMeta && appState.statusMeta[w.id]) || 0);
@@ -12468,6 +12472,17 @@ const CLIENT_SCRIPT = String.raw`
           if (over) over.classList.add('hidden');
           if (done) done.classList.add('hidden');
           return;
+        }
+        if (dueSession.reviewScope !== 'weak' && dueSession.stage === 'quiz' && !cardSubmitted && Array.isArray(dueSession.queue) && dueSession.queue.length > 0) {
+          const dueIdSet = new Set(getDailyPlanStats().dueWords.map(w => w.id));
+          const pruned = dueSession.queue.filter(id => dueIdSet.has(id));
+          if (pruned.length !== dueSession.queue.length) {
+            dueSession.queue = pruned;
+            dueSession.totalTarget = (dueSession.passedIds || []).length + pruned.length;
+            if (pruned.length === 0) dueSession.stage = 'done';
+            dueSession.updatedAt = Date.now();
+            markDirtyAndSync();
+          }
         }
         if (dueSession.stage === 'quiz' && (dueSession.queue.length > 0 || cardSubmitted)) {
           if (bar) bar.classList.add('hidden');
