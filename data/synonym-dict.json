@@ -1,0 +1,3182 @@
+{
+  "abode": {
+    "ipa": "/əˈbəʊd/",
+    "pos": "n.",
+    "meaning": "住所，居所",
+    "collocation": "humble abode（简陋的住所）"
+  },
+  "acceptably": {
+    "ipa": "/əkˈseptəbli/",
+    "pos": "adv.",
+    "meaning": "可接受地，尚可地",
+    "collocation": "perform acceptably（表现尚可）"
+  },
+  "acumen": {
+    "ipa": "/ˈækjʊmən/",
+    "pos": "n.",
+    "meaning": "敏锐，精明，洞察力",
+    "collocation": "business acumen（商业头脑）"
+  },
+  "adequately": {
+    "ipa": "/ˈædɪkwətli/",
+    "pos": "adv.",
+    "meaning": "充分地，适当地",
+    "collocation": "adequately funded（资金充足）"
+  },
+  "adjoining": {
+    "ipa": "/əˈdʒɔɪnɪŋ/",
+    "pos": "adj.",
+    "meaning": "邻近的，毗连的",
+    "collocation": "adjoining rooms（相邻的房间）"
+  },
+  "adversary": {
+    "ipa": "/ˈædvəsəri/",
+    "pos": "n.",
+    "meaning": "对手，敌手",
+    "collocation": "formidable adversary（强大的对手）"
+  },
+  "advocate": {
+    "ipa": "/ˈædvəkeɪt/",
+    "pos": "v. / n.",
+    "meaning": "提倡，主张；拥护者",
+    "collocation": "advocate for reform（倡导改革）"
+  },
+  "akin": {
+    "ipa": "/əˈkɪn/",
+    "pos": "adj.",
+    "meaning": "类似的，近似的",
+    "collocation": "akin to（类似于）"
+  },
+  "ample": {
+    "ipa": "/ˈæmpəl/",
+    "pos": "adj.",
+    "meaning": "充足的，丰富的，宽敞的",
+    "collocation": "ample evidence（充足的证据）"
+  },
+  "ancestor": {
+    "ipa": "/ˈænsestə/",
+    "pos": "n.",
+    "meaning": "祖先，祖宗；原型",
+    "collocation": "common ancestor（共同祖先）"
+  },
+  "angle": {
+    "ipa": "/ˈæŋɡəl/",
+    "pos": "n.",
+    "meaning": "角度，视角；角落",
+    "collocation": "from a different angle（从不同角度）"
+  },
+  "animal life": {
+    "ipa": "/ˈænɪməl laɪf/",
+    "pos": "n. phr.",
+    "meaning": "动物群，野生动物",
+    "collocation": "marine animal life（海洋动物）"
+  },
+  "anomaly": {
+    "ipa": "/əˈnɒməli/",
+    "pos": "n.",
+    "meaning": "异常现象，反常事物",
+    "collocation": "statistical anomaly（统计异常）"
+  },
+  "antiquated": {
+    "ipa": "/ˈæntɪkweɪtɪd/",
+    "pos": "adj.",
+    "meaning": "陈旧的，过时的",
+    "collocation": "antiquated system（过时的制度）"
+  },
+  "archaeological site": {
+    "ipa": "/ˌɑːkiəˈlɒdʒɪkəl saɪt/",
+    "pos": "n. phr.",
+    "meaning": "考古遗址",
+    "collocation": "ancient archaeological site（古代考古遗址）"
+  },
+  "archetype": {
+    "ipa": "/ˈɑːkɪtaɪp/",
+    "pos": "n.",
+    "meaning": "典型，原型",
+    "collocation": "classic archetype（经典原型）"
+  },
+  "arrival": {
+    "ipa": "/əˈraɪvəl/",
+    "pos": "n.",
+    "meaning": "到达，到来；出现",
+    "collocation": "the arrival of spring（春天的到来）"
+  },
+  "assemble": {
+    "ipa": "/əˈsembəl/",
+    "pos": "v.",
+    "meaning": "集合，聚集；组装",
+    "collocation": "assemble data（收集整理数据）"
+  },
+  "assessment": {
+    "ipa": "/əˈsesmənt/",
+    "pos": "n.",
+    "meaning": "评估，评定，评价",
+    "collocation": "risk assessment（风险评估）"
+  },
+  "attachment": {
+    "ipa": "/əˈtætʃmənt/",
+    "pos": "n.",
+    "meaning": "n. 依恋",
+    "collocation": ""
+  },
+  "attainment": {
+    "ipa": "/əˈteɪnmənt/",
+    "pos": "n.",
+    "meaning": "成就，造诣，达成",
+    "collocation": "academic attainment（学业成就）"
+  },
+  "auditory": {
+    "ipa": "/ˈɔːdətəri/",
+    "pos": "adj.",
+    "meaning": "adj. 听力的",
+    "collocation": ""
+  },
+  "auspicious": {
+    "ipa": "/ɔːˈspɪʃəs/",
+    "pos": "adj.",
+    "meaning": "吉祥的，吉利的，有利的",
+    "collocation": "auspicious start（良好的开端）"
+  },
+  "authentic": {
+    "ipa": "/ɔːˈθentɪk/",
+    "pos": "adj.",
+    "meaning": "真正的，真实的，可靠的",
+    "collocation": "authentic experience（真实体验）"
+  },
+  "awake": {
+    "ipa": "/əˈweɪk/",
+    "pos": "adj. / v.",
+    "meaning": "醒着的，清醒的；唤醒",
+    "collocation": "stay awake（保持清醒）"
+  },
+  "aware": {
+    "ipa": "/əˈweə/",
+    "pos": "adj.",
+    "meaning": "意识到的，知道的",
+    "collocation": "be aware of（意识到）"
+  },
+  "backbone": {
+    "ipa": "/ˈbækbəʊn/",
+    "pos": "n.",
+    "meaning": "脊柱，骨干，支柱",
+    "collocation": "backbone of the economy（经济支柱）"
+  },
+  "backboned animal": {
+    "ipa": "/ˈbækbəʊnd ˈænɪməl/",
+    "pos": "n. phr.",
+    "meaning": "脊椎动物",
+    "collocation": "complex backboned animals（高等脊椎动物）"
+  },
+  "base": {
+    "ipa": "/beɪs/",
+    "pos": "v./n.",
+    "meaning": "以……为基础（base on）；底部，基地",
+    "collocation": ""
+  },
+  "be similar to": {
+    "ipa": "/bi ˈsɪmɪlə tuː/",
+    "pos": "phr.",
+    "meaning": "与……相似",
+    "collocation": "be similar to each other（彼此相似）"
+  },
+  "belief": {
+    "ipa": "/bɪˈliːf/",
+    "pos": "n.",
+    "meaning": "信仰，信念",
+    "collocation": ""
+  },
+  "below": {
+    "ipa": "/bɪˈləʊ/",
+    "pos": "prep./adv.",
+    "meaning": "在……下面，在下方",
+    "collocation": ""
+  },
+  "bemoan": {
+    "ipa": "/bɪˈməʊn/",
+    "pos": "v.",
+    "meaning": "抱怨，哀叹，为……惋惜",
+    "collocation": "bemoan the loss（哀叹损失）"
+  },
+  "beneath": {
+    "ipa": "/bɪˈniːθ/",
+    "pos": "prep. / adv.",
+    "meaning": "在……下面，在……底下",
+    "collocation": "beneath the surface（在表面之下）"
+  },
+  "benevolence": {
+    "ipa": "/bɪˈnevələns/",
+    "pos": "n.",
+    "meaning": "仁慈，善意，慈悲",
+    "collocation": "acts of benevolence（善举）"
+  },
+  "better": {
+    "ipa": "/ˈbetə/",
+    "pos": "adj. / v.",
+    "meaning": "更好的；改善，胜过",
+    "collocation": "for the better（向好的方向）"
+  },
+  "biochemical": {
+    "ipa": "/ˌbaɪəʊˈkemɪkəl/",
+    "pos": "adj.",
+    "meaning": "生物化学的，生化的",
+    "collocation": "biochemical process（生化过程）"
+  },
+  "blame": {
+    "ipa": "/bleɪm/",
+    "pos": "v. / n.",
+    "meaning": "责怪，归咎于；责任",
+    "collocation": "blame A for B（因 B 责怪 A）"
+  },
+  "blood vessel": {
+    "ipa": "/ˈblʌd ˌvesəl/",
+    "pos": "n. phr.",
+    "meaning": "血管",
+    "collocation": "narrowed blood vessels（狭窄的血管）"
+  },
+  "blossom": {
+    "ipa": "/ˈblɒsəm/",
+    "pos": "v. / n.",
+    "meaning": "开花；蓬勃发展；花朵",
+    "collocation": "blossom into（发展成为）"
+  },
+  "blueprint": {
+    "ipa": "/ˈbluːprɪnt/",
+    "pos": "n.",
+    "meaning": "蓝图，设计图，行动计划",
+    "collocation": "economic blueprint（经济蓝图）"
+  },
+  "boardshorts": {
+    "ipa": "/ˈbɔːdʃɔːts/",
+    "pos": "n.",
+    "meaning": "冲浪短裤，沙滩裤",
+    "collocation": "wear boardshorts（穿沙滩裤）"
+  },
+  "bona fide": {
+    "ipa": "/ˌbəʊnə ˈfaɪdi/",
+    "pos": "adj.",
+    "meaning": "真实的，诚意的，货真价实的",
+    "collocation": "bona fide offer（真实报价）"
+  },
+  "booklet": {
+    "ipa": "/ˈbʊklɪt/",
+    "pos": "n.",
+    "meaning": "小册子，手册",
+    "collocation": "information booklet（信息手册）"
+  },
+  "boom": {
+    "ipa": "/buːm/",
+    "pos": "n. / v.",
+    "meaning": "繁荣，激增；迅速发展",
+    "collocation": "economic boom（经济繁荣）"
+  },
+  "boost": {
+    "ipa": "/buːst/",
+    "pos": "v. / n.",
+    "meaning": "促进，提升，推动；增长",
+    "collocation": "boost confidence（增强信心）"
+  },
+  "border": {
+    "ipa": "/ˈbɔːdə/",
+    "pos": "n. / v.",
+    "meaning": "边界，边缘；接壤",
+    "collocation": "cross the border（跨越边境）"
+  },
+  "bouquet": {
+    "ipa": "/bʊˈkeɪ/",
+    "pos": "n.",
+    "meaning": "花束；（酒的）芳香",
+    "collocation": "a bouquet of flowers（一束花）"
+  },
+  "bowl": {
+    "ipa": "/bəʊl/",
+    "pos": "n.",
+    "meaning": "碗，钵；盆地",
+    "collocation": "a bowl of soup（一碗汤）"
+  },
+  "braincase": {
+    "ipa": "/ˈbreɪnkeɪs/",
+    "pos": "n.",
+    "meaning": "颅腔，脑壳",
+    "collocation": "fossilized braincase（脑壳化石）"
+  },
+  "break down": {
+    "ipa": "/breɪk daʊn/",
+    "pos": "phr.",
+    "meaning": "崩溃；出故障；分解",
+    "collocation": "break down waste（分解废物）"
+  },
+  "break out": {
+    "ipa": "/breɪk aʊt/",
+    "pos": "phr.",
+    "meaning": "爆发，突然发生；逃脱",
+    "collocation": "war broke out（战争爆发）"
+  },
+  "bright": {
+    "ipa": "/braɪt/",
+    "pos": "adj.",
+    "meaning": "明亮的；聪明的；有希望的",
+    "collocation": "bright future（光明未来）"
+  },
+  "broad": {
+    "ipa": "/brɔːd/",
+    "pos": "adj.",
+    "meaning": "宽阔的；广泛的，概括的",
+    "collocation": "broad range of（广泛的）"
+  },
+  "brochure": {
+    "ipa": "/ˈbrəʊʃə(r)/",
+    "pos": "n.",
+    "meaning": "n. 小册子",
+    "collocation": ""
+  },
+  "browse": {
+    "ipa": "/braʊz/",
+    "pos": "v.",
+    "meaning": "浏览，翻阅；吃草",
+    "collocation": "browse the web（浏览网页）"
+  },
+  "burst": {
+    "ipa": "/bɜːst/",
+    "pos": "v. / n.",
+    "meaning": "爆裂，突然发作；一阵",
+    "collocation": "burst into tears（突然大哭）"
+  },
+  "cable": {
+    "ipa": "/ˈkeɪbəl/",
+    "pos": "n.",
+    "meaning": "电缆，缆绳，粗线",
+    "collocation": "power cable（电源线）"
+  },
+  "calcium oxide": {
+    "ipa": "/ˌkælsiəm ˈɒksaɪd/",
+    "pos": "n. phr.",
+    "meaning": "氧化钙（生石灰）",
+    "collocation": "produce calcium oxide（生成氧化钙）"
+  },
+  "caldera": {
+    "ipa": "/kælˈdɪərə/",
+    "pos": "n.",
+    "meaning": "破火山口",
+    "collocation": "volcanic caldera（火山破口）"
+  },
+  "captivating": {
+    "ipa": "/ˈkæptɪveɪtɪŋ/",
+    "pos": "adj.",
+    "meaning": "迷人的，引人入胜的",
+    "collocation": "captivating story（迷人的故事）"
+  },
+  "carve": {
+    "ipa": "/kɑːv/",
+    "pos": "v.",
+    "meaning": "雕刻，刻画",
+    "collocation": ""
+  },
+  "catalyst": {
+    "ipa": "/ˈkætəlɪst/",
+    "pos": "n.",
+    "meaning": "催化剂；促使事情发生的因素",
+    "collocation": "catalyst for change（变革的催化剂）"
+  },
+  "catchment": {
+    "ipa": "/ˈkætʃmənt/",
+    "pos": "n.",
+    "meaning": "集水区，流域；服务范围",
+    "collocation": "catchment area（集水区）"
+  },
+  "celestial": {
+    "ipa": "/sɪˈlestiəl/",
+    "pos": "adj.",
+    "meaning": "天体的，天空的，天上的",
+    "collocation": "celestial bodies（天体）"
+  },
+  "certainty": {
+    "ipa": "/ˈsɜːtənti/",
+    "pos": "n.",
+    "meaning": "确定性，必然的事",
+    "collocation": "absolute certainty（绝对确定）"
+  },
+  "challenger": {
+    "ipa": "/ˈtʃælɪndʒə/",
+    "pos": "n.",
+    "meaning": "挑战者，竞争者",
+    "collocation": "strong challenger（强劲挑战者）"
+  },
+  "chamber": {
+    "ipa": "/ˈtʃeɪmbə/",
+    "pos": "n.",
+    "meaning": "室，腔；议院，商会",
+    "collocation": "magma chamber（岩浆房）"
+  },
+  "charge": {
+    "ipa": "/tʃɑːdʒ/",
+    "pos": "v. / n.",
+    "meaning": "指控；收费；负责；电荷",
+    "collocation": "in charge of（负责）"
+  },
+  "chordate": {
+    "ipa": "/ˈkɔːdeɪt/",
+    "pos": "n.",
+    "meaning": "脊索动物",
+    "collocation": "early chordate（早期脊索动物）"
+  },
+  "circle": {
+    "ipa": "/ˈsɜːkəl/",
+    "pos": "n. / v.",
+    "meaning": "圆圈；圈子；环绕",
+    "collocation": "social circle（社交圈）"
+  },
+  "citrus": {
+    "ipa": "/ˈsɪtrəs/",
+    "pos": "n. / adj.",
+    "meaning": "柑橘属植物；柑橘的",
+    "collocation": "citrus fruit（柑橘类水果）"
+  },
+  "city": {
+    "ipa": "/ˈsɪti/",
+    "pos": "n.",
+    "meaning": "城市，都市",
+    "collocation": "major city（大城市）"
+  },
+  "civic": {
+    "ipa": "/ˈsɪvɪk/",
+    "pos": "adj.",
+    "meaning": "市政的，市民的，公民的",
+    "collocation": "civic duty（公民义务）"
+  },
+  "coating": {
+    "ipa": "/ˈkəʊtɪŋ/",
+    "pos": "n.",
+    "meaning": "涂层，覆盖层",
+    "collocation": "protective coating（保护涂层）"
+  },
+  "coffer": {
+    "ipa": "/ˈkɒfə/",
+    "pos": "n.",
+    "meaning": "保险箱；金库，资金",
+    "collocation": "public coffers（国库资金）"
+  },
+  "coincide": {
+    "ipa": "/ˌkəʊɪnˈsaɪd/",
+    "pos": "v.",
+    "meaning": "同时发生；一致，吻合",
+    "collocation": "coincide with（与……同时发生）"
+  },
+  "collage": {
+    "ipa": "/ˈkɒlɑːʒ/",
+    "pos": "n.",
+    "meaning": "拼贴画；大杂烩",
+    "collocation": "photo collage（照片拼贴）"
+  },
+  "collect": {
+    "ipa": "/kəˈlekt/",
+    "pos": "v.",
+    "meaning": "收集，采集；聚集",
+    "collocation": "collect evidence（收集证据）"
+  },
+  "collective": {
+    "ipa": "/kəˈlektɪv/",
+    "pos": "adj. / n.",
+    "meaning": "集体的，共同的；集体",
+    "collocation": "collective effort（共同努力）"
+  },
+  "comfort": {
+    "ipa": "/ˈkʌmfət/",
+    "pos": "n. / v.",
+    "meaning": "舒适；安慰，慰藉",
+    "collocation": "words of comfort（安慰的话）"
+  },
+  "command center": {
+    "ipa": "/kəˈmɑːnd ˌsentə/",
+    "pos": "n. phr.",
+    "meaning": "指挥中心",
+    "collocation": "central command center（中央指挥中心）"
+  },
+  "comparable": {
+    "ipa": "/ˈkɒmpərəbəl/",
+    "pos": "adj.",
+    "meaning": "可比较的，类似的",
+    "collocation": "comparable to（与……相当）"
+  },
+  "comparison": {
+    "ipa": "/kəmˈpærɪsən/",
+    "pos": "n.",
+    "meaning": "比较，对比，类比",
+    "collocation": "in comparison with（与……相比）"
+  },
+  "compile": {
+    "ipa": "/kəmˈpaɪl/",
+    "pos": "v.",
+    "meaning": "汇编，整理，编制",
+    "collocation": "compile a report（编写报告）"
+  },
+  "component": {
+    "ipa": "/kəmˈpəʊnənt/",
+    "pos": "n.",
+    "meaning": "组成部分，成分，部件",
+    "collocation": "key component（关键组成部分）"
+  },
+  "condemn": {
+    "ipa": "/kənˈdem/",
+    "pos": "v.",
+    "meaning": "谴责，指责；判刑",
+    "collocation": "widely condemned（受到广泛谴责）"
+  },
+  "confinement": {
+    "ipa": "/kənˈfaɪnmənt/",
+    "pos": "n.",
+    "meaning": "限制，囚禁，监禁",
+    "collocation": "solitary confinement（单独监禁）"
+  },
+  "conflicting": {
+    "ipa": "/kənˈflɪktɪŋ/",
+    "pos": "adj.",
+    "meaning": "相冲突的，矛盾的",
+    "collocation": "conflicting evidence（矛盾的证据）"
+  },
+  "conglomerate": {
+    "ipa": "/kənˈɡlɒmərət/",
+    "pos": "n.",
+    "meaning": "企业集团；砾岩",
+    "collocation": "media conglomerate（媒体集团）"
+  },
+  "consignment": {
+    "ipa": "/kənˈsaɪnmənt/",
+    "pos": "n.",
+    "meaning": "一批托运货物；寄售",
+    "collocation": "a consignment of goods（一批货物）"
+  },
+  "container": {
+    "ipa": "/kənˈteɪnə/",
+    "pos": "n.",
+    "meaning": "容器，集装箱",
+    "collocation": "plastic container（塑料容器）"
+  },
+  "contradict": {
+    "ipa": "/ˌkɒntrəˈdɪkt/",
+    "pos": "v.",
+    "meaning": "反驳，否认；与……矛盾",
+    "collocation": "contradict the claim（反驳该说法）"
+  },
+  "contradictory": {
+    "ipa": "/ˌkɒntrəˈdɪktəri/",
+    "pos": "adj.",
+    "meaning": "相互矛盾的，对立的",
+    "collocation": "contradictory results（矛盾的结果）"
+  },
+  "cooking": {
+    "ipa": "/ˈkʊkɪŋ/",
+    "pos": "n.",
+    "meaning": "烹饪，做饭",
+    "collocation": "home cooking（家常菜）"
+  },
+  "copy": {
+    "ipa": "/ˈkɒpi/",
+    "pos": "v. / n.",
+    "meaning": "复制，模仿；副本",
+    "collocation": "copy the style（模仿风格）"
+  },
+  "countrywide": {
+    "ipa": "/ˌkʌntriˈwaɪd/",
+    "pos": "adj. / adv.",
+    "meaning": "全国性的，在全国范围内",
+    "collocation": "countrywide campaign（全国性运动）"
+  },
+  "cover up": {
+    "ipa": "/ˌkʌvə ˈʌp/",
+    "pos": "phr.",
+    "meaning": "掩盖，隐瞒（错误/丑闻）",
+    "collocation": "cover up the truth（掩盖真相）"
+  },
+  "cranium": {
+    "ipa": "/ˈkreɪniəm/",
+    "pos": "n.",
+    "meaning": "颅骨，头盖骨",
+    "collocation": "fossil cranium（头骨化石）"
+  },
+  "crater": {
+    "ipa": "/ˈkreɪtə/",
+    "pos": "n.",
+    "meaning": "火山口，陨石坑",
+    "collocation": "impact crater（撞击坑）"
+  },
+  "creatures": {
+    "ipa": "/ˈkriːtʃəz/",
+    "pos": "n.",
+    "meaning": "生物，动物（复数）",
+    "collocation": "living creatures（生物）"
+  },
+  "critic": {
+    "ipa": "/ˈkrɪtɪk/",
+    "pos": "n.",
+    "meaning": "批评家，评论家；反对者",
+    "collocation": "film critic（影评人）"
+  },
+  "criticize": {
+    "ipa": "/ˈkrɪtɪsaɪz/",
+    "pos": "v.",
+    "meaning": "批评，指责，评论",
+    "collocation": "criticize the policy（批评政策）"
+  },
+  "cross-check": {
+    "ipa": "/ˈkrɒs tʃek/",
+    "pos": "v. / n.",
+    "meaning": "交叉核对，复核",
+    "collocation": "cross-check the data（核对数据）"
+  },
+  "crustacean": {
+    "ipa": "/krʌˈsteɪʃən/",
+    "pos": "n.",
+    "meaning": "甲壳类动物（虾、蟹等）",
+    "collocation": "marine crustaceans（海洋甲壳动物）"
+  },
+  "culinary art": {
+    "ipa": "/ˈkʌlɪnəri ɑːt/",
+    "pos": "n. phr.",
+    "meaning": "烹饪艺术，厨艺",
+    "collocation": "master culinary art（精通厨艺）"
+  },
+  "curb": {
+    "ipa": "/kɜːb/",
+    "pos": "v. / n.",
+    "meaning": "控制，抑制，遏制；路缘",
+    "collocation": "curb emissions（控制排放）"
+  },
+  "cure": {
+    "ipa": "/kjʊə/",
+    "pos": "v. / n.",
+    "meaning": "治愈，治好；解决方法",
+    "collocation": "find a cure（找到疗法）"
+  },
+  "custody": {
+    "ipa": "/ˈkʌstədi/",
+    "pos": "n.",
+    "meaning": "拘留，羁押；监护权",
+    "collocation": "in custody（被拘留）"
+  },
+  "damaging": {
+    "ipa": "/ˈdæmɪdʒɪŋ/",
+    "pos": "adj.",
+    "meaning": "有害的，破坏性的",
+    "collocation": "damaging effect（破坏性影响）"
+  },
+  "dawn": {
+    "ipa": "/dɔːn/",
+    "pos": "n. / v.",
+    "meaning": "黎明；开端，开始",
+    "collocation": "the dawn of a new era（新时代的开端）"
+  },
+  "dead": {
+    "ipa": "/ded/",
+    "pos": "adj.",
+    "meaning": "死的，无生命的；停止的",
+    "collocation": "dead silence（死寂）"
+  },
+  "decay": {
+    "ipa": "/dɪˈkeɪ/",
+    "pos": "v. / n.",
+    "meaning": "腐烂，衰退，衰败",
+    "collocation": "tooth decay（蛀牙）"
+  },
+  "deliberate": {
+    "ipa": "/dɪˈlɪbərət/",
+    "pos": "adj. / v.",
+    "meaning": "故意的，审慎的；深思",
+    "collocation": "deliberate attempt（蓄意企图）"
+  },
+  "delicate": {
+    "ipa": "/ˈdelɪkət/",
+    "pos": "adj.",
+    "meaning": "脆弱的；精致的，微妙的",
+    "collocation": "delicate balance（微妙平衡）"
+  },
+  "delivery": {
+    "ipa": "/dɪˈlɪvəri/",
+    "pos": "n.",
+    "meaning": "递送，运送；分娩；演讲风格",
+    "collocation": "express delivery（快递）"
+  },
+  "deteriorate": {
+    "ipa": "/dɪˈtɪəriəreɪt/",
+    "pos": "v.",
+    "meaning": "v. 恶化",
+    "collocation": ""
+  },
+  "detrimental": {
+    "ipa": "/ˌdetrɪˈmentəl/",
+    "pos": "adj.",
+    "meaning": "有害的，不利的",
+    "collocation": "detrimental to health（损害健康）"
+  },
+  "devastating": {
+    "ipa": "/ˈdevəsteɪtɪŋ/",
+    "pos": "adj.",
+    "meaning": "毁灭性的，令人震惊的",
+    "collocation": "devastating impact（毁灭性影响）"
+  },
+  "dice": {
+    "ipa": "/daɪs/",
+    "pos": "v. / n.",
+    "meaning": "将……切成小丁；骰子",
+    "collocation": "dice the carrots（把胡萝卜切丁）"
+  },
+  "digestive": {
+    "ipa": "/daɪˈdʒestɪv/",
+    "pos": "adj.",
+    "meaning": "消化的，助消化的",
+    "collocation": "digestive system（消化系统）"
+  },
+  "digging": {
+    "ipa": "/ˈdɪɡɪŋ/",
+    "pos": "n.",
+    "meaning": "挖掘，发掘",
+    "collocation": "archaeological digging（考古挖掘）"
+  },
+  "disguise": {
+    "ipa": "/dɪsˈɡaɪz/",
+    "pos": "n.",
+    "meaning": "n. 伪装",
+    "collocation": ""
+  },
+  "dishonest": {
+    "ipa": "/dɪsˈɒnɪst/",
+    "pos": "adj.",
+    "meaning": "不诚实的，欺诈的",
+    "collocation": "dishonest practice（不诚实行为）"
+  },
+  "dislodge": {
+    "ipa": "/dɪsˈlɒdʒ/",
+    "pos": "v.",
+    "meaning": "逐出，驱逐；使松动移位",
+    "collocation": "dislodge rocks（撬动岩石）"
+  },
+  "displace": {
+    "ipa": "/dɪsˈpleɪs/",
+    "pos": "v.",
+    "meaning": "取代；使流离失所；置换",
+    "collocation": "displace workers（替代工人）"
+  },
+  "divert": {
+    "ipa": "/daɪˈvɜːt/",
+    "pos": "v.",
+    "meaning": "转移，使绕道；分散注意力",
+    "collocation": "divert attention（转移注意力）"
+  },
+  "diving suit": {
+    "ipa": "/ˈdaɪvɪŋ suːt/",
+    "pos": "n. phr.",
+    "meaning": "潜水服",
+    "collocation": "wear a diving suit（穿潜水服）"
+  },
+  "downturn": {
+    "ipa": "/ˈdaʊntɜːn/",
+    "pos": "n.",
+    "meaning": "衰退，低迷，下降",
+    "collocation": "economic downturn（经济衰退）"
+  },
+  "downy": {
+    "ipa": "/ˈdaʊni/",
+    "pos": "adj.",
+    "meaning": "柔软的，绒毛般的",
+    "collocation": "downy feathers（绒毛）"
+  },
+  "dry run": {
+    "ipa": "/ˌdraɪ ˈrʌn/",
+    "pos": "n. phr.",
+    "meaning": "彩排，预演，试运行",
+    "collocation": "do a dry run（进行彩排）"
+  },
+  "drysuit": {
+    "ipa": "/ˈdraɪsuːt/",
+    "pos": "n.",
+    "meaning": "干式潜水服",
+    "collocation": "insulated drysuit（保暖干式潜水服）"
+  },
+  "duplicate": {
+    "ipa": "/ˈdjuːplɪkeɪt/",
+    "pos": "v.",
+    "meaning": "v. 复制",
+    "collocation": ""
+  },
+  "duplication": {
+    "ipa": "/ˌdjuːplɪˈkeɪʃən/",
+    "pos": "n.",
+    "meaning": "复制，重复，副本",
+    "collocation": "avoid duplication（避免重复）"
+  },
+  "dwelling": {
+    "ipa": "/ˈdwelɪŋ/",
+    "pos": "n.",
+    "meaning": "住宅，寓所",
+    "collocation": "rural dwellings（乡村住宅）"
+  },
+  "echo": {
+    "ipa": "/ˈekəʊ/",
+    "pos": "v. / n.",
+    "meaning": "重复，响应；回声",
+    "collocation": "echo the concern（呼应关切）"
+  },
+  "ecologist": {
+    "ipa": "/ɪˈkɒlədʒɪst/",
+    "pos": "n.",
+    "meaning": "生态学家",
+    "collocation": "marine ecologist（海洋生态学家）"
+  },
+  "edge": {
+    "ipa": "/edʒ/",
+    "pos": "n.",
+    "meaning": "边缘，边界；优势",
+    "collocation": "competitive edge（竞争优势）"
+  },
+  "emergence": {
+    "ipa": "/ɪˈmɜːdʒəns/",
+    "pos": "n.",
+    "meaning": "出现，兴起，显现",
+    "collocation": "emergence of AI（人工智能的兴起）"
+  },
+  "emigration": {
+    "ipa": "/ˌemɪˈɡreɪʃən/",
+    "pos": "n.",
+    "meaning": "移居国外，移民出境",
+    "collocation": "mass emigration（大规模移民）"
+  },
+  "empathy": {
+    "ipa": "/ˈempəθi/",
+    "pos": "n.",
+    "meaning": "同理心，共鸣，共情",
+    "collocation": "show empathy for（对……表示共情）"
+  },
+  "enchantress": {
+    "ipa": "/ɪnˈtʃɑːntrɪs/",
+    "pos": "n.",
+    "meaning": "女巫，施魔法的女子",
+    "collocation": "powerful enchantress（法力强大的女巫）"
+  },
+  "encouraging": {
+    "ipa": "/ɪnˈkʌrɪdʒɪŋ/",
+    "pos": "adj.",
+    "meaning": "令人鼓舞的，有希望的",
+    "collocation": "encouraging signs（令人鼓舞的迹象）"
+  },
+  "engrave": {
+    "ipa": "/ɪnˈɡreɪv/",
+    "pos": "v.",
+    "meaning": "雕刻，铭刻，使铭记",
+    "collocation": "engrave on stone（刻在石头上）"
+  },
+  "enormous": {
+    "ipa": "/ɪˈnɔːməs/",
+    "pos": "adj.",
+    "meaning": "巨大的，庞大的",
+    "collocation": "enormous amount（巨大数量）"
+  },
+  "equivalent": {
+    "ipa": "/ɪˈkwɪvələnt/",
+    "pos": "adj. / n.",
+    "meaning": "等价的，相当的；对应物",
+    "collocation": "be equivalent to（相当于）"
+  },
+  "eradicate": {
+    "ipa": "/ɪˈrædɪkeɪt/",
+    "pos": "v.",
+    "meaning": "根除，消灭，杜绝",
+    "collocation": "eradicate poverty（消除贫困）"
+  },
+  "escalate": {
+    "ipa": "/ˈeskəleɪt/",
+    "pos": "v.",
+    "meaning": "升级，恶化，加剧",
+    "collocation": "escalate tensions（加剧紧张局势）"
+  },
+  "etch": {
+    "ipa": "/etʃ/",
+    "pos": "v.",
+    "meaning": "蚀刻，铭刻，深深印在",
+    "collocation": "etched in memory（铭记于心）"
+  },
+  "evaluation": {
+    "ipa": "/ɪˌvæljuˈeɪʃən/",
+    "pos": "n.",
+    "meaning": "评估，评价，估价",
+    "collocation": "performance evaluation（绩效评估）"
+  },
+  "exacerbate": {
+    "ipa": "/ɪɡˈzæsəbeɪt/",
+    "pos": "v.",
+    "meaning": "v. 恶化",
+    "collocation": ""
+  },
+  "expel": {
+    "ipa": "/ɪkˈspel/",
+    "pos": "v.",
+    "meaning": "驱逐，开除；排出",
+    "collocation": "expel from school（开除出校）"
+  },
+  "explode": {
+    "ipa": "/ɪkˈspləʊd/",
+    "pos": "v.",
+    "meaning": "爆炸，爆发；激增",
+    "collocation": "population exploded（人口激增）"
+  },
+  "exploit": {
+    "ipa": "/ɪkˈsplɔɪt/",
+    "pos": "v. / n.",
+    "meaning": "开发利用；剥削；壮举",
+    "collocation": "exploit resources（开发资源）"
+  },
+  "faint": {
+    "ipa": "/feɪnt/",
+    "pos": "adj. / v.",
+    "meaning": "微弱的，模糊的；晕倒",
+    "collocation": "a faint hope（一线希望）"
+  },
+  "fair-haired": {
+    "ipa": "/ˌfeəˈheəd/",
+    "pos": "adj.",
+    "meaning": "金发的，浅色头发的",
+    "collocation": "fair-haired child（金发孩子）"
+  },
+  "fall victim to": {
+    "ipa": "/fɔːl ˈvɪktɪm tuː/",
+    "pos": "phr.",
+    "meaning": "成为……的受害者",
+    "collocation": "fall victim to fraud（成为诈骗受害者）"
+  },
+  "fasten": {
+    "ipa": "/ˈfɑːsən/",
+    "pos": "v.",
+    "meaning": "系紧，扣住，固定",
+    "collocation": "fasten seatbelts（系好安全带）"
+  },
+  "feasible": {
+    "ipa": "/ˈfiːzəbəl/",
+    "pos": "adj.",
+    "meaning": "可行的，行得通的",
+    "collocation": "feasible plan（可行的计划）"
+  },
+  "feathery": {
+    "ipa": "/ˈfeðəri/",
+    "pos": "adj.",
+    "meaning": "羽毛般的，轻盈蓬松的",
+    "collocation": "feathery leaves（羽状叶片）"
+  },
+  "feed on": {
+    "ipa": "/fiːd ɒn/",
+    "pos": "phr.",
+    "meaning": "以……为食",
+    "collocation": "feed on insects（以昆虫为食）"
+  },
+  "feeling": {
+    "ipa": "/ˈfiːlɪŋ/",
+    "pos": "n.",
+    "meaning": "感觉，情感，直觉",
+    "collocation": "mixed feelings（百感交集）"
+  },
+  "feudal": {
+    "ipa": "/ˈfjuːdəl/",
+    "pos": "adj.",
+    "meaning": "封建的，封建制度的",
+    "collocation": "feudal society（封建社会）"
+  },
+  "field": {
+    "ipa": "/fiːld/",
+    "pos": "n.",
+    "meaning": "领域，行业；田野，场地",
+    "collocation": "field of study（研究领域）"
+  },
+  "filament": {
+    "ipa": "/ˈfɪləmənt/",
+    "pos": "n.",
+    "meaning": "细丝，灯丝，纤维",
+    "collocation": "tungsten filament（钨丝）"
+  },
+  "finalize": {
+    "ipa": "/ˈfaɪnəlaɪz/",
+    "pos": "v.",
+    "meaning": "敲定，使定案，最后确定",
+    "collocation": "finalize the agreement（敲定协议）"
+  },
+  "first review": {
+    "ipa": "/fɜːst rɪˈvjuː/",
+    "pos": "n. phr.",
+    "meaning": "初步审查，初评",
+    "collocation": "pass the first review（通过初审）"
+  },
+  "fitting": {
+    "ipa": "/ˈfɪtɪŋ/",
+    "pos": "adj. / n.",
+    "meaning": "适当的，合适的；配件",
+    "collocation": "a fitting tribute（恰当的致敬）"
+  },
+  "fixate": {
+    "ipa": "/fɪkˈseɪt/",
+    "pos": "v.",
+    "meaning": "全神贯注于，痴迷于",
+    "collocation": "fixate on details（过分纠结细节）"
+  },
+  "flat": {
+    "ipa": "/flæt/",
+    "pos": "adj. / n.",
+    "meaning": "平坦的；平淡的；公寓",
+    "collocation": "stay flat（保持持平）"
+  },
+  "flatten": {
+    "ipa": "/ˈflætən/",
+    "pos": "v.",
+    "meaning": "夷平，压平；摧毁",
+    "collocation": "flatten buildings（夷平建筑）"
+  },
+  "flawed": {
+    "ipa": "/flɔːd/",
+    "pos": "adj.",
+    "meaning": "有缺陷的，有错误的",
+    "collocation": "flawed argument（有缺陷的论点）"
+  },
+  "flip": {
+    "ipa": "/flɪp/",
+    "pos": "v. / n.",
+    "meaning": "翻转，倒转，轻弹",
+    "collocation": "flip the switch（按下开关）"
+  },
+  "forerunner": {
+    "ipa": "/ˈfɔːˌrʌnə/",
+    "pos": "n.",
+    "meaning": "先驱，前身，预兆",
+    "collocation": "forerunner of modern art（现代艺术先驱）"
+  },
+  "four-sided": {
+    "ipa": "/ˌfɔːˈsaɪdɪd/",
+    "pos": "adj.",
+    "meaning": "四边形的，四面的",
+    "collocation": "four-sided shape（四边形）"
+  },
+  "fraction": {
+    "ipa": "/ˈfrækʃən/",
+    "pos": "n.",
+    "meaning": "小部分，分数，一点儿",
+    "collocation": "a fraction of the cost（一小部分费用）"
+  },
+  "fragile": {
+    "ipa": "/ˈfrædʒaɪl/",
+    "pos": "adj.",
+    "meaning": "脆弱的，易碎的",
+    "collocation": "fragile ecosystem（脆弱的生态系统）"
+  },
+  "fragrance": {
+    "ipa": "/ˈfreɪɡrəns/",
+    "pos": "n.",
+    "meaning": "香味，芬芳，香水",
+    "collocation": "floral fragrance（花香）"
+  },
+  "fraudulent": {
+    "ipa": "/ˈfrɔːdjʊlənt/",
+    "pos": "adj.",
+    "meaning": "欺诈的，骗人的，不诚实的",
+    "collocation": "fraudulent claims（虚假索赔）"
+  },
+  "freight": {
+    "ipa": "/freɪt/",
+    "pos": "n. / v.",
+    "meaning": "货运，货物；运费",
+    "collocation": "freight transport（货物运输）"
+  },
+  "frenzy": {
+    "ipa": "/ˈfrenzi/",
+    "pos": "n.",
+    "meaning": "狂热，疯狂，暴怒",
+    "collocation": "media frenzy（媒体狂热）"
+  },
+  "friendliness": {
+    "ipa": "/ˈfrendlinəs/",
+    "pos": "n.",
+    "meaning": "友好，亲切，善意",
+    "collocation": "warm friendliness（热情友好）"
+  },
+  "frontier": {
+    "ipa": "/ˈfrʌntɪə/",
+    "pos": "n.",
+    "meaning": "边境，边界；前沿领域",
+    "collocation": "push back the frontiers（拓展前沿）"
+  },
+  "furry": {
+    "ipa": "/ˈfɜːri/",
+    "pos": "adj.",
+    "meaning": "毛茸茸的，覆有毛皮的",
+    "collocation": "furry animals（毛茸茸的动物）"
+  },
+  "gale": {
+    "ipa": "/ɡeɪl/",
+    "pos": "n.",
+    "meaning": "大风，强风",
+    "collocation": "gale-force winds（强风）"
+  },
+  "gentle": {
+    "ipa": "/ˈdʒentəl/",
+    "pos": "adj.",
+    "meaning": "温和的，轻柔的，和蔼的",
+    "collocation": "gentle breeze（微风）"
+  },
+  "get rid of": {
+    "ipa": "/ɡet ˈrɪd ɒv/",
+    "pos": "phr.",
+    "meaning": "摆脱，除去，丢弃",
+    "collocation": "get rid of waste（清除垃圾）"
+  },
+  "girder": {
+    "ipa": "/ˈɡɜːdə/",
+    "pos": "n.",
+    "meaning": "大梁，钢梁",
+    "collocation": "steel girder（钢梁）"
+  },
+  "give in to": {
+    "ipa": "/ɡɪv ˈɪn tuː/",
+    "pos": "phr.",
+    "meaning": "屈服于，让步于",
+    "collocation": "give in to pressure（屈服于压力）"
+  },
+  "golden": {
+    "ipa": "/ˈɡəʊldən/",
+    "pos": "adj.",
+    "meaning": "金色的，黄金般的；宝贵的",
+    "collocation": "golden opportunity（绝佳机会）"
+  },
+  "goods": {
+    "ipa": "/ɡʊdz/",
+    "pos": "n.",
+    "meaning": "货物，商品",
+    "collocation": ""
+  },
+  "greenery": {
+    "ipa": "/ˈɡriːnəri/",
+    "pos": "n.",
+    "meaning": "绿色植物，绿荫",
+    "collocation": "lush greenery（茂密的绿植）"
+  },
+  "grieve": {
+    "ipa": "/ɡriːv/",
+    "pos": "v.",
+    "meaning": "悲痛，哀悼，使伤心",
+    "collocation": "grieve for the loss（为失去而悲痛）"
+  },
+  "groundless": {
+    "ipa": "/ˈɡraʊndləs/",
+    "pos": "adj.",
+    "meaning": "无根据的，站不住脚的",
+    "collocation": "groundless fears（毫无根据的担忧）"
+  },
+  "guidance": {
+    "ipa": "/ˈɡaɪdəns/",
+    "pos": "n.",
+    "meaning": "指导，引导，忠告",
+    "collocation": "career guidance（职业指导）"
+  },
+  "gut feeling": {
+    "ipa": "/ˈɡʌt ˌfiːlɪŋ/",
+    "pos": "n. phr.",
+    "meaning": "直觉，本能感觉",
+    "collocation": "trust your gut feeling（相信直觉）"
+  },
+  "handicraft": {
+    "ipa": "/ˈhændikrɑːft/",
+    "pos": "n.",
+    "meaning": "手工艺品，手工艺",
+    "collocation": "traditional handicrafts（传统手工艺品）"
+  },
+  "haunt": {
+    "ipa": "/hɔːnt/",
+    "pos": "v. / n.",
+    "meaning": "萦绕心头，困扰；常去的地方",
+    "collocation": "haunt sb's memory（萦绕在脑海）"
+  },
+  "head bone": {
+    "ipa": "/ˈhed bəʊn/",
+    "pos": "n. phr.",
+    "meaning": "头骨，颅骨",
+    "collocation": "protect the head bone（保护头骨）"
+  },
+  "head office": {
+    "ipa": "/ˌhed ˈɒfɪs/",
+    "pos": "n. phr.",
+    "meaning": "总部，总公司",
+    "collocation": "global head office（全球总部）"
+  },
+  "hide": {
+    "ipa": "/haɪd/",
+    "pos": "v.",
+    "meaning": "隐藏，隐瞒，躲避",
+    "collocation": "hide the facts（隐瞒事实）"
+  },
+  "hinder": {
+    "ipa": "/ˈhɪndə/",
+    "pos": "v.",
+    "meaning": "阻碍，妨碍，抑制",
+    "collocation": "hinder progress（阻碍进展）"
+  },
+  "hoist": {
+    "ipa": "/hɔɪst/",
+    "pos": "v. / n.",
+    "meaning": "吊起，升起；起重装置",
+    "collocation": "hoist a flag（升旗）"
+  },
+  "hole": {
+    "ipa": "/həʊl/",
+    "pos": "n.",
+    "meaning": "洞，小孔",
+    "collocation": ""
+  },
+  "hollow": {
+    "ipa": "/ˈhɒləʊ/",
+    "pos": "adj. / n.",
+    "meaning": "空心的；凹陷处，洼地",
+    "collocation": "hollow stem（空心茎）"
+  },
+  "home": {
+    "ipa": "/həʊm/",
+    "pos": "n. / adv.",
+    "meaning": "家，住所，栖息地",
+    "collocation": "home to many species（众多物种的家园）"
+  },
+  "hone": {
+    "ipa": "/həʊn/",
+    "pos": "v.",
+    "meaning": "磨练，提高，磨尖",
+    "collocation": "hone one's skills（磨练技能）"
+  },
+  "hopeful": {
+    "ipa": "/ˈhəʊpfəl/",
+    "pos": "adj.",
+    "meaning": "抱有希望的，有前景的",
+    "collocation": "remain hopeful（保持希望）"
+  },
+  "humiliate": {
+    "ipa": "/hjuːˈmɪlieɪt/",
+    "pos": "v.",
+    "meaning": "羞辱，贬低，使丢脸",
+    "collocation": "humiliate publicly（公开羞辱）"
+  },
+  "hunt": {
+    "ipa": "/hʌnt/",
+    "pos": "v. / n.",
+    "meaning": "捕猎，寻找，追捕",
+    "collocation": "hunt for food（觅食）"
+  },
+  "hypothesis": {
+    "ipa": "/haɪˈpɒθəsɪs/",
+    "pos": "n.",
+    "meaning": "n. 假设",
+    "collocation": ""
+  },
+  "idealistic": {
+    "ipa": "/ˌaɪdɪəˈlɪstɪk/",
+    "pos": "adj.",
+    "meaning": "理想主义的，空想的",
+    "collocation": "idealistic vision（理想化的愿景）"
+  },
+  "imitate": {
+    "ipa": "/ˈɪmɪteɪt/",
+    "pos": "v.",
+    "meaning": "模仿，仿效，仿造",
+    "collocation": "imitate nature（模仿自然）"
+  },
+  "immense": {
+    "ipa": "/ɪˈmens/",
+    "pos": "adj.",
+    "meaning": "极大的，巨大的，浩瀚的",
+    "collocation": "immense pressure（巨大压力）"
+  },
+  "impair": {
+    "ipa": "/ɪmˈpeə/",
+    "pos": "v.",
+    "meaning": "损害，削弱，破坏",
+    "collocation": "impair memory（损害记忆力）"
+  },
+  "imprisonment": {
+    "ipa": "/ɪmˈprɪzənmənt/",
+    "pos": "n.",
+    "meaning": "监禁，囚禁，关押",
+    "collocation": "life imprisonment（终身监禁）"
+  },
+  "improve": {
+    "ipa": "/ɪmˈpruːv/",
+    "pos": "v.",
+    "meaning": "改善，提高，改进",
+    "collocation": "improve efficiency（提高效率）"
+  },
+  "impulse": {
+    "ipa": "/ˈɪmpʌls/",
+    "pos": "n.",
+    "meaning": "n. 冲动",
+    "collocation": ""
+  },
+  "incentive": {
+    "ipa": "/ɪnˈsentɪv/",
+    "pos": "n.",
+    "meaning": "n. 动机",
+    "collocation": ""
+  },
+  "inclined": {
+    "ipa": "/ɪnˈklaɪnd/",
+    "pos": "adj.",
+    "meaning": "倾向于……的；倾斜的",
+    "collocation": "be inclined to agree（倾向于同意）"
+  },
+  "independence": {
+    "ipa": "/ˌɪndɪˈpendəns/",
+    "pos": "n.",
+    "meaning": "独立，自主，自主权",
+    "collocation": "financial independence（经济独立）"
+  },
+  "indict": {
+    "ipa": "/ɪnˈdaɪt/",
+    "pos": "v.",
+    "meaning": "起诉，控告，指责",
+    "collocation": "indict for fraud（以欺诈罪起诉）"
+  },
+  "inert": {
+    "ipa": "/ɪˈnɜːt/",
+    "pos": "adj.",
+    "meaning": "惰性的，无活力的，静止的",
+    "collocation": "inert gas（惰性气体）"
+  },
+  "inflatable boat": {
+    "ipa": "/ɪnˈfleɪtəbəl bəʊt/",
+    "pos": "n. phr.",
+    "meaning": "充气艇，橡皮艇",
+    "collocation": "rescue inflatable boat（救援橡皮艇）"
+  },
+  "inflexible": {
+    "ipa": "/ɪnˈfleksəbəl/",
+    "pos": "adj.",
+    "meaning": "死板的，僵硬的，不灵活的",
+    "collocation": "inflexible rules（死板的规定）"
+  },
+  "inheritance": {
+    "ipa": "/ɪnˈherɪtəns/",
+    "pos": "n.",
+    "meaning": "遗产，继承物，遗传",
+    "collocation": "cultural inheritance（文化遗产）"
+  },
+  "inhibit": {
+    "ipa": "/ɪnˈhɪbɪt/",
+    "pos": "v.",
+    "meaning": "抑制，阻止，妨碍",
+    "collocation": "inhibit growth（抑制生长）"
+  },
+  "initial evaluation": {
+    "ipa": "/ɪˈnɪʃəl ɪˌvæljuˈeɪʃən/",
+    "pos": "n. phr.",
+    "meaning": "初步评估，初评",
+    "collocation": "conduct an initial evaluation（进行初评）"
+  },
+  "inlay": {
+    "ipa": "/ɪnˈleɪ/",
+    "pos": "v. / n.",
+    "meaning": "镶嵌，嵌饰物",
+    "collocation": "gold inlay（镶金）"
+  },
+  "inner layer": {
+    "ipa": "/ˈɪnə ˈleɪə/",
+    "pos": "n. phr.",
+    "meaning": "内层，衬里",
+    "collocation": "protective inner layer（保护内层）"
+  },
+  "inquisitive": {
+    "ipa": "/ɪnˈkwɪzətɪv/",
+    "pos": "adj.",
+    "meaning": "好奇的，爱打听的，好学的",
+    "collocation": "inquisitive mind（好奇心强）"
+  },
+  "insignificant": {
+    "ipa": "/ˌɪnsɪɡˈnɪfɪkənt/",
+    "pos": "adj.",
+    "meaning": "微不足道的，不重要的",
+    "collocation": "insignificant difference（微小的差异）"
+  },
+  "intensify": {
+    "ipa": "/ɪnˈtensɪfaɪ/",
+    "pos": "v.",
+    "meaning": "加剧，强化，增强",
+    "collocation": "intensify competition（加剧竞争）"
+  },
+  "interest": {
+    "ipa": "/ˈɪntrəst/",
+    "pos": "n. / v.",
+    "meaning": "兴趣；利益，股份；利息",
+    "collocation": "vested interest（既得利益）"
+  },
+  "intersect": {
+    "ipa": "/ˌɪntəˈsekt/",
+    "pos": "v.",
+    "meaning": "相交，横穿，交叉",
+    "collocation": "paths intersect（道路交汇）"
+  },
+  "intrigued": {
+    "ipa": "/ɪnˈtriːɡd/",
+    "pos": "adj.",
+    "meaning": "非常感兴趣的，被迷住的",
+    "collocation": "intrigued by the idea（对这想法着迷）"
+  },
+  "intriguing": {
+    "ipa": "/ɪnˈtriːɡɪŋ/",
+    "pos": "adj.",
+    "meaning": "adj. 引人入胜的",
+    "collocation": ""
+  },
+  "intuition": {
+    "ipa": "/ˌɪntjuˈɪʃən/",
+    "pos": "n.",
+    "meaning": "直觉，直觉力",
+    "collocation": "rely on intuition（依靠直觉）"
+  },
+  "investment": {
+    "ipa": "/ɪnˈvestmənt/",
+    "pos": "n.",
+    "meaning": "投资，投入，投资额",
+    "collocation": "long-term investment（长期投资）"
+  },
+  "jargon": {
+    "ipa": "/ˈdʒɑːɡən/",
+    "pos": "n.",
+    "meaning": "行话，术语",
+    "collocation": "technical jargon（技术术语）"
+  },
+  "judgement": {
+    "ipa": "/ˈdʒʌdʒmənt/",
+    "pos": "n.",
+    "meaning": "判断力，判断，判决",
+    "collocation": "good judgement（良好的判断力）"
+  },
+  "kindness": {
+    "ipa": "/ˈkaɪndnəs/",
+    "pos": "n.",
+    "meaning": "善良，仁慈，好意",
+    "collocation": "random acts of kindness（随手善举）"
+  },
+  "kingdom": {
+    "ipa": "/ˈkɪŋdəm/",
+    "pos": "n.",
+    "meaning": "王国，领域，界",
+    "collocation": "animal kingdom（动物界）"
+  },
+  "knife": {
+    "ipa": "/naɪf/",
+    "pos": "n.",
+    "meaning": "刀，餐刀，小刀",
+    "collocation": "sharp knife（锋利的刀）"
+  },
+  "knock down": {
+    "ipa": "/ˌnɒk ˈdaʊn/",
+    "pos": "phr.",
+    "meaning": "拆除，推倒；撞倒",
+    "collocation": "knock down old houses（拆除旧房）"
+  },
+  "lattice": {
+    "ipa": "/ˈlætɪs/",
+    "pos": "n.",
+    "meaning": "格子，网格，晶格",
+    "collocation": "wooden lattice（木格窗）"
+  },
+  "lava": {
+    "ipa": "/ˈlɑːvə/",
+    "pos": "n.",
+    "meaning": "熔岩，火山岩",
+    "collocation": "molten lava（炽热熔岩）"
+  },
+  "leading": {
+    "ipa": "/ˈliːdɪŋ/",
+    "pos": "adj.",
+    "meaning": "主要的，领先的，顶尖的",
+    "collocation": "leading cause（主要原因）"
+  },
+  "leaflet": {
+    "ipa": "/ˈliːflɪt/",
+    "pos": "n.",
+    "meaning": "传单，小册子",
+    "collocation": "hand out leaflets（发传单）"
+  },
+  "lean back": {
+    "ipa": "/ˌliːn ˈbæk/",
+    "pos": "phr.",
+    "meaning": "向后倚靠",
+    "collocation": "lean back in a chair（靠在椅背上）"
+  },
+  "legitimate": {
+    "ipa": "/lɪˈdʒɪtɪmət/",
+    "pos": "adj.",
+    "meaning": "合法的，合理的，正当的",
+    "collocation": "legitimate concern（合理的担忧）"
+  },
+  "lesser": {
+    "ipa": "/ˈlesə/",
+    "pos": "adj.",
+    "meaning": "较小的，次要的，较少的",
+    "collocation": "to a lesser extent（在较小程度上）"
+  },
+  "level": {
+    "ipa": "/ˈlevl/",
+    "pos": "n.",
+    "meaning": "高度，水位（water level）",
+    "collocation": ""
+  },
+  "liable": {
+    "ipa": "/ˈlaɪəbəl/",
+    "pos": "adj.",
+    "meaning": "易于……的；负有责任的",
+    "collocation": "liable to make errors（容易出错）"
+  },
+  "lie back": {
+    "ipa": "/ˌlaɪ ˈbæk/",
+    "pos": "phr.",
+    "meaning": "仰卧，向后躺",
+    "collocation": "lie back and relax（躺下放松）"
+  },
+  "life scientist": {
+    "ipa": "/laɪf ˈsaɪəntɪst/",
+    "pos": "n. phr.",
+    "meaning": "生命科学家，生物学家",
+    "collocation": "leading life scientists（顶尖生物学家）"
+  },
+  "lifeless": {
+    "ipa": "/ˈlaɪfləs/",
+    "pos": "adj.",
+    "meaning": "无生命的，死气沉沉的",
+    "collocation": "lifeless planet（无生命的行星）"
+  },
+  "limit": {
+    "ipa": "/ˈlɪmɪt/",
+    "pos": "v. / n.",
+    "meaning": "限制，限定；限度",
+    "collocation": "set a limit（设定上限）"
+  },
+  "local": {
+    "ipa": "/ˈləʊkl/",
+    "pos": "adj.",
+    "meaning": "当地的，本土的",
+    "collocation": ""
+  },
+  "look like": {
+    "ipa": "/ˈlʊk laɪk/",
+    "pos": "phr.",
+    "meaning": "看起来像，相似",
+    "collocation": "look like a model（看起来像模型）"
+  },
+  "lounge": {
+    "ipa": "/laʊndʒ/",
+    "pos": "v. / n.",
+    "meaning": "懒洋洋地躺着；休息室",
+    "collocation": "departure lounge（候机厅）"
+  },
+  "madness": {
+    "ipa": "/ˈmædnəs/",
+    "pos": "n.",
+    "meaning": "疯狂，狂热，愚蠢行为",
+    "collocation": "sheer madness（纯粹疯狂）"
+  },
+  "magnify": {
+    "ipa": "/ˈmæɡnɪfaɪ/",
+    "pos": "v.",
+    "meaning": "v. 放大",
+    "collocation": ""
+  },
+  "main office": {
+    "ipa": "/meɪn ˈɒfɪs/",
+    "pos": "n. phr.",
+    "meaning": "总部，主办公室",
+    "collocation": "contact the main office（联系总部）"
+  },
+  "maltreat": {
+    "ipa": "/ˌmælˈtriːt/",
+    "pos": "v.",
+    "meaning": "虐待，粗暴对待",
+    "collocation": "maltreat animals（虐待动物）"
+  },
+  "man-made object": {
+    "ipa": "/ˌmænˈmeɪd ˈɒbdʒɪkt/",
+    "pos": "n. phr.",
+    "meaning": "人造物体，人工制品",
+    "collocation": "ancient man-made object（古代人工制品）"
+  },
+  "manuscript": {
+    "ipa": "/ˈmænjʊskrɪpt/",
+    "pos": "n.",
+    "meaning": "手稿，原稿，古抄本",
+    "collocation": "medieval manuscript（中世纪手稿）"
+  },
+  "matrix": {
+    "ipa": "/ˈmeɪtrɪks/",
+    "pos": "n.",
+    "meaning": "矩阵；模型；基质，环境",
+    "collocation": "complex matrix（复杂网络）"
+  },
+  "membrane": {
+    "ipa": "/ˈmembreɪn/",
+    "pos": "n.",
+    "meaning": "膜，薄膜，隔膜",
+    "collocation": "cell membrane（细胞膜）"
+  },
+  "mend": {
+    "ipa": "/mend/",
+    "pos": "v.",
+    "meaning": "修补，修复，恢复",
+    "collocation": "mend fences（修复关系）"
+  },
+  "merchandise": {
+    "ipa": "/ˈmɜːtʃəndaɪz/",
+    "pos": "n.",
+    "meaning": "商品，货物",
+    "collocation": "branded merchandise（品牌商品）"
+  },
+  "mercy": {
+    "ipa": "/ˈmɜːsi/",
+    "pos": "n.",
+    "meaning": "仁慈，宽容，怜悯",
+    "collocation": "show mercy（表示宽容）"
+  },
+  "metaphor": {
+    "ipa": "/ˈmetəfə/",
+    "pos": "n.",
+    "meaning": "隐喻，暗喻，比喻",
+    "collocation": "use a metaphor（使用隐喻）"
+  },
+  "middle ages": {
+    "ipa": "/ˌmɪdəl ˈeɪdʒɪz/",
+    "pos": "n. phr.",
+    "meaning": "中世纪（欧洲历史时期）",
+    "collocation": "in the Middle Ages（在中世纪）"
+  },
+  "mince": {
+    "ipa": "/mɪns/",
+    "pos": "v. / n.",
+    "meaning": "切碎，绞碎；肉末",
+    "collocation": "mince the garlic（把蒜切碎）"
+  },
+  "mindful": {
+    "ipa": "/ˈmaɪndfəl/",
+    "pos": "adj.",
+    "meaning": "留心的，注意到的",
+    "collocation": "be mindful of（留意……）"
+  },
+  "minor": {
+    "ipa": "/ˈmaɪnə/",
+    "pos": "adj. / n.",
+    "meaning": "较小的，次要的；未成年人",
+    "collocation": "minor issue（小问题）"
+  },
+  "mirror": {
+    "ipa": "/ˈmɪrə/",
+    "pos": "v. / n.",
+    "meaning": "反映，模仿；镜子",
+    "collocation": "mirror the trend（反映趋势）"
+  },
+  "mistreat": {
+    "ipa": "/ˌmɪsˈtriːt/",
+    "pos": "v.",
+    "meaning": "虐待，苛待，不当对待",
+    "collocation": "mistreat employees（苛待员工）"
+  },
+  "misuse": {
+    "ipa": "/ˌmɪsˈjuːz/",
+    "pos": "v. / n.",
+    "meaning": "滥用，误用",
+    "collocation": "misuse of funds（滥用资金）"
+  },
+  "model": {
+    "ipa": "/ˈmɒdəl/",
+    "pos": "n. / v.",
+    "meaning": "模型，范例，模式；塑造",
+    "collocation": "role model（榜样）"
+  },
+  "moderate": {
+    "ipa": "/ˈmɒdərət/",
+    "pos": "adj. / v.",
+    "meaning": "适度的，温和的；缓和",
+    "collocation": "moderate growth（适度增长）"
+  },
+  "mollusc": {
+    "ipa": "/ˈmɒləsk/",
+    "pos": "n.",
+    "meaning": "软体动物（贝类、蜗牛等）",
+    "collocation": "marine mollusc（海洋软体动物）"
+  },
+  "molten rock": {
+    "ipa": "/ˈməʊltən rɒk/",
+    "pos": "n. phr.",
+    "meaning": "熔岩，岩浆",
+    "collocation": "flow of molten rock（熔岩流）"
+  },
+  "moon": {
+    "ipa": "/muːn/",
+    "pos": "n.",
+    "meaning": "月亮，月球",
+    "collocation": ""
+  },
+  "mourn": {
+    "ipa": "/mɔːn/",
+    "pos": "v.",
+    "meaning": "哀悼，痛惜，为……悲痛",
+    "collocation": "mourn the loss（哀悼损失）"
+  },
+  "movement": {
+    "ipa": "/ˈmuːvmənt/",
+    "pos": "n.",
+    "meaning": "移动，运动；社会运动",
+    "collocation": "reform movement（改革运动）"
+  },
+  "national": {
+    "ipa": "/ˈnæʃənəl/",
+    "pos": "adj.",
+    "meaning": "国家的，全国性的",
+    "collocation": "national average（全国平均）"
+  },
+  "natural fibre": {
+    "ipa": "/ˈnætʃərəl ˈfaɪbə/",
+    "pos": "n. phr.",
+    "meaning": "天然纤维",
+    "collocation": "woven from natural fibre（天然纤维织成）"
+  },
+  "negligible": {
+    "ipa": "/ˈneɡlɪdʒəbəl/",
+    "pos": "adj.",
+    "meaning": "可忽略不计的，微不足道的",
+    "collocation": "negligible effect（微不足道的影响）"
+  },
+  "neighbouring": {
+    "ipa": "/ˈneɪbərɪŋ/",
+    "pos": "adj.",
+    "meaning": "邻近的，附近的",
+    "collocation": "neighbouring countries（邻国）"
+  },
+  "network": {
+    "ipa": "/ˈnetwɜːk/",
+    "pos": "n.",
+    "meaning": "网络，网状系统，人脉",
+    "collocation": "transport network（交通网络）"
+  },
+  "next to": {
+    "ipa": "/ˈnekst tuː/",
+    "pos": "phr.",
+    "meaning": "紧挨着，在……旁边",
+    "collocation": "next to the station（紧邻车站）"
+  },
+  "nomenclature": {
+    "ipa": "/nəˈmenklətʃə/",
+    "pos": "n.",
+    "meaning": "命名法，专业术语体系",
+    "collocation": "scientific nomenclature（科学命名法）"
+  },
+  "non-electric": {
+    "ipa": "/ˌnɒnɪˈlektrɪk/",
+    "pos": "adj.",
+    "meaning": "非电动的，不用电的",
+    "collocation": "non-electric tool（手动工具）"
+  },
+  "non-living": {
+    "ipa": "/ˌnɒnˈlɪvɪŋ/",
+    "pos": "adj.",
+    "meaning": "无生命的，非生物的",
+    "collocation": "non-living matter（非生物质）"
+  },
+  "nuanced": {
+    "ipa": "/ˈnjuːɑːnst/",
+    "pos": "adj.",
+    "meaning": "细致入微的，有细微差别的",
+    "collocation": "nuanced view（细致入微的观点）"
+  },
+  "oblong": {
+    "ipa": "/ˈɒblɒŋ/",
+    "pos": "adj. / n.",
+    "meaning": "长方形的，矩形的",
+    "collocation": "oblong table（长方形桌子）"
+  },
+  "offset": {
+    "ipa": "/ˌɒfˈset/",
+    "pos": "v. / n.",
+    "meaning": "抵消，补偿；偏置",
+    "collocation": "offset carbon emissions（抵消碳排放）"
+  },
+  "omnipresent": {
+    "ipa": "/ˌɒmnɪˈprezənt/",
+    "pos": "adj.",
+    "meaning": "无处不在的，普遍存在的",
+    "collocation": "omnipresent technology（无处不在的技术）"
+  },
+  "oppose": {
+    "ipa": "/əˈpəʊz/",
+    "pos": "v.",
+    "meaning": "反对，抵制，抗争",
+    "collocation": "strongly oppose（强烈反对）"
+  },
+  "opposite": {
+    "ipa": "/ˈɒpəzɪt/",
+    "pos": "adj. / n.",
+    "meaning": "相反的，对立的；对立面",
+    "collocation": "quite the opposite（恰恰相反）"
+  },
+  "opposite number": {
+    "ipa": "/ˈɒpəzɪt ˈnʌmbə/",
+    "pos": "n. phr.",
+    "meaning": "对应职位的人，同行",
+    "collocation": "his opposite number（他的对应同行）"
+  },
+  "organ": {
+    "ipa": "/ˈɔːɡən/",
+    "pos": "n.",
+    "meaning": "器官；机构；风琴",
+    "collocation": "vital organs（重要器官）"
+  },
+  "outlook": {
+    "ipa": "/ˈaʊtlʊk/",
+    "pos": "n.",
+    "meaning": "n. 前景",
+    "collocation": ""
+  },
+  "outstanding": {
+    "ipa": "/aʊtˈstændɪŋ/",
+    "pos": "adj.",
+    "meaning": "杰出的，出色的；未解决的",
+    "collocation": "outstanding achievement（杰出成就）"
+  },
+  "overriding": {
+    "ipa": "/ˌəʊvəˈraɪdɪŋ/",
+    "pos": "adj.",
+    "meaning": "最重要的，首要的，压倒一切的",
+    "collocation": "overriding priority（首要任务）"
+  },
+  "overtake": {
+    "ipa": "/ˌəʊvəˈteɪk/",
+    "pos": "v.",
+    "meaning": "超过，赶上，压倒",
+    "collocation": "overtake competitors（超越竞争对手）"
+  },
+  "overturn": {
+    "ipa": "/ˌəʊvəˈtɜːn/",
+    "pos": "v.",
+    "meaning": "推翻，废除；倾覆",
+    "collocation": "overturn the decision（推翻决定）"
+  },
+  "padding": {
+    "ipa": "/ˈpædɪŋ/",
+    "pos": "n.",
+    "meaning": "衬垫，填充物，废话",
+    "collocation": "protective padding（防护衬垫）"
+  },
+  "panic": {
+    "ipa": "/ˈpænɪk/",
+    "pos": "n. / v.",
+    "meaning": "恐慌，惊慌；使惊慌",
+    "collocation": "moral panic（道德恐慌）"
+  },
+  "parallel": {
+    "ipa": "/ˈpærəlel/",
+    "pos": "adj. / n.",
+    "meaning": "平行的；相似之处，类比",
+    "collocation": "draw a parallel（做类比）"
+  },
+  "pare": {
+    "ipa": "/peə/",
+    "pos": "v.",
+    "meaning": "削皮，修剪；逐步削减",
+    "collocation": "pare down costs（削减成本）"
+  },
+  "patchwork": {
+    "ipa": "/ˈpætʃwɜːk/",
+    "pos": "n.",
+    "meaning": "拼缝物，拼凑而成的东西",
+    "collocation": "patchwork of fields（纵横交错的田野）"
+  },
+  "path": {
+    "ipa": "/pɑːθ/",
+    "pos": "n.",
+    "meaning": "小路，路径，发展道路",
+    "collocation": "career path（职业道路）"
+  },
+  "peculiar": {
+    "ipa": "/pɪˈkjuːliə/",
+    "pos": "adj.",
+    "meaning": "奇怪的，特有的，罕见的",
+    "collocation": "peculiar to the region（该地区特有）"
+  },
+  "peer": {
+    "ipa": "/pɪə/",
+    "pos": "n. / v.",
+    "meaning": "同龄人，同行；凝视",
+    "collocation": "peer review（同行评审）"
+  },
+  "perception": {
+    "ipa": "/pəˈsepʃən/",
+    "pos": "n.",
+    "meaning": "感知，看法，洞察力",
+    "collocation": "public perception（公众看法）"
+  },
+  "pervasive": {
+    "ipa": "/pəˈveɪsɪv/",
+    "pos": "adj.",
+    "meaning": "普遍的，弥漫的，无处不在的",
+    "collocation": "pervasive influence（深远影响）"
+  },
+  "petty": {
+    "ipa": "/ˈpeti/",
+    "pos": "adj.",
+    "meaning": "琐碎的，小气的，次要的",
+    "collocation": "petty crime（轻微犯罪）"
+  },
+  "physiological": {
+    "ipa": "/ˌfɪziəˈlɒdʒɪkəl/",
+    "pos": "adj.",
+    "meaning": "生理的，生理学的",
+    "collocation": "physiological response（生理反应）"
+  },
+  "piece": {
+    "ipa": "/piːs/",
+    "pos": "n.",
+    "meaning": "片，块，件，作品",
+    "collocation": "a piece of evidence（一条证据）"
+  },
+  "pill": {
+    "ipa": "/pɪl/",
+    "pos": "n.",
+    "meaning": "药丸，药片",
+    "collocation": "sleeping pill（安眠药）"
+  },
+  "plant life": {
+    "ipa": "/ˈplɑːnt laɪf/",
+    "pos": "n. phr.",
+    "meaning": "植物群，植被",
+    "collocation": "native plant life（本土植物）"
+  },
+  "plentiful": {
+    "ipa": "/ˈplentɪfəl/",
+    "pos": "adj.",
+    "meaning": "丰富的，充足的，大量的",
+    "collocation": "plentiful supply（供应充足）"
+  },
+  "pod": {
+    "ipa": "/pɒd/",
+    "pos": "n.",
+    "meaning": "豆荚，分离舱，小群",
+    "collocation": "seed pod（种子荚）"
+  },
+  "poorer": {
+    "ipa": "/ˈpʊərə/",
+    "pos": "adj.",
+    "meaning": "更差的，较贫乏的，较穷的",
+    "collocation": "poorer quality（质量较差）"
+  },
+  "practicable": {
+    "ipa": "/ˈpræktɪkəbəl/",
+    "pos": "adj.",
+    "meaning": "可行的，切实可用的",
+    "collocation": "as soon as practicable（尽快）"
+  },
+  "practice": {
+    "ipa": "/ˈpræktɪs/",
+    "pos": "n.",
+    "meaning": "做法，惯例；练习，执业",
+    "collocation": "common practice（常见做法）"
+  },
+  "precursor": {
+    "ipa": "/ˌpriːˈkɜːsə/",
+    "pos": "n.",
+    "meaning": "先驱，前身，先兆",
+    "collocation": "precursor to reform（改革的前奏）"
+  },
+  "preferable": {
+    "ipa": "/ˈprefərəbəl/",
+    "pos": "adj.",
+    "meaning": "更可取的，更好的",
+    "collocation": "preferable to（比……更可取）"
+  },
+  "preliminary assessment": {
+    "ipa": "/prɪˈlɪmɪnəri əˈsesmənt/",
+    "pos": "n. phr.",
+    "meaning": "初步评估，初审",
+    "collocation": "carry out a preliminary assessment（开展初步评估）"
+  },
+  "premise": {
+    "ipa": "/ˈpremɪs/",
+    "pos": "n.",
+    "meaning": "前提，假定；经营场所",
+    "collocation": "basic premise（基本前提）"
+  },
+  "preoccupy": {
+    "ipa": "/priˈɒkjʊpaɪ/",
+    "pos": "v.",
+    "meaning": "使全神贯注，使担忧困扰",
+    "collocation": "preoccupied with（一心想着）"
+  },
+  "preparation": {
+    "ipa": "/ˌprepəˈreɪʃən/",
+    "pos": "n.",
+    "meaning": "准备，筹备；制剂",
+    "collocation": "in preparation for（为……做准备）"
+  },
+  "presumption": {
+    "ipa": "/prɪˈzʌmpʃən/",
+    "pos": "n.",
+    "meaning": "假定，推测，傲慢",
+    "collocation": "presumption of innocence（无罪推定）"
+  },
+  "prevailing": {
+    "ipa": "/prɪˈveɪlɪŋ/",
+    "pos": "adj.",
+    "meaning": "盛行的，普遍的，占优势的",
+    "collocation": "prevailing trend（主流趋势）"
+  },
+  "pristine": {
+    "ipa": "/ˈprɪstiːn/",
+    "pos": "adj.",
+    "meaning": "原始的，未受污染的，洁净的",
+    "collocation": "pristine forest（原始森林）"
+  },
+  "procurement": {
+    "ipa": "/prəˈkjʊəmənt/",
+    "pos": "n.",
+    "meaning": "采购，获得，取得",
+    "collocation": "public procurement（政府采购）"
+  },
+  "product": {
+    "ipa": "/ˈprɒdʌkt/",
+    "pos": "n.",
+    "meaning": "产品，产物，商品",
+    "collocation": "end product（最终产品）"
+  },
+  "profitable": {
+    "ipa": "/ˈprɒfɪtəbəl/",
+    "pos": "adj.",
+    "meaning": "有利可图的，赚钱的，有益的",
+    "collocation": "profitable business（盈利企业）"
+  },
+  "prosper": {
+    "ipa": "/ˈprɒspə/",
+    "pos": "v.",
+    "meaning": "繁荣，兴旺，成功",
+    "collocation": "prosper economically（经济繁荣）"
+  },
+  "prudent": {
+    "ipa": "/ˈpruːdənt/",
+    "pos": "adj.",
+    "meaning": "谨慎的，明智的，审慎的",
+    "collocation": "prudent decision（明智决定）"
+  },
+  "public": {
+    "ipa": "/ˈpʌblɪk/",
+    "pos": "adj.",
+    "meaning": "公共的，公众的",
+    "collocation": ""
+  },
+  "pull down": {
+    "ipa": "/ˌpʊl ˈdaʊn/",
+    "pos": "phr.",
+    "meaning": "拆除，摧毁；拉低",
+    "collocation": "pull down a wall（拆墙）"
+  },
+  "purchase": {
+    "ipa": "/ˈpɜːtʃəs/",
+    "pos": "v. / n.",
+    "meaning": "购买，采购；所购之物",
+    "collocation": "make a purchase（进行购买）"
+  },
+  "ray": {
+    "ipa": "/reɪ/",
+    "pos": "n.",
+    "meaning": "光线，射线；一线希望",
+    "collocation": "rays of sunlight（阳光）"
+  },
+  "realm": {
+    "ipa": "/relm/",
+    "pos": "n.",
+    "meaning": "领域，范围；王国",
+    "collocation": "in the realm of（在……领域）"
+  },
+  "recapture": {
+    "ipa": "/ˌriːˈkæptʃə/",
+    "pos": "v.",
+    "meaning": "夺回，重温，再次捕获",
+    "collocation": "recapture market share（夺回市场份额）"
+  },
+  "recommended": {
+    "ipa": "/ˌrekəˈmendɪd/",
+    "pos": "adj.",
+    "meaning": "被推荐的，建议的",
+    "collocation": "recommended dose（推荐剂量）"
+  },
+  "reconstruction": {
+    "ipa": "/ˌriːkənˈstrʌkʃən/",
+    "pos": "n.",
+    "meaning": "重建，修复，复原",
+    "collocation": "post-war reconstruction（战后重建）"
+  },
+  "recover": {
+    "ipa": "/rɪˈkʌvə/",
+    "pos": "v.",
+    "meaning": "恢复，康复；找回，收回",
+    "collocation": "recover from illness（从疾病中康复）"
+  },
+  "recovery": {
+    "ipa": "/rɪˈkʌvəri/",
+    "pos": "n.",
+    "meaning": "恢复，复苏；找回",
+    "collocation": "economic recovery（经济复苏）"
+  },
+  "recycle": {
+    "ipa": "/ˌriːˈsaɪkəl/",
+    "pos": "v.",
+    "meaning": "回收利用，循环使用",
+    "collocation": "recycle plastic（回收塑料）"
+  },
+  "refute": {
+    "ipa": "/rɪˈfjuːt/",
+    "pos": "v.",
+    "meaning": "驳斥，反驳，证明……错误",
+    "collocation": "refute the argument（驳斥论点）"
+  },
+  "regard": {
+    "ipa": "/rɪˈɡɑːd/",
+    "pos": "v. / n.",
+    "meaning": "看待，认为，把……视作；敬意",
+    "collocation": "regard A as B（把 A 视作 B）"
+  },
+  "regret": {
+    "ipa": "/rɪˈɡret/",
+    "pos": "v. / n.",
+    "meaning": "遗憾，后悔，懊悔",
+    "collocation": "deeply regret（深表遗憾）"
+  },
+  "rehabilitation": {
+    "ipa": "/ˌriːəˌbɪlɪˈteɪʃən/",
+    "pos": "n.",
+    "meaning": "康复；修复，改造，恢复名誉",
+    "collocation": "habitat rehabilitation（栖息地修复）"
+  },
+  "relic": {
+    "ipa": "/ˈrelɪk/",
+    "pos": "n.",
+    "meaning": "遗迹，文物，遗风",
+    "collocation": "ancient relics（古代文物）"
+  },
+  "relief": {
+    "ipa": "/rɪˈliːf/",
+    "pos": "n.",
+    "meaning": "宽慰，缓解；救济",
+    "collocation": "disaster relief（救灾）"
+  },
+  "relocation": {
+    "ipa": "/ˌriːləʊˈkeɪʃən/",
+    "pos": "n.",
+    "meaning": "搬迁，迁移，重新安置",
+    "collocation": "office relocation（办公室搬迁）"
+  },
+  "remains": {
+    "ipa": "/rɪˈmeɪnz/",
+    "pos": "n.",
+    "meaning": "遗迹，残骸，剩余物",
+    "collocation": "archaeological remains（考古遗迹）"
+  },
+  "remedy": {
+    "ipa": "/ˈremədi/",
+    "pos": "n. / v.",
+    "meaning": "补救办法，疗法；纠正",
+    "collocation": "effective remedy（有效疗法）"
+  },
+  "remove": {
+    "ipa": "/rɪˈmuːv/",
+    "pos": "v.",
+    "meaning": "清除，移除，剥除",
+    "collocation": ""
+  },
+  "renewal": {
+    "ipa": "/rɪˈnjuːəl/",
+    "pos": "n.",
+    "meaning": "更新，恢复，续期",
+    "collocation": "urban renewal（城市更新）"
+  },
+  "replace": {
+    "ipa": "/rɪˈpleɪs/",
+    "pos": "v.",
+    "meaning": "替代，取代；放回原处",
+    "collocation": "replace fossil fuels（替代化石燃料）"
+  },
+  "replacement": {
+    "ipa": "/rɪˈpleɪsmənt/",
+    "pos": "n.",
+    "meaning": "替代，替换物，接任者",
+    "collocation": "suitable replacement（合适的替代品）"
+  },
+  "reprimand": {
+    "ipa": "/ˈreprɪmɑːnd/",
+    "pos": "v. / n.",
+    "meaning": "斥责，训诫，谴责",
+    "collocation": "official reprimand（正式训诫）"
+  },
+  "reproduce": {
+    "ipa": "/ˌriːprəˈdjuːs/",
+    "pos": "v.",
+    "meaning": "v. 繁殖",
+    "collocation": ""
+  },
+  "reserved": {
+    "ipa": "/rɪˈzɜːvd/",
+    "pos": "adj.",
+    "meaning": "内向矜持的；预留的",
+    "collocation": "quiet and reserved（安静内敛）"
+  },
+  "resettlement": {
+    "ipa": "/ˌriːˈsetəlmənt/",
+    "pos": "n.",
+    "meaning": "重新安置，移居",
+    "collocation": "refugee resettlement（难民安置）"
+  },
+  "residue": {
+    "ipa": "/ˈrezɪdjuː/",
+    "pos": "n.",
+    "meaning": "残留物，残渣，剩余部分",
+    "collocation": "chemical residue（化学残留）"
+  },
+  "restore": {
+    "ipa": "/rɪˈstɔː/",
+    "pos": "v.",
+    "meaning": "恢复，修复，归还",
+    "collocation": "restore trust（恢复信任）"
+  },
+  "restrict": {
+    "ipa": "/rɪˈstrɪkt/",
+    "pos": "v.",
+    "meaning": "限制，约束，限定",
+    "collocation": "restrict access（限制准入）"
+  },
+  "retrieve": {
+    "ipa": "/rɪˈtriːv/",
+    "pos": "v.",
+    "meaning": "取回，检索，挽回",
+    "collocation": "retrieve data（检索数据）"
+  },
+  "revelation": {
+    "ipa": "/ˌrevəˈleɪʃən/",
+    "pos": "n.",
+    "meaning": "揭示，揭露，意外发现",
+    "collocation": "shocking revelation（惊人揭露）"
+  },
+  "reverse": {
+    "ipa": "/rɪˈvɜːs/",
+    "pos": "v. / adj.",
+    "meaning": "颠倒，逆转；相反的",
+    "collocation": "reverse the trend（扭转趋势）"
+  },
+  "review": {
+    "ipa": "/rɪˈvjuː/",
+    "pos": "n. / v.",
+    "meaning": "审查，评论，复习",
+    "collocation": "under review（在审查中）"
+  },
+  "rewarding": {
+    "ipa": "/rɪˈwɔːdɪŋ/",
+    "pos": "adj.",
+    "meaning": "adj. 有回报的",
+    "collocation": ""
+  },
+  "rich": {
+    "ipa": "/rɪtʃ/",
+    "pos": "adj.",
+    "meaning": "富有的；丰富的，肥沃的",
+    "collocation": "rich in nutrients（营养丰富）"
+  },
+  "ridge": {
+    "ipa": "/rɪdʒ/",
+    "pos": "n.",
+    "meaning": "山脊，脊状隆起",
+    "collocation": "mountain ridge（山脊）"
+  },
+  "rind": {
+    "ipa": "/raɪnd/",
+    "pos": "n.",
+    "meaning": "果皮，外皮（柑橘/奶酪等）",
+    "collocation": "lemon rind（柠檬皮）"
+  },
+  "rival": {
+    "ipa": "/ˈraɪvəl/",
+    "pos": "n. / v.",
+    "meaning": "对手，竞争者；比得上",
+    "collocation": "main rival（主要对手）"
+  },
+  "rocket": {
+    "ipa": "/ˈrɒkɪt/",
+    "pos": "v. / n.",
+    "meaning": "猛增，飙升；火箭",
+    "collocation": "prices rocketed（价格飙升）"
+  },
+  "roll": {
+    "ipa": "/rəʊl/",
+    "pos": "n. / v.",
+    "meaning": "卷，卷状物；滚动",
+    "collocation": "a roll of paper（一卷纸）"
+  },
+  "romantic": {
+    "ipa": "/rəʊˈmæntɪk/",
+    "pos": "adj.",
+    "meaning": "浪漫的，理想化的",
+    "collocation": "romantic notion（浪漫的想法）"
+  },
+  "roomy": {
+    "ipa": "/ˈruːmi/",
+    "pos": "adj.",
+    "meaning": "宽敞的，空间大的",
+    "collocation": "roomy interior（宽敞的内部）"
+  },
+  "rope": {
+    "ipa": "/rəʊp/",
+    "pos": "n.",
+    "meaning": "绳索，粗绳",
+    "collocation": "climbing rope（攀岩绳）"
+  },
+  "roughage": {
+    "ipa": "/ˈrʌfɪdʒ/",
+    "pos": "n.",
+    "meaning": "粗纤维食物，粗饲料",
+    "collocation": "high in roughage（富含粗纤维）"
+  },
+  "ruinous": {
+    "ipa": "/ˈruːɪnəs/",
+    "pos": "adj.",
+    "meaning": "毁灭性的，造成惨重损失的",
+    "collocation": "ruinous cost（毁灭性的代价）"
+  },
+  "sailing": {
+    "ipa": "/ˈseɪlɪŋ/",
+    "pos": "n.",
+    "meaning": "航海，帆船运动",
+    "collocation": "go sailing（去帆船航行）"
+  },
+  "satin fabric": {
+    "ipa": "/ˈsætɪn ˈfæbrɪk/",
+    "pos": "n. phr.",
+    "meaning": "缎面织物，丝绸面料",
+    "collocation": "smooth satin fabric（光滑的缎面）"
+  },
+  "scent": {
+    "ipa": "/sent/",
+    "pos": "n.",
+    "meaning": "气味，香味，踪迹",
+    "collocation": "sweet scent（甜香）"
+  },
+  "schedule": {
+    "ipa": "/ˈʃedjuːl/",
+    "pos": "n. / v.",
+    "meaning": "日程表，计划；安排",
+    "collocation": "ahead of schedule（提前）"
+  },
+  "seafood": {
+    "ipa": "/ˈsiːfuːd/",
+    "pos": "n.",
+    "meaning": "海鲜，海产食品",
+    "collocation": "fresh seafood（新鲜海鲜）"
+  },
+  "seam": {
+    "ipa": "/siːm/",
+    "pos": "n.",
+    "meaning": "接缝，煤层，矿层",
+    "collocation": "coal seam（煤层）"
+  },
+  "secretory tissue": {
+    "ipa": "/sɪˈkriːtəri ˈtɪʃuː/",
+    "pos": "n. phr.",
+    "meaning": "分泌组织，腺组织",
+    "collocation": "specialized secretory tissue（特化分泌组织）"
+  },
+  "secular": {
+    "ipa": "/ˈsekjʊlə/",
+    "pos": "adj.",
+    "meaning": "世俗的，非宗教的",
+    "collocation": "secular society（世俗社会）"
+  },
+  "self-determination": {
+    "ipa": "/ˌselfdɪˌtɜːmɪˈneɪʃən/",
+    "pos": "n.",
+    "meaning": "自决，自主决定权",
+    "collocation": "right to self-determination（自决权）"
+  },
+  "self-rule": {
+    "ipa": "/ˌselfˈruːl/",
+    "pos": "n.",
+    "meaning": "自治，自治权",
+    "collocation": "grant self-rule（授予自治权）"
+  },
+  "senior": {
+    "ipa": "/ˈsiːniə/",
+    "pos": "adj. / n.",
+    "meaning": "高年级的；资深的，高层的",
+    "collocation": "senior manager（高级经理）"
+  },
+  "sensible": {
+    "ipa": "/ˈsensəbəl/",
+    "pos": "adj.",
+    "meaning": "明智的，合理的，切合实际的",
+    "collocation": "sensible approach（明智的方法）"
+  },
+  "sequence": {
+    "ipa": "/ˈsiːkwəns/",
+    "pos": "n.",
+    "meaning": "n. 序列",
+    "collocation": ""
+  },
+  "series": {
+    "ipa": "/ˈsɪəriːz/",
+    "pos": "n.",
+    "meaning": "系列，连续剧，一连串",
+    "collocation": "a series of events（一系列事件）"
+  },
+  "severely overweight": {
+    "ipa": "/sɪˈvɪəli ˌəʊvəˈweɪt/",
+    "pos": "adj. phr.",
+    "meaning": "严重超重的，肥胖的",
+    "collocation": "clinically severely overweight（临床严重超重）"
+  },
+  "shale": {
+    "ipa": "/ʃeɪl/",
+    "pos": "n.",
+    "meaning": "页岩",
+    "collocation": "shale gas（页岩气）"
+  },
+  "shard": {
+    "ipa": "/ʃɑːd/",
+    "pos": "n.",
+    "meaning": "碎片，碎屑（玻璃/陶瓷）",
+    "collocation": "glass shard（玻璃碎片）"
+  },
+  "share": {
+    "ipa": "/ʃeə/",
+    "pos": "v. / n.",
+    "meaning": "分享，分担；份额，股份",
+    "collocation": "market share（市场份额）"
+  },
+  "shared": {
+    "ipa": "/ʃeəd/",
+    "pos": "adj.",
+    "meaning": "共享的，共有的，共同的",
+    "collocation": "shared values（共同价值观）"
+  },
+  "shatter": {
+    "ipa": "/ˈʃætə(r)/",
+    "pos": "v.",
+    "meaning": "v. 粉碎",
+    "collocation": ""
+  },
+  "shed": {
+    "ipa": "/ʃed/",
+    "pos": "v. / n.",
+    "meaning": "摆脱，脱落，散发；棚屋",
+    "collocation": "shed light on（阐明，揭示）"
+  },
+  "shut": {
+    "ipa": "/ʃʌt/",
+    "pos": "v. / adj.",
+    "meaning": "关闭，合上；关着的",
+    "collocation": "shut down（关闭，停业）"
+  },
+  "shy": {
+    "ipa": "/ʃaɪ/",
+    "pos": "adj.",
+    "meaning": "害羞的，内向的，腼腆的",
+    "collocation": "shy away from（回避）"
+  },
+  "sidetrack": {
+    "ipa": "/ˈsaɪdtræk/",
+    "pos": "v.",
+    "meaning": "使偏离主题，转移注意力",
+    "collocation": "sidetrack the discussion（使讨论跑题）"
+  },
+  "signal": {
+    "ipa": "/ˈsɪɡnəl/",
+    "pos": "n.",
+    "meaning": "信号",
+    "collocation": ""
+  },
+  "similar": {
+    "ipa": "/ˈsɪmɪlə/",
+    "pos": "adj.",
+    "meaning": "相似的，类似的",
+    "collocation": "similar pattern（相似模式）"
+  },
+  "simulate": {
+    "ipa": "/ˈsɪmjʊleɪt/",
+    "pos": "v.",
+    "meaning": "模拟，模仿，假装",
+    "collocation": "simulate conditions（模拟条件）"
+  },
+  "sincere": {
+    "ipa": "/sɪnˈsɪə/",
+    "pos": "adj.",
+    "meaning": "真诚的，诚挚的，真实的",
+    "collocation": "sincere apology（真诚道歉）"
+  },
+  "skiff": {
+    "ipa": "/skɪf/",
+    "pos": "n.",
+    "meaning": "小船，小划艇",
+    "collocation": "wooden skiff（木制小划艇）"
+  },
+  "slice": {
+    "ipa": "/slaɪs/",
+    "pos": "v. / n.",
+    "meaning": "切薄片；一片，一份",
+    "collocation": "slice of bread（一片面包）"
+  },
+  "slight": {
+    "ipa": "/slaɪt/",
+    "pos": "adj.",
+    "meaning": "轻微的，微小的，纤细的",
+    "collocation": "slight increase（轻微增长）"
+  },
+  "slump": {
+    "ipa": "/slʌmp/",
+    "pos": "n. / v.",
+    "meaning": "暴跌，衰退，萎缩",
+    "collocation": "economic slump（经济萧条）"
+  },
+  "small boat": {
+    "ipa": "/smɔːl bəʊt/",
+    "pos": "n. phr.",
+    "meaning": "小船，小艇",
+    "collocation": "row a small boat（划小船）"
+  },
+  "smell": {
+    "ipa": "/smel/",
+    "pos": "n. / v.",
+    "meaning": "气味，香味；嗅觉；闻",
+    "collocation": "pleasant smell（宜人气味）"
+  },
+  "snowstorm": {
+    "ipa": "/ˈsnəʊstɔːm/",
+    "pos": "n.",
+    "meaning": "暴风雪",
+    "collocation": "severe snowstorm（强暴风雪）"
+  },
+  "soar": {
+    "ipa": "/sɔː/",
+    "pos": "v.",
+    "meaning": "飙升，激增；翱翔",
+    "collocation": "soaring prices（飙升的价格）"
+  },
+  "soft": {
+    "ipa": "/sɒft/",
+    "pos": "adj.",
+    "meaning": "柔软的，轻柔的，温和的",
+    "collocation": "soft fabric（柔软面料）"
+  },
+  "solace": {
+    "ipa": "/ˈsɒləs/",
+    "pos": "n. / v.",
+    "meaning": "安慰，慰藉",
+    "collocation": "find solace in（从……中得到慰藉）"
+  },
+  "sorceress": {
+    "ipa": "/ˈsɔːsərɪs/",
+    "pos": "n.",
+    "meaning": "女巫，魔法师",
+    "collocation": "mythical sorceress（神话中的女巫）"
+  },
+  "sound": {
+    "ipa": "/saʊnd/",
+    "pos": "n. / adj.",
+    "meaning": "声音；健全的，合理的",
+    "collocation": "sound advice（合理的建议）"
+  },
+  "sovereignty": {
+    "ipa": "/ˈsɒvrənti/",
+    "pos": "n.",
+    "meaning": "主权，统治权，自主权",
+    "collocation": "national sovereignty（国家主权）"
+  },
+  "spew": {
+    "ipa": "/spjuː/",
+    "pos": "v.",
+    "meaning": "喷出，涌出，呕吐",
+    "collocation": "spew smoke（喷出浓烟）"
+  },
+  "sphere": {
+    "ipa": "/sfɪə/",
+    "pos": "n.",
+    "meaning": "领域，范围；球体",
+    "collocation": "public sphere（公共领域）"
+  },
+  "spike": {
+    "ipa": "/spaɪk/",
+    "pos": "n. / v.",
+    "meaning": "激增，尖峰；尖刺",
+    "collocation": "sharp spike（急剧上升）"
+  },
+  "staggering": {
+    "ipa": "/ˈstæɡərɪŋ/",
+    "pos": "adj.",
+    "meaning": "令人震惊的，惊人的",
+    "collocation": "staggering cost（惊人成本）"
+  },
+  "stamp": {
+    "ipa": "/stæmp/",
+    "pos": "v. / n.",
+    "meaning": "盖章，印上；邮票，印记",
+    "collocation": "stamp approval（盖章批准）"
+  },
+  "standpoint": {
+    "ipa": "/ˈstændpɔɪnt/",
+    "pos": "n.",
+    "meaning": "立场，观点，角度",
+    "collocation": "from a moral standpoint（从道德角度）"
+  },
+  "static": {
+    "ipa": "/ˈstætɪk/",
+    "pos": "adj.",
+    "meaning": "静止的，停滞的，不变的",
+    "collocation": "static market（停滞的市场）"
+  },
+  "steering": {
+    "ipa": "/ˈstɪərɪŋ/",
+    "pos": "n.",
+    "meaning": "掌舵，转向，导航",
+    "collocation": "steering wheel（方向盘）"
+  },
+  "stiff": {
+    "ipa": "/stɪf/",
+    "pos": "adj.",
+    "meaning": "僵硬的，死板的，激烈的",
+    "collocation": "stiff competition（激烈竞争）"
+  },
+  "strand": {
+    "ipa": "/strænd/",
+    "pos": "n. / v.",
+    "meaning": "股，缕，线索；使搁浅",
+    "collocation": "a strand of hair（一缕头发）"
+  },
+  "stratum": {
+    "ipa": "/ˈstrɑːtəm/",
+    "pos": "n.",
+    "meaning": "岩层，地层；社会阶层",
+    "collocation": "social stratum（社会阶层）"
+  },
+  "streak": {
+    "ipa": "/striːk/",
+    "pos": "n.",
+    "meaning": "条纹，痕迹；连续的一段",
+    "collocation": "winning streak（连胜）"
+  },
+  "strict": {
+    "ipa": "/strɪkt/",
+    "pos": "adj.",
+    "meaning": "严格的，严厉的，严谨的",
+    "collocation": "strict rules（严格规定）"
+  },
+  "string": {
+    "ipa": "/strɪŋ/",
+    "pos": "n.",
+    "meaning": "细绳，线；一串",
+    "collocation": "a string of errors（一连串错误）"
+  },
+  "strip": {
+    "ipa": "/strɪp/",
+    "pos": "v. / n.",
+    "meaning": "剥去，脱去；长条",
+    "collocation": "strip away（剥离，去除）"
+  },
+  "style": {
+    "ipa": "/staɪl/",
+    "pos": "n.",
+    "meaning": "风格，样式，文体",
+    "collocation": "writing style（写作风格）"
+  },
+  "subordinate": {
+    "ipa": "/səˈbɔːdɪnət/",
+    "pos": "adj. / n.",
+    "meaning": "次要的，从属的；下属",
+    "collocation": "subordinate role（从属角色）"
+  },
+  "substandard": {
+    "ipa": "/ˌsʌbˈstændəd/",
+    "pos": "adj.",
+    "meaning": "低于标准的，劣质的",
+    "collocation": "substandard housing（劣质住房）"
+  },
+  "suffocate": {
+    "ipa": "/ˈsʌfəkeɪt/",
+    "pos": "v.",
+    "meaning": "使窒息，扼杀，抑制",
+    "collocation": "suffocate innovation（扼杀创新）"
+  },
+  "sun-powered": {
+    "ipa": "/ˈsʌnˌpaʊəd/",
+    "pos": "adj.",
+    "meaning": "太阳能的，太阳驱动的",
+    "collocation": "sun-powered device（太阳能设备）"
+  },
+  "supplant": {
+    "ipa": "/səˈplɑːnt/",
+    "pos": "v.",
+    "meaning": "取代，替代，排挤掉",
+    "collocation": "supplant traditional media（取代传统媒体）"
+  },
+  "supplementary": {
+    "ipa": "/ˌsʌplɪˈmentəri/",
+    "pos": "adj.",
+    "meaning": "补充的，附加的，额外的",
+    "collocation": "supplementary material（补充材料）"
+  },
+  "supporter": {
+    "ipa": "/səˈpɔːtə/",
+    "pos": "n.",
+    "meaning": "支持者，拥护者，倡导者",
+    "collocation": "strong supporter（坚定支持者）"
+  },
+  "supposition": {
+    "ipa": "/ˌsʌpəˈzɪʃən/",
+    "pos": "n.",
+    "meaning": "假设，推测，猜想",
+    "collocation": "mere supposition（纯属猜测）"
+  },
+  "suppress": {
+    "ipa": "/səˈpres/",
+    "pos": "v.",
+    "meaning": "压制，抑制，隐瞒",
+    "collocation": "suppress emotions（压抑情绪）"
+  },
+  "supreme": {
+    "ipa": "/sjuːˈpriːm/",
+    "pos": "adj.",
+    "meaning": "最高的，至上的，极度的",
+    "collocation": "supreme court（最高法院）"
+  },
+  "surrounding": {
+    "ipa": "/səˈraʊndɪŋ/",
+    "pos": "adj.",
+    "meaning": "周围的，附近的",
+    "collocation": "surrounding areas（周边地区）"
+  },
+  "susceptible": {
+    "ipa": "/səˈseptəbəl/",
+    "pos": "adj.",
+    "meaning": "易受影响的，易感的",
+    "collocation": "susceptible to disease（易感疾病）"
+  },
+  "sustainable": {
+    "ipa": "/səˈsteɪnəbəl/",
+    "pos": "adj.",
+    "meaning": "可持续的，环保的",
+    "collocation": "sustainable development（可持续发展）"
+  },
+  "swim briefs": {
+    "ipa": "/ˈswɪm briːfs/",
+    "pos": "n. phr.",
+    "meaning": "紧身泳裤，三角泳裤",
+    "collocation": "wear swim briefs（穿泳裤）"
+  },
+  "swimming shorts": {
+    "ipa": "/ˈswɪmɪŋ ʃɔːts/",
+    "pos": "n. phr.",
+    "meaning": "游泳短裤，沙滩裤",
+    "collocation": "pack swimming shorts（带泳裤）"
+  },
+  "sympathy": {
+    "ipa": "/ˈsɪmpəθi/",
+    "pos": "n.",
+    "meaning": "同情，怜悯，支持",
+    "collocation": "express sympathy（表达同情）"
+  },
+  "tackle": {
+    "ipa": "/ˈtækəl/",
+    "pos": "v.",
+    "meaning": "处理，解决，应对",
+    "collocation": "tackle climate change（应对气候变化）"
+  },
+  "taint": {
+    "ipa": "/teɪnt/",
+    "pos": "v. / n.",
+    "meaning": "污染，玷污，败坏",
+    "collocation": "taint one's reputation（败坏声誉）"
+  },
+  "takeover": {
+    "ipa": "/ˈteɪkəʊvə/",
+    "pos": "n.",
+    "meaning": "收购，接管，兼并",
+    "collocation": "corporate takeover（企业收购）"
+  },
+  "technical terms": {
+    "ipa": "/ˈteknɪkəl tɜːmz/",
+    "pos": "n. phr.",
+    "meaning": "专业术语，技术用语",
+    "collocation": "avoid technical terms（避免专业术语）"
+  },
+  "temperate": {
+    "ipa": "/ˈtempərət/",
+    "pos": "adj.",
+    "meaning": "温和的，温带的；有节制的",
+    "collocation": "temperate climate（温带气候）"
+  },
+  "temporary": {
+    "ipa": "/ˈtemprəri/",
+    "pos": "adj.",
+    "meaning": "暂时的，临时性的",
+    "collocation": ""
+  },
+  "tender": {
+    "ipa": "/ˈtendə/",
+    "pos": "adj. / v.",
+    "meaning": "温柔的，嫩的；投标",
+    "collocation": "tender care（悉心照料）"
+  },
+  "territory": {
+    "ipa": "/ˈterɪtəri/",
+    "pos": "n.",
+    "meaning": "领土，领域，地盘",
+    "collocation": "uncharted territory（未知领域）"
+  },
+  "the line": {
+    "ipa": "/ðə laɪn/",
+    "pos": "n. phr.",
+    "meaning": "界线，边界，底线",
+    "collocation": "draw the line（划清界线）"
+  },
+  "thermal swimwear": {
+    "ipa": "/ˈθɜːməl ˈswɪmweə/",
+    "pos": "n. phr.",
+    "meaning": "保暖泳衣，潜水服",
+    "collocation": "wear thermal swimwear（穿保暖泳衣）"
+  },
+  "thorax": {
+    "ipa": "/ˈθɔːræks/",
+    "pos": "n.",
+    "meaning": "胸部，胸腔",
+    "collocation": "human thorax（人体胸腔）"
+  },
+  "thread": {
+    "ipa": "/θred/",
+    "pos": "n.",
+    "meaning": "线，细丝；主线，帖子",
+    "collocation": "common thread（共同主线）"
+  },
+  "three-part series": {
+    "ipa": "/ˈθriːpɑːt ˈsɪəriːz/",
+    "pos": "n. phr.",
+    "meaning": "三部曲，三集系列",
+    "collocation": "publish a three-part series（出版三部曲）"
+  },
+  "threshold": {
+    "ipa": "/ˈθreʃhəʊld/",
+    "pos": "n.",
+    "meaning": "门槛，临界点，开端",
+    "collocation": "pain threshold（痛阈）"
+  },
+  "thrill": {
+    "ipa": "/θrɪl/",
+    "pos": "n. / v.",
+    "meaning": "激动，刺激，兴奋感",
+    "collocation": "feel a thrill（感到兴奋）"
+  },
+  "thrive": {
+    "ipa": "/θraɪv/",
+    "pos": "v.",
+    "meaning": "茁壮成长，繁荣，兴旺",
+    "collocation": "thrive in a competitive market（在竞争中繁荣）"
+  },
+  "throw away": {
+    "ipa": "/ˈθrəʊ əˈweɪ/",
+    "pos": "phr.",
+    "meaning": "扔掉，丢弃；浪费",
+    "collocation": "throw away food（浪费食物）"
+  },
+  "tier": {
+    "ipa": "/tɪə/",
+    "pos": "n.",
+    "meaning": "层，等级，阶层",
+    "collocation": "top tier（顶尖层级）"
+  },
+  "time-related": {
+    "ipa": "/ˈtaɪmrɪˌleɪtɪd/",
+    "pos": "adj.",
+    "meaning": "与时间相关的",
+    "collocation": "time-related changes（随时间的变化）"
+  },
+  "torso": {
+    "ipa": "/ˈtɔːsəʊ/",
+    "pos": "n.",
+    "meaning": "躯干，身体主干",
+    "collocation": "upper torso（上半身）"
+  },
+  "trace": {
+    "ipa": "/treɪs/",
+    "pos": "v. / n.",
+    "meaning": "追踪，追溯；痕迹，微量",
+    "collocation": "trace back to（追溯至）"
+  },
+  "trajectory": {
+    "ipa": "/trəˈdʒektəri/",
+    "pos": "n.",
+    "meaning": "轨迹，弹道，发展路径",
+    "collocation": "growth trajectory（增长轨迹）"
+  },
+  "transmit": {
+    "ipa": "/trænzˈmɪt/",
+    "pos": "v.",
+    "meaning": "传播，传递，传输",
+    "collocation": "transmit signals（传输信号）"
+  },
+  "trial": {
+    "ipa": "/ˈtraɪəl/",
+    "pos": "n.",
+    "meaning": "试验，试用；审判，磨难",
+    "collocation": "clinical trial（临床试验）"
+  },
+  "trigger": {
+    "ipa": "/ˈtrɪɡə/",
+    "pos": "v. / n.",
+    "meaning": "引发，触发；扳机，诱因",
+    "collocation": "trigger a crisis（引发危机）"
+  },
+  "triptych": {
+    "ipa": "/ˈtrɪptɪk/",
+    "pos": "n.",
+    "meaning": "三联画，三部曲",
+    "collocation": "painted triptych（彩绘三联画）"
+  },
+  "trunk": {
+    "ipa": "/trʌŋk/",
+    "pos": "n.",
+    "meaning": "树干，躯干，大箱子",
+    "collocation": "tree trunk（树干）"
+  },
+  "unchanged": {
+    "ipa": "/ʌnˈtʃeɪndʒd/",
+    "pos": "adj.",
+    "meaning": "未变的，保持不变的",
+    "collocation": "remain unchanged（保持不变）"
+  },
+  "unconvincing": {
+    "ipa": "/ˌʌnkənˈvɪnsɪŋ/",
+    "pos": "adj.",
+    "meaning": "缺乏说服力的，不可信的",
+    "collocation": "unconvincing excuse（站不住脚的借口）"
+  },
+  "under": {
+    "ipa": "/ˈʌndə/",
+    "pos": "prep.",
+    "meaning": "在……下面；在……控制下",
+    "collocation": "under pressure（承受压力）"
+  },
+  "understanding": {
+    "ipa": "/ˌʌndəˈstændɪŋ/",
+    "pos": "n. / adj.",
+    "meaning": "理解，领悟；通情达理的",
+    "collocation": "deep understanding（深刻理解）"
+  },
+  "understated": {
+    "ipa": "/ˌʌndəˈsteɪtɪd/",
+    "pos": "adj.",
+    "meaning": "低调的，内敛的，轻描淡写的",
+    "collocation": "understated elegance（低调优雅）"
+  },
+  "unearthing": {
+    "ipa": "/ʌnˈɜːθɪŋ/",
+    "pos": "n.",
+    "meaning": "发掘，出土，揭露",
+    "collocation": "unearthing of fossils（化石发掘）"
+  },
+  "unethical": {
+    "ipa": "/ʌnˈeθɪkəl/",
+    "pos": "adj.",
+    "meaning": "不道德的，违背伦理的",
+    "collocation": "unethical behaviour（不道德行为）"
+  },
+  "universal": {
+    "ipa": "/ˌjuːnɪˈvɜːsəl/",
+    "pos": "adj.",
+    "meaning": "普遍的，通用的，全世界的",
+    "collocation": "universal access（普遍普及）"
+  },
+  "unplugged": {
+    "ipa": "/ˌʌnˈplʌɡd/",
+    "pos": "adj.",
+    "meaning": "原声的，不插电的",
+    "collocation": "unplugged performance（不插电演出）"
+  },
+  "unspoiled": {
+    "ipa": "/ˌʌnˈspɔɪld/",
+    "pos": "adj.",
+    "meaning": "未遭破坏的，原始的",
+    "collocation": "unspoiled countryside（原始乡村）"
+  },
+  "untenable": {
+    "ipa": "/ʌnˈtenəbəl/",
+    "pos": "adj.",
+    "meaning": "站不住脚的，无法维持的",
+    "collocation": "untenable position（站不住脚的立场）"
+  },
+  "untouched": {
+    "ipa": "/ʌnˈtʌtʃt/",
+    "pos": "adj.",
+    "meaning": "未受影响的，未触动的，原始的",
+    "collocation": "untouched wilderness（原始荒野）"
+  },
+  "unyielding": {
+    "ipa": "/ʌnˈjiːldɪŋ/",
+    "pos": "adj.",
+    "meaning": "不屈的，坚定的，死板的",
+    "collocation": "unyielding stance（强硬立场）"
+  },
+  "uproar": {
+    "ipa": "/ˈʌprɔː/",
+    "pos": "n.",
+    "meaning": "骚动，喧嚣，轩然大波",
+    "collocation": "public uproar（公众哗然）"
+  },
+  "upswing": {
+    "ipa": "/ˈʌpswɪŋ/",
+    "pos": "n.",
+    "meaning": "回升，好转，上升趋势",
+    "collocation": "economic upswing（经济回升）"
+  },
+  "urban": {
+    "ipa": "/ˈɜːbən/",
+    "pos": "adj.",
+    "meaning": "城市的，都市的，城镇的",
+    "collocation": "urban planning（城市规划）"
+  },
+  "valley": {
+    "ipa": "/ˈvæli/",
+    "pos": "n.",
+    "meaning": "山谷，河谷",
+    "collocation": ""
+  },
+  "vane": {
+    "ipa": "/veɪn/",
+    "pos": "n.",
+    "meaning": "叶片，风向标",
+    "collocation": "weather vane（风向标）"
+  },
+  "vegetation": {
+    "ipa": "/ˌvedʒəˈteɪʃən/",
+    "pos": "n.",
+    "meaning": "植被，植物，草木",
+    "collocation": "dense vegetation（茂密植被）"
+  },
+  "verdict": {
+    "ipa": "/ˈvɜːdɪkt/",
+    "pos": "n.",
+    "meaning": "裁决，判决，定论",
+    "collocation": "reach a verdict（达成裁决）"
+  },
+  "vertebrae": {
+    "ipa": "/ˈvɜːtɪbriː/",
+    "pos": "n.",
+    "meaning": "椎骨，脊椎（复数）",
+    "collocation": "spinal vertebrae（脊柱椎骨）"
+  },
+  "viewpoint": {
+    "ipa": "/ˈvjuːpɔɪnt/",
+    "pos": "n.",
+    "meaning": "观点，看法，视角",
+    "collocation": "different viewpoint（不同观点）"
+  },
+  "visionary": {
+    "ipa": "/ˈvɪʒənəri/",
+    "pos": "adj. / n.",
+    "meaning": "有远见的，幻想的；远见者",
+    "collocation": "visionary leader（有远见的领袖）"
+  },
+  "vocabulary": {
+    "ipa": "/vəˈkæbjʊləri/",
+    "pos": "n.",
+    "meaning": "词汇，词汇量",
+    "collocation": "active vocabulary（主动词汇）"
+  },
+  "void": {
+    "ipa": "/vɔɪd/",
+    "pos": "adj. / n.",
+    "meaning": "无效的，空的；空虚",
+    "collocation": "null and void（完全无效）"
+  },
+  "volcanic peak": {
+    "ipa": "/vɒlˈkænɪk piːk/",
+    "pos": "n. phr.",
+    "meaning": "火山峰，火山顶",
+    "collocation": "snow-capped volcanic peak（积雪火山峰）"
+  },
+  "wager": {
+    "ipa": "/ˈweɪdʒə/",
+    "pos": "v. / n.",
+    "meaning": "打赌，下注；赌注",
+    "collocation": "make a wager（打赌）"
+  },
+  "weak": {
+    "ipa": "/wiːk/",
+    "pos": "adj.",
+    "meaning": "虚弱的，微弱的，薄弱的",
+    "collocation": "weak evidence（薄弱的证据）"
+  },
+  "well-paid": {
+    "ipa": "/ˌwelˈpeɪd/",
+    "pos": "adj.",
+    "meaning": "高薪的，报酬丰厚的",
+    "collocation": "well-paid job（高薪工作）"
+  },
+  "whet": {
+    "ipa": "/wet/",
+    "pos": "v.",
+    "meaning": "激起（兴趣/食欲）；磨快",
+    "collocation": "whet the appetite（激发兴趣）"
+  },
+  "widespread": {
+    "ipa": "/ˈwaɪdspred/",
+    "pos": "adj.",
+    "meaning": "广泛的，普遍的",
+    "collocation": "widespread concern（普遍担忧）"
+  },
+  "wildlife": {
+    "ipa": "/ˈwaɪldlaɪf/",
+    "pos": "n.",
+    "meaning": "野生动植物，野生生物",
+    "collocation": "wildlife conservation（野生动物保护）"
+  },
+  "winch": {
+    "ipa": "/wɪntʃ/",
+    "pos": "n. / v.",
+    "meaning": "绞车，绞盘；用绞盘拉",
+    "collocation": "electric winch（电动绞盘）"
+  },
+  "wire": {
+    "ipa": "/ˈwaɪə/",
+    "pos": "n.",
+    "meaning": "金属丝，电线，导线",
+    "collocation": "copper wire（铜线）"
+  },
+  "wise": {
+    "ipa": "/waɪz/",
+    "pos": "adj.",
+    "meaning": "明智的，聪明的，有见识的",
+    "collocation": "wise choice（明智选择）"
+  },
+  "withhold": {
+    "ipa": "/wɪðˈhəʊld/",
+    "pos": "v.",
+    "meaning": "扣留，隐瞒，不给",
+    "collocation": "withhold information（隐瞒信息）"
+  },
+  "workable": {
+    "ipa": "/ˈwɜːkəbəl/",
+    "pos": "adj.",
+    "meaning": "可行的，行得通的",
+    "collocation": "workable solution（可行的方案）"
+  },
+  "worsen": {
+    "ipa": "/ˈwɜːsən/",
+    "pos": "v.",
+    "meaning": "恶化，变得更糟，加剧",
+    "collocation": "worsen the situation（使局势恶化）"
+  },
+  "yield to": {
+    "ipa": "/ˈjiːld tuː/",
+    "pos": "phr.",
+    "meaning": "屈服于，让步于",
+    "collocation": "yield to temptation（屈服于诱惑）"
+  },
+  "zoologist": {
+    "ipa": "/zuːˈɒlədʒɪst/",
+    "pos": "n.",
+    "meaning": "动物学家",
+    "collocation": "renowned zoologist（著名动物学家）"
+  }
+}
