@@ -744,6 +744,42 @@ const htmlTemplate = `<!DOCTYPE html>
       .syn4-ex-box { width: min(100%, 720px); font-size: 16.5px; }
     }
 
+    .syn4-compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      overflow: hidden;
+    }
+    .syn4-compare-col {
+      padding: 14px 16px;
+      min-width: 0;
+    }
+    .syn4-compare-col + .syn4-compare-col {
+      border-left: 1px dashed var(--line);
+      background: #fafcff;
+    }
+    .syn4-col-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .syn4-col-tag.is-orig { background: var(--cobalt-soft); color: var(--cobalt); border: 1px solid var(--cobalt-bd); }
+    .syn4-col-tag.is-syn { background: #ecfeff; color: #0e7490; border: 1px solid #a5f3fc; }
+    @media (max-width: 768px) {
+      .syn4-compare-grid { grid-template-columns: 1fr; }
+      .syn4-compare-col + .syn4-compare-col {
+        border-left: none;
+        border-top: 1px dashed var(--line);
+      }
+    }
+
     .streak-badge {
       font-size: 12px;
       font-weight: 800;
@@ -9427,7 +9463,6 @@ const CLIENT_SCRIPT = String.raw`
           stage.innerHTML =
             '<div class="prompt-word">' + esc(w.word) + '</div>' +
             '<div class="prompt-pos">' + esc(w.pos) + '</div>' +
-            '<div style="font-size:13px;font-weight:800;color:#0e7490;margin-top:6px;">🔀 选出可替换该词的英文同义词（英—英直连）</div>' +
             exHtml +
             '<div class="audio-row" style="margin-top:10px;">' +
               '<button type="button" class="audio-btn" id="btnSpeakMain" data-speak="' + esc(activeSpeech) + '" data-speak-repeat="1">🔊 朗读发音</button>' +
@@ -9850,7 +9885,7 @@ const CLIENT_SCRIPT = String.raw`
         return antonymHtml + dictHtml;
       }
 
-      function renderVocabReveal({ topFeedbackHtml = '', verdictHtml = '', explainHtml = '', meaningHtml, isRevealedMiss = false, isCorrect = false, allowRetype = false, overrideLabel = '意思对/手误，算过', retypeWord = '', retypeAccepted = null, retypeSpeech = '' }) {
+      function renderVocabReveal({ topFeedbackHtml = '', verdictHtml = '', explainHtml = '', meaningHtml, isRevealedMiss = false, isCorrect = false, allowRetype = false, overrideLabel = '意思对/手误，算过', retypeWord = '', retypeAccepted = null, retypeSpeech = '', synPairWord = '', synPairAll = null }) {
         const w = currentCard;
         const st = getWordStatus(w);
         const rWord = retypeWord || w.word;
@@ -9882,19 +9917,83 @@ const CLIENT_SCRIPT = String.raw`
         const inflectNoteHtml = currentInflection
           ? '<div style="margin:4px 0 2px;"><span class="tr-inflect-badge">⏱ 本题变形：' + esc(w.word) + ' → ' + esc(currentInflection.form) + '（' + esc(currentInflection.label) + '）</span></div>'
           : '';
-        const wordDetailCardHtml =
-          '<div class="word-detail-card">' +
-            '<div class="word-detail-top">' +
-              '<div class="detail-header">' +
-                '<span class="detail-word">' + esc(w.word) + '</span>' +
-                '<span class="detail-ipa">' + esc(w.ipa) + '</span>' +
-                '<button type="button" class="audio-btn btn-sm" id="btnRevealSpeak" data-speak="' + esc(w.speechText) + '">🔊 朗读</button>' +
+        let wordDetailCardHtml;
+        if (synPairWord) {
+          const synEntry = wordByLower.get(String(synPairWord).toLowerCase()) || null;
+          let synColInner = '';
+          if (synEntry) {
+            const sExHtml = synEntry.example_en ? highlightExampleTarget(synEntry.example_en, synEntry.word) : '';
+            const sLines =
+              (synEntry.mnemonic ? '<div class="det-line"><span class="det-tag tag-mem">💡 记忆法</span><span>' + esc(synEntry.mnemonic) + '</span></div>' : '') +
+              (synEntry.collocation ? '<div class="det-line"><span class="det-tag tag-col">🔗 雅思搭配</span><span><strong>' + esc(synEntry.collocation) + '</strong>' + (synEntry.collocationTrans ? '（' + esc(synEntry.collocationTrans) + '）' : '') + '</span></div>' : '') +
+              (synEntry.example_en ? '<div class="det-line"><span class="det-tag tag-ex">📝 例句</span><div><div>' + sExHtml + ' <button type="button" class="audio-btn btn-sm" data-speak="' + esc(synEntry.example_en) + '" style="min-height:28px;padding:2px 8px;font-size:12px;">🔊</button></div><div style="color:var(--muted);font-size:13px;">' + esc(synEntry.example_zh) + '</div></div></div>' : '') +
+              (synEntry.related ? '<div class="det-line"><span class="det-tag tag-rel">🔀 关联对比</span><span>' + esc(synEntry.related) + '</span></div>' : '') +
+              buildWordDetailExtraHtml(synEntry);
+            synColInner =
+              '<span class="syn4-col-tag is-syn">正确替换词</span>' +
+              '<div class="word-detail-top">' +
+                '<div class="detail-header">' +
+                  '<span class="detail-word">' + esc(synEntry.word) + '</span>' +
+                  '<span class="detail-ipa">' + esc(synEntry.ipa) + '</span>' +
+                  '<button type="button" class="audio-btn btn-sm" data-speak="' + esc(synEntry.speechText || synEntry.word) + '">🔊 朗读</button>' +
+                '</div>' +
+                '<div class="detail-meaning">' + formatMeaningHtml(esc(synEntry.meaning)) + '</div>' +
               '</div>' +
-              inflectNoteHtml +
-              '<div class="detail-meaning">' + formatMeaningHtml(meaningHtml) + '</div>' +
-            '</div>' +
-            (detailLinesHtml ? '<div class="word-detail-divider"></div><div class="word-detail-body">' + detailLinesHtml + '</div>' : '') +
-          '</div>';
+              (sLines ? '<div class="word-detail-divider"></div><div class="word-detail-body">' + sLines + '</div>' : '');
+          } else {
+            const meta = lookupKnownWordMeta(String(synPairWord).toLowerCase());
+            const slug = encodeURIComponent(String(synPairWord).toLowerCase().trim().replace(/\s+/g, '-'));
+            const otherSyns = Array.isArray(synPairAll) ? synPairAll.filter(s => s.toLowerCase() !== String(synPairWord).toLowerCase()) : [];
+            synColInner =
+              '<span class="syn4-col-tag is-syn">正确替换词</span>' +
+              '<div class="word-detail-top">' +
+                '<div class="detail-header">' +
+                  '<span class="detail-word">' + esc(synPairWord) + '</span>' +
+                  '<button type="button" class="audio-btn btn-sm" data-speak="' + esc(synPairWord) + '">🔊 朗读</button>' +
+                '</div>' +
+                (meta && meta.meaning ? '<div class="detail-meaning">' + formatMeaningHtml(esc(meta.meaning)) + '</div>' : '') +
+              '</div>' +
+              '<div class="word-detail-divider"></div>' +
+              '<div class="word-detail-body">' +
+                (otherSyns.length ? '<div class="det-line"><span class="det-tag tag-rel">🔀 同组替换</span><span>' + esc(otherSyns.join(' / ')) + '</span></div>' : '') +
+                '<div class="det-line"><span class="det-tag tag-col">权威词典</span><span style="display:inline-flex;gap:10px;font-weight:700;">' +
+                  '<a href="https://www.collinsdictionary.com/dictionary/english/' + slug + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">柯林斯 ↗</a>' +
+                  '<a href="https://dictionary.cambridge.org/dictionary/english-chinese-simplified/' + slug + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">剑桥词典 ↗</a>' +
+                '</span></div>' +
+              '</div>';
+          }
+          wordDetailCardHtml =
+            '<div class="syn4-compare-grid">' +
+              '<div class="syn4-compare-col">' +
+                '<span class="syn4-col-tag is-orig">原词</span>' +
+                '<div class="word-detail-top">' +
+                  '<div class="detail-header">' +
+                    '<span class="detail-word">' + esc(w.word) + '</span>' +
+                    '<span class="detail-ipa">' + esc(w.ipa) + '</span>' +
+                    '<button type="button" class="audio-btn btn-sm" id="btnRevealSpeak" data-speak="' + esc(w.speechText) + '">🔊 朗读</button>' +
+                  '</div>' +
+                  inflectNoteHtml +
+                  '<div class="detail-meaning">' + formatMeaningHtml(meaningHtml) + '</div>' +
+                '</div>' +
+                (detailLinesHtml ? '<div class="word-detail-divider"></div><div class="word-detail-body">' + detailLinesHtml + '</div>' : '') +
+              '</div>' +
+              '<div class="syn4-compare-col">' + synColInner + '</div>' +
+            '</div>';
+        } else {
+          wordDetailCardHtml =
+            '<div class="word-detail-card">' +
+              '<div class="word-detail-top">' +
+                '<div class="detail-header">' +
+                  '<span class="detail-word">' + esc(w.word) + '</span>' +
+                  '<span class="detail-ipa">' + esc(w.ipa) + '</span>' +
+                  '<button type="button" class="audio-btn btn-sm" id="btnRevealSpeak" data-speak="' + esc(w.speechText) + '">🔊 朗读</button>' +
+                '</div>' +
+                inflectNoteHtml +
+                '<div class="detail-meaning">' + formatMeaningHtml(meaningHtml) + '</div>' +
+              '</div>' +
+              (detailLinesHtml ? '<div class="word-detail-divider"></div><div class="word-detail-body">' + detailLinesHtml + '</div>' : '') +
+            '</div>';
+        }
 
         const showGroupSlash = Boolean(isGroupQuizActive() && (isRevealedMiss || !isCorrect));
         const nextBtnLabel = (vocabSubMode === 'group' && appState.groupSprint && appState.groupSprint.stage === 'done')
@@ -10802,7 +10901,9 @@ const CLIENT_SCRIPT = String.raw`
             meaningHtml: esc(w.meaning),
             isRevealedMiss: !isCorrect,
             isCorrect,
-            allowRetype: false
+            allowRetype: false,
+            synPairWord: currentSyn4.correct,
+            synPairAll: currentSyn4.allSyns
           });
         });
       }
@@ -18031,7 +18132,6 @@ const CLIENT_SCRIPT = String.raw`
         document.getElementById('paraSynBadge').textContent = (activeSynPack === 'zhenjing538' ? '真经538' : (activeSynPack === 'yangtuo' ? '羊驼同替' : '我的词库')) + ' · ' + (item.cat || '高频');
         stage.innerHTML =
           '<div style="font-size:26px;font-weight:900;color:var(--ink);">' + esc(item.word) + '</div>' +
-          '<div style="font-size:13px;font-weight:800;color:#0e7490;margin-top:6px;">🔀 选出与该词等价的同义替换词（不提前剧透中文）</div>' +
           '<div class="audio-row" style="justify-content:flex-start;margin-top:8px;">' +
             '<button type="button" class="audio-btn btn-sm" data-speak="' + esc(item.word) + '">🔊 朗读</button>' +
           '</div>';
