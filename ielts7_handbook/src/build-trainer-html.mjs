@@ -9788,6 +9788,7 @@ const CLIENT_SCRIPT = String.raw`
               const dRes = recordDueReviewOutcome(w.id, true, { isSpelling: currentQType !== 'en2zh', usedHint: hintLevel > 0 });
               showToast((dRes.outcome && dRes.outcome.transitionMsg) ? dRes.outcome.transitionMsg : '✅ 复习通过，记忆间隔已延长');
               if (dRes.finished) {
+                cardSubmitted = false;
                 renderDueReviewUi();
                 return;
               }
@@ -9903,6 +9904,7 @@ const CLIENT_SCRIPT = String.raw`
               const dRes = recordDueReviewOutcome(w.id, true, { clearMissed: true, isSpelling: currentQType !== 'en2zh', usedHint: hintLevel > 0 });
               showToast(((dRes.outcome && dRes.outcome.transitionMsg) ? dRes.outcome.transitionMsg : '✅ 已改判通过 · 记忆间隔已延长') + learnedSynMsg);
               if (dRes.finished) {
+                cardSubmitted = false;
                 renderDueReviewUi();
                 return;
               }
@@ -9938,6 +9940,7 @@ const CLIENT_SCRIPT = String.raw`
               return;
             }
             if (vocabSubMode === 'due' && getDueSession().stage === 'done') {
+              cardSubmitted = false;
               renderDueReviewUi();
               return;
             }
@@ -9968,8 +9971,10 @@ const CLIENT_SCRIPT = String.raw`
         }
         if (vocabSubMode === 'due' && (!isDueReviewActive() || !currentCard)) {
           if (cardSubmitted && getDueSession().stage === 'done') {
+            cardSubmitted = false;
             renderDueReviewUi();
           } else {
+            cardSubmitted = false;
             renderDueReviewUi();
             showToast('⏳ 复习状态已同步刷新，请重新核对');
           }
@@ -10124,8 +10129,12 @@ const CLIENT_SCRIPT = String.raw`
                 if (todayRes && todayRes.finished) renderTodayReviewUi();
                 else pickNextVocabCard(true);
               } else if (cardSubmitted && currentCard && currentCard.id === w.id && vocabSubMode === 'due') {
-                if (dueRes && dueRes.finished) renderDueReviewUi();
-                else pickNextVocabCard(true);
+                if (dueRes && dueRes.finished) {
+                  cardSubmitted = false;
+                  renderDueReviewUi();
+                } else {
+                  pickNextVocabCard(true);
+                }
               }
             }, 550);
           }
@@ -10378,8 +10387,12 @@ const CLIENT_SCRIPT = String.raw`
               if (todayRes && todayRes.finished) renderTodayReviewUi();
               else pickNextVocabCard(true);
             } else if (cardSubmitted && currentCard && currentCard.id === w.id && vocabSubMode === 'due') {
-              if (dueRes && dueRes.finished) renderDueReviewUi();
-              else pickNextVocabCard(true);
+              if (dueRes && dueRes.finished) {
+                cardSubmitted = false;
+                renderDueReviewUi();
+              } else {
+                pickNextVocabCard(true);
+              }
             }
           }, 550);
         }
@@ -18067,7 +18080,7 @@ const CLIENT_SCRIPT = String.raw`
         const inActiveVocabCard = Boolean(
           currentCard &&
           activeTab === 'vocab' &&
-          (vocabSubMode === 'drill' || isGroupQuizActive() || isCheckpointTestActive() || isTodayReviewActive() || isDueReviewActive())
+          (cardSubmitted || vocabSubMode === 'drill' || isGroupQuizActive() || isCheckpointTestActive() || isTodayReviewActive() || isDueReviewActive())
         );
         renderDailyPlanBar();
         renderDueSubBadge();
