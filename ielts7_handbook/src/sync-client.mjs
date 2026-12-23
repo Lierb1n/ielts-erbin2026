@@ -942,6 +942,34 @@ export function createSharedSyncMergeScript() {
     var outCheckTs = Math.max(lCheckTs, rCheckTs);
     var outUpdated = Math.max(lUpdated, rUpdated, outVocabTs, outCheckTs);
 
+    // Merge vocabTierOverrides: wordId -> { tier: 'active'|'reading', updatedAt: number }
+    var outTierOverrides = {};
+    var lTiers = isObj(l.vocabTierOverrides) ? l.vocabTierOverrides : {};
+    var rTiers = isObj(r.vocabTierOverrides) ? r.vocabTierOverrides : {};
+    var tierKeys = unionStrings(Object.keys(lTiers), Object.keys(rTiers));
+    for (var ti = 0; ti < tierKeys.length; ti++) {
+      var tk = tierKeys[ti];
+      var lt = isObj(lTiers[tk]) ? lTiers[tk] : null;
+      var rt = isObj(rTiers[tk]) ? rTiers[tk] : null;
+      if (lt && !rt) outTierOverrides[tk] = cloneJson(lt);
+      else if (rt && !lt) outTierOverrides[tk] = cloneJson(rt);
+      else if (lt && rt) {
+        var ltt = Number(lt.updatedAt || 0);
+        var rtt = Number(rt.updatedAt || 0);
+        outTierOverrides[tk] = cloneJson((rtt > ltt || (rtt === ltt && rVocabNewer)) ? rt : lt);
+      }
+    }
+
+    // Merge synPackMastered: packKey -> string[] (additive union)
+    var outSynPackMastered = {};
+    var lSpm = isObj(l.synPackMastered) ? l.synPackMastered : {};
+    var rSpm = isObj(r.synPackMastered) ? r.synPackMastered : {};
+    var spmKeys = unionStrings(Object.keys(lSpm), Object.keys(rSpm));
+    for (var si = 0; si < spmKeys.length; si++) {
+      var sk = spmKeys[si];
+      outSynPackMastered[sk] = unionStrings(lSpm[sk], rSpm[sk]);
+    }
+
     return {
       version: Number(vocabPref.version || vocabOther.version || 1),
       cleanSlateV2: Boolean(l.cleanSlateV2 || r.cleanSlateV2),
@@ -976,6 +1004,8 @@ export function createSharedSyncMergeScript() {
       readingMistakeCleared: outRmCleared,
       readingMistakeResetAt: outRmResetAt,
       paraphraseStats: mergeSimpleStats(l.paraphraseStats, r.paraphraseStats, rVocabNewer, false),
+      vocabTierOverrides: outTierOverrides,
+      synPackMastered: outSynPackMastered,
       speakingNotes: outSpNotes,
       customZhSynonyms: outSyns,
       sentDictation: mergeSimpleStats(l.sentDictation, r.sentDictation, rVocabNewer, true),
@@ -1097,6 +1127,8 @@ export function createSharedSyncMergeScript() {
       if (Number(a.readingVocabUpdatedAt || 0) !== Number(b.readingVocabUpdatedAt || 0)) return true;
       if (JSON.stringify(a.readingVocab || []) !== JSON.stringify(b.readingVocab || [])) return true;
       if (JSON.stringify(a.customVocab || []) !== JSON.stringify(b.customVocab || [])) return true;
+      if (JSON.stringify(a.vocabTierOverrides || {}) !== JSON.stringify(b.vocabTierOverrides || {})) return true;
+      if (JSON.stringify(a.synPackMastered || {}) !== JSON.stringify(b.synPackMastered || {})) return true;
       return false;
     } catch (e) {
       return true;

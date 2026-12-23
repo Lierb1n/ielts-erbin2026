@@ -14,6 +14,7 @@ import {
 import { MEANING_OVERRIDES } from '../data/vocab-meaning-enrich.js';
 import { RELATED_OVERRIDES } from '../data/vocab-related-enrich.js';
 import { SIMPLE_DICTATION_SENTENCES } from '../data/simple-dictation-sentences.js';
+import { getDefaultWordTier } from '../data/vocab-tiers.js';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const DATA_DIR = path.join(ROOT, 'data');
@@ -549,6 +550,7 @@ export async function buildUnifiedVocabEntries() {
     e.dictation_en = (sd && sd.en) || e.example_en;
     e.dictation_zh = (sd && sd.zh) || e.example_zh;
     e.dictation_target = (sd && sd.target) || e.word;
+    e.tier = getDefaultWordTier(e.word);
   }
 
   // Sort: starred -> forgotten -> new -> mastered

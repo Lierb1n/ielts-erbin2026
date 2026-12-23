@@ -697,6 +697,52 @@ const htmlTemplate = `<!DOCTYPE html>
     .qt-en2zh { background: var(--cobalt-soft); color: var(--cobalt); border: 1px solid var(--cobalt-bd); }
     .qt-zh2en { background: var(--violet-soft); color: var(--violet); border: 1px solid var(--violet-bd); }
     .qt-listen { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-bd); }
+    .qt-syn4 { background: #ecfeff; color: #0e7490; border: 1px solid #a5f3fc; }
+
+    .tier-badge {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tier-badge.is-reading {
+      background: #ecfeff;
+      color: #0e7490;
+      border-color: #a5f3fc;
+    }
+    .tier-badge.is-active {
+      background: #f1f5f9;
+      color: #475569;
+      border-color: #cbd5e1;
+    }
+    .tier-badge:hover { filter: brightness(0.96); }
+
+    .syn4-ex-box {
+      margin: 12px auto 0;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: var(--ink);
+      width: min(100%, 620px);
+      text-align: left;
+    }
+    .syn4-ex-box strong.ex-target {
+      color: #0e7490;
+      background: #cffafe;
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+    @media (min-width: 1600px) {
+      .syn4-ex-box { width: min(100%, 720px); font-size: 16.5px; }
+    }
 
     .streak-badge {
       font-size: 12px;
@@ -3745,6 +3791,7 @@ const htmlTemplate = `<!DOCTYPE html>
           <div class="meta-badges">
             <span class="qtype-badge qt-en2zh" id="qTypeBadge">看英写中</span>
             <span class="status-badge st-starred" id="wordStatusBadge">🔴 ☆重灾区</span>
+            <button type="button" class="tier-badge is-active" id="btnToggleWordTier" title="点击切换：👁️ 仅认读（免拼写） / ✍️ 产出拼写">✍️ 产出</button>
             <span class="date-badge" id="wordDateBadge"></span>
             <span class="streak-badge hidden" id="streakBadge"></span>
             <span class="cooling-badge hidden" id="coolingBadge"></span>
@@ -3760,6 +3807,8 @@ const htmlTemplate = `<!DOCTYPE html>
         <div class="prompt-stage" id="promptStage">
           <!-- Rendered dynamically -->
         </div>
+
+        <div id="vocabSynChoiceZone" class="choice-grid hidden" style="margin-top:12px;"></div>
 
         <form class="answer-form" id="vocabForm" autocomplete="off">
           <div id="inflectCalloutBar" class="tr-inflect-callout hidden" role="status"></div>
@@ -4215,6 +4264,30 @@ const htmlTemplate = `<!DOCTYPE html>
             <span class="queue-info" id="paraMasteredInfo" style="margin-left:auto;">已攻克 0 / 23 组</span>
           </div>
         </div>
+      </div>
+
+      <div class="ctrl-row" id="paraPackBar" style="margin:0 0 10px;padding:8px 10px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;flex-wrap:wrap;gap:6px;">
+        <span class="ctrl-label">词库包</span>
+        <button type="button" class="chip-btn active" data-synpack="featured">✨ 精选例句 (23)</button>
+        <button type="button" class="chip-btn" data-synpack="zhenjing538">📖 真经538 (分批)</button>
+        <button type="button" class="chip-btn" data-synpack="yangtuo">🦙 羊驼同替 (分批)</button>
+        <button type="button" class="chip-btn" data-synpack="myvocab">📚 我的词库同替 (分批)</button>
+      </div>
+
+      <div id="paraSynPackZone" class="hidden">
+        <div class="ctrl-row" id="paraSynBatchRow" style="margin:0 0 10px;flex-wrap:wrap;gap:6px;"></div>
+        <article class="train-card" id="paraSynCard">
+          <div class="card-meta-top">
+            <div class="meta-badges">
+              <span class="qtype-badge qt-syn4" id="paraSynBadge">同义替换闯关</span>
+              <span class="retry-badge hidden" id="paraSynRetryBadge">🔄 错题随机回炉</span>
+            </div>
+            <span class="queue-info" id="paraSynProgress">已掌握 0 / 0</span>
+          </div>
+          <div class="prompt-stage" id="paraSynPromptStage" style="text-align:left;"></div>
+          <div id="paraSynChoices" class="choice-grid" style="margin-top:12px;"></div>
+          <div id="paraSynFeedback" class="result-box hidden"></div>
+        </article>
       </div>
 
       <article class="train-card" id="paraCard">
@@ -5561,6 +5634,8 @@ const CLIENT_SCRIPT = String.raw`
         aiConfig: { ...DEFAULT_AI_CFG },
         listeningStats: { done: 0, right: 0, masteredIds: [] },
         paraphraseStats: { done: 0, right: 0, masteredIds: [] },
+        vocabTierOverrides: {},
+        synPackMastered: {},
         speakingNotes: {},
         customZhSynonyms: {},
         sentDictation: {
@@ -6408,6 +6483,7 @@ const CLIENT_SCRIPT = String.raw`
       let activeTab = 'vocab';
       let currentCard = null;
       let currentQType = 'en2zh';
+      let currentSyn4 = null;
       let currentInflection = null;
       let lastTodayRollback = null;
       let todayAutoNextTimer = null;
@@ -8795,7 +8871,115 @@ const CLIENT_SCRIPT = String.raw`
         return base;
       }
 
-      function pickQuestionType() {
+      function getEffectiveWordTier(w) {
+        if (!w || !w.id) return 'active';
+        const ov = appState && appState.vocabTierOverrides && appState.vocabTierOverrides[w.id];
+        if (ov && (ov.tier === 'reading' || ov.tier === 'active')) return ov.tier;
+        return w.tier === 'reading' ? 'reading' : 'active';
+      }
+
+      function toggleWordTier(w) {
+        if (!w || !w.id) return;
+        if (!appState.vocabTierOverrides || typeof appState.vocabTierOverrides !== 'object') {
+          appState.vocabTierOverrides = {};
+        }
+        const cur = getEffectiveWordTier(w);
+        const next = cur === 'reading' ? 'active' : 'reading';
+        appState.vocabTierOverrides[w.id] = { tier: next, updatedAt: Date.now() };
+        markDirtyAndSync();
+        refreshCardHeaderBadges(w);
+        showToast(next === 'reading'
+          ? '👁️ 已设为仅认读（后续只出「看英写中 / 同义替换」，免拼写）'
+          : '✍️ 已设为产出词（后续包含「听音看意拼词」）');
+      }
+
+      function getPrimaryPosTag(posStr) {
+        const s = String(posStr || '').toLowerCase();
+        if (/\b(?:v|vt|vi)\./.test(s)) return 'v';
+        if (/\badj\./.test(s)) return 'adj';
+        if (/\badv\./.test(s)) return 'adv';
+        if (/\bn\./.test(s)) return 'n';
+        return 'other';
+      }
+
+      function extractWordSynonyms(w) {
+        if (!w) return [];
+        const base = String(w.word || '').toLowerCase().trim();
+        const out = [];
+        const seen = new Set([base]);
+        const addRaw = (raw) => {
+          const clean = String(raw || '').replace(/[（(][^）)]*[）)]/g, '').trim();
+          if (!clean || clean.length < 2 || clean.length > 28) return;
+          if (!/^[a-zA-Z][a-zA-Z\s-]*$/.test(clean)) return;
+          const lk = clean.toLowerCase();
+          if (seen.has(lk) || lk.includes(base) && lk.length <= base.length + 2) return;
+          seen.add(lk);
+          out.push(clean);
+        };
+        if (w.relations && Array.isArray(w.relations.synonyms)) {
+          for (const s of w.relations.synonyms) addRaw(s);
+        }
+        const rel = String(w.related || '');
+        const segs = rel.split(/[；;\n]/);
+        for (const seg of segs) {
+          const m = seg.match(/(?:同义替换|同义词|近义词|同义)[：:]\s*(.+)/);
+          if (m) {
+            for (const tok of m[1].split(/[,，\/、]/)) addRaw(tok);
+          }
+        }
+        return out;
+      }
+
+      function buildSyn4Question(w) {
+        const syns = extractWordSynonyms(w);
+        if (!syns.length) return null;
+        const correct = syns[Math.floor(Math.random() * Math.min(syns.length, 4))];
+        const targetPos = getPrimaryPosTag(w.pos);
+        const exclude = new Set([String(w.word || '').toLowerCase(), ...syns.map(s => s.toLowerCase())]);
+        if (w.relations && Array.isArray(w.relations.family)) {
+          for (const f of w.relations.family) exclude.add(String(f || '').toLowerCase());
+        }
+        const samePosPool = [];
+        const otherPool = [];
+        for (const cand of VOCAB_DATA) {
+          const cw = String(cand.word || '').trim();
+          const cl = cw.toLowerCase();
+          if (!cw || cw.includes(' ') || exclude.has(cl) || cl.length < 3 || cl.length > 18) continue;
+          if (getPrimaryPosTag(cand.pos) === targetPos) samePosPool.push(cw);
+          else otherPool.push(cw);
+        }
+        const distractors = [];
+        const used = new Set([correct.toLowerCase(), ...exclude]);
+        const pickFrom = (arr) => {
+          let tries = 0;
+          while (distractors.length < 3 && arr.length && tries < 60) {
+            tries++;
+            const cand = arr[Math.floor(Math.random() * arr.length)];
+            const cl = cand.toLowerCase();
+            if (!used.has(cl)) {
+              used.add(cl);
+              distractors.push(cand);
+            }
+          }
+        };
+        pickFrom(samePosPool);
+        if (distractors.length < 3) pickFrom(otherPool);
+        if (distractors.length < 3) return null;
+        const options = [correct, ...distractors];
+        for (let i = options.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [options[i], options[j]] = [options[j], options[i]];
+        }
+        return { correct, options, allSyns: syns };
+      }
+
+      function pickQuestionType(w) {
+        const tier = w ? getEffectiveWordTier(w) : 'active';
+        if (tier === 'reading') {
+          const hasSyn = Boolean(w && extractWordSynonyms(w).length > 0);
+          if (hasSyn && Math.random() < 0.5) return 'syn4';
+          return 'en2zh';
+        }
         const et = appState.enabledTypes || {};
         const active = [];
         if (et.en2zh) active.push('en2zh');
@@ -8836,14 +9020,21 @@ const CLIENT_SCRIPT = String.raw`
           document.getElementById('vocabForm').classList.remove('hidden');
           const rawAssigned = dueSession.qTypes && dueSession.qTypes[nextId];
           const assignedType = rawAssigned === 'listen' ? 'zh2en' : rawAssigned;
-          const et = appState.enabledTypes || {};
-          const enabledList = [];
-          if (et.en2zh) enabledList.push('en2zh');
-          if (et.zh2en || et.listen) enabledList.push('zh2en');
-          const qPool = enabledList.length ? enabledList : ['en2zh', 'zh2en'];
-          currentQType = qPool.includes(assignedType) ? assignedType : qPool[Math.floor(Math.random() * qPool.length)];
+          if (getEffectiveWordTier(w) === 'reading') {
+            const hasSyn = extractWordSynonyms(w).length > 0;
+            currentQType = (assignedType === 'syn4' && hasSyn)
+              ? 'syn4'
+              : (assignedType === 'en2zh' ? 'en2zh' : ((hasSyn && Math.random() < 0.5) ? 'syn4' : 'en2zh'));
+          } else {
+            const et = appState.enabledTypes || {};
+            const enabledList = [];
+            if (et.en2zh) enabledList.push('en2zh');
+            if (et.zh2en || et.listen) enabledList.push('zh2en');
+            const qPool = enabledList.length ? enabledList : ['en2zh', 'zh2en'];
+            currentQType = qPool.includes(assignedType) ? assignedType : qPool[Math.floor(Math.random() * qPool.length)];
+          }
           dueSession.qTypes[nextId] = currentQType;
-          currentInflection = buildTodayInflection(w);
+          currentInflection = currentQType === 'syn4' ? null : buildTodayInflection(w);
           renderVocabCard(autoSpeakAllowed);
           return;
         }
@@ -8873,9 +9064,16 @@ const CLIENT_SCRIPT = String.raw`
           currentIsRetry = (gs.quizMissedIds || []).includes(nextId);
           document.getElementById('vocabForm').classList.remove('hidden');
           const assignedType = gs.quizQTypes && gs.quizQTypes[nextId];
-          currentQType = (assignedType === 'en2zh' || assignedType === 'zh2en')
-            ? assignedType
-            : (Math.random() < 0.5 ? 'en2zh' : 'zh2en');
+          if (getEffectiveWordTier(w) === 'reading') {
+            const hasSyn = extractWordSynonyms(w).length > 0;
+            currentQType = (assignedType === 'syn4' && hasSyn)
+              ? 'syn4'
+              : (assignedType === 'en2zh' ? 'en2zh' : ((hasSyn && Math.random() < 0.5) ? 'syn4' : 'en2zh'));
+          } else {
+            currentQType = (assignedType === 'en2zh' || assignedType === 'zh2en')
+              ? assignedType
+              : (Math.random() < 0.5 ? 'en2zh' : 'zh2en');
+          }
           gs.quizQTypes[nextId] = currentQType;
           markDirtyAndSync();
           renderVocabCard(autoSpeakAllowed);
@@ -8902,9 +9100,14 @@ const CLIENT_SCRIPT = String.raw`
           currentIsRetry = false;
           document.getElementById('vocabForm').classList.remove('hidden');
           const assignedType = gs.checkpointQTypes && gs.checkpointQTypes[nextId];
-          currentQType = (assignedType === 'en2zh' || assignedType === 'zh2en')
-            ? assignedType
-            : (Math.random() < 0.5 ? 'en2zh' : 'zh2en');
+          if (getEffectiveWordTier(w) === 'reading') {
+            const hasSyn = extractWordSynonyms(w).length > 0;
+            currentQType = (assignedType === 'syn4' && hasSyn) ? 'syn4' : 'en2zh';
+          } else {
+            currentQType = (assignedType === 'en2zh' || assignedType === 'zh2en')
+              ? assignedType
+              : (Math.random() < 0.5 ? 'en2zh' : 'zh2en');
+          }
           gs.checkpointQTypes[nextId] = currentQType;
           markDirtyAndSync();
           renderVocabCard(autoSpeakAllowed);
@@ -8939,13 +9142,20 @@ const CLIENT_SCRIPT = String.raw`
           currentCard = w;
           const passed = Array.isArray(tr.passedTypes[nextId]) ? tr.passedTypes[nextId] : [];
           const targetN = getTodayTargetStages(tr, nextId);
-          let typePool = ['en2zh', 'zh2en', 'listen'].filter(t => !passed.includes(t));
-          if (targetN === 2 && passed.length === 1) {
-            typePool = passed.includes('en2zh') ? ['zh2en', 'listen'] : ['en2zh'];
+          let typePool;
+          if (getEffectiveWordTier(w) === 'reading') {
+            const hasSyn = extractWordSynonyms(w).length > 0;
+            typePool = hasSyn ? ['en2zh', 'syn4'].filter(t => !passed.includes(t)) : ['en2zh'];
+            if (!typePool.length) typePool = ['en2zh'];
+          } else {
+            typePool = ['en2zh', 'zh2en', 'listen'].filter(t => !passed.includes(t));
+            if (targetN === 2 && passed.length === 1) {
+              typePool = passed.includes('en2zh') ? ['zh2en', 'listen'] : ['en2zh'];
+            }
+            if (!typePool.length) typePool = ['en2zh', 'zh2en', 'listen'];
           }
-          if (!typePool.length) typePool = ['en2zh', 'zh2en', 'listen'];
           currentQType = typePool[Math.floor(Math.random() * typePool.length)];
-          currentInflection = buildTodayInflection(w);
+          currentInflection = currentQType === 'syn4' ? null : buildTodayInflection(w);
           currentIsRetry = passed.length === 0 && todayResetIds.has(nextId);
           document.getElementById('vocabForm').classList.remove('hidden');
           renderTodayReviewHeaderBar();
@@ -8973,7 +9183,7 @@ const CLIENT_SCRIPT = String.raw`
           currentCard = w;
           currentIsRetry = dateRound.requeuedIds.has(nextId);
           document.getElementById('vocabForm').classList.remove('hidden');
-          currentQType = pickQuestionType();
+          currentQType = pickQuestionType(w);
           renderVocabCard(autoSpeakAllowed);
           return;
         }
@@ -9034,7 +9244,7 @@ const CLIENT_SCRIPT = String.raw`
         recentIds.push(currentCard.id);
         if (recentIds.length > 10) recentIds.shift();
 
-        currentQType = pickQuestionType();
+        currentQType = pickQuestionType(currentCard);
         renderVocabCard(autoSpeakAllowed, currentRetryOffset);
       }
 
@@ -9044,6 +9254,15 @@ const CLIENT_SCRIPT = String.raw`
         if (stBadge) {
           stBadge.textContent = STATUS_LABELS[st];
           stBadge.className = 'status-badge st-' + st;
+        }
+        const tierBtn = document.getElementById('btnToggleWordTier');
+        if (tierBtn && w) {
+          const tier = getEffectiveWordTier(w);
+          tierBtn.textContent = tier === 'reading' ? '👁️ 仅认读' : '✍️ 产出';
+          tierBtn.className = 'tier-badge ' + (tier === 'reading' ? 'is-reading' : 'is-active');
+          tierBtn.title = tier === 'reading'
+            ? '当前：仅认读（免拼写，考看英写中/同义替换）。点击切换为产出拼写'
+            : '当前：产出词（含拼写题）。点击切换为仅认读（免拼写）';
         }
         const dateBadge = document.getElementById('wordDateBadge');
         if (dateBadge) {
@@ -9111,10 +9330,13 @@ const CLIENT_SCRIPT = String.raw`
 
       function renderVocabCard(autoSpeakAllowed, retryOffset = 3) {
         const w = currentCard;
+        currentSyn4 = currentQType === 'syn4' ? buildSyn4Question(w) : null;
+        if (currentQType === 'syn4' && !currentSyn4) currentQType = 'en2zh';
         const qMeta = {
           en2zh: { label: '题型 1 · 看英写中（阅读反应）', cls: 'qt-en2zh', ph: '请输入中文意思（或直接回车揭晓）...' },
           zh2en: { label: '题型 2 · 听音看意拼词', cls: 'qt-zh2en', ph: '听读音并结合中文释义拼写英文...' },
-          listen: { label: '题型 2 · 听音看意拼词', cls: 'qt-zh2en', ph: '听读音并结合中文释义拼写英文...' }
+          listen: { label: '题型 2 · 听音看意拼词', cls: 'qt-zh2en', ph: '听读音并结合中文释义拼写英文...' },
+          syn4: { label: '题型 3 · 语境同义替换', cls: 'qt-syn4', ph: '' }
         }[currentQType];
 
         const qBadge = document.getElementById('qTypeBadge');
@@ -9152,7 +9374,7 @@ const CLIENT_SCRIPT = String.raw`
             ? tr.passedTypes[w.id].length
             : Math.max(0, Math.min(2, Number((tr.progress && tr.progress[w.id]) || 0)));
           const targetN = getTodayTargetStages(tr, w.id);
-          const qtNames = { en2zh: '看英写中', zh2en: '听音看意拼词', listen: '听音看意拼词' };
+          const qtNames = { en2zh: '看英写中', zh2en: '听音看意拼词', listen: '听音看意拼词', syn4: '同义替换' };
           retryBadgeEl.textContent = currentIsRetry
             ? ('🔄 错词升' + targetN + '关 · 进度 ' + passedCnt + '/' + targetN + ' · ' + qtNames[currentQType])
             : ('🎲 进度 ' + passedCnt + '/' + targetN + (targetN === 3 ? ' (错词3关)' : '') + ' · ' + qtNames[currentQType]);
@@ -9196,7 +9418,29 @@ const CLIENT_SCRIPT = String.raw`
           ? '<div class="tr-inflect-badge">⏱ ' + esc(currentInflection.label) + '</div>'
           : '';
         const stage = document.getElementById('promptStage');
-        if (currentQType === 'en2zh') {
+        const synZone = document.getElementById('vocabSynChoiceZone');
+        if (currentQType === 'syn4' && currentSyn4) {
+          const exEn = String(w.example_en || '').trim();
+          const exHtml = exEn
+            ? '<div class="syn4-ex-box">' + highlightExampleTarget(exEn, w.word) + '</div>'
+            : '';
+          stage.innerHTML =
+            '<div class="prompt-word">' + esc(w.word) + '</div>' +
+            '<div class="prompt-pos">' + esc(w.pos) + '</div>' +
+            '<div style="font-size:13px;font-weight:800;color:#0e7490;margin-top:6px;">🔀 选出可替换该词的英文同义词（英—英直连）</div>' +
+            exHtml +
+            '<div class="audio-row" style="margin-top:10px;">' +
+              '<button type="button" class="audio-btn" id="btnSpeakMain" data-speak="' + esc(activeSpeech) + '" data-speak-repeat="1">🔊 朗读发音</button>' +
+              '<button type="button" class="audio-btn" id="btnToggleAutoSpeak">' + (autoSpeakVocab ? '🔊 自动读音：开' : '🔇 自动读音：关') + '</button>' +
+            '</div>';
+          if (synZone) {
+            synZone.innerHTML = currentSyn4.options.map(opt =>
+              '<button type="button" class="choice-btn" data-syn4="' + esc(opt) + '">' + esc(opt) + '</button>'
+            ).join('');
+            synZone.classList.remove('hidden');
+          }
+        } else if (currentQType === 'en2zh') {
+          if (synZone) { synZone.classList.add('hidden'); synZone.innerHTML = ''; }
           stage.innerHTML =
             '<div class="prompt-word">' + esc(activeForm) + '</div>' +
             '<div class="prompt-pos">' + esc(w.pos) + '</div>' +
@@ -9264,7 +9508,12 @@ const CLIENT_SCRIPT = String.raw`
           synBar.classList.add('hidden');
         }
 
-        document.getElementById('vocabForm').classList.remove('hidden');
+        if (currentQType === 'syn4') {
+          document.getElementById('vocabForm').classList.add('hidden');
+        } else {
+          document.getElementById('vocabForm').classList.remove('hidden');
+          if (synZone) { synZone.classList.add('hidden'); synZone.innerHTML = ''; }
+        }
         const _hintBtn = document.getElementById('btnHint');
         if (_hintBtn) {
           _hintBtn.classList.remove('hidden');
@@ -10490,6 +10739,74 @@ const CLIENT_SCRIPT = String.raw`
           else pickNextVocabCard(true);
         });
       }
+      const _btnToggleWordTier = document.getElementById('btnToggleWordTier');
+      if (_btnToggleWordTier) {
+        _btnToggleWordTier.addEventListener('click', () => {
+          if (currentCard) toggleWordTier(currentCard);
+        });
+      }
+
+      const _vocabSynChoiceZone = document.getElementById('vocabSynChoiceZone');
+      if (_vocabSynChoiceZone) {
+        _vocabSynChoiceZone.addEventListener('click', e => {
+          const btn = e.target.closest('[data-syn4]');
+          if (!btn || cardSubmitted || !currentCard || !currentSyn4) return;
+          cardSubmitted = true;
+          const picked = btn.getAttribute('data-syn4');
+          const isCorrect = picked.toLowerCase() === currentSyn4.correct.toLowerCase();
+          const w = currentCard;
+          _vocabSynChoiceZone.querySelectorAll('.choice-btn').forEach(b => {
+            const val = String(b.getAttribute('data-syn4') || '').toLowerCase();
+            b.disabled = true;
+            if (val === currentSyn4.correct.toLowerCase()) b.classList.add('is-right');
+            else if (b === btn && !isCorrect) b.classList.add('is-wrong');
+          });
+          recordAttempt(isCorrect, w.id);
+          const inGroupQuiz = isGroupQuizActive();
+          const inCheckpoint = isCheckpointTestActive();
+          const inToday = isTodayReviewActive();
+          const inDue = isDueReviewActive();
+          let outcome = null;
+          if (inGroupQuiz) {
+            recordGroupQuizOutcome(w.id, isCorrect);
+          } else if (inCheckpoint) {
+            const cRes = recordCheckpointOutcome(w.id, isCorrect);
+            outcome = cRes.outcome || null;
+          } else if (inToday) {
+            recordTodayReviewOutcome(w.id, isCorrect);
+          } else if (inDue) {
+            const dRes = recordDueReviewOutcome(w.id, isCorrect, { isSpelling: false, usedHint: false });
+            outcome = dRes.outcome || null;
+          } else {
+            outcome = applyMasteryOutcome(w, { isCorrect, isSpelling: false, usedHint: false });
+            if (dateRound.active) {
+              if (isCorrect) markCurrentRoundWordPassed(w.id);
+              else requeueCurrentRoundWord(w.id);
+            }
+          }
+          const vHtml = isCorrect
+            ? buildCompactStatusBanner({
+                tone: 'ok',
+                lead: '✅ 同义替换命中：' + w.word + ' ≈ ' + currentSyn4.correct,
+                rightText: '其余同义：' + currentSyn4.allSyns.slice(0, 3).join(' / '),
+                outcome
+              })
+            : buildCompactStatusBanner({
+                tone: 'bad',
+                lead: '❌ 选错啦（你选了 ' + picked + '）· 正确替换：' + currentSyn4.correct,
+                rightText: '已排入随机回炉',
+                outcome
+              });
+          renderVocabReveal({
+            verdictHtml: vHtml,
+            meaningHtml: esc(w.meaning),
+            isRevealedMiss: !isCorrect,
+            isCorrect,
+            allowRetype: false
+          });
+        });
+      }
+
       document.getElementById('btnHint').addEventListener('click', () => {
         const hc = document.getElementById('hintContainer');
         const btn = document.getElementById('btnHint');
@@ -17544,7 +17861,7 @@ const CLIENT_SCRIPT = String.raw`
         } else {
           ps.masteredIds = ps.masteredIds.filter(id => id !== item.id);
           if (!paraRetryQueue.some(r => r.id === item.id)) {
-            paraRetryQueue.push({ id: item.id, dueAt: paraStep + 3 });
+            paraRetryQueue.push({ id: item.id, dueAt: paraStep + 4 + Math.floor(Math.random() * 6) });
           }
         }
         markDirtyAndSync();
@@ -17574,6 +17891,240 @@ const CLIENT_SCRIPT = String.raw`
         btn.classList.add('active');
         pickNextParaphrase(false);
       });
+
+      // ---- Synonym Packs Controller (真经538 / 羊驼 / 我的词库分批闯关) ----
+      const SYN_BATCH_SIZE = 20;
+      let synPacksData = null;
+      let synPackLoading = false;
+      let activeSynPack = 'featured';
+      let activeSynBatch = 0;
+      let synPackStep = 0;
+      let synPackRetry = [];
+      let currentSynPackItem = null;
+      let synPackSubmitted = false;
+
+      function ensureSynPackMastered(packKey) {
+        if (!appState.synPackMastered || typeof appState.synPackMastered !== 'object') {
+          appState.synPackMastered = {};
+        }
+        if (!Array.isArray(appState.synPackMastered[packKey])) {
+          appState.synPackMastered[packKey] = [];
+        }
+        return appState.synPackMastered[packKey];
+      }
+
+      async function loadSynPacksData() {
+        if (synPacksData) return synPacksData;
+        if (synPackLoading) return null;
+        synPackLoading = true;
+        try {
+          const res = await fetch('./data/synonym-packs.json');
+          if (res.ok) synPacksData = await res.json();
+        } catch (e) {
+          synPacksData = null;
+        } finally {
+          synPackLoading = false;
+        }
+        return synPacksData;
+      }
+
+      function getSynPackItems(packKey) {
+        if (packKey === 'myvocab') {
+          return VOCAB_DATA.map(w => {
+            const syns = extractWordSynonyms(w);
+            if (!syns.length) return null;
+            return { id: 'mv-' + w.id, word: w.word, meaning: w.meaning, synonyms: syns, cat: w.pos };
+          }).filter(Boolean);
+        }
+        if (!synPacksData) return [];
+        if (packKey === 'zhenjing538') return Array.isArray(synPacksData.zhenjing538) ? synPacksData.zhenjing538 : [];
+        if (packKey === 'yangtuo') {
+          const list = Array.isArray(synPacksData.yangtuo) ? synPacksData.yangtuo : [];
+          return list.map(f => ({
+            id: f.id,
+            word: f.words[0],
+            meaning: f.meaning,
+            synonyms: f.words.slice(1),
+            cat: '羊驼家族'
+          })).filter(it => it.word && it.synonyms.length);
+        }
+        return [];
+      }
+
+      function renderSynPackBatchRow(packKey, allItems) {
+        const row = document.getElementById('paraSynBatchRow');
+        if (!row) return;
+        const mastered = new Set(ensureSynPackMastered(packKey));
+        const totalBatches = Math.max(1, Math.ceil(allItems.length / SYN_BATCH_SIZE));
+        if (activeSynBatch >= totalBatches) activeSynBatch = 0;
+        let html = '<span class="ctrl-label">分批解锁</span>';
+        for (let bi = 0; bi < totalBatches; bi++) {
+          const slice = allItems.slice(bi * SYN_BATCH_SIZE, (bi + 1) * SYN_BATCH_SIZE);
+          const done = slice.filter(it => mastered.has(it.id)).length;
+          html += '<button type="button" class="chip-btn' + (bi === activeSynBatch ? ' active' : '') + '" data-synbatch="' + bi + '">第 ' + (bi + 1) + ' 组 (' + done + '/' + slice.length + ')</button>';
+        }
+        row.innerHTML = html;
+      }
+
+      function pickNextSynPackItem() {
+        const stage = document.getElementById('paraSynPromptStage');
+        const choicesEl = document.getElementById('paraSynChoices');
+        const fbEl = document.getElementById('paraSynFeedback');
+        const progEl = document.getElementById('paraSynProgress');
+        const retryBadge = document.getElementById('paraSynRetryBadge');
+        if (!stage || !choicesEl || !fbEl) return;
+
+        const allItems = getSynPackItems(activeSynPack);
+        if (!allItems.length) {
+          stage.innerHTML = '<div style="color:var(--muted);font-size:14px;">当前环境未能加载同义替换词包（如使用本地 file:// 打开，可切换至「📚 我的词库同替」或「✨ 精选例句」离线练习）。</div>';
+          choicesEl.innerHTML = '';
+          fbEl.classList.add('hidden');
+          return;
+        }
+        renderSynPackBatchRow(activeSynPack, allItems);
+        const batch = allItems.slice(activeSynBatch * SYN_BATCH_SIZE, (activeSynBatch + 1) * SYN_BATCH_SIZE);
+        const mastered = new Set(ensureSynPackMastered(activeSynPack));
+        const doneCnt = batch.filter(it => mastered.has(it.id)).length;
+        if (progEl) progEl.textContent = '本组已掌握 ' + doneCnt + ' / ' + batch.length + '（全包 ' + allItems.length + '）';
+
+        synPackStep++;
+        synPackSubmitted = false;
+        fbEl.classList.add('hidden');
+        fbEl.innerHTML = '';
+
+        let isRetry = false;
+        const dueIdx = synPackRetry.findIndex(r => synPackStep >= r.dueAt && batch.some(b => b.id === r.id));
+        if (dueIdx !== -1) {
+          const d = synPackRetry.splice(dueIdx, 1)[0];
+          currentSynPackItem = batch.find(b => b.id === d.id) || null;
+          isRetry = Boolean(currentSynPackItem);
+        }
+        if (!currentSynPackItem) {
+          const unm = batch.filter(it => !mastered.has(it.id));
+          const pool = unm.length ? unm : batch;
+          currentSynPackItem = pool[Math.floor(Math.random() * pool.length)];
+        }
+        if (retryBadge) retryBadge.classList.toggle('hidden', !isRetry);
+
+        const item = currentSynPackItem;
+        const correct = item.synonyms[Math.floor(Math.random() * Math.min(item.synonyms.length, 4))];
+        const exclude = new Set([item.word.toLowerCase(), ...item.synonyms.map(s => s.toLowerCase())]);
+        const distractorPool = [];
+        for (const other of allItems) {
+          if (other.id === item.id) continue;
+          const cand = other.word;
+          if (cand && !exclude.has(cand.toLowerCase())) distractorPool.push(cand);
+        }
+        const distractors = [];
+        let guard = 0;
+        while (distractors.length < 3 && distractorPool.length && guard < 80) {
+          guard++;
+          const c = distractorPool[Math.floor(Math.random() * distractorPool.length)];
+          if (!exclude.has(c.toLowerCase()) && !distractors.includes(c)) distractors.push(c);
+        }
+        const opts = [correct, ...distractors];
+        for (let i = opts.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [opts[i], opts[j]] = [opts[j], opts[i]];
+        }
+        item._correct = correct;
+        document.getElementById('paraSynBadge').textContent = (activeSynPack === 'zhenjing538' ? '真经538' : (activeSynPack === 'yangtuo' ? '羊驼同替' : '我的词库')) + ' · ' + (item.cat || '高频');
+        stage.innerHTML =
+          '<div style="font-size:26px;font-weight:900;color:var(--ink);">' + esc(item.word) + '</div>' +
+          '<div style="font-size:13px;font-weight:800;color:#0e7490;margin-top:6px;">🔀 选出与该词等价的同义替换词（不提前剧透中文）</div>' +
+          '<div class="audio-row" style="justify-content:flex-start;margin-top:8px;">' +
+            '<button type="button" class="audio-btn btn-sm" data-speak="' + esc(item.word) + '">🔊 朗读</button>' +
+          '</div>';
+        choicesEl.innerHTML = opts.map(o => '<button type="button" class="choice-btn" data-synpchoice="' + esc(o) + '">' + esc(o) + '</button>').join('');
+      }
+
+      const _paraPackBar = document.getElementById('paraPackBar');
+      if (_paraPackBar) {
+        _paraPackBar.addEventListener('click', async e => {
+          const btn = e.target.closest('[data-synpack]');
+          if (!btn) return;
+          activeSynPack = btn.getAttribute('data-synpack');
+          activeSynBatch = 0;
+          synPackRetry = [];
+          currentSynPackItem = null;
+          _paraPackBar.querySelectorAll('[data-synpack]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const packZone = document.getElementById('paraSynPackZone');
+          const paraCard = document.getElementById('paraCard');
+          const paraFilter = document.getElementById('paraFilterPanel');
+          const glossary = document.getElementById('paraGlossaryDrawer');
+          if (activeSynPack === 'featured') {
+            if (packZone) packZone.classList.add('hidden');
+            if (paraCard) paraCard.classList.remove('hidden');
+            if (glossary) glossary.classList.remove('hidden');
+            return;
+          }
+          if (paraCard) paraCard.classList.add('hidden');
+          if (paraFilter) paraFilter.classList.add('hidden');
+          if (glossary) glossary.classList.add('hidden');
+          if (packZone) packZone.classList.remove('hidden');
+          if (activeSynPack !== 'myvocab') await loadSynPacksData();
+          pickNextSynPackItem();
+        });
+      }
+
+      const _paraSynBatchRow = document.getElementById('paraSynBatchRow');
+      if (_paraSynBatchRow) {
+        _paraSynBatchRow.addEventListener('click', e => {
+          const btn = e.target.closest('[data-synbatch]');
+          if (!btn) return;
+          activeSynBatch = Number(btn.getAttribute('data-synbatch') || 0);
+          synPackRetry = [];
+          currentSynPackItem = null;
+          pickNextSynPackItem();
+        });
+      }
+
+      const _paraSynChoices = document.getElementById('paraSynChoices');
+      if (_paraSynChoices) {
+        _paraSynChoices.addEventListener('click', e => {
+          const btn = e.target.closest('[data-synpchoice]');
+          if (!btn || synPackSubmitted || !currentSynPackItem) return;
+          synPackSubmitted = true;
+          const item = currentSynPackItem;
+          const picked = btn.getAttribute('data-synpchoice');
+          const isOk = picked.toLowerCase() === String(item._correct || '').toLowerCase();
+          _paraSynChoices.querySelectorAll('.choice-btn').forEach(b => {
+            const val = String(b.getAttribute('data-synpchoice') || '').toLowerCase();
+            b.disabled = true;
+            if (val === String(item._correct || '').toLowerCase()) b.classList.add('is-right');
+            else if (b === btn && !isOk) b.classList.add('is-wrong');
+          });
+          const list = ensureSynPackMastered(activeSynPack);
+          if (isOk) {
+            if (!list.includes(item.id)) list.push(item.id);
+          } else {
+            const idx = list.indexOf(item.id);
+            if (idx !== -1) list.splice(idx, 1);
+            if (!synPackRetry.some(r => r.id === item.id)) {
+              synPackRetry.push({ id: item.id, dueAt: synPackStep + 4 + Math.floor(Math.random() * 6) });
+            }
+          }
+          markDirtyAndSync();
+          const fbEl = document.getElementById('paraSynFeedback');
+          if (fbEl) {
+            fbEl.innerHTML =
+              buildCompactStatusBanner({
+                tone: isOk ? 'ok' : 'bad',
+                lead: isOk ? ('✅ 命中！' + item.word + ' ≈ ' + item._correct) : ('❌ 选错了（你选了 ' + picked + '）· 正确：' + item._correct),
+                rightText: isOk ? '已记入本组已掌握' : '已加入随机回炉'
+              }) +
+              '<div class="detail-card" style="margin-top:8px;">' +
+                '<div class="det-line"><span class="det-tag tag-col">中文</span><span>' + esc(item.meaning) + '</span></div>' +
+                '<div class="det-line"><span class="det-tag tag-rel">全部同替</span><strong>' + esc(item.synonyms.join(' / ')) + '</strong></div>' +
+              '</div>' +
+              '<div class="btn-row"><button type="button" class="btn btn-primary" id="btnSynPackNext">下一题 →</button></div>';
+            fbEl.classList.remove('hidden');
+            const nextBtn = document.getElementById('btnSynPackNext');
+            if (nextBtn) nextBtn.addEventListener('click', () => { currentSynPackItem = null; pickNextSynPackItem(); });
+          }
+        });
+      }
 
       document.querySelectorAll('[data-pmode]').forEach(btn => {
         btn.addEventListener('click', () => {
