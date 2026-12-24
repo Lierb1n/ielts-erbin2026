@@ -117,7 +117,7 @@
     "ipa": "/əˈtætʃmənt/",
     "pos": "n.",
     "meaning": "n. 依恋",
-    "collocation": ""
+    "collocation": "emotional attachment（情感依恋）"
   },
   "attainment": {
     "ipa": "/əˈteɪnmənt/",
@@ -129,7 +129,7 @@
     "ipa": "/ˈɔːdətəri/",
     "pos": "adj.",
     "meaning": "adj. 听力的",
-    "collocation": ""
+    "collocation": "auditory learning（听觉学习）"
   },
   "auspicious": {
     "ipa": "/ɔːˈspɪʃəs/",
@@ -155,6 +155,12 @@
     "meaning": "意识到的，知道的",
     "collocation": "be aware of（意识到）"
   },
+  "awning": {
+    "ipa": "/ˈɔːnɪŋ/",
+    "pos": "n.",
+    "meaning": "遮阳篷，雨篷",
+    "collocation": "canvas awning（帆布遮阳篷）"
+  },
   "backbone": {
     "ipa": "/ˈbækbəʊn/",
     "pos": "n.",
@@ -171,7 +177,7 @@
     "ipa": "/beɪs/",
     "pos": "v./n.",
     "meaning": "以……为基础（base on）；底部，基地",
-    "collocation": ""
+    "collocation": "be based on（基于……）"
   },
   "be similar to": {
     "ipa": "/bi ˈsɪmɪlə tuː/",
@@ -183,13 +189,13 @@
     "ipa": "/bɪˈliːf/",
     "pos": "n.",
     "meaning": "信仰，信念",
-    "collocation": ""
+    "collocation": "firm belief（坚定信念）"
   },
   "below": {
     "ipa": "/bɪˈləʊ/",
     "pos": "prep./adv.",
     "meaning": "在……下面，在下方",
-    "collocation": ""
+    "collocation": "below average（低于平均水平）"
   },
   "bemoan": {
     "ipa": "/bɪˈməʊn/",
@@ -327,7 +333,7 @@
     "ipa": "/ˈbrəʊʃə(r)/",
     "pos": "n.",
     "meaning": "n. 小册子",
-    "collocation": ""
+    "collocation": "travel brochure（旅游手册）"
   },
   "browse": {
     "ipa": "/braʊz/",
@@ -359,6 +365,12 @@
     "meaning": "破火山口",
     "collocation": "volcanic caldera（火山破口）"
   },
+  "canopy": {
+    "ipa": "/ˈkænəpi/",
+    "pos": "n.",
+    "meaning": "华盖，天篷；树冠层",
+    "collocation": "forest canopy（森林树冠层）"
+  },
   "captivating": {
     "ipa": "/ˈkæptɪveɪtɪŋ/",
     "pos": "adj.",
@@ -369,7 +381,7 @@
     "ipa": "/kɑːv/",
     "pos": "v.",
     "meaning": "雕刻，刻画",
-    "collocation": ""
+    "collocation": "carve in stone（刻在石头上）"
   },
   "catalyst": {
     "ipa": "/ˈkætəlɪst/",
@@ -699,7 +711,7 @@
     "ipa": "/dɪˈtɪəriəreɪt/",
     "pos": "v.",
     "meaning": "v. 恶化",
-    "collocation": ""
+    "collocation": "deteriorate rapidly（迅速恶化）"
   },
   "detrimental": {
     "ipa": "/ˌdetrɪˈmentəl/",
@@ -735,7 +747,7 @@
     "ipa": "/dɪsˈɡaɪz/",
     "pos": "n.",
     "meaning": "n. 伪装",
-    "collocation": ""
+    "collocation": "in disguise（伪装）"
   },
   "dishonest": {
     "ipa": "/dɪsˈɒnɪst/",
@@ -795,7 +807,7 @@
     "ipa": "/ˈdjuːplɪkeɪt/",
     "pos": "v.",
     "meaning": "v. 复制",
-    "collocation": ""
+    "collocation": "duplicate the results（复制结果）"
   },
   "duplication": {
     "ipa": "/ˌdjuːplɪˈkeɪʃən/",
@@ -903,7 +915,7 @@
     "ipa": "/ɪɡˈzæsəbeɪt/",
     "pos": "v.",
     "meaning": "v. 恶化",
-    "collocation": ""
+    "collocation": "exacerbate the problem（加剧问题）"
   },
   "expel": {
     "ipa": "/ɪkˈspel/",
@@ -1143,7 +1155,7 @@
     "ipa": "/ɡʊdz/",
     "pos": "n.",
     "meaning": "货物，商品",
-    "collocation": ""
+    "collocation": "consumer goods（消费品）"
   },
   "greenery": {
     "ipa": "/ˈɡriːnəri/",
@@ -1221,7 +1233,7 @@
     "ipa": "/həʊl/",
     "pos": "n.",
     "meaning": "洞，小孔",
-    "collocation": ""
+    "collocation": "hole in the ozone layer（臭氧层空洞）"
   },
   "hollow": {
     "ipa": "/ˈhɒləʊ/",
@@ -1263,7 +1275,7 @@
     "ipa": "/haɪˈpɒθəsɪs/",
     "pos": "n.",
     "meaning": "n. 假设",
-    "collocation": ""
+    "collocation": "test a hypothesis（检验假设）"
   },
   "idealistic": {
     "ipa": "/ˌaɪdɪəˈlɪstɪk/",
@@ -1305,13 +1317,13 @@
     "ipa": "/ˈɪmpʌls/",
     "pos": "n.",
     "meaning": "n. 冲动",
-    "collocation": ""
+    "collocation": "on impulse（一时冲动）"
   },
   "incentive": {
     "ipa": "/ɪnˈsentɪv/",
     "pos": "n.",
     "meaning": "n. 动机",
-    "collocation": ""
+    "collocation": "financial incentive（经济激励）"
   },
   "inclined": {
     "ipa": "/ɪnˈklaɪnd/",
@@ -1419,7 +1431,7 @@
     "ipa": "/ɪnˈtriːɡɪŋ/",
     "pos": "adj.",
     "meaning": "adj. 引人入胜的",
-    "collocation": ""
+    "collocation": "intriguing discovery（引人入胜的发现）"
   },
   "intuition": {
     "ipa": "/ˌɪntjuˈɪʃən/",
@@ -1515,7 +1527,7 @@
     "ipa": "/ˈlevl/",
     "pos": "n.",
     "meaning": "高度，水位（water level）",
-    "collocation": ""
+    "collocation": "sea level（海平面）"
   },
   "liable": {
     "ipa": "/ˈlaɪəbəl/",
@@ -1551,7 +1563,7 @@
     "ipa": "/ˈləʊkl/",
     "pos": "adj.",
     "meaning": "当地的，本土的",
-    "collocation": ""
+    "collocation": "local community（当地社区）"
   },
   "look like": {
     "ipa": "/ˈlʊk laɪk/",
@@ -1575,7 +1587,7 @@
     "ipa": "/ˈmæɡnɪfaɪ/",
     "pos": "v.",
     "meaning": "v. 放大",
-    "collocation": ""
+    "collocation": "magnify the effect（放大效果）"
   },
   "main office": {
     "ipa": "/meɪn ˈɒfɪs/",
@@ -1707,7 +1719,7 @@
     "ipa": "/muːn/",
     "pos": "n.",
     "meaning": "月亮，月球",
-    "collocation": ""
+    "collocation": "lunar / full moon（满月）"
   },
   "mourn": {
     "ipa": "/mɔːn/",
@@ -1827,7 +1839,7 @@
     "ipa": "/ˈaʊtlʊk/",
     "pos": "n.",
     "meaning": "n. 前景",
-    "collocation": ""
+    "collocation": "positive outlook（积极前景）"
   },
   "outstanding": {
     "ipa": "/aʊtˈstændɪŋ/",
@@ -1870,6 +1882,12 @@
     "pos": "adj. / n.",
     "meaning": "平行的；相似之处，类比",
     "collocation": "draw a parallel（做类比）"
+  },
+  "parasol": {
+    "ipa": "/ˈpærəsɒl/",
+    "pos": "n.",
+    "meaning": "遮阳伞，太阳伞",
+    "collocation": "beach parasol（沙滩遮阳伞）"
   },
   "pare": {
     "ipa": "/peə/",
@@ -2061,7 +2079,7 @@
     "ipa": "/ˈpʌblɪk/",
     "pos": "adj.",
     "meaning": "公共的，公众的",
-    "collocation": ""
+    "collocation": "public transport（公共交通）"
   },
   "pull down": {
     "ipa": "/ˌpʊl ˈdaʊn/",
@@ -2181,7 +2199,7 @@
     "ipa": "/rɪˈmuːv/",
     "pos": "v.",
     "meaning": "清除，移除，剥除",
-    "collocation": ""
+    "collocation": "remove barriers（消除障碍）"
   },
   "renewal": {
     "ipa": "/rɪˈnjuːəl/",
@@ -2211,7 +2229,7 @@
     "ipa": "/ˌriːprəˈdjuːs/",
     "pos": "v.",
     "meaning": "v. 繁殖",
-    "collocation": ""
+    "collocation": "reproduce rapidly（迅速繁殖）"
   },
   "reserved": {
     "ipa": "/rɪˈzɜːvd/",
@@ -2271,7 +2289,7 @@
     "ipa": "/rɪˈwɔːdɪŋ/",
     "pos": "adj.",
     "meaning": "adj. 有回报的",
-    "collocation": ""
+    "collocation": "rewarding career（有成就感的职业）"
   },
   "rich": {
     "ipa": "/rɪtʃ/",
@@ -2415,7 +2433,7 @@
     "ipa": "/ˈsiːkwəns/",
     "pos": "n.",
     "meaning": "n. 序列",
-    "collocation": ""
+    "collocation": "sequence of events（一系列事件）"
   },
   "series": {
     "ipa": "/ˈsɪəriːz/",
@@ -2457,7 +2475,7 @@
     "ipa": "/ˈʃætə(r)/",
     "pos": "v.",
     "meaning": "v. 粉碎",
-    "collocation": ""
+    "collocation": "shatter the myth（打破迷思）"
   },
   "shed": {
     "ipa": "/ʃed/",
@@ -2487,7 +2505,7 @@
     "ipa": "/ˈsɪɡnəl/",
     "pos": "n.",
     "meaning": "信号",
-    "collocation": ""
+    "collocation": "warning signal（警告信号）"
   },
   "similar": {
     "ipa": "/ˈsɪmɪlə/",
@@ -2811,7 +2829,7 @@
     "ipa": "/ˈtemprəri/",
     "pos": "adj.",
     "meaning": "暂时的，临时性的",
-    "collocation": ""
+    "collocation": "temporary solution（临时方案）"
   },
   "tender": {
     "ipa": "/ˈtendə/",
@@ -3039,7 +3057,7 @@
     "ipa": "/ˈvæli/",
     "pos": "n.",
     "meaning": "山谷，河谷",
-    "collocation": ""
+    "collocation": "river valley（河谷）"
   },
   "vane": {
     "ipa": "/veɪn/",

@@ -3382,18 +3382,20 @@
       .compare-grid { grid-template-columns: 1fr; }
       .train-card { padding: 10px 9px; margin-bottom: 8px; }
       .card-meta-top {
-        flex-wrap: nowrap;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
         margin-bottom: 6px;
-        gap: 4px;
+        row-gap: 5px;
+        column-gap: 6px;
       }
       .card-meta-top .meta-badges {
         display: flex;
-        flex-wrap: nowrap;
+        flex-wrap: wrap;
         align-items: center;
+        gap: 4px;
         min-width: 0;
-        flex: 0 1 auto;
+        flex: 1 1 auto;
       }
       .card-meta-top #wordStatusBadge,
       .card-meta-top #wordDateBadge,
@@ -3404,7 +3406,18 @@
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-        max-width: 145px;
+        max-width: 165px;
+        flex-shrink: 0;
+      }
+      .card-meta-top .tier-badge,
+      .card-meta-top .streak-badge {
+        font-size: 10.5px;
+        padding: 2px 7px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+        flex-shrink: 0;
       }
       .card-meta-top .queue-info {
         font-size: 11px;
@@ -8138,6 +8151,7 @@
       let cardStep = 0;
       let hintLevel = 0;
       let cardSubmitted = false;
+      let lastCardSubmittedAt = 0;
       let retryQueue = []; // { id, dueAt }
       let recentIds = [];
       let speechTimer = null;
@@ -10591,7 +10605,7 @@
         for (const cand of VOCAB_DATA) {
           const cw = String(cand.word || '').trim();
           const cl = cw.toLowerCase();
-          if (!cw || cw.includes(' ') || exclude.has(cl) || cl.length < 3 || cl.length > 18) continue;
+          if (!cw || cw.includes(' ') || /^[A-Z]/.test(cw) || NON_PLURAL_CALENDAR_SET.has(cl) || exclude.has(cl) || cl.length < 3 || cl.length > 18) continue;
           if (getPrimaryPosTag(cand.pos) === targetPos) samePosPool.push(cw);
           else otherPool.push(cw);
         }
@@ -11553,7 +11567,9 @@
               (sLines ? '<div class="word-detail-divider"></div><div class="word-detail-body">' + sLines + '</div>' : '');
           } else {
             const lkSyn = String(synPairWord).toLowerCase().trim();
-            const extDict = (synDictMap && synDictMap[lkSyn]) || null;
+            let aiCache = null;
+            try { aiCache = JSON.parse(localStorage.getItem('ielts_syn_ai_cache_v1') || '{}'); } catch (e) { aiCache = {}; }
+            const extDict = (synDictMap && synDictMap[lkSyn]) || (aiCache && aiCache[lkSyn]) || null;
             const meta = extDict || lookupKnownWordMeta(lkSyn);
             const slug = encodeURIComponent(lkSyn.replace(/\s+/g, '-'));
             const otherSyns = Array.isArray(synPairAll) ? synPairAll.filter(s => s.toLowerCase() !== lkSyn) : [];
@@ -11564,25 +11580,74 @@
               : '';
             const ipaStr = extDict && extDict.ipa ? String(extDict.ipa).trim() : '';
             const collocStr = extDict && extDict.collocation ? String(extDict.collocation).trim() : '';
+            const canAiLookup = !fullMeaning && Boolean(appState.aiConfig && appState.aiConfig.apiKey && appState.aiConfig.baseUrl);
             synColInner =
               '<span class="syn4-col-tag is-syn">正确替换词</span>' +
               '<div class="word-detail-top">' +
                 '<div class="detail-header">' +
                   '<span class="detail-word">' + esc(synPairWord) + '</span>' +
-                  (ipaStr ? '<span class="detail-ipa">' + esc(ipaStr) + '</span>' : '') +
+                  (ipaStr ? '<span class="detail-ipa" id="syn4ExtIpa">' + esc(ipaStr) + '</span>' : '<span class="detail-ipa hidden" id="syn4ExtIpa"></span>') +
                   '<button type="button" class="audio-btn btn-sm" data-speak="' + esc(synPairWord) + '">🔊 朗读</button>' +
                 '</div>' +
-                (fullMeaning ? '<div class="detail-meaning">' + formatMeaningHtml(esc(fullMeaning)) + '</div>' : '') +
+                (fullMeaning
+                  ? '<div class="detail-meaning" id="syn4ExtMeaningSlot">' + formatMeaningHtml(esc(fullMeaning)) + '</div>'
+                  : (canAiLookup ? '<div class="detail-meaning" id="syn4ExtMeaningSlot" style="color:var(--muted);font-size:13px;">⏳ 正在补充词义...</div>' : '<div class="detail-meaning hidden" id="syn4ExtMeaningSlot"></div>')) +
               '</div>' +
               '<div class="word-detail-divider"></div>' +
               '<div class="word-detail-body">' +
-                (collocStr ? '<div class="det-line"><span class="det-tag tag-col">🔗 雅思搭配</span><span><strong>' + esc(collocStr) + '</strong></span></div>' : '') +
+                (collocStr
+                  ? '<div class="det-line" id="syn4ExtCollocRow"><span class="det-tag tag-col">🔗 雅思搭配</span><span><strong>' + esc(collocStr) + '</strong></span></div>'
+                  : '<div class="det-line hidden" id="syn4ExtCollocRow"><span class="det-tag tag-col">🔗 雅思搭配</span><span></span></div>') +
                 (otherSyns.length ? '<div class="det-line"><span class="det-tag tag-rel">🔀 同组替换</span><span>' + esc(otherSyns.join(' / ')) + '</span></div>' : '') +
                 '<div class="det-line"><span class="det-tag tag-col">权威词典</span><span style="display:inline-flex;gap:10px;font-weight:700;">' +
                   '<a href="https://www.collinsdictionary.com/dictionary/english/' + slug + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">柯林斯 ↗</a>' +
                   '<a href="https://dictionary.cambridge.org/dictionary/english-chinese-simplified/' + slug + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">剑桥词典 ↗</a>' +
                 '</span></div>' +
               '</div>';
+            if (canAiLookup) {
+              const cfg = appState.aiConfig;
+              fetch(cfg.baseUrl.replace(/\/+$/, '') + '/chat/completions', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + cfg.apiKey },
+                body: JSON.stringify({
+                  model: cfg.model || 'gpt-4o-mini',
+                  temperature: 0.1,
+                  messages: [
+                    { role: 'system', content: 'Return ONLY compact JSON: {"ipa":"/uk_ipa/","pos":"n./v./adj./adv./phr.","meaning":"简明中文释义","collocation":"1个高频搭配（中文）"}' },
+                    { role: 'user', content: synPairWord }
+                  ]
+                })
+              }).then(r => r.json()).then(data => {
+                const raw = (data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '';
+                const m = String(raw).match(/\{[\s\S]*\}/);
+                if (!m) return;
+                const parsed = JSON.parse(m[0]);
+                if (!parsed || !parsed.meaning) return;
+                try {
+                  const cur = JSON.parse(localStorage.getItem('ielts_syn_ai_cache_v1') || '{}');
+                  cur[lkSyn] = { ipa: String(parsed.ipa || ''), pos: String(parsed.pos || ''), meaning: String(parsed.meaning || ''), collocation: String(parsed.collocation || '') };
+                  localStorage.setItem('ielts_syn_ai_cache_v1', JSON.stringify(cur));
+                } catch (e) {}
+                const slot = document.getElementById('syn4ExtMeaningSlot');
+                if (slot) {
+                  const fm = parsed.pos ? (parsed.pos + ' ' + parsed.meaning) : parsed.meaning;
+                  slot.style.color = ''; slot.style.fontSize = '';
+                  slot.innerHTML = formatMeaningHtml(esc(fm));
+                  slot.classList.remove('hidden');
+                }
+                const ipaEl = document.getElementById('syn4ExtIpa');
+                if (ipaEl && parsed.ipa) { ipaEl.textContent = parsed.ipa; ipaEl.classList.remove('hidden'); }
+                const colEl = document.getElementById('syn4ExtCollocRow');
+                if (colEl && parsed.collocation) {
+                  const sp = colEl.querySelector('span:last-child');
+                  if (sp) sp.innerHTML = '<strong>' + esc(parsed.collocation) + '</strong>';
+                  colEl.classList.remove('hidden');
+                }
+              }).catch(() => {
+                const slot = document.getElementById('syn4ExtMeaningSlot');
+                if (slot) slot.classList.add('hidden');
+              });
+            }
           }
           wordDetailCardHtml =
             '<div class="syn4-compare-grid">' +
@@ -11970,6 +12035,7 @@
         if (currentQType === 'en2zh') {
           if (synBar) { synBar.textContent = ''; synBar.classList.add('hidden'); }
           cardSubmitted = true;
+          lastCardSubmittedAt = Date.now();
           const evalRes = evaluateChineseInput(userVal, w.meaning, w.id);
           lastMissedEn2Zh = (!forceReveal && !evalRes.empty && !evalRes.hit)
             ? { wordId: w.id, text: cleanUserChinese(userVal) }
@@ -12120,6 +12186,7 @@
         if (forceReveal || !userVal.trim()) {
           if (synBar) { synBar.textContent = ''; synBar.classList.add('hidden'); }
           cardSubmitted = true;
+          lastCardSubmittedAt = Date.now();
           recordAttempt(false, w.id);
           let outcome = null;
           if (inGroupQuiz) {
@@ -12212,6 +12279,7 @@
 
         if (synBar) { synBar.textContent = ''; synBar.classList.add('hidden'); }
         cardSubmitted = true;
+        lastCardSubmittedAt = Date.now();
 
         const isExact = diag.kind === 'exact';
         const usedHintThisTurn = hintLevel > 0;
@@ -12473,6 +12541,7 @@
           const btn = e.target.closest('[data-syn4]');
           if (!btn || cardSubmitted || !currentCard || !currentSyn4) return;
           cardSubmitted = true;
+          lastCardSubmittedAt = Date.now();
           const picked = btn.getAttribute('data-syn4');
           const isCorrect = picked.toLowerCase() === currentSyn4.correct.toLowerCase();
           const w = currentCard;
@@ -12690,7 +12759,7 @@
         const isTypingInRetype = Boolean(retypeEl && !retypeEl.disabled && activeEl === retypeEl);
         const isTypingInActiveInput = Boolean(activeEl && !activeEl.disabled && ((tag === 'INPUT' && activeEl.id !== 'vocabInput') || tag === 'TEXTAREA'));
         const isInsideModal = Boolean(activeEl && activeEl.closest && activeEl.closest('.modal-backdrop:not(.hidden), .drawer:not(.hidden)'));
-        if (e.key === 'Enter' && cardSubmitted && !isTypingInRetype && !isTypingInActiveInput && !isInsideModal) {
+        if (e.key === 'Enter' && !e.isComposing && !e.repeat && cardSubmitted && (Date.now() - lastCardSubmittedAt >= 450) && !isTypingInRetype && !isTypingInActiveInput && !isInsideModal) {
           if (vocabSubMode === 'due' && getDueSession().stage === 'done') {
             e.preventDefault();
             renderDueReviewUi();
@@ -20410,12 +20479,21 @@
         }
         applyReviewPrefsV2(normalized);
         if (wasInDueQuiz && prevDueCopy) {
-          normalized.dueReview = prevDueCopy;
-          normalized.dueReview.updatedAt = Math.max(Number(prevDueCopy.updatedAt || 0), Date.now());
+          const localDueTs = Number(prevDueCopy.updatedAt || 0);
+          const remoteDueTs = Number((normalized.dueReview && normalized.dueReview.updatedAt) || 0);
+          if (localDueTs > remoteDueTs) {
+            normalized.dueReview = prevDueCopy;
+          } else if (remoteDueTs > localDueTs) {
+            currentCard = null;
+            cardSubmitted = false;
+          }
         }
         if (wasInGroupQuiz && prevGroupCopy) {
-          normalized.groupSprint = prevGroupCopy;
-          normalized.groupSprint.updatedAt = Math.max(Number(prevGroupCopy.updatedAt || 0), Date.now());
+          const localGsTs = Number(prevGroupCopy.updatedAt || 0);
+          const remoteGsTs = Number((normalized.groupSprint && normalized.groupSprint.updatedAt) || 0);
+          if (localGsTs > remoteGsTs) {
+            normalized.groupSprint = prevGroupCopy;
+          }
         }
         normalizeDueReview(normalized);
         normalizeTodayReview(normalized);
