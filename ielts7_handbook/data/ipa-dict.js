@@ -1013,7 +1013,13 @@ export const WORD_IPA = {
   'extent': '/ɪkˈstent/',
   'sunshade': '/ˈsʌnʃeɪd/',
   'overlook': '/ˌəʊvəˈlʊk/',
-  'all round': '/ɔːl raʊnd/'
+  'all round': '/ɔːl raʊnd/',
+  'mention': '/ˈmenʃən/',
+  'typically': '/ˈtɪpɪkli/',
+  'nightmare': '/ˈnaɪtmeə/',
+  'estate agent': '/ɪˈsteɪt ˌeɪdʒənt/',
+  'preferable': '/ˈprefərəbəl/',
+  'brand new': '/ˌbrænd ˈnjuː/'
 };
 
 export function getIpa(wordStr = '') {
