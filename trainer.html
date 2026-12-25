@@ -3165,6 +3165,30 @@
       border: 1px solid var(--border);
       color: var(--ink-2);
     }
+    .due-forecast-box { margin: 10px 0 12px; padding: 10px 12px; border-radius: 12px; background: var(--surface, #f8fafc); border: 1px solid var(--border, #e2e8f0); }
+    .due-forecast-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; font-size: 12.5px; }
+    .due-forecast-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+    .due-fday { padding: 7px 6px; border-radius: 10px; border: 1px solid var(--border, #e2e8f0); background: #fff; text-align: center; }
+    .due-fday.is-heavy { background: #fef2f2; border-color: #fecaca; }
+    .due-fday.is-mid { background: #fffbeb; border-color: #fde68a; }
+    .due-fday.is-light { background: #ecfdf5; border-color: #a7f3d0; }
+    .due-fday-lbl { font-size: 11px; color: var(--muted, #64748b); font-weight: 700; }
+    .due-fday-cnt { font-size: 15px; font-weight: 900; color: var(--ink, #0f172a); margin: 2px 0; }
+    .due-fday.is-heavy .due-fday-cnt { color: #dc2626; }
+    .due-fday.is-mid .due-fday-cnt { color: #d97706; }
+    .due-fday.is-light .due-fday-cnt { color: #059669; }
+    .due-fday-sub { font-size: 10.5px; color: var(--muted, #64748b); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    @media (max-width: 768px) {
+      .due-forecast-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+      .due-fday { padding: 6px 4px; }
+      .due-fday-cnt { font-size: 13.5px; }
+    }
+    @media (min-width: 1600px) {
+      .due-forecast-box { padding: 12px 16px; }
+      .due-forecast-grid { gap: 10px; }
+      .due-fday { padding: 10px 8px; }
+      .due-fday-cnt { font-size: 16.5px; }
+    }
     .gs-wchip.is-peeked {
       background: var(--amber-soft);
       border-color: var(--amber-bd);
@@ -14426,6 +14450,76 @@
         }
       }
 
+      function buildDueForecast7dHtml() {
+        ensureTodayCounters();
+        const now = Date.now();
+        const td = new Date(now);
+        td.setHours(0, 0, 0, 0);
+        const todayStart = td.getTime();
+        const todayNewSet = new Set(appState.todayNewIds || []);
+        const todayRevSet = new Set(appState.todayReviewIds || []);
+        const days = Array.from({ length: 7 }, (_, i) => {
+          const dt = new Date(todayStart + i * DAY_MS);
+          const md = (dt.getMonth() + 1) + '/' + dt.getDate();
+          const label = i === 0 ? '今天' : (i === 1 ? '明天' : (i === 2 ? '后天' : md));
+          return { i, md, label, total: 0, mastered: 0, forgotten: 0, starred: 0, dueNow: 0 };
+        });
+        let laterCount = 0;
+        for (const w of VOCAB_DATA) {
+          const st = getWordStatus(w);
+          if (st === 'new') continue;
+          const dueAt = getWordDueAt(w, now);
+          const alreadyDoneToday = todayNewSet.has(w.id) || todayRevSet.has(w.id);
+          let idx;
+          if (!alreadyDoneToday && dueAt < todayStart + DAY_MS) {
+            idx = 0;
+            if (dueAt <= now) days[0].dueNow++;
+          } else {
+            const offset = Math.floor((dueAt - todayStart) / DAY_MS);
+            if (offset >= 1 && offset <= 6) {
+              idx = offset;
+            } else if (offset > 6) {
+              laterCount++;
+              continue;
+            } else {
+              idx = 1;
+            }
+          }
+          days[idx].total++;
+          if (st === 'starred') days[idx].starred++;
+          else if (st === 'forgotten') days[idx].forgotten++;
+          else days[idx].mastered++;
+        }
+        const recDay = days.find(b => b.total <= 80 && b.starred === 0);
+        let tipHtml;
+        if (recDay && recDay.i === 0) {
+          tipHtml = '<span style="color:#059669;font-weight:800;">🟢 今日压力较轻，可放心开新词</span>';
+        } else if (recDay) {
+          tipHtml = '<span style="color:#2563eb;font-weight:800;">💡 建议 ' + recDay.md + ' 起重启新词（降至 ' + recDay.total + ' 词）</span>';
+        } else {
+          tipHtml = '<span style="color:#dc2626;font-weight:800;">⚠️ 近 7 天到期较密，建议先清积压</span>';
+        }
+        const cellsHtml = days.map(b => {
+          const cls = b.total >= 120 || b.starred >= 10 ? 'is-heavy' : (b.total >= 60 ? 'is-mid' : 'is-light');
+          const sub = b.starred > 0
+            ? ('☆' + b.starred + ' · 🔴' + b.forgotten)
+            : (b.forgotten > 0 ? ('🔴' + b.forgotten + ' · 🟢' + b.mastered) : ('🟢' + b.mastered));
+          const title = b.md + '：共 ' + b.total + ' 词（已掌握 ' + b.mastered + ' / 遗忘 ' + b.forgotten + ' / 重灾 ' + b.starred + '）';
+          return '<div class="due-fday ' + cls + '" title="' + esc(title) + '">' +
+            '<div class="due-fday-lbl">' + esc(b.label) + '</div>' +
+            '<div class="due-fday-cnt">' + b.total + '词</div>' +
+            '<div class="due-fday-sub">' + esc(sub) + '</div>' +
+          '</div>';
+        }).join('');
+        return '<div class="due-forecast-box">' +
+          '<div class="due-forecast-head">' +
+            '<span style="font-weight:800;color:var(--ink);">📅 未来 7 天到期排期' + (laterCount > 0 ? (' <span style="font-weight:600;color:var(--muted);">（7天后 ' + laterCount + ' 词）</span>') : '') + '</span>' +
+            tipHtml +
+          '</div>' +
+          '<div class="due-forecast-grid">' + cellsHtml + '</div>' +
+        '</div>';
+      }
+
       function renderDueOverviewPane() {
         const pane = document.getElementById('vocabDueOverviewPane');
         if (!pane) return;
@@ -14465,6 +14559,7 @@
               '<button type="button" class="tr-toggle-btn' + (ds.firstLetterHint ? ' on' : '') + '" id="btnDueToggleFirstHint">' + (ds.firstLetterHint ? '💡 首字母防撞词：开' : '💡 首字母防撞词：关') + '</button>' +
               '<button type="button" class="tr-toggle-btn' + (ds.autoNextOnRight ? ' on' : '') + '" id="btnDueToggleAutoNext">' + (ds.autoNextOnRight ? '⏩ 答对自动切题：开' : '⏩ 答对自动切题：关') + '</button>' +
             '</div>' +
+            buildDueForecast7dHtml() +
             (activePool.length > 0
               ? '<div class="gs-word-chips" style="justify-content:flex-start;">' +
                   previewWords.map(w => {
