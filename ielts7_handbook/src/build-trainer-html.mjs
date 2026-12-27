@@ -2138,17 +2138,16 @@ const htmlTemplate = `<!DOCTYPE html>
       .btn, .audio-btn, .cb-play-btn { min-height: 44px; font-size: 15px; }
     }
     .mob-kpi-toggle { display: none; }
-    .dp-mob-summary { display: none; }
     .daily-plan-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 9px 13px;
+      padding: 8px 13px;
       margin-bottom: 10px;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     }
@@ -2156,10 +2155,34 @@ const htmlTemplate = `<!DOCTYPE html>
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       font-size: 13px;
       font-weight: 700;
       color: var(--ink);
+      min-width: 0;
+    }
+    .dp-progress-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+    .dp-progress-track {
+      width: 72px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .dp-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--emerald);
+      transition: width .25s ease;
     }
     .dp-pill {
       display: inline-flex;
@@ -3544,22 +3567,10 @@ const htmlTemplate = `<!DOCTYPE html>
         border-radius: 8px;
         white-space: nowrap;
       }
-      .daily-plan-bar { padding: 5px 10px; margin-bottom: 6px; gap: 6px; }
-      .dp-mob-summary {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        width: 100%;
-        border: none;
-        background: transparent;
-        padding: 2px 0;
-        font-size: 12px;
-        font-weight: 700;
-        color: var(--ink-2);
-        cursor: pointer;
-      }
-      .daily-plan-bar:not(.is-mob-open) .dp-stats,
-      .daily-plan-bar:not(.is-mob-open) .dp-actions { display: none; }
+      .daily-plan-bar { padding: 6px 10px; margin-bottom: 6px; gap: 6px; }
+      .dp-stats { gap: 6px; font-size: 12px; }
+      .dp-pill { padding: 2px 8px; font-size: 12px; white-space: nowrap; }
+      .dp-progress-track { width: 44px; }
       #btnDpGoDue { display: none; }
       .gs-preview-grid { grid-template-columns: 1fr; }
       .panel { padding: 10px; margin-bottom: 8px; }
@@ -9474,8 +9485,9 @@ const CLIENT_SCRIPT = String.raw`
             ? '🔄 本批错词回炉 · 遗忘曲线重置'
             : ('⏰ 遗忘曲线 Lv.' + lv + ' → 答对后 ' + nextDays + ' 天再复习');
           retryBadgeEl.classList.remove('hidden');
-          document.getElementById('queueInfo').textContent =
-            '⏰ 到期复习 · 已过 ' + passedCnt + '/' + totalBatch + ' · 队列余 ' + (dueSession.queue || []).length + ' 词';
+          document.getElementById('queueInfo').textContent = dueSession.reviewScope === 'weak'
+            ? ('🔴 重灾专攻 · 队列余 ' + (dueSession.queue || []).length + ' 词')
+            : '';
         } else {
           retryBadgeEl.textContent = (dateRound.active && currentIsRetry) ? '🔄 本轮错词回炉' : ('🔄 阶梯重测（+' + retryOffset + '题）');
           retryBadgeEl.classList.toggle('hidden', !currentIsRetry);
@@ -12645,49 +12657,27 @@ const CLIENT_SCRIPT = String.raw`
         badge.classList.toggle('is-due', plan.dueCount > 0 && plan.remainingToGoal > 0);
       }
 
-      let dailyPlanMobExpanded = false;
       function renderDailyPlanBar() {
         const bar = document.getElementById('dailyPlanBar');
         if (!bar) return;
         const plan = getDailyPlanStats();
-        bar.classList.toggle('is-mob-open', dailyPlanMobExpanded);
+        const totalTask = plan.reviewCount + plan.dueCount;
+        const pct = totalTask > 0 ? Math.min(100, Math.round((plan.reviewCount / totalTask) * 100)) : 100;
+        const inDueQuiz = vocabSubMode === 'due' && appState.dueReview && appState.dueReview.stage === 'quiz';
         bar.innerHTML =
-          '<button type="button" class="dp-mob-summary" id="btnDpMobToggle" aria-expanded="' + (dailyPlanMobExpanded ? 'true' : 'false') + '">' +
-            '<span>📊 今日已复 ' + plan.reviewCount + ' 词 · 到期待测 ' + plan.dueCount + ' 词</span>' +
-            '<span>' + (dailyPlanMobExpanded ? '▴' : '▾') + '</span>' +
-          '</button>' +
           '<div class="dp-stats">' +
-            '<span>📊 复习进度</span>' +
-            '<span class="dp-pill is-rev">🔁 今日已复 ' + plan.reviewCount + ' 词</span>' +
-            '<span class="dp-pill is-due">⏰ 到期待测 ' + plan.dueCount + ' 词</span>' +
+            '<span class="dp-pill is-new">📋 今日任务 ' + totalTask + ' 词</span>' +
+            '<span class="dp-pill is-rev">✅ 已完成 ' + plan.reviewCount + ' 词</span>' +
           '</div>' +
           '<div class="dp-actions">' +
-            (plan.dueCount > 0
-              ? '<button type="button" class="btn btn-primary btn-sm" id="btnDpGoDue">⏰ 立即复习 (' + plan.dueCount + ')</button>'
-              : '<span style="font-size:12px;font-weight:800;color:var(--emerald);">✅ 今日到期已清完</span>') +
+            '<div class="dp-progress-mini">' +
+              '<div class="dp-progress-track"><div class="dp-progress-fill" style="width:' + pct + '%;"></div></div>' +
+              '<span>' + (plan.dueCount === 0 && totalTask > 0 ? '已清零' : (pct + '%')) + '</span>' +
+            '</div>' +
+            (!inDueQuiz && plan.dueCount > 0
+              ? '<button type="button" class="btn btn-primary btn-sm" id="btnDpGoDue">⏰ 继续复习</button>'
+              : '') +
           '</div>';
-        bar.querySelectorAll('[data-dp-ratio]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const nextR = Number(btn.getAttribute('data-dp-ratio')) || 2;
-            appState.dailyReviewRatio = nextR;
-            markDirtyAndSync();
-            renderDailyPlanBar();
-            renderDueSubBadge();
-            if (vocabSubMode === 'due') renderDueReviewUi();
-            if (vocabSubMode === 'group') renderGroupSprintUi();
-            showToast('已切换每日新旧比例为 1:' + nextR + '（复习目标 ' + (appState.dailyNewGoal * nextR) + ' 词）');
-          });
-        });
-        const dpMobBtn = document.getElementById('btnDpMobToggle');
-        if (dpMobBtn) {
-          dpMobBtn.addEventListener('click', () => {
-            dailyPlanMobExpanded = !dailyPlanMobExpanded;
-            bar.classList.toggle('is-mob-open', dailyPlanMobExpanded);
-            dpMobBtn.setAttribute('aria-expanded', dailyPlanMobExpanded ? 'true' : 'false');
-            const arrow = dpMobBtn.querySelector('span:last-child');
-            if (arrow) arrow.textContent = dailyPlanMobExpanded ? '▴' : '▾';
-          });
-        }
         const goBtn = document.getElementById('btnDpGoDue');
         if (goBtn) {
           goBtn.addEventListener('click', () => {
@@ -12740,18 +12730,38 @@ const CLIENT_SCRIPT = String.raw`
         renderDueReviewUi(true);
       }
 
+      function syncDueQueueWithDueWords(ds) {
+        if (!ds || ds.reviewScope === 'weak' || cardSubmitted || !Array.isArray(ds.queue)) return false;
+        const dueWords = getDailyPlanStats().dueWords;
+        const dueIdSet = new Set(dueWords.map(w => w.id));
+        const kept = [];
+        const seen = new Set();
+        for (const id of ds.queue) {
+          if (dueIdSet.has(id) && !seen.has(id)) {
+            kept.push(id);
+            seen.add(id);
+          }
+        }
+        for (const w of dueWords) {
+          if (!seen.has(w.id)) {
+            kept.push(w.id);
+            seen.add(w.id);
+          }
+        }
+        const changed = kept.length !== ds.queue.length || kept.some((id, idx) => id !== ds.queue[idx]);
+        if (changed) {
+          ds.queue = kept;
+          ds.totalTarget = (ds.passedIds || []).length + kept.length;
+          if (kept.length === 0) ds.stage = 'done';
+          ds.updatedAt = Date.now();
+        }
+        return changed;
+      }
+
       function resumeOrStartDueReview() {
         const ds = getDueSession();
         if (ds.queue && ds.queue.length > 0) {
-          if (ds.reviewScope !== 'weak' && !cardSubmitted) {
-            const dueIdSet = new Set(getDailyPlanStats().dueWords.map(w => w.id));
-            const pruned = ds.queue.filter(id => dueIdSet.has(id));
-            if (pruned.length !== ds.queue.length) {
-              ds.queue = pruned;
-              ds.totalTarget = (ds.passedIds || []).length + pruned.length;
-              ds.updatedAt = Date.now();
-            }
-          }
+          syncDueQueueWithDueWords(ds);
           if (ds.queue.length === 0) {
             startDueReviewBatch();
             return;
@@ -12802,6 +12812,7 @@ const CLIENT_SCRIPT = String.raw`
         dueSession.updatedAt = Date.now();
         markDirtyAndSync();
         updateKPIs();
+        renderDailyPlanBar();
         renderDueHeaderBar();
         return { finished, outcome };
       }
@@ -13099,13 +13110,7 @@ const CLIENT_SCRIPT = String.raw`
           return;
         }
         if (dueSession.reviewScope !== 'weak' && dueSession.stage === 'quiz' && !cardSubmitted && Array.isArray(dueSession.queue) && dueSession.queue.length > 0) {
-          const dueIdSet = new Set(getDailyPlanStats().dueWords.map(w => w.id));
-          const pruned = dueSession.queue.filter(id => dueIdSet.has(id));
-          if (pruned.length !== dueSession.queue.length) {
-            dueSession.queue = pruned;
-            dueSession.totalTarget = (dueSession.passedIds || []).length + pruned.length;
-            if (pruned.length === 0) dueSession.stage = 'done';
-            dueSession.updatedAt = Date.now();
+          if (syncDueQueueWithDueWords(dueSession)) {
             markDirtyAndSync();
           }
         }
