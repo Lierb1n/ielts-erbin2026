@@ -3785,7 +3785,7 @@ const htmlTemplate = `<!DOCTYPE html>
               <button type="button" class="sync-btn primary" id="btnExportJson">💾 导出进度文件</button>
               <button type="button" class="sync-btn" id="btnImportJson">📥 导入进度文件</button>
               <button type="button" class="sync-btn" id="btnCopySync">📋 复制进度给反重力</button>
-              <button type="button" class="sync-btn" id="btnFlattenBacklog">🗓️ 展平积压欠账 (60词/天)</button>
+              <button type="button" class="sync-btn" id="btnFlattenBacklog">🗓️ 展平积压欠账 (120词/天)</button>
               <button type="button" class="sync-btn" id="btnBackupCheckUpdate">🔄 检查更新</button>
             </div>
           </div>
@@ -12743,6 +12743,19 @@ const CLIENT_SCRIPT = String.raw`
       function resumeOrStartDueReview() {
         const ds = getDueSession();
         if (ds.queue && ds.queue.length > 0) {
+          if (ds.reviewScope !== 'weak' && !cardSubmitted) {
+            const dueIdSet = new Set(getDailyPlanStats().dueWords.map(w => w.id));
+            const pruned = ds.queue.filter(id => dueIdSet.has(id));
+            if (pruned.length !== ds.queue.length) {
+              ds.queue = pruned;
+              ds.totalTarget = (ds.passedIds || []).length + pruned.length;
+              ds.updatedAt = Date.now();
+            }
+          }
+          if (ds.queue.length === 0) {
+            startDueReviewBatch();
+            return;
+          }
           ds.stage = 'quiz';
           ds.updatedAt = Date.now();
           if (!currentCard || !ds.queue.includes(currentCard.id)) {
@@ -13121,6 +13134,7 @@ const CLIENT_SCRIPT = String.raw`
             dueSession.totalTarget = dueSession.queue.length;
             dueSession.passedIds = [];
             dueSession.missedIds = [];
+            dueSession.updatedAt = Date.now();
             if (bar) bar.classList.add('hidden');
             if (over) over.classList.add('hidden');
             if (done) done.classList.add('hidden');
@@ -14200,35 +14214,71 @@ const CLIENT_SCRIPT = String.raw`
         });
       });
 
-      function flattenOverdueBacklog(perDay = 60, silent = false) {
+      function flattenOverdueBacklog(perDay = 120, silent = false) {
+        ensureTodayCounters();
         const now = Date.now();
-        const allDue = getDueReviewWords(now);
-        const backlog = allDue.filter(w => {
+        const todayStart = new Date(now);
+        todayStart.setHours(0, 0, 0, 0);
+        const todayStartMs = todayStart.getTime();
+        const windowEndMs = todayStartMs + 8 * DAY_MS;
+        const todayNewSet = new Set(appState.todayNewIds || []);
+        const todayRevSet = new Set(appState.todayReviewIds || []);
+
+        const pool = [];
+        let dueNowCount = 0;
+        const dayCounts = {};
+        for (const w of VOCAB_DATA) {
           const st = getWordStatus(w);
-          if (st === 'starred' || st === 'forgotten') return false;
-          const stat = getWordStat(w);
-          if (Number(stat.lastReviewedAt || 0) >= now - 2 * DAY_MS) return false;
-          return true;
+          if (st === 'new') continue;
+          if (todayNewSet.has(w.id) || todayRevSet.has(w.id)) continue;
+          const dueAt = getWordDueAt(w, now);
+          if (dueAt > windowEndMs) continue;
+          pool.push({ w, st, stat: getWordStat(w), dueAt });
+          if (dueAt <= now) {
+            dueNowCount++;
+          } else {
+            const dIdx = Math.max(0, Math.floor((dueAt - todayStartMs) / DAY_MS));
+            dayCounts[dIdx] = (dayCounts[dIdx] || 0) + 1;
+          }
+        }
+        const maxUpcomingDay = Object.values(dayCounts).reduce((m, c) => Math.max(m, c), 0);
+        if (dueNowCount <= perDay && maxUpcomingDay <= perDay) {
+          if (!silent) showToast('当前每日到期词均不超过 ' + perDay + ' 词，无需展平！');
+          return 0;
+        }
+
+        pool.sort((a, b) => {
+          const sa = a.stat;
+          const sb = b.stat;
+          const pa = (a.st === 'starred' ? 0 : (a.st === 'forgotten' ? 1 : (sa.srsLevel <= 1 || sa.totalWrong > 0 ? 2 : 3)));
+          const pb = (b.st === 'starred' ? 0 : (b.st === 'forgotten' ? 1 : (sb.srsLevel <= 1 || sb.totalWrong > 0 ? 2 : 3)));
+          if (pa !== pb) return pa - pb;
+          if (pa === 2) {
+            return Number(sb.lastReviewedAt || 0) - Number(sa.lastReviewedAt || 0) || (a.dueAt - b.dueAt);
+          }
+          return a.dueAt - b.dueAt;
         });
-        if (backlog.length <= perDay) {
-          if (!silent) showToast('当前历史积压不足 ' + perDay + ' 词（' + backlog.length + ' 词），无需展平！');
+
+        const days = Math.ceil(pool.length / perDay);
+        if (!silent && !confirm('将 ' + pool.length + ' 个近期/积压到期词按优先级（重灾→遗忘→已掌握）以每天 ' + perDay + ' 词均匀排期到未来 ' + days + ' 天（不改变遗忘曲线等级），确认执行？')) {
           return 0;
         }
-        const days = Math.ceil(backlog.length / perDay);
-        if (!silent && !confirm('将 ' + backlog.length + ' 个历史积压词按每天 ' + perDay + ' 词均匀摊到未来 ' + days + ' 天（重灾/遗忘/近48小时新学词保持今天到期，且不设上限），确认执行？')) {
-          return 0;
-        }
-        for (let i = 0; i < backlog.length; i++) {
-          const w = backlog[i];
-          const stat = getWordStat(w);
+
+        if (!appState.statusMeta || typeof appState.statusMeta !== 'object') appState.statusMeta = {};
+        for (let i = 0; i < pool.length; i++) {
+          const { w, stat } = pool[i];
           const dayOffset = Math.floor(i / perDay);
-          stat.nextReviewAt = dayOffset === 0 ? (now - 1000) : (now + dayOffset * DAY_MS);
+          stat.nextReviewAt = dayOffset === 0 ? (now - 1000) : (todayStartMs + dayOffset * DAY_MS + 60000);
           saveWordStat(w, stat);
+          appState.statusMeta[w.id] = now;
         }
         appState.backlogFlattenedAt = now;
         if (appState.dueReview) {
           appState.dueReview.queue = [];
-          appState.dueReview.stage = 'quiz';
+          appState.dueReview.passedIds = [];
+          appState.dueReview.missedIds = [];
+          appState.dueReview.totalTarget = 0;
+          appState.dueReview.stage = 'overview';
           appState.dueReview.updatedAt = now;
         }
         currentCard = null;
@@ -14238,20 +14288,20 @@ const CLIENT_SCRIPT = String.raw`
         renderDailyPlanBar();
         renderDueSubBadge();
         if (typeof renderDueReviewUi === 'function' && vocabSubMode === 'due') renderDueReviewUi();
-        showToast('✅ 已将 ' + backlog.length + ' 个积压词按 ' + perDay + ' 词/天展平至未来 ' + days + ' 天（近期新词与重灾词保留今天到期）！');
-        return backlog.length;
+        showToast('✅ 已将 ' + pool.length + ' 个到期/近期词按优先级以 ' + perDay + ' 词/天均匀排期至未来 ' + days + ' 天！');
+        return pool.length;
       }
 
       const flattenBtn = document.getElementById('btnFlattenBacklog');
       if (flattenBtn) {
         flattenBtn.addEventListener('click', () => {
-          flattenOverdueBacklog(60, false);
+          flattenOverdueBacklog(120, false);
         });
       }
 
       setTimeout(() => {
         if (!appState.backlogFlattenedAt) {
-          flattenOverdueBacklog(60, true);
+          flattenOverdueBacklog(120, true);
         }
       }, 1500);
 
