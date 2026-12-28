@@ -3219,6 +3219,14 @@ const htmlTemplate = `<!DOCTYPE html>
           '</div>';
         }
         document.getElementById('scheduleWeeksWrap').innerHTML = html;
+        requestAnimationFrame(() => {
+          const wrap = document.getElementById('scheduleWeeksWrap');
+          const todayEl = wrap && wrap.querySelector('.day-cell.is-today');
+          const target = (todayEl && todayEl.closest('.week-card')) || todayEl;
+          if (target && typeof target.scrollIntoView === 'function') {
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        });
       }
 
       function renderLibraryView() {

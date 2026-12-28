@@ -1,0 +1,419 @@
+{
+  "createdAt": "2026-12-28",
+  "status": "staged_wait_for_backlog_clear",
+  "recommendedEnrollDate": "2027-01-02",
+  "sources": {
+    "feishuWordsDoc": "PF1ZwrPthihLoMkYLCWcjO4lnPh",
+    "writingHomeworkNode": "G0vmwd3YaiLdRLkpUegcNmTunvc",
+    "listeningHomeworkNode": "Ph26wqD1miw1PmkfHnecSUM3nph"
+  },
+  "counts": {
+    "feishuHighFreqForgotten": 29,
+    "listeningNewWords": 11,
+    "writingRedVocab": 21,
+    "writingRedVocabNotInApp": 21,
+    "listeningNewWordsNotInApp": 11,
+    "writingCollocations": 14
+  },
+  "feishuHighFreqForgotten": [
+    {
+      "phrase": "Inanimate object",
+      "inApp": false,
+      "note": ""
+    },
+    {
+      "phrase": "Career aspiration",
+      "inApp": false,
+      "note": ""
+    },
+    {
+      "phrase": "Cord / core",
+      "inApp": false,
+      "note": ""
+    },
+    {
+      "phrase": "Acoustic guitar",
+      "inApp": false,
+      "note": ""
+    },
+    {
+      "phrase": "Current trend",
+      "inApp": false,
+      "note": ""
+    },
+    {
+      "phrase": "Artificial intelligence",
+      "inApp": false,
+      "note": ""
+    },
+    {
+      "phrase": "Grid / lattice / network",
+      "inApp": false,
+      "note": ""
+    },
+    {
+      "phrase": "Seek / sought",
+      "inApp": false,
+      "note": ""
+    },
+    {
+      "phrase": "Individual responsibility",
+      "inApp": false,
+      "note": ""
+    },
+    {
+      "phrase": "Ancient / alien civilisation",
+      "inApp": false,
+      "note": ""
+    },
+    {
+      "phrase": "Fluctuate around 20%",
+      "inApp": false,
+      "note": ""
+    },
+    {
+      "phrase": "From a broader perspective",
+      "inApp": false,
+      "note": ""
+    },
+    {
+      "phrase": "Accumulate wealth / experience / evidence",
+      "inApp": false,
+      "note": ""
+    },
+    {
+      "phrase": "Disseminate information / knowledge",
+      "inApp": false,
+      "note": ""
+    },
+    {
+      "phrase": "Astronomical cost",
+      "inApp": false,
+      "note": ""
+    },
+    {
+      "phrase": "Prone / inclined / tend",
+      "inApp": false,
+      "note": "修正原拼写 incliend → inclined"
+    },
+    {
+      "phrase": "Public censure",
+      "inApp": false,
+      "note": ""
+    },
+    {
+      "phrase": "Prominent feature",
+      "inApp": false,
+      "note": ""
+    },
+    {
+      "phrase": "Manipulate data",
+      "inApp": false,
+      "note": ""
+    },
+    {
+      "phrase": "Represent a shift",
+      "inApp": false,
+      "note": ""
+    },
+    {
+      "phrase": "Closely resemble",
+      "inApp": false,
+      "note": ""
+    },
+    {
+      "phrase": "Rudimentary tools",
+      "inApp": false,
+      "note": ""
+    },
+    {
+      "phrase": "Obviously important",
+      "inApp": false,
+      "note": ""
+    },
+    {
+      "phrase": "Obscure the truth",
+      "inApp": false,
+      "note": ""
+    },
+    {
+      "phrase": "Basic human instinct",
+      "inApp": false,
+      "note": ""
+    },
+    {
+      "phrase": "Substantial investment",
+      "inApp": false,
+      "note": ""
+    },
+    {
+      "phrase": "Feel constrained by",
+      "inApp": false,
+      "note": "修正原拼写 constrain → constrained"
+    },
+    {
+      "phrase": "be closely associated with / associate professor",
+      "inApp": false,
+      "note": ""
+    },
+    {
+      "phrase": "Instant coffee",
+      "inApp": false,
+      "note": ""
+    }
+  ],
+  "listeningNewWords": [
+    {
+      "word": "advantage",
+      "meaning": "n. 优势；好处",
+      "tier": "active",
+      "inApp": false
+    },
+    {
+      "word": "finance",
+      "meaning": "n. 财务；金融",
+      "tier": "active",
+      "inApp": false
+    },
+    {
+      "word": "casual",
+      "meaning": "adj. 休闲的；随意的",
+      "tier": "active",
+      "inApp": false
+    },
+    {
+      "word": "diploma",
+      "meaning": "n. 文凭；结业证书",
+      "tier": "active",
+      "inApp": false
+    },
+    {
+      "word": "trainee period",
+      "meaning": "n. 实习期；培训期",
+      "tier": "active",
+      "inApp": false
+    },
+    {
+      "word": "minimum",
+      "meaning": "adj./n. 最低的；最小值",
+      "tier": "active",
+      "inApp": false
+    },
+    {
+      "word": "wage",
+      "meaning": "n. 工资（多指时薪/周薪）",
+      "tier": "active",
+      "inApp": false
+    },
+    {
+      "word": "massively",
+      "meaning": "adv. 大幅度地；极其",
+      "tier": "active",
+      "inApp": false
+    },
+    {
+      "word": "variety",
+      "meaning": "n. 多样性；种类",
+      "tier": "active",
+      "inApp": false
+    },
+    {
+      "word": "trousers",
+      "meaning": "n. 裤子（常用复数）",
+      "tier": "active",
+      "inApp": false
+    },
+    {
+      "word": "terrified",
+      "meaning": "adj. 极度害怕的",
+      "tier": "active",
+      "inApp": false
+    }
+  ],
+  "writingRedVocab": [
+    {
+      "word": "overwhelming",
+      "meaning": "adj. 压倒性的；巨大的",
+      "tier": "active",
+      "inApp": false
+    },
+    {
+      "word": "tailor",
+      "meaning": "v. 量身定制",
+      "tier": "active",
+      "inApp": false
+    },
+    {
+      "word": "curriculum",
+      "meaning": "n. 课程体系",
+      "tier": "active",
+      "inApp": false
+    },
+    {
+      "word": "aptitude",
+      "meaning": "n. 天赋；潜质",
+      "tier": "reading",
+      "inApp": false
+    },
+    {
+      "word": "excessive",
+      "meaning": "adj. 过度的",
+      "tier": "active",
+      "inApp": false
+    },
+    {
+      "word": "trigger",
+      "meaning": "v. 引发；触发",
+      "tier": "active",
+      "inApp": false
+    },
+    {
+      "word": "recidivism",
+      "meaning": "n. 累犯率；再犯",
+      "tier": "reading",
+      "inApp": false
+    },
+    {
+      "word": "inmate",
+      "meaning": "n. 囚犯；在押人员",
+      "tier": "reading",
+      "inApp": false
+    },
+    {
+      "word": "exert",
+      "meaning": "v. 施加（压力/影响）",
+      "tier": "active",
+      "inApp": false
+    },
+    {
+      "word": "tremendous",
+      "meaning": "adj. 巨大的；极大的",
+      "tier": "active",
+      "inApp": false
+    },
+    {
+      "word": "rehabilitation",
+      "meaning": "n. 改造；康复",
+      "tier": "reading",
+      "inApp": false
+    },
+    {
+      "word": "overtourism",
+      "meaning": "n. 过度旅游",
+      "tier": "reading",
+      "inApp": false
+    },
+    {
+      "word": "infrastructure",
+      "meaning": "n. 基础设施（不可数）",
+      "tier": "active",
+      "inApp": false
+    },
+    {
+      "word": "innate",
+      "meaning": "adj. 天生的；固有的",
+      "tier": "active",
+      "inApp": false
+    },
+    {
+      "word": "distress",
+      "meaning": "n. 痛苦；情绪困扰",
+      "tier": "active",
+      "inApp": false
+    },
+    {
+      "word": "erode",
+      "meaning": "v. 侵蚀；削弱",
+      "tier": "active",
+      "inApp": false
+    },
+    {
+      "word": "rapidly",
+      "meaning": "adv. 迅速地",
+      "tier": "active",
+      "inApp": false
+    },
+    {
+      "word": "steadily",
+      "meaning": "adv. 稳步地；持续地",
+      "tier": "active",
+      "inApp": false
+    },
+    {
+      "word": "transcend",
+      "meaning": "v. 超越",
+      "tier": "reading",
+      "inApp": false
+    },
+    {
+      "word": "gradually",
+      "meaning": "adv. 逐渐地",
+      "tier": "active",
+      "inApp": false
+    },
+    {
+      "word": "detach",
+      "meaning": "v. 使分离；脱离",
+      "tier": "active",
+      "inApp": false
+    }
+  ],
+  "writingCollocations": [
+    {
+      "phrase": "impose an overwhelming academic burden on",
+      "meaning": "给……施加压倒性的学业负担"
+    },
+    {
+      "phrase": "tailor the curriculum to individual aptitudes",
+      "meaning": "根据个人天赋量身定制课程"
+    },
+    {
+      "phrase": "foster an excessive dependence on technological devices",
+      "meaning": "滋生对科技设备的过度依赖"
+    },
+    {
+      "phrase": "empower students to navigate future challenges",
+      "meaning": "赋予学生应对未来挑战的能力"
+    },
+    {
+      "phrase": "strike a healthy balance between ... and ...",
+      "meaning": "在……与……之间取得健康的平衡"
+    },
+    {
+      "phrase": "transcend geographical and physical limitations",
+      "meaning": "超越地理和物理限制"
+    },
+    {
+      "phrase": "equip inmates with marketable vocational skills",
+      "meaning": "为囚犯提供适销对路的职业技能"
+    },
+    {
+      "phrase": "facilitate their seamless reintegration into society",
+      "meaning": "促进他们无缝重新融入社会"
+    },
+    {
+      "phrase": "levy a designated tourist tax for conservation",
+      "meaning": "征收指定的旅游保护税"
+    },
+    {
+      "phrase": "preserve authentic cultural identity",
+      "meaning": "保留真正的文化特性"
+    },
+    {
+      "phrase": "accelerate the erosion of face-to-face interaction",
+      "meaning": "加速面对面交流的流失"
+    },
+    {
+      "phrase": "exert tremendous pressure on local infrastructure",
+      "meaning": "给当地基础设施造成巨大压力"
+    },
+    {
+      "phrase": "overall well-being",
+      "meaning": "整体福祉/身心健康"
+    },
+    {
+      "phrase": "pay closer attention to",
+      "meaning": "更加关注"
+    }
+  ]
+}
