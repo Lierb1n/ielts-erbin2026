@@ -5744,6 +5744,7 @@ const CLIENT_SCRIPT = String.raw`
         reviewPrefsV2: true,
         dailyReviewRatio: 3,
         dailyNewGoal: 20,
+        backlogFlattenedAt: 0,
         todayGateBypassDate: '',
         sentenceHistory: []
       });
@@ -9482,7 +9483,7 @@ const CLIENT_SCRIPT = String.raw`
           const nextLv = Math.min(SRS_INTERVAL_DAYS.length, Math.max(1, lv + 1));
           const nextDays = SRS_INTERVAL_DAYS[nextLv - 1] || 30;
           retryBadgeEl.textContent = currentIsRetry
-            ? '🔄 本批错词回炉 · 遗忘曲线重置'
+            ? '🔄 错词回炉 · 遗忘曲线重置'
             : ('⏰ 遗忘曲线 Lv.' + lv + ' → 答对后 ' + nextDays + ' 天再复习');
           retryBadgeEl.classList.remove('hidden');
           document.getElementById('queueInfo').textContent = dueSession.reviewScope === 'weak'
@@ -10305,7 +10306,7 @@ const CLIENT_SCRIPT = String.raw`
             }
             if (isDueReviewActive()) {
               const dRes = recordDueReviewOutcome(w.id, false, { rollbackPass: true, isSpelling: currentQType !== 'en2zh', usedHint: hintLevel > 0 });
-              showToast((dRes.outcome && dRes.outcome.transitionMsg) ? dRes.outcome.transitionMsg : '🔄 已插回本批队列，稍后重测');
+              showToast((dRes.outcome && dRes.outcome.transitionMsg) ? dRes.outcome.transitionMsg : '🔄 已插回队列，稍后随机重测');
               pickNextVocabCard(true);
               return;
             }
@@ -10458,7 +10459,7 @@ const CLIENT_SCRIPT = String.raw`
         const inCheckpoint = isCheckpointTestActive();
         const inToday = isTodayReviewActive();
         const inDue = isDueReviewActive();
-        const defaultRetryLabel = (inGroupQuiz || dateRound.active) ? '本组稍后随机重测' : (inToday ? '错后归零 · 随机重测' : (inDue ? '本批稍后重测' : '稍后随机重测'));
+        const defaultRetryLabel = (inGroupQuiz || dateRound.active) ? '本组稍后随机重测' : (inToday ? '错后归零 · 随机重测' : '稍后随机重测');
         const getRetryLabel = (out) => inCheckpoint
           ? ((out && out.transitionType === 'mastered_warn') ? '稍后随机复核' : '可去「遗忘与重灾区」专攻')
           : defaultRetryLabel;
@@ -10535,7 +10536,7 @@ const CLIENT_SCRIPT = String.raw`
             dueRes = recordDueReviewOutcome(w.id, evalRes.hit, { isSpelling: false, usedHint: usedHintThisTurn });
             outcome = dueRes.outcome || null;
             if (dueRes.finished) {
-              showToast('🏆 本批复习已完成！');
+              showToast('🏆 今日复习已完成！');
             }
           } else {
             outcome = applyMasteryOutcome(w, { isCorrect: evalRes.hit, isSpelling: false, usedHint: usedHintThisTurn });
@@ -10754,7 +10755,7 @@ const CLIENT_SCRIPT = String.raw`
           });
           outcome = dueRes.outcome || null;
           if (dueRes.finished) {
-            showToast('🏆 本批复习已完成！');
+            showToast('🏆 今日复习已完成！');
           }
         } else {
           const bestTargetLower = String((diag.diffRes && diag.diffRes.bestTarget) || w.word || '').toLowerCase();
@@ -12617,28 +12618,13 @@ const CLIENT_SCRIPT = String.raw`
         }
       }
 
-      function renderTodayReviewUi(autoSpeak = false) {
-        syncTodayReviewPool(appState);
+      function renderTodayReviewUi() {
         const bar = document.getElementById('vocabTodayBar');
         const over = document.getElementById('vocabTodayOverviewPane');
         const done = document.getElementById('vocabTodayDonePane');
-        const drillPane = document.getElementById('vocabDrillPane');
-        const filterWrap = document.getElementById('vocabFilterWrap');
-        renderTodayReviewSubBadge();
-
-        if (vocabSubMode !== 'today') {
-          if (bar) bar.classList.add('hidden');
-          if (over) over.classList.add('hidden');
-          if (done) done.classList.add('hidden');
-          return;
-        }
-
         if (bar) bar.classList.add('hidden');
+        if (over) over.classList.add('hidden');
         if (done) done.classList.add('hidden');
-        if (drillPane) drillPane.classList.add('hidden');
-        if (filterWrap) filterWrap.classList.add('hidden');
-        if (over) over.classList.remove('hidden');
-        renderBedtimeFlashcardPane(autoSpeak);
       }
 
       function getDueSession() {
@@ -12812,7 +12798,6 @@ const CLIENT_SCRIPT = String.raw`
         dueSession.updatedAt = Date.now();
         markDirtyAndSync();
         updateKPIs();
-        renderDailyPlanBar();
         renderDueHeaderBar();
         return { finished, outcome };
       }
@@ -12832,7 +12817,7 @@ const CLIENT_SCRIPT = String.raw`
           '<div class="gs-bar-top">' +
             '<div class="gs-title">' +
               '<span>' + scopeTag + '</span>' +
-              '<span class="date-badge">本批已过 ' + doneCnt + '/' + total + ' 词 · 今日已复 ' + plan.reviewCount + ' 词</span>' +
+              '<span class="date-badge">已过 ' + doneCnt + '/' + total + ' 词 · 今日已复 ' + plan.reviewCount + ' 词</span>' +
             '</div>' +
             '<div class="gs-steps">' +
               '<button type="button" class="btn btn-sm" id="btnDueToggleSettings">' + (filterOpen ? '⚙️ 收起题型' : '⚙️ 题型与音色') + '</button>' +
@@ -12841,7 +12826,7 @@ const CLIENT_SCRIPT = String.raw`
           '</div>' +
           '<div class="gs-progress-wrap">' +
             '<div class="gs-progress-track"><div class="gs-progress-fill' + (pct >= 100 ? ' is-done' : '') + '" style="width:' + pct + '%;"></div></div>' +
-            '<span class="gs-progress-text">本批 ' + doneCnt + ' / ' + total + '（' + pct + '%）</span>' +
+            '<span class="gs-progress-text">进度 ' + doneCnt + ' / ' + total + '（' + pct + '%）</span>' +
           '</div>';
         const setBtn = document.getElementById('btnDueToggleSettings');
         if (setBtn) {
@@ -12950,9 +12935,6 @@ const CLIENT_SCRIPT = String.raw`
         const hasPausedBatch = Array.isArray(ds.queue) && ds.queue.length > 0;
         const previewWords = activePool.slice(0, 24);
         const nextCap = isWeakScope ? Math.min(40, activePool.length) : Math.min(plan.dueCount, plan.remainingToGoal > 0 ? Math.max(10, plan.remainingToGoal) : 30);
-        const todayTr = syncTodayReviewPool(appState);
-        const todayRem = (todayTr.queue || []).length;
-        const todayTotal = todayRem + (todayTr.clearedIds || []).length;
         pane.innerHTML =
           '<div class="train-card">' +
             '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">' +
@@ -12962,10 +12944,10 @@ const CLIENT_SCRIPT = String.raw`
               '</div>' +
               '<div class="btn-row">' +
                 (hasPausedBatch
-                  ? '<button type="button" class="btn btn-primary btn-sm" id="btnResumeDueBatch">▶️ 继续当前批次（剩余 ' + ds.queue.length + ' 词）→</button>' +
-                    '<button type="button" class="btn btn-sm" id="btnStartDueBatch">🔀 重新抽批</button>'
+                  ? '<button type="button" class="btn btn-primary btn-sm" id="btnResumeDueBatch">▶️ 继续当前复习（剩余 ' + ds.queue.length + ' 词）→</button>' +
+                    '<button type="button" class="btn btn-sm" id="btnStartDueBatch">🔀 重新开始</button>'
                   : (activePool.length > 0
-                    ? '<button type="button" class="btn btn-primary btn-sm" id="btnStartDueBatch">🚀 开始本批复习（' + nextCap + ' 词）→</button>'
+                    ? '<button type="button" class="btn btn-primary btn-sm" id="btnStartDueBatch">🚀 开始今日复习（' + nextCap + ' 词）→</button>'
                     : '')) +
                 '<button type="button" class="btn btn-sm" id="btnDueGoGroup">🎯 去学 20 词新词</button>' +
               '</div>' +
@@ -12973,7 +12955,6 @@ const CLIENT_SCRIPT = String.raw`
             '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">' +
               '<button type="button" class="chip-btn' + (!isWeakScope ? ' active violet' : '') + '" data-due-scope="due">⏰ 到期遗忘曲线 (' + plan.dueCount + ')</button>' +
               '<button type="button" class="chip-btn' + (isWeakScope ? ' active violet' : '') + '" data-due-scope="weak">🔴 遗忘与重灾区专攻 (' + weakWords.length + ')</button>' +
-              (todayTotal > 0 ? '<button type="button" class="chip-btn" id="btnDueTodayNew">' + (todayRem > 0 ? ('🌙 睡前速览 (' + todayRem + '/' + todayTotal + ')') : ('🌙 睡前速览 (' + todayTotal + '词已过完)')) + '</button>' : '') +
               '<button type="button" class="tr-toggle-btn' + (ds.inflectEnabled ? ' on' : '') + '" id="btnDueToggleInflect">' + (ds.inflectEnabled ? '⏱ 时态/复数变形：开' : '⏱ 时态/复数变形：关') + '</button>' +
               '<button type="button" class="tr-toggle-btn' + (ds.firstLetterHint ? ' on' : '') + '" id="btnDueToggleFirstHint">' + (ds.firstLetterHint ? '💡 首字母防撞词：开' : '💡 首字母防撞词：关') + '</button>' +
               '<button type="button" class="tr-toggle-btn' + (ds.autoNextOnRight ? ' on' : '') + '" id="btnDueToggleAutoNext">' + (ds.autoNextOnRight ? '⏩ 答对自动切题：开' : '⏩ 答对自动切题：关') + '</button>' +
@@ -13050,28 +13031,22 @@ const CLIENT_SCRIPT = String.raw`
         if (stBtn) stBtn.addEventListener('click', () => startDueReviewBatch());
         const grpBtn = document.getElementById('btnDueGoGroup');
         if (grpBtn) grpBtn.addEventListener('click', () => setVocabSubMode('group'));
-        const todayNewBtn = document.getElementById('btnDueTodayNew');
-        if (todayNewBtn) todayNewBtn.addEventListener('click', () => setVocabSubMode('today'));
       }
 
       function renderDueDonePane() {
         const pane = document.getElementById('vocabDueDonePane');
         if (!pane) return;
         const plan = getDailyPlanStats();
-        const todayTr = syncTodayReviewPool(appState);
-        const todayRem = (todayTr.queue || []).length;
-        const todayTotal = todayRem + (todayTr.clearedIds || []).length;
         const weakCount = getWeakReviewWords().length;
         pane.innerHTML =
           '<div class="train-card" style="text-align:center;padding:24px 16px;">' +
-            '<div style="font-size:20px;font-weight:900;color:var(--emerald);margin-bottom:6px;">🏆 本批到期复习已完成！</div>' +
+            '<div style="font-size:20px;font-weight:900;color:var(--emerald);margin-bottom:6px;">🏆 今日到期复习已完成！</div>' +
             '<div style="font-size:13.5px;color:var(--ink-2);margin-bottom:14px;">' +
               '今日累计复习 <strong>' + plan.reviewCount + '</strong> / ' + plan.reviewGoal + ' 词 · 新学 <strong>' + plan.newCount + '</strong> / ' + plan.newGoal + ' 词 · 剩余到期 <strong>' + plan.dueCount + '</strong> 词' +
             '</div>' +
             '<div class="btn-row" style="justify-content:center;">' +
-              (plan.dueCount > 0 ? '<button type="button" class="btn btn-primary" id="btnDueContinueNext">⏰ 继续下一批到期词（' + plan.dueCount + ' 词）</button>' : '') +
+              (plan.dueCount > 0 ? '<button type="button" class="btn btn-primary" id="btnDueContinueNext">⏰ 继续复习剩余到期词（' + plan.dueCount + ' 词）</button>' : '') +
               (weakCount > 0 ? '<button type="button" class="btn btn-sm" id="btnDueDoneWeak">🔴 攻克遗忘与重灾区（' + weakCount + ' 词）</button>' : '') +
-              (todayTotal > 0 ? '<button type="button" class="btn btn-sm" id="btnDueDoneTodayNew">' + (todayRem > 0 ? ('🌙 睡前速览（' + todayRem + ' 词）') : ('🌙 睡前速览（' + todayTotal + ' 词已过完）')) + '</button>' : '') +
               '<button type="button" class="btn btn-emerald" id="btnDueDoneGoNew">🎯 去学 20 词新词</button>' +
             '</div>' +
           '</div>';
@@ -13087,8 +13062,6 @@ const CLIENT_SCRIPT = String.raw`
           ds.totalTarget = 0;
           startDueReviewBatch();
         });
-        const doneTodayBtn = document.getElementById('btnDueDoneTodayNew');
-        if (doneTodayBtn) doneTodayBtn.addEventListener('click', () => setVocabSubMode('today'));
         const goNewBtn = document.getElementById('btnDueDoneGoNew');
         if (goNewBtn) goNewBtn.addEventListener('click', () => setVocabSubMode('group'));
       }
@@ -13161,12 +13134,11 @@ const CLIENT_SCRIPT = String.raw`
       }
 
       function setVocabSubMode(mode) {
-        vocabSubMode = mode === 'group' ? 'group' : (mode === 'today' ? 'today' : 'due');
+        vocabSubMode = mode === 'group' ? 'group' : 'due';
         clearTimeout(todayAutoNextTimer);
         stopEnglishAudio();
-        const activeTabKey = vocabSubMode === 'today' ? 'due' : vocabSubMode;
         document.querySelectorAll('#vocabSubBar [data-vsub]').forEach(b => {
-          b.classList.toggle('active', b.getAttribute('data-vsub') === activeTabKey);
+          b.classList.toggle('active', b.getAttribute('data-vsub') === vocabSubMode);
         });
         renderDailyPlanBar();
         renderDueSubBadge();
@@ -13177,13 +13149,6 @@ const CLIENT_SCRIPT = String.raw`
           renderCheckpointUi();
           renderTodayReviewUi();
           renderDueReviewUi();
-        } else if (vocabSubMode === 'today') {
-          bedtimeRevealed = false;
-          lastAutoSpokenBedtimeId = null;
-          renderGroupSprintUi();
-          renderCheckpointUi();
-          renderDueReviewUi();
-          renderTodayReviewUi(true);
         } else {
           renderDueReviewUi();
           renderCheckpointUi();
@@ -14269,13 +14234,11 @@ const CLIENT_SCRIPT = String.raw`
           return 0;
         }
 
-        if (!appState.statusMeta || typeof appState.statusMeta !== 'object') appState.statusMeta = {};
         for (let i = 0; i < pool.length; i++) {
           const { w, stat } = pool[i];
           const dayOffset = Math.floor(i / perDay);
           stat.nextReviewAt = dayOffset === 0 ? (now - 1000) : (todayStartMs + dayOffset * DAY_MS + 60000);
           saveWordStat(w, stat);
-          appState.statusMeta[w.id] = now;
         }
         appState.backlogFlattenedAt = now;
         if (appState.dueReview) {
@@ -14303,12 +14266,6 @@ const CLIENT_SCRIPT = String.raw`
           flattenOverdueBacklog(120, false);
         });
       }
-
-      setTimeout(() => {
-        if (!appState.backlogFlattenedAt) {
-          flattenOverdueBacklog(120, true);
-        }
-      }, 1500);
 
       const backupUpdBtn = document.getElementById('btnBackupCheckUpdate');
       if (backupUpdBtn) {
