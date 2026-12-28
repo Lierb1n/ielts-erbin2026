@@ -14258,6 +14258,64 @@
         badge.classList.toggle('is-due', plan.dueCount > 0 && plan.remainingToGoal > 0);
       }
 
+      function getAdvanceReviewCandidates(now = Date.now()) {
+        ensureTodayCounters();
+        const td = new Date(now);
+        td.setHours(0, 0, 0, 0);
+        const todayStart = td.getTime();
+        const todayNewSet = new Set(appState.todayNewIds || []);
+        const todayRevSet = new Set(appState.todayReviewIds || []);
+        const list = [];
+        for (const w of VOCAB_DATA) {
+          const st = getWordStatus(w);
+          if (st === 'new') continue;
+          if (todayNewSet.has(w.id) || todayRevSet.has(w.id)) continue;
+          const dueAt = getWordDueAt(w, now);
+          if (dueAt > now) {
+            list.push({ w, st, dueAt, dayBucket: Math.floor((dueAt - todayStart) / DAY_MS) });
+          }
+        }
+        list.sort((a, b) => {
+          if (a.dayBucket !== b.dayBucket) return a.dayBucket - b.dayBucket;
+          const pa = a.st === 'starred' ? 0 : (a.st === 'forgotten' ? 1 : 2);
+          const pb = b.st === 'starred' ? 0 : (b.st === 'forgotten' ? 1 : 2);
+          if (pa !== pb) return pa - pb;
+          return a.dueAt - b.dueAt;
+        });
+        return list.map(x => x.w);
+      }
+
+      function pullAdvanceReviewWords(count = 30) {
+        const now = Date.now();
+        const picked = getAdvanceReviewCandidates(now).slice(0, count);
+        if (!picked.length) {
+          showToast('🎉 暂无可提前复习的未来到期词');
+          return 0;
+        }
+        for (const w of picked) {
+          const stat = getWordStat(w);
+          stat.nextReviewAt = now - 1000;
+          saveWordStat(w, stat);
+        }
+        const ds = getDueSession();
+        ds.reviewScope = 'due';
+        ds.stage = 'quiz';
+        ds.queue = picked.map(w => w.id);
+        ds.passedIds = [];
+        ds.missedIds = [];
+        ds.totalTarget = picked.length;
+        ds.qTypes = {};
+        ds.updatedAt = now;
+        currentCard = null;
+        cardSubmitted = false;
+        markDirtyAndSync();
+        updateKPIs();
+        setVocabSubMode('due');
+        renderDueReviewUi(true);
+        showToast('⏩ 已提前拉取 ' + picked.length + ' 个未来到期词，开始复习！');
+        return picked.length;
+      }
+
       function renderDailyPlanBar() {
         const bar = document.getElementById('dailyPlanBar');
         if (!bar) return;
@@ -14265,6 +14323,7 @@
         const totalTask = plan.reviewCount + plan.dueCount;
         const pct = totalTask > 0 ? Math.min(100, Math.round((plan.reviewCount / totalTask) * 100)) : 100;
         const inDueQuiz = vocabSubMode === 'due' && appState.dueReview && appState.dueReview.stage === 'quiz';
+        const advCnt = (!inDueQuiz && plan.dueCount === 0) ? getAdvanceReviewCandidates().length : 0;
         bar.innerHTML =
           '<div class="dp-stats">' +
             '<span class="dp-pill is-new">📋 今日任务 ' + totalTask + ' 词</span>' +
@@ -14277,7 +14336,9 @@
             '</div>' +
             (!inDueQuiz && plan.dueCount > 0
               ? '<button type="button" class="btn btn-primary btn-sm" id="btnDpGoDue">⏰ 继续复习</button>'
-              : '') +
+              : (advCnt > 0
+                ? '<button type="button" class="btn btn-primary btn-sm" id="btnDpAdvanceDue">⏩ 提前复习（+' + Math.min(30, advCnt) + '词）</button>'
+                : '')) +
           '</div>';
         const goBtn = document.getElementById('btnDpGoDue');
         if (goBtn) {
@@ -14285,6 +14346,10 @@
             setVocabSubMode('due');
             resumeOrStartDueReview();
           });
+        }
+        const advBtn = document.getElementById('btnDpAdvanceDue');
+        if (advBtn) {
+          advBtn.addEventListener('click', () => pullAdvanceReviewWords(30));
         }
       }
 
@@ -14653,6 +14718,7 @@
         if (!pane) return;
         const plan = getDailyPlanStats();
         const weakCount = getWeakReviewWords().length;
+        const advCnt = plan.dueCount === 0 ? getAdvanceReviewCandidates().length : 0;
         pane.innerHTML =
           '<div class="train-card" style="text-align:center;padding:24px 16px;">' +
             '<div style="font-size:20px;font-weight:900;color:var(--emerald);margin-bottom:6px;">🏆 今日到期复习已完成！</div>' +
@@ -14660,13 +14726,19 @@
               '今日累计复习 <strong>' + plan.reviewCount + '</strong> / ' + plan.reviewGoal + ' 词 · 新学 <strong>' + plan.newCount + '</strong> / ' + plan.newGoal + ' 词 · 剩余到期 <strong>' + plan.dueCount + '</strong> 词' +
             '</div>' +
             '<div class="btn-row" style="justify-content:center;">' +
-              (plan.dueCount > 0 ? '<button type="button" class="btn btn-primary" id="btnDueContinueNext">⏰ 继续复习剩余到期词（' + plan.dueCount + ' 词）</button>' : '') +
+              (plan.dueCount > 0
+                ? '<button type="button" class="btn btn-primary" id="btnDueContinueNext">⏰ 继续复习剩余到期词（' + plan.dueCount + ' 词）</button>'
+                : (advCnt > 0
+                  ? '<button type="button" class="btn btn-primary" id="btnDueDoneAdvance">⏩ 提前复习未来到期词（+' + Math.min(30, advCnt) + '词）</button>'
+                  : '')) +
               (weakCount > 0 ? '<button type="button" class="btn btn-sm" id="btnDueDoneWeak">🔴 攻克遗忘与重灾区（' + weakCount + ' 词）</button>' : '') +
               '<button type="button" class="btn btn-emerald" id="btnDueDoneGoNew">🎯 去学 20 词新词</button>' +
             '</div>' +
           '</div>';
         const contBtn = document.getElementById('btnDueContinueNext');
         if (contBtn) contBtn.addEventListener('click', () => startDueReviewBatch());
+        const advBtn = document.getElementById('btnDueDoneAdvance');
+        if (advBtn) advBtn.addEventListener('click', () => pullAdvanceReviewWords(30));
         const weakBtn = document.getElementById('btnDueDoneWeak');
         if (weakBtn) weakBtn.addEventListener('click', () => {
           const ds = getDueSession();
