@@ -3385,6 +3385,74 @@ const htmlTemplate = `<!DOCTYPE html>
       .due-fday { padding: 10px 8px; }
       .due-fday-cnt { font-size: 16.5px; }
     }
+    .forecast-strip-wrap { margin: 0 0 8px; }
+    .forecast-strip-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border, #e2e8f0);
+      font-size: 12px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .forecast-strip-bar::-webkit-scrollbar { display: none; }
+    .fs-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+    }
+    .fs-label { font-weight: 800; color: var(--ink, #0f172a); margin-right: 2px; white-space: nowrap; }
+    .fs-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid var(--border, #e2e8f0);
+      background: var(--surface, #f8fafc);
+      color: var(--ink-2, #334155);
+      white-space: nowrap;
+    }
+    .fs-pill.is-heavy { background: #fef2f2; border-color: #fecaca; color: #dc2626; }
+    .fs-pill.is-mid { background: #fffbeb; border-color: #fde68a; color: #b45309; }
+    .fs-pill.is-light { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+    .fs-right { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; white-space: nowrap; flex-shrink: 0; }
+    .fs-tip { font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+    .fs-toggle {
+      appearance: none;
+      border: 1px solid var(--border, #cbd5e1);
+      background: var(--surface, #f8fafc);
+      color: var(--cobalt, #1e40af);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .fs-toggle:hover { background: var(--cobalt-soft, #eff6ff); border-color: var(--cobalt-bd, #bfdbfe); }
+    .forecast-strip-detail .due-forecast-box { margin: 6px 0 0; }
+    @media (max-width: 768px) {
+      .forecast-strip-bar { padding: 5px 8px; gap: 6px; }
+      .fs-tip { display: none; }
+      .fs-pill { padding: 2px 6px; font-size: 11px; }
+    }
+    @media (min-width: 1200px) and (max-width: 1599px) {
+      .forecast-strip-bar { padding: 5px 11px; }
+    }
+    @media (min-width: 1600px) {
+      .forecast-strip-bar { padding: 8px 14px; font-size: 13px; }
+      .fs-pill { padding: 3px 9px; font-size: 12.5px; }
+      .fs-tip, .fs-toggle { font-size: 12.5px; }
+    }
     .gs-wchip.is-peeked {
       background: var(--amber-soft);
       border-color: var(--amber-bd);
@@ -3825,6 +3893,7 @@ const htmlTemplate = `<!DOCTYPE html>
     <!-- MODULE 1: MIXED VOCABULARY TRAINER -->
     <section id="tabVocab">
       <div class="daily-plan-bar" id="dailyPlanBar"></div>
+      <div class="forecast-strip-wrap" id="vocabForecastStrip"></div>
       <div class="submode-bar hidden" id="vocabSubBar">
         <button type="button" class="submode-btn active" data-vsub="due">⏰ 复习 <span class="cp-sub-badge" id="dueReviewSubBadge">0词</span></button>
         <button type="button" class="submode-btn" data-vsub="group">🎯 20词学新词</button>
@@ -12711,6 +12780,8 @@ const CLIENT_SCRIPT = String.raw`
         return picked.length;
       }
 
+      let vocabForecastExpanded = false;
+
       function renderDailyPlanBar() {
         const bar = document.getElementById('dailyPlanBar');
         if (!bar) return;
@@ -12746,6 +12817,7 @@ const CLIENT_SCRIPT = String.raw`
         if (advBtn) {
           advBtn.addEventListener('click', () => pullAdvanceReviewWords(30));
         }
+        renderVocabForecastStrip();
       }
 
       function getWeakReviewWords() {
@@ -12929,7 +13001,7 @@ const CLIENT_SCRIPT = String.raw`
         }
       }
 
-      function buildDueForecast7dHtml() {
+      function computeDueForecast7d() {
         ensureTodayCounters();
         const now = Date.now();
         const td = new Date(now);
@@ -12969,7 +13041,12 @@ const CLIENT_SCRIPT = String.raw`
           else if (st === 'forgotten') days[idx].forgotten++;
           else days[idx].mastered++;
         }
-        const recDay = days.find(b => b.total <= 80 && b.starred === 0);
+        const recDay = days.find(b => b.total <= 80 && b.starred === 0) || null;
+        return { days, laterCount, recDay };
+      }
+
+      function buildDueForecast7dHtml() {
+        const { days, laterCount, recDay } = computeDueForecast7d();
         let tipHtml;
         if (recDay && recDay.i === 0) {
           tipHtml = '<span style="color:#059669;font-weight:800;">🟢 今日压力较轻，可放心开新词</span>';
@@ -12997,6 +13074,41 @@ const CLIENT_SCRIPT = String.raw`
           '</div>' +
           '<div class="due-forecast-grid">' + cellsHtml + '</div>' +
         '</div>';
+      }
+
+      function renderVocabForecastStrip() {
+        const el = document.getElementById('vocabForecastStrip');
+        if (!el) return;
+        const { days, recDay } = computeDueForecast7d();
+        const pillsHtml = days.map(b => {
+          const cls = b.total >= 120 || b.starred >= 10 ? 'is-heavy' : (b.total >= 60 ? 'is-mid' : 'is-light');
+          const title = b.md + '：共 ' + b.total + ' 词（重灾 ' + b.starred + ' / 遗忘 ' + b.forgotten + ' / 已掌握 ' + b.mastered + '）';
+          return '<span class="fs-pill ' + cls + '" title="' + esc(title) + '">' + esc(b.label) + ' ' + b.total + '</span>';
+        }).join('');
+        let shortTip;
+        if (recDay && recDay.i === 0) {
+          shortTip = '<span class="fs-tip" style="color:#059669;">🟢 可开新词</span>';
+        } else if (recDay) {
+          shortTip = '<span class="fs-tip" style="color:#2563eb;">💡 建议 ' + esc(recDay.md) + ' 开新词</span>';
+        } else {
+          shortTip = '<span class="fs-tip" style="color:#dc2626;">⚠️ 建议先清积压</span>';
+        }
+        el.innerHTML =
+          '<div class="forecast-strip-bar">' +
+            '<div class="fs-pills"><span class="fs-label">📅 排期</span>' + pillsHtml + '</div>' +
+            '<div class="fs-right">' +
+              shortTip +
+              '<button type="button" class="fs-toggle" id="btnToggleForecastStrip">' + (vocabForecastExpanded ? '收起 ▴' : '详情 ▾') + '</button>' +
+            '</div>' +
+          '</div>' +
+          (vocabForecastExpanded ? '<div class="forecast-strip-detail">' + buildDueForecast7dHtml() + '</div>' : '');
+        const btn = document.getElementById('btnToggleForecastStrip');
+        if (btn) {
+          btn.addEventListener('click', () => {
+            vocabForecastExpanded = !vocabForecastExpanded;
+            renderVocabForecastStrip();
+          });
+        }
       }
 
       function renderDueOverviewPane() {
