@@ -10437,15 +10437,25 @@ const CLIENT_SCRIPT = String.raw`
           return;
         }
         if (vocabSubMode === 'due' && (!isDueReviewActive() || !currentCard)) {
-          if (cardSubmitted && getDueSession().stage === 'done') {
+          const ds = getDueSession();
+          if (cardSubmitted && ds.stage === 'done') {
             cardSubmitted = false;
             renderDueReviewUi();
+            return;
+          }
+          if (currentCard) {
+            ds.stage = 'quiz';
+            if (!Array.isArray(ds.queue)) ds.queue = [];
+            if (!ds.queue.includes(currentCard.id)) ds.queue.unshift(currentCard.id);
+            ds.totalTarget = Math.max(Number(ds.totalTarget || 0), (ds.passedIds || []).length + ds.queue.length);
+            ds.updatedAt = Date.now();
+            saveState();
+            renderDailyPlanBar();
           } else {
             cardSubmitted = false;
             renderDueReviewUi();
-            showToast('⏳ 复习状态已同步刷新，请重新核对');
+            return;
           }
-          return;
         }
         if (cardSubmitted) {
           pickNextVocabCard(true);
@@ -13073,13 +13083,13 @@ const CLIENT_SCRIPT = String.raw`
         const done = document.getElementById('vocabDueDonePane');
         const drillPane = document.getElementById('vocabDrillPane');
         const filterWrap = document.getElementById('vocabFilterWrap');
-        renderDueSubBadge();
-        renderDailyPlanBar();
 
         if (vocabSubMode !== 'due') {
           if (bar) bar.classList.add('hidden');
           if (over) over.classList.add('hidden');
           if (done) done.classList.add('hidden');
+          renderDueSubBadge();
+          renderDailyPlanBar();
           return;
         }
         if (dueSession.reviewScope !== 'weak' && dueSession.stage === 'quiz' && !cardSubmitted && Array.isArray(dueSession.queue) && dueSession.queue.length > 0) {
@@ -13113,6 +13123,7 @@ const CLIENT_SCRIPT = String.raw`
             dueSession.passedIds = [];
             dueSession.missedIds = [];
             dueSession.updatedAt = Date.now();
+            saveState();
             if (bar) bar.classList.add('hidden');
             if (over) over.classList.add('hidden');
             if (done) done.classList.add('hidden');
@@ -13131,6 +13142,8 @@ const CLIENT_SCRIPT = String.raw`
             renderDueDonePane();
           }
         }
+        renderDueSubBadge();
+        renderDailyPlanBar();
       }
 
       function setVocabSubMode(mode) {
@@ -18985,9 +18998,17 @@ const CLIENT_SCRIPT = String.raw`
           const remoteDueTs = Number((normalized.dueReview && normalized.dueReview.updatedAt) || 0);
           if (localDueTs > remoteDueTs) {
             normalized.dueReview = prevDueCopy;
-          } else if (remoteDueTs > localDueTs) {
-            currentCard = null;
-            cardSubmitted = false;
+          } else if (normalized.dueReview) {
+            if (normalized.dueReview.stage === 'overview' && Array.isArray(prevDueCopy.queue) && prevDueCopy.queue.length > 0) {
+              normalized.dueReview.stage = 'quiz';
+              if (!Array.isArray(normalized.dueReview.queue) || normalized.dueReview.queue.length === 0) {
+                normalized.dueReview.queue = prevDueCopy.queue;
+              }
+            }
+            if (remoteDueTs > localDueTs && !cardSubmitted && currentCard && Array.isArray(normalized.dueReview.queue) && !normalized.dueReview.queue.includes(currentCard.id)) {
+              currentCard = null;
+              cardSubmitted = false;
+            }
           }
         }
         if (wasInGroupQuiz && prevGroupCopy) {
