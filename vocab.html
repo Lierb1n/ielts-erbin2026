@@ -45316,7 +45316,12 @@
       }
 
       var chosenStatus = pickRemote ? rv : lv;
-      var chosenWs = pickRemote ? rWs[wid] : lWs[wid];
+      var lWsObj = isObj(lWs[wid]) ? lWs[wid] : null;
+      var rWsObj = isObj(rWs[wid]) ? rWs[wid] : null;
+      var lWsTs = Math.max(lm, Number((lWsObj && lWsObj.lastReviewedAt) || 0));
+      var rWsTs = Math.max(rm, Number((rWsObj && rWsObj.lastReviewedAt) || 0));
+      var pickRemoteWs = rWsTs > lWsTs ? true : (lWsTs > rWsTs ? false : pickRemote);
+      var chosenWs = (pickRemoteWs ? rWsObj : lWsObj) || lWsObj || rWsObj;
       if (chosenStatus && chosenStatus !== 'new') {
         outStatuses[wid] = chosenStatus;
       }
@@ -45332,7 +45337,12 @@
       if (outWordStats[wsid] || outStatuses[wsid]) continue;
       if (isObj(lWs[wsid]) && !isObj(rWs[wsid])) outWordStats[wsid] = cloneJson(lWs[wsid]);
       else if (isObj(rWs[wsid]) && !isObj(lWs[wsid])) outWordStats[wsid] = cloneJson(rWs[wsid]);
-      else if (isObj(lWs[wsid]) && isObj(rWs[wsid])) outWordStats[wsid] = cloneJson(rVocabNewer ? rWs[wsid] : lWs[wsid]);
+      else if (isObj(lWs[wsid]) && isObj(rWs[wsid])) {
+        var lLast = Number(lWs[wsid].lastReviewedAt || 0);
+        var rLast = Number(rWs[wsid].lastReviewedAt || 0);
+        var useRemoteWs = rLast > lLast ? true : (lLast > rLast ? false : rVocabNewer);
+        outWordStats[wsid] = cloneJson(useRemoteWs ? rWs[wsid] : lWs[wsid]);
+      }
     }
 
     // Merge groupSprint: prefer more-progressed groupSprint; tie-break by vocabUpdatedAt
