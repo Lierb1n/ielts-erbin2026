@@ -3865,6 +3865,7 @@ const htmlTemplate = `<!DOCTYPE html>
               <button type="button" class="sync-btn" id="btnImportJson">📥 导入进度文件</button>
               <button type="button" class="sync-btn" id="btnCopySync">📋 复制进度给反重力</button>
               <button type="button" class="sync-btn" id="btnFlattenBacklog">🗓️ 展平积压欠账 (120词/天)</button>
+              <button type="button" class="sync-btn" id="btnUndoFlatten" style="display:none;">↩️ 撤回上次展平</button>
               <button type="button" class="sync-btn" id="btnBackupCheckUpdate">🔄 检查更新</button>
             </div>
           </div>
@@ -14425,40 +14426,66 @@ const CLIENT_SCRIPT = String.raw`
         });
       });
 
+      const FLATTEN_UNDO_KEY = 'ielts_flatten_undo_v1';
+
+      function loadFlattenUndo() {
+        try {
+          const raw = localStorage.getItem(FLATTEN_UNDO_KEY);
+          if (!raw) return null;
+          const obj = JSON.parse(raw);
+          if (!obj || obj.date !== getTodayKey() || !obj.items || typeof obj.items !== 'object') return null;
+          return obj;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function refreshUndoFlattenBtn() {
+        const btn = document.getElementById('btnUndoFlatten');
+        if (!btn) return;
+        btn.style.display = loadFlattenUndo() ? '' : 'none';
+      }
+
       function flattenOverdueBacklog(perDay = 120, silent = false) {
         ensureTodayCounters();
         const now = Date.now();
-        const todayStart = new Date(now);
-        todayStart.setHours(0, 0, 0, 0);
-        const todayStartMs = todayStart.getTime();
-        const windowEndMs = todayStartMs + 8 * DAY_MS;
+        const todayStartMs = getTodayStartMs(now);
+        const todayEndMs = todayStartMs + DAY_MS;
+        const windowEndMs = todayStartMs + 7 * DAY_MS;
         const todayNewSet = new Set(appState.todayNewIds || []);
         const todayRevSet = new Set(appState.todayReviewIds || []);
+        const todayDoneCount = todayRevSet.size;
+        const todayRemainingQuota = Math.max(0, perDay - todayDoneCount);
 
-        const pool = [];
-        let dueNowCount = 0;
-        const dayCounts = {};
+        const pendingToday = [];
+        const futurePool = [];
+        const curFutureDayCounts = {};
+        const occupied = {};
+
         for (const w of VOCAB_DATA) {
           const st = getWordStatus(w);
           if (st === 'new') continue;
-          if (todayNewSet.has(w.id) || todayRevSet.has(w.id)) continue;
+          const isDoneToday = todayNewSet.has(w.id) || todayRevSet.has(w.id);
           const dueAt = getWordDueAt(w, now);
-          if (dueAt > windowEndMs) continue;
-          pool.push({ w, st, stat: getWordStat(w), dueAt });
-          if (dueAt < todayStartMs + DAY_MS) {
-            dueNowCount++;
+          if (!isDoneToday && dueAt < todayEndMs) {
+            pendingToday.push({ w, st, stat: getWordStat(w), dueAt });
+          } else if (dueAt < windowEndMs) {
+            futurePool.push({ w, st, stat: getWordStat(w), dueAt });
+            const effDay = Math.max(1, Math.floor((dueAt - todayStartMs) / DAY_MS));
+            curFutureDayCounts[effDay] = (curFutureDayCounts[effDay] || 0) + 1;
           } else {
-            const dIdx = Math.max(0, Math.floor((dueAt - todayStartMs) / DAY_MS));
-            dayCounts[dIdx] = (dayCounts[dIdx] || 0) + 1;
+            const d = Math.floor((dueAt - todayStartMs) / DAY_MS);
+            occupied[d] = (occupied[d] || 0) + 1;
           }
         }
-        const maxUpcomingDay = Object.values(dayCounts).reduce((m, c) => Math.max(m, c), 0);
-        if (dueNowCount <= perDay && maxUpcomingDay <= perDay) {
-          if (!silent) showToast('当前每日到期词均不超过 ' + perDay + ' 词，无需展平！');
+
+        const maxUpcomingDay = Object.values(curFutureDayCounts).reduce((m, c) => Math.max(m, c), 0);
+        if (pendingToday.length <= todayRemainingQuota && maxUpcomingDay <= perDay) {
+          if (!silent) showToast('当前每天到期词均不超过 ' + perDay + ' 词，无需展平！');
           return 0;
         }
 
-        pool.sort((a, b) => {
+        const cmpPriority = (a, b) => {
           const sa = a.stat;
           const sb = b.stat;
           const pa = (a.st === 'starred' ? 0 : (a.st === 'forgotten' ? 1 : (sa.srsLevel <= 1 || sa.totalWrong > 0 ? 2 : 3)));
@@ -14468,20 +14495,44 @@ const CLIENT_SCRIPT = String.raw`
             return Number(sb.lastReviewedAt || 0) - Number(sa.lastReviewedAt || 0) || (a.dueAt - b.dueAt);
           }
           return a.dueAt - b.dueAt;
-        });
+        };
 
-        const days = Math.ceil(pool.length / perDay);
-        if (!silent && !confirm('将 ' + pool.length + ' 个近期/积压到期词按优先级（重灾→遗忘→已掌握）以每天 ' + perDay + ' 词均匀排期到未来 ' + days + ' 天（不改变遗忘曲线等级），确认执行？')) {
+        pendingToday.sort(cmpPriority);
+        const todayKeepCount = Math.min(pendingToday.length, todayRemainingQuota);
+        const keepToday = pendingToday.slice(0, todayKeepCount);
+        const toScheduleFuture = [...pendingToday.slice(todayKeepCount), ...futurePool].sort(cmpPriority);
+
+        const futureAssignments = [];
+        let d = 1;
+        let maxDay = 1;
+        for (const item of toScheduleFuture) {
+          while ((occupied[d] || 0) >= perDay) d++;
+          futureAssignments.push({ item, dayOffset: d });
+          occupied[d] = (occupied[d] || 0) + 1;
+          if (d > maxDay) maxDay = d;
+        }
+
+        if (!silent && !confirm('将重新均衡未来排期（今天保留 ' + keepToday.length + ' 词，其余 ' + toScheduleFuture.length + ' 词按优先级以每天 ≤ ' + perDay + ' 词排至明天起第 ' + maxDay + ' 天；不改遗忘曲线等级，且当天可撤回），确认执行？')) {
           return 0;
         }
 
+        try {
+          const items = {};
+          for (const it of keepToday) items[it.w.id] = Number(it.stat.nextReviewAt || 0);
+          for (const it of toScheduleFuture) items[it.w.id] = Number(it.stat.nextReviewAt || 0);
+          localStorage.setItem(FLATTEN_UNDO_KEY, JSON.stringify({ date: getTodayKey(), createdAt: now, items }));
+        } catch (e) {}
+
         if (!appState.statusMeta || typeof appState.statusMeta !== 'object') appState.statusMeta = {};
-        for (let i = 0; i < pool.length; i++) {
-          const { w, stat } = pool[i];
-          const dayOffset = Math.floor(i / perDay);
-          stat.nextReviewAt = dayOffset === 0 ? (now - 1000) : (todayStartMs + dayOffset * DAY_MS + 60000);
+        for (const { w, stat } of keepToday) {
+          stat.nextReviewAt = now - 1000;
           saveWordStat(w, stat);
           appState.statusMeta[w.id] = now;
+        }
+        for (const { item, dayOffset } of futureAssignments) {
+          item.stat.nextReviewAt = todayStartMs + dayOffset * DAY_MS + 60000;
+          saveWordStat(item.w, item.stat);
+          appState.statusMeta[item.w.id] = now;
         }
         appState.backlogFlattenedAt = now;
         if (appState.dueReview) {
@@ -14489,6 +14540,48 @@ const CLIENT_SCRIPT = String.raw`
           appState.dueReview.passedIds = [];
           appState.dueReview.missedIds = [];
           appState.dueReview.totalTarget = 0;
+          appState.dueReview.qTypes = {};
+          appState.dueReview.stage = keepToday.length === 0 ? 'done' : 'overview';
+          appState.dueReview.updatedAt = now;
+        }
+        currentCard = null;
+        cardSubmitted = false;
+        refreshUndoFlattenBtn();
+        markDirtyAndSync();
+        updateKPIs();
+        renderDailyPlanBar();
+        renderDueSubBadge();
+        if (typeof renderDueReviewUi === 'function' && vocabSubMode === 'due') renderDueReviewUi();
+        showToast('✅ 展平完成：今天保留 ' + keepToday.length + ' 词，明天起 ' + toScheduleFuture.length + ' 词均已压平至 ≤ ' + perDay + ' 词/天！');
+        return toScheduleFuture.length;
+      }
+
+      function undoLastFlatten() {
+        const snap = loadFlattenUndo();
+        if (!snap) {
+          showToast('暂无可撤回的今日展平记录');
+          refreshUndoFlattenBtn();
+          return;
+        }
+        if (!confirm('确定撤回上次展平，恢复展平前的到期排期吗？')) return;
+        const now = Date.now();
+        if (!appState.statusMeta || typeof appState.statusMeta !== 'object') appState.statusMeta = {};
+        for (const [id, prevNext] of Object.entries(snap.items)) {
+          const w = wordById.get(id);
+          if (!w) continue;
+          const stat = getWordStat(w);
+          stat.nextReviewAt = Number(prevNext || 0);
+          saveWordStat(w, stat);
+          appState.statusMeta[w.id] = now;
+        }
+        try { localStorage.removeItem(FLATTEN_UNDO_KEY); } catch (e) {}
+        refreshUndoFlattenBtn();
+        if (appState.dueReview) {
+          appState.dueReview.queue = [];
+          appState.dueReview.passedIds = [];
+          appState.dueReview.missedIds = [];
+          appState.dueReview.totalTarget = 0;
+          appState.dueReview.qTypes = {};
           appState.dueReview.stage = 'overview';
           appState.dueReview.updatedAt = now;
         }
@@ -14499,8 +14592,7 @@ const CLIENT_SCRIPT = String.raw`
         renderDailyPlanBar();
         renderDueSubBadge();
         if (typeof renderDueReviewUi === 'function' && vocabSubMode === 'due') renderDueReviewUi();
-        showToast('✅ 已将 ' + pool.length + ' 个到期/近期词按优先级以 ' + perDay + ' 词/天均匀排期至未来 ' + days + ' 天！');
-        return pool.length;
+        showToast('↩️ 已撤回上次展平并同步到云端！');
       }
 
       const flattenBtn = document.getElementById('btnFlattenBacklog');
@@ -14509,6 +14601,13 @@ const CLIENT_SCRIPT = String.raw`
           flattenOverdueBacklog(120, false);
         });
       }
+      const undoFlattenBtn = document.getElementById('btnUndoFlatten');
+      if (undoFlattenBtn) {
+        undoFlattenBtn.addEventListener('click', () => {
+          undoLastFlatten();
+        });
+      }
+      refreshUndoFlattenBtn();
 
       const backupUpdBtn = document.getElementById('btnBackupCheckUpdate');
       if (backupUpdBtn) {
