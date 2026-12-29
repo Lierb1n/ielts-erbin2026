@@ -6306,36 +6306,45 @@ const CLIENT_SCRIPT = String.raw`
         appState.dailyNewGoal = Math.max(10, Number(appState.dailyNewGoal || 20));
       }
 
+      function getTodayStartMs(now = Date.now()) {
+        const td = new Date(now);
+        td.setHours(0, 0, 0, 0);
+        return td.getTime();
+      }
+
       function recordWordSrsOutcome(w, isCorrect, opts = {}) {
         if (!w || !w.id) return;
         ensureTodayCounters();
         const now = Date.now();
+        const todayStartMs = getTodayStartMs(now);
         const stat = getWordStat(w);
         if (opts.isNewLearn) {
           stat.srsLevel = Math.max(1, Number(stat.srsLevel || 0));
           stat.lastReviewedAt = now;
-          stat.nextReviewAt = now + DAY_MS;
+          stat.nextReviewAt = todayStartMs + DAY_MS + 60000;
           stat.wrongStreak = 0;
           stat.retryStep = 0;
           if (!appState.todayNewIds.includes(w.id)) appState.todayNewIds.push(w.id);
         } else if (isCorrect && opts.usedHint) {
-          // Used hint: pass current card without advancing SRS level (re-test in 1 day)
+          // Used hint: pass current card without advancing SRS level (re-test tomorrow 00:01)
           stat.srsLevel = Number(stat.srsLevel || 0);
           stat.lastReviewedAt = now;
-          stat.nextReviewAt = now + DAY_MS;
+          stat.nextReviewAt = todayStartMs + DAY_MS + 60000;
           if (!appState.todayReviewIds.includes(w.id)) appState.todayReviewIds.push(w.id);
         } else if (isCorrect) {
           const nextLv = Math.min(SRS_INTERVAL_DAYS.length, Math.max(1, Number(stat.srsLevel || 0) + 1));
           const days = SRS_INTERVAL_DAYS[nextLv - 1] || 30;
           stat.srsLevel = nextLv;
           stat.lastReviewedAt = now;
-          stat.nextReviewAt = now + days * DAY_MS;
+          stat.nextReviewAt = todayStartMs + days * DAY_MS + 60000;
           if (!appState.todayReviewIds.includes(w.id)) appState.todayReviewIds.push(w.id);
         } else {
           stat.srsLevel = 0;
           stat.lastReviewedAt = now;
           stat.nextReviewAt = now;
         }
+        if (!appState.statusMeta || typeof appState.statusMeta !== 'object') appState.statusMeta = {};
+        appState.statusMeta[w.id] = now;
         saveWordStat(w, stat);
       }
 
@@ -6358,6 +6367,7 @@ const CLIENT_SCRIPT = String.raw`
 
       function getDueReviewWords(now = Date.now()) {
         ensureTodayCounters();
+        const todayEndMs = getTodayStartMs(now) + DAY_MS;
         const todayNewSet = new Set(appState.todayNewIds || []);
         const todayRevSet = new Set(appState.todayReviewIds || []);
         const list = [];
@@ -6366,7 +6376,7 @@ const CLIENT_SCRIPT = String.raw`
           if (st === 'new') continue;
           if (todayNewSet.has(w.id) || todayRevSet.has(w.id)) continue;
           const dueAt = getWordDueAt(w, now);
-          if (dueAt <= now) {
+          if (dueAt < todayEndMs) {
             list.push({ w, st, dueAt });
           }
         }
@@ -9200,6 +9210,15 @@ const CLIENT_SCRIPT = String.raw`
           return;
         }
 
+        if (vocabSubMode === 'due') {
+          renderDueReviewUi(autoSpeakAllowed);
+          return;
+        }
+        if (vocabSubMode === 'group' && !isGroupQuizActive()) {
+          renderGroupSprintUi();
+          return;
+        }
+
         if (isGroupQuizActive()) {
           const gs = appState.groupSprint;
           const activeIds = getActiveGroupWordIds(gs);
@@ -10514,9 +10533,18 @@ const CLIENT_SCRIPT = String.raw`
           }
           if (currentCard) {
             ds.stage = 'quiz';
-            if (!Array.isArray(ds.queue)) ds.queue = [];
-            if (!ds.queue.includes(currentCard.id)) ds.queue.unshift(currentCard.id);
-            ds.totalTarget = Math.max(Number(ds.totalTarget || 0), (ds.passedIds || []).length + ds.queue.length);
+            const passedSet = new Set(ds.passedIds || []);
+            if (ds.reviewScope === 'weak') {
+              const poolIds = getWeakReviewWords().map(x => x.id).filter(id => !passedSet.has(id));
+              ds.queue = [...new Set([currentCard.id, ...(ds.queue || []).filter(id => id !== currentCard.id), ...poolIds])];
+            } else {
+              ds.queue = [currentCard.id, ...(ds.queue || []).filter(id => id !== currentCard.id)];
+              syncDueQueueWithDueWords(ds);
+              if (!ds.queue.includes(currentCard.id) && !passedSet.has(currentCard.id)) {
+                ds.queue.unshift(currentCard.id);
+              }
+            }
+            ds.totalTarget = (ds.passedIds || []).length + ds.queue.length;
             ds.updatedAt = Date.now();
             saveState();
             renderDailyPlanBar();
@@ -11078,6 +11106,9 @@ const CLIENT_SCRIPT = String.raw`
           } else if (inDue) {
             const dRes = recordDueReviewOutcome(w.id, isCorrect, { isSpelling: false, usedHint: false });
             outcome = dRes.outcome || null;
+            if (dRes.finished) {
+              showToast('🏆 今日复习已完成！');
+            }
           } else {
             outcome = applyMasteryOutcome(w, { isCorrect, isSpelling: false, usedHint: false });
             if (dateRound.active) {
@@ -12727,6 +12758,7 @@ const CLIENT_SCRIPT = String.raw`
         const td = new Date(now);
         td.setHours(0, 0, 0, 0);
         const todayStart = td.getTime();
+        const todayEndMs = todayStart + DAY_MS;
         const todayNewSet = new Set(appState.todayNewIds || []);
         const todayRevSet = new Set(appState.todayReviewIds || []);
         const list = [];
@@ -12735,7 +12767,7 @@ const CLIENT_SCRIPT = String.raw`
           if (st === 'new') continue;
           if (todayNewSet.has(w.id) || todayRevSet.has(w.id)) continue;
           const dueAt = getWordDueAt(w, now);
-          if (dueAt > now) {
+          if (dueAt >= todayEndMs) {
             list.push({ w, st, dueAt, dayBucket: Math.floor((dueAt - todayStart) / DAY_MS) });
           }
         }
@@ -12756,18 +12788,20 @@ const CLIENT_SCRIPT = String.raw`
           showToast('🎉 暂无可提前复习的未来到期词');
           return 0;
         }
+        if (!appState.statusMeta || typeof appState.statusMeta !== 'object') appState.statusMeta = {};
         for (const w of picked) {
           const stat = getWordStat(w);
           stat.nextReviewAt = now - 1000;
           saveWordStat(w, stat);
+          appState.statusMeta[w.id] = now;
         }
         const ds = getDueSession();
         ds.reviewScope = 'due';
         ds.stage = 'quiz';
-        ds.queue = picked.map(w => w.id);
+        ds.queue = [...new Set([...picked.map(w => w.id), ...getDailyPlanStats().dueWords.map(w => w.id)])];
         ds.passedIds = [];
         ds.missedIds = [];
-        ds.totalTarget = picked.length;
+        ds.totalTarget = ds.queue.length;
         ds.qTypes = {};
         ds.updatedAt = now;
         currentCard = null;
@@ -12940,11 +12974,20 @@ const CLIENT_SCRIPT = String.raw`
           const insertAt = pickWideRandomOffset(dueSession.queue.length, 0.25, 0.9, 4);
           dueSession.queue.splice(insertAt, 0, wordId);
         }
+        if (dueSession.queue.length === 0 && dueSession.reviewScope !== 'weak') {
+          const moreDue = getDailyPlanStats().dueWords;
+          if (moreDue.length > 0) {
+            dueSession.queue = moreDue.map(x => x.id);
+            dueSession.totalTarget = (dueSession.passedIds || []).length + dueSession.queue.length;
+          }
+        }
         const finished = dueSession.queue.length === 0;
         if (dueSession.stage === 'done' && !finished) dueSession.stage = 'quiz';
         dueSession.updatedAt = Date.now();
         markDirtyAndSync();
         updateKPIs();
+        renderDailyPlanBar();
+        renderDueSubBadge();
         renderDueHeaderBar();
         return { finished, outcome };
       }
@@ -13291,7 +13334,7 @@ const CLIENT_SCRIPT = String.raw`
           if (!currentCard || (!cardSubmitted && dueSession.queue.length > 0 && currentCard.id !== dueSession.queue[0])) {
             pickNextVocabCard(autoSpeak);
           }
-        } else if (dueSession.stage === 'done' && !cardSubmitted) {
+        } else if (dueSession.stage === 'done' && !cardSubmitted && (dueSession.reviewScope === 'weak' || getDailyPlanStats().dueCount === 0)) {
           if (bar) bar.classList.add('hidden');
           if (over) over.classList.add('hidden');
           if (done) done.classList.remove('hidden');
@@ -13306,6 +13349,7 @@ const CLIENT_SCRIPT = String.raw`
             dueSession.totalTarget = dueSession.queue.length;
             dueSession.passedIds = [];
             dueSession.missedIds = [];
+            dueSession.qTypes = {};
             dueSession.updatedAt = Date.now();
             saveState();
             if (bar) bar.classList.add('hidden');
@@ -14401,7 +14445,7 @@ const CLIENT_SCRIPT = String.raw`
           const dueAt = getWordDueAt(w, now);
           if (dueAt > windowEndMs) continue;
           pool.push({ w, st, stat: getWordStat(w), dueAt });
-          if (dueAt <= now) {
+          if (dueAt < todayStartMs + DAY_MS) {
             dueNowCount++;
           } else {
             const dIdx = Math.max(0, Math.floor((dueAt - todayStartMs) / DAY_MS));
@@ -14431,11 +14475,13 @@ const CLIENT_SCRIPT = String.raw`
           return 0;
         }
 
+        if (!appState.statusMeta || typeof appState.statusMeta !== 'object') appState.statusMeta = {};
         for (let i = 0; i < pool.length; i++) {
           const { w, stat } = pool[i];
           const dayOffset = Math.floor(i / perDay);
           stat.nextReviewAt = dayOffset === 0 ? (now - 1000) : (todayStartMs + dayOffset * DAY_MS + 60000);
           saveWordStat(w, stat);
+          appState.statusMeta[w.id] = now;
         }
         appState.backlogFlattenedAt = now;
         if (appState.dueReview) {
