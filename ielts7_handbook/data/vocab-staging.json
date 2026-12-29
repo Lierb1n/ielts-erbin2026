@@ -1,19 +1,21 @@
 {
   "createdAt": "2026-12-28",
   "status": "staged_wait_for_backlog_clear",
-  "recommendedEnrollDate": "2027-01-02",
+  "recommendedEnrollDate": "2027-01-04",
   "sources": {
     "feishuWordsDoc": "PF1ZwrPthihLoMkYLCWcjO4lnPh",
     "writingHomeworkNode": "G0vmwd3YaiLdRLkpUegcNmTunvc",
-    "listeningHomeworkNode": "Ph26wqD1miw1PmkfHnecSUM3nph"
+    "listeningHomeworkNode": "Ph26wqD1miw1PmkfHnecSUM3nph",
+    "listeningL4Node": "JG8OwhwXCi5v6mk3zvacnR8Rnod"
   },
   "counts": {
     "feishuHighFreqForgotten": 29,
-    "listeningNewWords": 11,
+    "listeningNewWords": 31,
     "writingRedVocab": 21,
     "writingRedVocabNotInApp": 21,
-    "listeningNewWordsNotInApp": 11,
-    "writingCollocations": 14
+    "listeningNewWordsNotInApp": 31,
+    "writingCollocations": 14,
+    "totalStaged": 95
   },
   "feishuHighFreqForgotten": [
     {
@@ -228,6 +230,166 @@
       "meaning": "adj. 极度害怕的",
       "tier": "active",
       "inApp": false
+    },
+    {
+      "word": "vacancy",
+      "meaning": "n. 空缺，职位空缺",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-29",
+      "source": "畅学听力 L4"
+    },
+    {
+      "word": "negotiate",
+      "meaning": "v. 协商，谈判",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-29",
+      "source": "畅学听力 L4"
+    },
+    {
+      "word": "reference",
+      "meaning": "n. 推荐信；推荐人；参考资料",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-29",
+      "source": "畅学听力 L4"
+    },
+    {
+      "word": "cooker",
+      "meaning": "n. 炉灶，炊具（勿混 cook 厨师）",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-29",
+      "source": "畅学听力 L4"
+    },
+    {
+      "word": "excursion",
+      "meaning": "n. 短途旅行，远足",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-29",
+      "source": "畅学听力 L4"
+    },
+    {
+      "word": "surround",
+      "meaning": "v. 围绕，环绕",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-29",
+      "source": "畅学听力 L4"
+    },
+    {
+      "word": "cyclist",
+      "meaning": "n. 骑自行车的人",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-29",
+      "source": "畅学听力 L4"
+    },
+    {
+      "word": "helmet",
+      "meaning": "n. 头盔",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-29",
+      "source": "畅学听力 L4"
+    },
+    {
+      "word": "experience",
+      "meaning": "n. 经验；经历",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-29",
+      "source": "畅学听力 L4"
+    },
+    {
+      "word": "consist",
+      "meaning": "v. 由……组成（consist of，无被动）",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-29",
+      "source": "畅学听力 L4"
+    },
+    {
+      "word": "due",
+      "meaning": "adj. 到期的；应得的",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-29",
+      "source": "畅学听力 L4"
+    },
+    {
+      "word": "regional",
+      "meaning": "adj. 地区的，区域的",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-29",
+      "source": "畅学听力 L4"
+    },
+    {
+      "word": "carnival",
+      "meaning": "n. 狂欢节，嘉年华",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-29",
+      "source": "畅学听力 L4"
+    },
+    {
+      "word": "drummer",
+      "meaning": "n. 鼓手（勿混 drama 戏剧）",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-29",
+      "source": "畅学听力 L4"
+    },
+    {
+      "word": "parade",
+      "meaning": "n. 游行，阅兵",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-29",
+      "source": "畅学听力 L4"
+    },
+    {
+      "word": "altogether",
+      "meaning": "adv. 总共；完全地",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-29",
+      "source": "畅学听力 L4"
+    },
+    {
+      "word": "day off",
+      "meaning": "n. 休息日，休假",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-29",
+      "source": "畅学听力 L4"
+    },
+    {
+      "word": "come across",
+      "meaning": "phr. 偶然遇见",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-29",
+      "source": "畅学听力 L4"
+    },
+    {
+      "word": "marching",
+      "meaning": "adj. 行进中的",
+      "tier": "reading",
+      "inApp": false,
+      "addedAt": "2026-12-29",
+      "source": "畅学听力 L4"
+    },
+    {
+      "word": "strike up",
+      "meaning": "phr. 开始演奏",
+      "tier": "reading",
+      "inApp": false,
+      "addedAt": "2026-12-29",
+      "source": "畅学听力 L4"
     }
   ],
   "writingRedVocab": [
@@ -415,5 +577,6 @@
       "phrase": "pay closer attention to",
       "meaning": "更加关注"
     }
-  ]
+  ],
+  "updatedAt": "2026-12-29"
 }
