@@ -7,16 +7,22 @@
     "writingHomeworkNode": "G0vmwd3YaiLdRLkpUegcNmTunvc",
     "listeningHomeworkNode": "Ph26wqD1miw1PmkfHnecSUM3nph",
     "listeningL4Node": "JG8OwhwXCi5v6mk3zvacnR8Rnod",
-    "listening20261230Node": "Ndb1w5BnHiEl1Tk3f1ec9bqwnkB"
+    "listening20261230Node": "Ndb1w5BnHiEl1Tk3f1ec9bqwnkB",
+    "readingL4Node": "LfDawyInBiH5k1kjXtocbFBTnrL",
+    "readingSynonymAccumNode": "PncQwUkxSiBVcmkYdYDco5GOnae"
   },
   "counts": {
     "feishuHighFreqForgotten": 38,
     "listeningNewWords": 58,
     "writingRedVocab": 21,
+    "readingNewWords": 32,
     "writingRedVocabNotInApp": 21,
     "listeningNewWordsNotInApp": 54,
+    "readingNewWordsNotInApp": 32,
     "writingCollocations": 14,
-    "totalStaged": 131
+    "readingSynonymGroups": 8,
+    "readingSynonymPairs": 18,
+    "totalStaged": 163
   },
   "feishuHighFreqForgotten": [
     {
@@ -849,5 +855,448 @@
       "meaning": "更加关注"
     }
   ],
-  "updatedAt": "2026-12-30"
+  "updatedAt": "2026-12-30",
+  "readingNewWords": [
+    {
+      "word": "disease",
+      "meaning": "n. 疾病",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "畅学阅读 L4"
+    },
+    {
+      "word": "sustainable",
+      "meaning": "adj. 可持续的",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "畅学阅读 L4"
+    },
+    {
+      "word": "metal",
+      "meaning": "n. 金属",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "畅学阅读 L4"
+    },
+    {
+      "word": "rail",
+      "meaning": "n. 铁路；栏杆",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "畅学阅读 L4"
+    },
+    {
+      "word": "effective",
+      "meaning": "adj. 有效的",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "畅学阅读 L4"
+    },
+    {
+      "word": "rubbish bin",
+      "meaning": "n. 垃圾桶（n.+n. 一起填）",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "畅学阅读 L4"
+    },
+    {
+      "word": "lack",
+      "meaning": "v./n. 缺乏；不存在",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "畅学阅读 L4"
+    },
+    {
+      "word": "appropriate",
+      "meaning": "adj. 合适的，恰当的",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "畅学阅读 L4"
+    },
+    {
+      "word": "treatment",
+      "meaning": "n. 治疗；疗法",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "畅学阅读 L4"
+    },
+    {
+      "word": "rugby",
+      "meaning": "n. 橄榄球",
+      "tier": "reading",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "畅学阅读 L4"
+    },
+    {
+      "word": "drought",
+      "meaning": "n. 干旱",
+      "tier": "reading",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "畅学阅读 L4"
+    },
+    {
+      "word": "flooding",
+      "meaning": "n. 洪水，水灾",
+      "tier": "reading",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "畅学阅读 L4"
+    },
+    {
+      "word": "hurricane",
+      "meaning": "n. 飓风",
+      "tier": "reading",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "畅学阅读 L4"
+    },
+    {
+      "word": "typhoon",
+      "meaning": "n. 台风",
+      "tier": "reading",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "畅学阅读 L4"
+    },
+    {
+      "word": "tsunami",
+      "meaning": "n. 海啸",
+      "tier": "reading",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "畅学阅读 L4"
+    },
+    {
+      "word": "earthquake",
+      "meaning": "n. 地震（地质灾害，非气象事件）",
+      "tier": "reading",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "畅学阅读 L4"
+    },
+    {
+      "word": "fertilizer",
+      "meaning": "n. 肥料，化肥",
+      "tier": "reading",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "畅学阅读 L4"
+    },
+    {
+      "word": "pesticide",
+      "meaning": "n. 杀虫剂",
+      "tier": "reading",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "畅学阅读 L4"
+    },
+    {
+      "word": "pest",
+      "meaning": "n. 害虫",
+      "tier": "reading",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "畅学阅读 L4"
+    },
+    {
+      "word": "tidal",
+      "meaning": "adj. 潮汐的",
+      "tier": "reading",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "畅学阅读 L4"
+    },
+    {
+      "word": "hydrogen",
+      "meaning": "n. 氢，氢能",
+      "tier": "reading",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "畅学阅读 L4"
+    },
+    {
+      "word": "biodiversity",
+      "meaning": "n. 生物多样性",
+      "tier": "reading",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "畅学阅读 L4"
+    },
+    {
+      "word": "species",
+      "meaning": "n. 物种（单复同形）",
+      "tier": "reading",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "畅学阅读 L4"
+    },
+    {
+      "word": "bronze",
+      "meaning": "n. 青铜",
+      "tier": "reading",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "畅学阅读 L4"
+    },
+    {
+      "word": "aluminium",
+      "meaning": "n. 铝",
+      "tier": "reading",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "畅学阅读 L4"
+    },
+    {
+      "word": "linguistic",
+      "meaning": "adj. 语言学的",
+      "tier": "reading",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "畅学阅读 L4"
+    },
+    {
+      "word": "odour",
+      "meaning": "n. 气味",
+      "tier": "reading",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "畅学阅读 L4"
+    },
+    {
+      "word": "scent",
+      "meaning": "n. 气味；香味",
+      "tier": "reading",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "畅学阅读 L4"
+    },
+    {
+      "word": "toss",
+      "meaning": "v. 扔，抛",
+      "tier": "reading",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "畅学阅读 L4"
+    },
+    {
+      "word": "unblemished",
+      "meaning": "adj. 无瑕疵的，洁净的",
+      "tier": "reading",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "畅学阅读 L4"
+    },
+    {
+      "word": "varying",
+      "meaning": "adj. 各种各样的，不同的",
+      "tier": "reading",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "畅学阅读 L4"
+    },
+    {
+      "word": "thickness",
+      "meaning": "n. 厚度",
+      "tier": "reading",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "畅学阅读 L4"
+    }
+  ],
+  "readingSynonymGroups": [
+    {
+      "id": 1,
+      "category": "sports",
+      "zh": "体育运动",
+      "hyponyms": [
+        "rugby",
+        "tennis",
+        "baseball"
+      ],
+      "note": ""
+    },
+    {
+      "id": 2,
+      "category": "climate / climatic event",
+      "zh": "气候/气象事件",
+      "hyponyms": [
+        "drought",
+        "flooding",
+        "hurricane",
+        "typhoon",
+        "tsunami"
+      ],
+      "note": "earthquake（地震）不算气象事件，属地质灾害"
+    },
+    {
+      "id": 3,
+      "category": "synthetic chemical",
+      "zh": "合成化学物质",
+      "hyponyms": [
+        "fertilizer",
+        "pesticide"
+      ],
+      "note": "附：pest n. 害虫"
+    },
+    {
+      "id": 4,
+      "category": "sustainable sources",
+      "zh": "可持续能源",
+      "hyponyms": [
+        "wind",
+        "solar",
+        "tidal",
+        "hydrogen"
+      ],
+      "note": ""
+    },
+    {
+      "id": 5,
+      "category": "biodiversity",
+      "zh": "生物多样性",
+      "hyponyms": [
+        "more species",
+        "more habitat"
+      ],
+      "note": ""
+    },
+    {
+      "id": 6,
+      "category": "metal",
+      "zh": "金属",
+      "hyponyms": [
+        "gold",
+        "silver",
+        "iron",
+        "bronze",
+        "lead",
+        "aluminium"
+      ],
+      "note": "修正手写 montal → metal"
+    },
+    {
+      "id": 7,
+      "category": "control",
+      "zh": "控制/趋势变化",
+      "hyponyms": [
+        "increase / rise",
+        "decrease / decline / drop",
+        "stay stable"
+      ],
+      "note": "上升 / 下降 / 保持平稳"
+    },
+    {
+      "id": 8,
+      "category": "infrastructure",
+      "zh": "基础设施/基建",
+      "hyponyms": [
+        "road",
+        "rail"
+      ],
+      "note": ""
+    }
+  ],
+  "readingSynonymPairs": [
+    {
+      "pair": "remain = stay",
+      "zh": "保持（+ adj.）",
+      "source": "畅学阅读 L4 手写/课堂"
+    },
+    {
+      "pair": "any = varying",
+      "zh": "各种各样的",
+      "source": "畅学阅读 L4 课堂"
+    },
+    {
+      "pair": "advantage = very effective",
+      "zh": "优势 / 非常有效",
+      "source": "畅学阅读 L4 手写"
+    },
+    {
+      "pair": "linguistic = language",
+      "zh": "语言学的 / 语言",
+      "source": "畅学阅读 L4 手写"
+    },
+    {
+      "pair": "odours / scent = smell",
+      "zh": "气味",
+      "source": "畅学阅读 L4 手写"
+    },
+    {
+      "pair": "medical technique = treatment",
+      "zh": "医疗技术 / 治疗",
+      "source": "畅学阅读 L4 手写（修正 treament）"
+    },
+    {
+      "pair": "lack = not exist",
+      "zh": "缺乏 / 不存在",
+      "source": "畅学阅读 L4 课件/手写"
+    },
+    {
+      "pair": "regularly = on a regular basis",
+      "zh": "定期地（词性转换）",
+      "source": "畅学阅读 L4 课件"
+    },
+    {
+      "pair": "impact = effect",
+      "zh": "影响",
+      "source": "畅学阅读 L4 课件"
+    },
+    {
+      "pair": "toss = throw",
+      "zh": "扔",
+      "source": "畅学阅读 L4 课件"
+    },
+    {
+      "pair": "new = modern = not traditional",
+      "zh": "新的 / 现代的 / 非传统的",
+      "source": "畅学阅读 L4 课件"
+    },
+    {
+      "pair": "big = not small",
+      "zh": "大的",
+      "source": "畅学阅读 L4 课件"
+    },
+    {
+      "pair": "collecting = accumulate",
+      "zh": "收集 / 积累",
+      "source": "畅学阅读 L4 课件"
+    },
+    {
+      "pair": "receive financial support from = be funded by",
+      "zh": "获得……资助",
+      "source": "畅学阅读 L4 课件"
+    },
+    {
+      "pair": "limit = minimise",
+      "zh": "限制 / 最小化",
+      "source": "畅学阅读 L4 课件"
+    },
+    {
+      "pair": "develop = happen / start / begin / issue / appear / emerge / occur / spring",
+      "zh": "发展 / 发生 / 出现",
+      "source": "畅学阅读 L4 课件"
+    },
+    {
+      "pair": "beautiful = fair / handsome / lovely / pretty / fine",
+      "zh": "美丽的",
+      "source": "畅学阅读 L4 课件"
+    },
+    {
+      "pair": "idea = concept / conception / thought / notion / impression",
+      "zh": "观点 / 想法",
+      "source": "畅学阅读 L4 课件"
+    }
+  ]
 }
