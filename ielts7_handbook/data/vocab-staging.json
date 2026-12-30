@@ -6,16 +6,17 @@
     "feishuWordsDoc": "PF1ZwrPthihLoMkYLCWcjO4lnPh",
     "writingHomeworkNode": "G0vmwd3YaiLdRLkpUegcNmTunvc",
     "listeningHomeworkNode": "Ph26wqD1miw1PmkfHnecSUM3nph",
-    "listeningL4Node": "JG8OwhwXCi5v6mk3zvacnR8Rnod"
+    "listeningL4Node": "JG8OwhwXCi5v6mk3zvacnR8Rnod",
+    "listening20261230Node": "Ndb1w5BnHiEl1Tk3f1ec9bqwnkB"
   },
   "counts": {
-    "feishuHighFreqForgotten": 29,
-    "listeningNewWords": 31,
+    "feishuHighFreqForgotten": 38,
+    "listeningNewWords": 58,
     "writingRedVocab": 21,
     "writingRedVocabNotInApp": 21,
-    "listeningNewWordsNotInApp": 31,
+    "listeningNewWordsNotInApp": 54,
     "writingCollocations": 14,
-    "totalStaged": 95
+    "totalStaged": 131
   },
   "feishuHighFreqForgotten": [
     {
@@ -162,6 +163,60 @@
       "phrase": "Instant coffee",
       "inApp": false,
       "note": ""
+    },
+    {
+      "phrase": "Substantial / significant / solid",
+      "inApp": false,
+      "note": "12.30 同替",
+      "addedAt": "2026-12-30"
+    },
+    {
+      "phrase": "Fierce / severe / intense",
+      "inApp": false,
+      "note": "12.30 同替",
+      "addedAt": "2026-12-30"
+    },
+    {
+      "phrase": "Appreciate / acknowledge / recognize",
+      "inApp": false,
+      "note": "12.30 同替",
+      "addedAt": "2026-12-30"
+    },
+    {
+      "phrase": "Comprehend / perceive / understand",
+      "inApp": false,
+      "note": "12.30 同替（修正原拼写 preceive → perceive）",
+      "addedAt": "2026-12-30"
+    },
+    {
+      "phrase": "Incorporate / include / integrate",
+      "inApp": false,
+      "note": "12.30 同替（修正原拼写 Incorperate → Incorporate）",
+      "addedAt": "2026-12-30"
+    },
+    {
+      "phrase": "Viable / feasible",
+      "inApp": false,
+      "note": "12.30 同替",
+      "addedAt": "2026-12-30"
+    },
+    {
+      "phrase": "Concentration / focus / attention",
+      "inApp": false,
+      "note": "12.30 同替",
+      "addedAt": "2026-12-30"
+    },
+    {
+      "phrase": "Analyze / examine",
+      "inApp": false,
+      "note": "12.30 同替",
+      "addedAt": "2026-12-30"
+    },
+    {
+      "phrase": "Inanimate / lifeless",
+      "inApp": false,
+      "note": "12.30 同替",
+      "addedAt": "2026-12-30"
     }
   ],
   "listeningNewWords": [
@@ -390,6 +445,222 @@
       "inApp": false,
       "addedAt": "2026-12-29",
       "source": "畅学听力 L4"
+    },
+    {
+      "word": "sort out",
+      "meaning": "phr. 整理；解决",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "C8T4P3"
+    },
+    {
+      "word": "revision",
+      "meaning": "n. 复习；修订",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "C8T4P3"
+    },
+    {
+      "word": "priority",
+      "meaning": "n. 优先事项；优先级",
+      "tier": "active",
+      "inApp": true,
+      "addedAt": "2026-12-30",
+      "source": "C8T4P3"
+    },
+    {
+      "word": "timetable",
+      "meaning": "n. 时间表；课表",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "C8T4P3"
+    },
+    {
+      "word": "divide",
+      "meaning": "v. 划分；分配",
+      "tier": "active",
+      "inApp": true,
+      "addedAt": "2026-12-30",
+      "source": "C8T4P3"
+    },
+    {
+      "word": "allocate",
+      "meaning": "v. 分配；拨给",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "C8T4P3"
+    },
+    {
+      "word": "incentive",
+      "meaning": "n. 激励；动力",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "C8T4P3"
+    },
+    {
+      "word": "tackle",
+      "meaning": "v. 处理；应对",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "C8T4P3"
+    },
+    {
+      "word": "revise",
+      "meaning": "v. 复习；修改",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "C8T4P3"
+    },
+    {
+      "word": "theft",
+      "meaning": "n. 盗窃；偷窃",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "C14T1P1"
+    },
+    {
+      "word": "antique",
+      "meaning": "n./adj. 古董；古老的",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "C14T1P1"
+    },
+    {
+      "word": "suspect",
+      "meaning": "n./v. 嫌疑人；怀疑",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "C14T1P1"
+    },
+    {
+      "word": "slim",
+      "meaning": "adj. 苗条的；微薄的",
+      "tier": "active",
+      "inApp": true,
+      "addedAt": "2026-12-30",
+      "source": "C14T1P1"
+    },
+    {
+      "word": "furniture",
+      "meaning": "n. 家具（不可数，注意拼写）",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "C14T1P1"
+    },
+    {
+      "word": "digit",
+      "meaning": "n. 数字（0-9）",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "C14T1P1"
+    },
+    {
+      "word": "clinic",
+      "meaning": "n. 诊所",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "C14T2P1"
+    },
+    {
+      "word": "patient",
+      "meaning": "n./adj. 病人；耐心的",
+      "tier": "active",
+      "inApp": true,
+      "addedAt": "2026-12-30",
+      "source": "C14T2P1"
+    },
+    {
+      "word": "occupation",
+      "meaning": "n. 职业",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "C14T2P1"
+    },
+    {
+      "word": "insurance",
+      "meaning": "n. 保险",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "C14T2P1"
+    },
+    {
+      "word": "pain / painkiller",
+      "meaning": "n. 疼痛 / 止痛药",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "C14T2P1"
+    },
+    {
+      "word": "medical",
+      "meaning": "adj. 医学的；医疗的",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "C14T2P1"
+    },
+    {
+      "word": "injured",
+      "meaning": "adj. 受伤的",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "C14T2P1"
+    },
+    {
+      "word": "correct",
+      "meaning": "adj./v. 正确的；纠正",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "C14T2P1"
+    },
+    {
+      "word": "gradually",
+      "meaning": "adv. 逐渐地",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "C14T2P1"
+    },
+    {
+      "word": "vitamin",
+      "meaning": "n. 维生素",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "C14T2P1"
+    },
+    {
+      "word": "knee",
+      "meaning": "n. 膝盖",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "C14T2P1"
+    },
+    {
+      "word": "shoulder",
+      "meaning": "n. 肩膀",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2026-12-30",
+      "source": "C14T2P1"
     }
   ],
   "writingRedVocab": [
@@ -578,5 +849,5 @@
       "meaning": "更加关注"
     }
   ],
-  "updatedAt": "2026-12-29"
+  "updatedAt": "2026-12-30"
 }
