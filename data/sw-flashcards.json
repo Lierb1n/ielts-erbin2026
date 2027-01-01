@@ -1,0 +1,614 @@
+[
+  {
+    "id": "sp-like-1",
+    "skill": "speaking",
+    "cat": "喜好替换",
+    "zh": "我非常喜欢……（替代 I like）",
+    "en": "I'm a huge fan of ...",
+    "tip": "后接名词或 doing",
+    "example": "I'm a huge fan of comedies."
+  },
+  {
+    "id": "sp-like-2",
+    "skill": "speaking",
+    "cat": "喜好替换",
+    "zh": "我很热衷于……",
+    "en": "I'm really into ...",
+    "tip": "口语最高频自然表达，后接名词或 doing",
+    "example": "I'm really into science subjects, especially biology."
+  },
+  {
+    "id": "sp-like-3",
+    "skill": "speaking",
+    "cat": "喜好替换",
+    "zh": "我超痴迷/酷爱……",
+    "en": "I'm crazy about ...",
+    "tip": "语气强烈，适合 Part 1 聊爱好",
+    "example": "I'm crazy about small electric cars."
+  },
+  {
+    "id": "sp-like-4",
+    "skill": "speaking",
+    "cat": "喜好替换",
+    "zh": "我真心迷上了……",
+    "en": "I'm genuinely obsessed with ...",
+    "tip": "obsessed 后固定配 with，程度较重",
+    "example": "I'm genuinely obsessed with travel vlogs."
+  },
+  {
+    "id": "sp-like-5",
+    "skill": "speaking",
+    "cat": "喜好替换",
+    "zh": "……是我一直以来的最爱",
+    "en": "... is my all-time favorite",
+    "tip": "放名词后作表语",
+    "example": "Red Note is my all-time favorite website."
+  },
+  {
+    "id": "sp-can-1",
+    "skill": "speaking",
+    "cat": "I can 替换",
+    "zh": "它帮我……",
+    "en": "It helps me to ...",
+    "tip": "后接动词原形（to 可省略）",
+    "example": "It helps me to manage my time well."
+  },
+  {
+    "id": "sp-can-2",
+    "skill": "speaking",
+    "cat": "I can 替换",
+    "zh": "我能够……",
+    "en": "I am able to ...",
+    "tip": "替代单一 I can，后接动词原形",
+    "example": "I am able to tidy up my appearance anytime."
+  },
+  {
+    "id": "sp-can-3",
+    "skill": "speaking",
+    "cat": "I can 替换",
+    "zh": "这是一个……的好方式",
+    "en": "It's a good way to ...",
+    "tip": "后接动词原形",
+    "example": "It's a good way to stay in my own world."
+  },
+  {
+    "id": "sp-can-4",
+    "skill": "speaking",
+    "cat": "I can 替换",
+    "zh": "我把它视为……的好方法",
+    "en": "I regard it as a great way to ...",
+    "tip": "regard A as B 固定搭配",
+    "example": "I regard it as a great way to stay organized."
+  },
+  {
+    "id": "sp-can-5",
+    "skill": "speaking",
+    "cat": "I can 替换",
+    "zh": "我觉得做某事非常……",
+    "en": "I find it + adj. + to do sth.",
+    "tip": "it 作形式宾语，后接形容词 + to do",
+    "example": "I find it really convenient to wear a watch."
+  },
+  {
+    "id": "sp-can-6",
+    "skill": "speaking",
+    "cat": "I can 替换",
+    "zh": "对我来说，做某事感觉特别……",
+    "en": "To me, doing sth. feels incredibly ...",
+    "tip": "动名词作主语，feels 后接形容词",
+    "example": "To me, glancing at my wrist feels incredibly convenient."
+  },
+  {
+    "id": "sp-pref-1",
+    "skill": "speaking",
+    "cat": "选择偏好",
+    "zh": "我宁愿……也不愿……",
+    "en": "I prefer to ... rather than ...",
+    "tip": "前后都用动词原形，结构对称",
+    "example": "I prefer to shop online rather than wait in line."
+  },
+  {
+    "id": "sp-pref-2",
+    "skill": "speaking",
+    "cat": "选择偏好",
+    "zh": "比起做 B，我更愿意做 A",
+    "en": "I'd much rather do A than do B",
+    "tip": "注意 rather...than 后接动词原形",
+    "example": "I'd much rather stay at home than go to crowded malls."
+  },
+  {
+    "id": "sp-pref-3",
+    "skill": "speaking",
+    "cat": "选择偏好",
+    "zh": "非要选一个，我会选……而不是……",
+    "en": "If I had to choose, I'd pick ... over ...",
+    "tip": "虚拟语气加分句型，pick A over B",
+    "example": "If I had to choose, I'd pick online shopping over malls."
+  },
+  {
+    "id": "sp-pref-4",
+    "skill": "speaking",
+    "cat": "选择偏好",
+    "zh": "如果可以的话，我会……",
+    "en": "If I could, I would ...",
+    "tip": "虚拟语气，表达愿望或假设",
+    "example": "If I could, I would travel to outer space one day."
+  },
+  {
+    "id": "sp-pref-5",
+    "skill": "speaking",
+    "cat": "选择偏好",
+    "zh": "我算不上……，我更偏向……类型的人",
+    "en": "I'm not much of a ..., I'm more of a ...",
+    "tip": "地道口语对比定位句",
+    "example": "I'm not much of a fan of sad songs; I'm more of a happy music person."
+  },
+  {
+    "id": "sp-rel-1",
+    "skill": "speaking",
+    "cat": "放松解压",
+    "zh": "放松、解压（替代 relax）",
+    "en": "unwind",
+    "tip": "不及物动词，可说 unwind from work",
+    "example": "Running around the grass helped me unwind."
+  },
+  {
+    "id": "sp-rel-2",
+    "skill": "speaking",
+    "cat": "放松解压",
+    "zh": "释放压力",
+    "en": "release stress / relieve pressure",
+    "tip": "高频动宾搭配",
+    "example": "It's an ideal outlet to release stress."
+  },
+  {
+    "id": "sp-rel-3",
+    "skill": "speaking",
+    "cat": "放松解压",
+    "zh": "放空大脑/思绪",
+    "en": "clear my head / clear my mind",
+    "tip": "聊散步、听歌、运动通用",
+    "example": "Taking a walk helps me clear my mind."
+  },
+  {
+    "id": "sp-rel-4",
+    "skill": "speaking",
+    "cat": "放松解压",
+    "zh": "回血、恢复精力",
+    "en": "recharge my batteries",
+    "tip": "多指较长时间休息后的恢复",
+    "example": "Weekends let me recharge my batteries."
+  },
+  {
+    "id": "sp-rel-5",
+    "skill": "speaking",
+    "cat": "放松解压",
+    "zh": "忘掉烦心事",
+    "en": "take my mind off daily troubles",
+    "tip": "take one’s mind off sth.",
+    "example": "It lets me take my mind off daily troubles."
+  },
+  {
+    "id": "sp-rel-6",
+    "skill": "speaking",
+    "cat": "放松解压",
+    "zh": "休闲放松",
+    "en": "chill out",
+    "tip": "偏轻松口语，Part 1 非常自然",
+    "example": "I walk along the river to chill out."
+  },
+  {
+    "id": "sp-rel-7",
+    "skill": "speaking",
+    "cat": "放松解压",
+    "zh": "缓解焦虑",
+    "en": "ease my anxiety",
+    "tip": "ease + 负面情绪（stress/anxiety）",
+    "example": "Comedies help ease my anxiety after study."
+  },
+  {
+    "id": "sp-p3-1",
+    "skill": "speaking",
+    "cat": "倒装与利弊",
+    "zh": "不仅……而且……（倒装加分）",
+    "en": "Not only does + 主语 + 动词 ..., but it also ...",
+    "tip": "Not only 放句首必须部分倒装",
+    "example": "Not only do they kill time, but they also help me focus."
+  },
+  {
+    "id": "sp-p3-2",
+    "skill": "speaking",
+    "cat": "倒装与利弊",
+    "zh": "对……有益",
+    "en": "be beneficial to ...",
+    "tip": "固定介词 to，后接名词或 doing",
+    "example": "Cutting down screen time is beneficial to children."
+  },
+  {
+    "id": "sp-p3-3",
+    "skill": "speaking",
+    "cat": "倒装与利弊",
+    "zh": "有助于、有利于",
+    "en": "be conducive to ...",
+    "tip": "固定介词 to，口语写作双杀高分",
+    "example": "Outdoor activities are conducive to physical health."
+  },
+  {
+    "id": "sp-p3-4",
+    "skill": "speaking",
+    "cat": "倒装与利弊",
+    "zh": "对……有害、不利于",
+    "en": "be detrimental to ...",
+    "tip": "固定介词 to，替代 be bad for",
+    "example": "Uncontrolled online access is detrimental to teenagers."
+  },
+  {
+    "id": "sp-p3-5",
+    "skill": "speaking",
+    "cat": "倒装与利弊",
+    "zh": "对……造成损耗/不良影响",
+    "en": "take a toll on ...",
+    "tip": "固定介词 on，后接名词",
+    "example": "Endless scrolling takes a toll on attention span."
+  },
+  {
+    "id": "sp-p3-6",
+    "skill": "speaking",
+    "cat": "倒装与利弊",
+    "zh": "严重依赖……",
+    "en": "rely heavily on ...",
+    "tip": "副词 heavily 放 rely 后、on 前",
+    "example": "Younger people tend to rely heavily on phones."
+  },
+  {
+    "id": "sp-ph-1",
+    "skill": "speaking",
+    "cat": "地道短语",
+    "zh": "让我有好心情",
+    "en": "put me in a good mood",
+    "tip": "可替换 good 为 better",
+    "example": "Funny videos always put me in a good mood."
+  },
+  {
+    "id": "sp-ph-2",
+    "skill": "speaking",
+    "cat": "地道短语",
+    "zh": "激发我的好奇心",
+    "en": "spark my curiosity",
+    "tip": "后常接 about + 名词",
+    "example": "Those videos sparked my curiosity about space."
+  },
+  {
+    "id": "sp-ph-3",
+    "skill": "speaking",
+    "cat": "地道短语",
+    "zh": "感到自在、放松",
+    "en": "feel at ease",
+    "tip": "at ease 固定搭配",
+    "example": "Loose clothes help me feel at ease."
+  },
+  {
+    "id": "sp-ph-4",
+    "skill": "speaking",
+    "cat": "地道短语",
+    "zh": "暂时忘掉有压力的事",
+    "en": "take my mind off stressful tasks",
+    "tip": "off 后接让你烦心的事",
+    "example": "Upbeat music takes my mind off stressful tasks."
+  },
+  {
+    "id": "sp-ph-5",
+    "skill": "speaking",
+    "cat": "地道短语",
+    "zh": "寒暄、闲聊（不可数）",
+    "en": "small talk",
+    "tip": "注意是不可数名词，不要加 s",
+    "example": "I prefer to avoid uncomfortable small talk."
+  },
+  {
+    "id": "sp-ph-6",
+    "skill": "speaking",
+    "cat": "地道短语",
+    "zh": "善于交际的人",
+    "en": "a people person",
+    "tip": "固定口语名词短语",
+    "example": "I'm not really a people person."
+  },
+  {
+    "id": "sp-ph-7",
+    "skill": "speaking",
+    "cat": "地道短语",
+    "zh": "沉迷玩手机/紧盯屏幕",
+    "en": "be glued to screens",
+    "tip": "非常形象的 7 分口语表达",
+    "example": "Many young people are glued to screens all day."
+  },
+  {
+    "id": "sp-ph-8",
+    "skill": "speaking",
+    "cat": "地道短语",
+    "zh": "减少刷屏时间",
+    "en": "cut down screen time",
+    "tip": "cut down 放动词短语，也可作主语 cutting down",
+    "example": "Cutting down screen time helps students focus."
+  },
+  {
+    "id": "sp-ph-9",
+    "skill": "speaking",
+    "cat": "地道短语",
+    "zh": "和……共度美好时光",
+    "en": "spend quality time with ...",
+    "tip": "常用于家人/朋友话题",
+    "example": "Walking in the park lets me spend quality time with family."
+  },
+  {
+    "id": "wr-env-1",
+    "skill": "writing",
+    "cat": "写作·环境",
+    "zh": "耗尽有限的自然资源",
+    "en": "deplete finite natural resources",
+    "tip": "替换：exhaust / drain; limited / scarce",
+    "example": "Overconsumption can deplete finite natural resources."
+  },
+  {
+    "id": "wr-env-2",
+    "skill": "writing",
+    "cat": "写作·环境",
+    "zh": "产生过多不可降解垃圾",
+    "en": "generate excessive non-biodegradable waste",
+    "tip": "waste 为不可数名词，勿加 s",
+    "example": "Single-use plastics generate excessive non-biodegradable waste."
+  },
+  {
+    "id": "wr-env-3",
+    "skill": "writing",
+    "cat": "写作·环境",
+    "zh": "对生态系统造成不可逆破坏",
+    "en": "inflict irreversible damage on the ecosystem",
+    "tip": "固定介词 inflict ... on；damage 不可数",
+    "example": "Pollution can inflict irreversible damage on the ecosystem."
+  },
+  {
+    "id": "wr-env-4",
+    "skill": "writing",
+    "cat": "写作·环境",
+    "zh": "征收惩罚性税收（推荐）",
+    "en": "levy punitive taxes on ...",
+    "tip": "比 prohibitive taxation 更精准",
+    "example": "Governments can levy punitive taxes on polluting firms."
+  },
+  {
+    "id": "wr-env-5",
+    "skill": "writing",
+    "cat": "写作·环境",
+    "zh": "补贴可再生能源",
+    "en": "subsidize renewable energy",
+    "tip": "替换：financially support clean energy",
+    "example": "The state should subsidize renewable energy."
+  },
+  {
+    "id": "wr-env-6",
+    "skill": "writing",
+    "cat": "写作·环境",
+    "zh": "采取环保的生活方式",
+    "en": "adopt eco-friendly lifestyles",
+    "tip": "adopt 表示采取，勿混 adapt 适应",
+    "example": "Individuals should adopt eco-friendly lifestyles."
+  },
+  {
+    "id": "wr-med-1",
+    "skill": "writing",
+    "cat": "写作·媒体",
+    "zh": "用误导性信息轰炸受众",
+    "en": "bombard audiences with misleading information",
+    "tip": "bombard A with B；information 不可数",
+    "example": "Social media often bombards users with misleading information."
+  },
+  {
+    "id": "wr-med-2",
+    "skill": "writing",
+    "cat": "写作·媒体",
+    "zh": "对琐碎新闻耸人听闻报道",
+    "en": "sensationalize trivial news stories",
+    "tip": "news 不可数，新闻故事用 stories",
+    "example": "Outlets sometimes sensationalize trivial news stories."
+  },
+  {
+    "id": "wr-med-3",
+    "skill": "writing",
+    "cat": "写作·媒体",
+    "zh": "滋生猖獗的消费主义",
+    "en": "breed rampant consumerism",
+    "tip": "替换：fuel unchecked consumerism",
+    "example": "Targeted ads can breed rampant consumerism."
+  },
+  {
+    "id": "wr-med-4",
+    "skill": "writing",
+    "cat": "写作·媒体",
+    "zh": "实施严格的内容监管（推荐）",
+    "en": "enforce strict content regulations",
+    "tip": "虚假广告场景比 censorship 更自然",
+    "example": "Authorities should enforce strict content regulations."
+  },
+  {
+    "id": "wr-med-5",
+    "skill": "writing",
+    "cat": "写作·媒体",
+    "zh": "培养批判性媒介素养",
+    "en": "foster critical media literacy",
+    "tip": "foster 替换 cultivate / develop",
+    "example": "Schools should foster students' critical media literacy."
+  },
+  {
+    "id": "wr-med-6",
+    "skill": "writing",
+    "cat": "写作·媒体",
+    "zh": "抵制欺骗性的广告营销",
+    "en": "boycott deceptive advertising campaigns",
+    "tip": "boycott 后直接加名词宾语",
+    "example": "Consumers can boycott deceptive advertising campaigns."
+  },
+  {
+    "id": "wr-gov-1",
+    "skill": "writing",
+    "cat": "写作·政府",
+    "zh": "错配公共资金",
+    "en": "misallocate public funds",
+    "tip": "替换：misuse / divert state revenue",
+    "example": "Vanity projects may misallocate public funds."
+  },
+  {
+    "id": "wr-gov-2",
+    "skill": "writing",
+    "cat": "写作·政府",
+    "zh": "给公民造成沉重税收负担",
+    "en": "impose a heavy tax burden on citizens",
+    "tip": "impose A on B 固定搭配",
+    "example": "Excessive spending imposes a heavy tax burden on citizens."
+  },
+  {
+    "id": "wr-gov-3",
+    "skill": "writing",
+    "cat": "写作·政府",
+    "zh": "边缘化弱势群体",
+    "en": "marginalize vulnerable populations",
+    "tip": "vulnerable = disadvantaged / low-income",
+    "example": "Ignoring welfare can marginalize vulnerable populations."
+  },
+  {
+    "id": "wr-gov-4",
+    "skill": "writing",
+    "cat": "写作·政府",
+    "zh": "实施严格的监管框架",
+    "en": "implement stringent regulatory frameworks",
+    "tip": "万能监管题骨架",
+    "example": "Governments must implement stringent regulatory frameworks."
+  },
+  {
+    "id": "wr-gov-5",
+    "skill": "writing",
+    "cat": "写作·政府",
+    "zh": "将国家税收分配给基础公共服务",
+    "en": "allocate state revenue to essential public services",
+    "tip": "allocate A to B 固定介词 to",
+    "example": "Leaders should allocate state revenue to essential public services."
+  },
+  {
+    "id": "wr-gov-6",
+    "skill": "writing",
+    "cat": "写作·政府",
+    "zh": "优化社会福利体系",
+    "en": "optimize the social welfare system",
+    "tip": "替换：improve / reform",
+    "example": "Policy reforms can optimize the social welfare system."
+  },
+  {
+    "id": "wr-wrk-1",
+    "skill": "writing",
+    "cat": "写作·工作",
+    "zh": "成为不健康加班文化的受害者",
+    "en": "fall victim to an unhealthy culture of overwork",
+    "tip": "比 hustle culture 更正式稳妥",
+    "example": "Many young staff fall victim to an unhealthy culture of overwork."
+  },
+  {
+    "id": "wr-wrk-2",
+    "skill": "writing",
+    "cat": "写作·工作",
+    "zh": "遭受严重的职业倦怠",
+    "en": "suffer from severe occupational burnout",
+    "tip": "suffer from 固定介词 from",
+    "example": "Long hours cause workers to suffer from severe occupational burnout."
+  },
+  {
+    "id": "wr-wrk-3",
+    "skill": "writing",
+    "cat": "写作·工作",
+    "zh": "模糊工作与生活的界限",
+    "en": "blur the boundary between work and life",
+    "tip": "between A and B 固定搭配",
+    "example": "Overtime blurs the boundary between work and personal life."
+  },
+  {
+    "id": "wr-wrk-4",
+    "skill": "writing",
+    "cat": "写作·工作",
+    "zh": "面临前所未有的职业不安全感",
+    "en": "face unprecedented job insecurity",
+    "tip": "face 后直接加宾语，不加 with",
+    "example": "Automation makes workers face unprecedented job insecurity."
+  },
+  {
+    "id": "wr-wrk-5",
+    "skill": "writing",
+    "cat": "写作·工作",
+    "zh": "采取灵活的远程办公安排",
+    "en": "adopt flexible remote working arrangements",
+    "tip": "考场用 remote working 比 telecommuting 稳",
+    "example": "Companies can adopt flexible remote working arrangements."
+  },
+  {
+    "id": "wr-wrk-6",
+    "skill": "writing",
+    "cat": "写作·工作",
+    "zh": "保证充足的薪酬与福利",
+    "en": "guarantee adequate pay and benefits",
+    "tip": "也可替换 pay 为 compensation / remuneration",
+    "example": "Firms should guarantee adequate pay and benefits."
+  },
+  {
+    "id": "wr-wrk-7",
+    "skill": "writing",
+    "cat": "写作·工作",
+    "zh": "优先考虑员工的心理健康",
+    "en": "prioritize employees' psychological well-being",
+    "tip": "prioritize 后直接加名词宾语",
+    "example": "Employers must prioritize employees' psychological well-being."
+  },
+  {
+    "id": "wr-lnk-1",
+    "skill": "writing",
+    "cat": "写作·衔接",
+    "zh": "主要源自 / 归因于（由果溯因）",
+    "en": "stem from / be largely attributable to",
+    "tip": "后接名词或 doing",
+    "example": "This issue stems from a lack of public awareness."
+  },
+  {
+    "id": "wr-lnk-2",
+    "skill": "writing",
+    "cat": "写作·衔接",
+    "zh": "……，从而导致……（结果状语）",
+    "en": "..., thereby + doing",
+    "tip": "逗号后接动名词，非常地道",
+    "example": "It reduces emissions, thereby protecting the environment."
+  },
+  {
+    "id": "wr-lnk-3",
+    "skill": "writing",
+    "cat": "写作·衔接",
+    "zh": "政府应该……，而学校/企业需要……",
+    "en": "Governments should ..., while schools need to ...",
+    "tip": "双主体平衡方案句",
+    "example": "Governments should regulate ads, while schools need to teach media literacy."
+  },
+  {
+    "id": "wr-lnk-4",
+    "skill": "writing",
+    "cat": "写作·衔接",
+    "zh": "诚然……，然而……（让步转折）",
+    "en": "Admittedly, ... Nevertheless, ...",
+    "tip": "Task 2 让步段黄金起手",
+    "example": "Admittedly, technology is costly. Nevertheless, its benefits are lasting."
+  },
+  {
+    "id": "wr-lnk-5",
+    "skill": "writing",
+    "cat": "写作·衔接",
+    "zh": "只有通过共同努力我们才能……（结尾倒装）",
+    "en": "Only through joint efforts can we ...",
+    "tip": "Only 放句首需部分倒装",
+    "example": "Only through joint efforts can we tackle climate change."
+  }
+]

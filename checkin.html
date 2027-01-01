@@ -3677,6 +3677,20 @@
       outCamBlankCleared = unionStrings(lCbCleared, rCbCleared);
     }
 
+    var lSwReset = Number(l.swFlashResetAt || 0);
+    var rSwReset = Number(r.swFlashResetAt || 0);
+    var lSwMastered = Array.isArray(l.swFlashMastered) ? l.swFlashMastered : [];
+    var rSwMastered = Array.isArray(r.swFlashMastered) ? r.swFlashMastered : [];
+    var outSwFlashResetAt = Math.max(lSwReset, rSwReset);
+    var outSwFlashMastered = [];
+    if (rSwReset > lSwReset) {
+      outSwFlashMastered = unionStrings(rSwMastered, []);
+    } else if (lSwReset > rSwReset) {
+      outSwFlashMastered = unionStrings(lSwMastered, []);
+    } else {
+      outSwFlashMastered = unionStrings(lSwMastered, rSwMastered);
+    }
+
     var lRmReset = Number(l.readingMistakeResetAt || 0);
     var rRmReset = Number(r.readingMistakeResetAt || 0);
     var lRmCleared = Array.isArray(l.readingMistakeCleared) ? l.readingMistakeCleared : [];
@@ -3754,6 +3768,8 @@
       listeningStats: mergeSimpleStats(l.listeningStats, r.listeningStats, rVocabNewer, false),
       camBlankCleared: outCamBlankCleared,
       camBlankResetAt: outCamBlankResetAt,
+      swFlashMastered: outSwFlashMastered,
+      swFlashResetAt: outSwFlashResetAt,
       readingMistakeCleared: outRmCleared,
       readingMistakeResetAt: outRmResetAt,
       paraphraseStats: mergeSimpleStats(l.paraphraseStats, r.paraphraseStats, rVocabNewer, false),
@@ -3882,6 +3898,8 @@
       if (JSON.stringify(a.customVocab || []) !== JSON.stringify(b.customVocab || [])) return true;
       if (JSON.stringify(a.vocabTierOverrides || {}) !== JSON.stringify(b.vocabTierOverrides || {})) return true;
       if (JSON.stringify(a.synPackMastered || {}) !== JSON.stringify(b.synPackMastered || {})) return true;
+      if (JSON.stringify(a.swFlashMastered || []) !== JSON.stringify(b.swFlashMastered || [])) return true;
+      if (Number(a.swFlashResetAt || 0) !== Number(b.swFlashResetAt || 0)) return true;
       return false;
     } catch (e) {
       return true;
