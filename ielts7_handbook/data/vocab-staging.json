@@ -9,20 +9,26 @@
     "listeningL4Node": "JG8OwhwXCi5v6mk3zvacnR8Rnod",
     "listening20261230Node": "Ndb1w5BnHiEl1Tk3f1ec9bqwnkB",
     "readingL4Node": "LfDawyInBiH5k1kjXtocbFBTnrL",
-    "readingSynonymAccumNode": "PncQwUkxSiBVcmkYdYDco5GOnae"
+    "readingSynonymAccumNode": "PncQwUkxSiBVcmkYdYDco5GOnae",
+    "speakingL4Node": "V6DxwAzueiLNnFkkWI4cJg0xnzd",
+    "speakingHubNode": "EBuXwraM6i5Vsxk1CuBcURBInjf",
+    "writingHubNode": "Z0lmwL7vji4isZk4S2ecn0KPnRd"
   },
   "counts": {
     "feishuHighFreqForgotten": 38,
     "listeningNewWords": 58,
     "writingRedVocab": 21,
     "readingNewWords": 32,
+    "speakingNewWords": 14,
+    "speakingPhrases": 32,
     "writingRedVocabNotInApp": 21,
     "listeningNewWordsNotInApp": 54,
     "readingNewWordsNotInApp": 32,
+    "speakingNewWordsNotInApp": 14,
     "writingCollocations": 14,
     "readingSynonymGroups": 8,
     "readingSynonymPairs": 18,
-    "totalStaged": 163
+    "totalStaged": 209
   },
   "feishuHighFreqForgotten": [
     {
@@ -855,7 +861,7 @@
       "meaning": "更加关注"
     }
   ],
-  "updatedAt": "2026-12-30",
+  "updatedAt": "2027-01-01",
   "readingNewWords": [
     {
       "word": "disease",
@@ -1297,6 +1303,378 @@
       "pair": "idea = concept / conception / thought / notion / impression",
       "zh": "观点 / 想法",
       "source": "畅学阅读 L4 课件"
+    }
+  ],
+  "speakingNewWords": [
+    {
+      "word": "unwind",
+      "meaning": "v. 放松，解压（替代 relax）",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "word": "soothing",
+      "meaning": "adj. 治愈的，舒缓的",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "word": "lyrical",
+      "meaning": "adj. 抒情的",
+      "tier": "reading",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "word": "portable",
+      "meaning": "adj. 便携的",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "word": "outfits",
+      "meaning": "n. 穿搭，整套服装",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "word": "astronomy",
+      "meaning": "n. 天文学",
+      "tier": "reading",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "word": "amusing",
+      "meaning": "adj. 有趣的，逗人笑的",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "word": "pastimes",
+      "meaning": "n. 消遣，业余爱好",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "word": "conducive",
+      "meaning": "adj. 有助于的（be conducive to）",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "word": "detrimental",
+      "meaning": "adj. 有害的（be detrimental to）",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "word": "beneficial",
+      "meaning": "adj. 有益的（be beneficial to）",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "word": "eco-friendly",
+      "meaning": "adj. 环保的",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "word": "obsessed",
+      "meaning": "adj. 痴迷的（obsessed with）",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "word": "genuinely",
+      "meaning": "adv. 真心地，真正地",
+      "tier": "active",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    }
+  ],
+  "speakingPhrases": [
+    {
+      "phrase": "put me in a good mood",
+      "meaning": "让我有好心情（黄底）",
+      "module": "喜好类",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "phrase": "spark my curiosity",
+      "meaning": "激发我的好奇心（黄底）",
+      "module": "喜好类",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "phrase": "ideal outlet to release stress",
+      "meaning": "释放压力的绝佳途径（黄底）",
+      "module": "放松解压",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "phrase": "clear my mind",
+      "meaning": "放空思绪（黄底）",
+      "module": "放松解压",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "phrase": "soft lyrical songs",
+      "meaning": "轻柔抒情歌曲（黄底）",
+      "module": "喜好类",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "phrase": "soothing songs",
+      "meaning": "治愈的歌曲（黄底）",
+      "module": "喜好类",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "phrase": "daily ride",
+      "meaning": "日常代步车（黄底）",
+      "module": "喜好类",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "phrase": "avoid being late",
+      "meaning": "避免迟到（黄底）",
+      "module": "I can替换",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "phrase": "stay organized",
+      "meaning": "保持条理清晰（黄底）",
+      "module": "I can替换",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "phrase": "check my makeup",
+      "meaning": "补妆（黄底）",
+      "module": "I can替换",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "phrase": "tidy up my appearance",
+      "meaning": "整理仪容（黄底）",
+      "module": "I can替换",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "phrase": "hang out",
+      "meaning": "外出闲逛（黄底）",
+      "module": "I can替换",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "phrase": "feel at ease",
+      "meaning": "自在、放松（黄底）",
+      "module": "I can替换",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "phrase": "queuing at counters",
+      "meaning": "在柜台排队（黄底）",
+      "module": "选择偏好",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "phrase": "daily necessities",
+      "meaning": "日用品（黄底）",
+      "module": "选择偏好",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "phrase": "delivery services",
+      "meaning": "配送服务（黄底）",
+      "module": "选择偏好",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "phrase": "cheer me up",
+      "meaning": "让我开心起来（黄底）",
+      "module": "选择偏好",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "phrase": "take my mind off stressful tasks",
+      "meaning": "暂时忘掉有压力的事（黄底）",
+      "module": "放松解压",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "phrase": "recharge my batteries",
+      "meaning": "回血、恢复精力",
+      "module": "放松解压",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "phrase": "ease my anxiety",
+      "meaning": "缓解焦虑（红字）",
+      "module": "放松解压",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "phrase": "spend quality time with",
+      "meaning": "和……共度美好时光（红字）",
+      "module": "放松解压",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "phrase": "wait in long lines",
+      "meaning": "排长队（黄底）",
+      "module": "倒装递进",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "phrase": "small talk",
+      "meaning": "寒暄、闲聊（不可数，勿加 s；黄底）",
+      "module": "倒装递进",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "phrase": "people person",
+      "meaning": "善于交际的人（黄底）",
+      "module": "倒装递进",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "phrase": "be glued to screens",
+      "meaning": "紧盯屏幕、沉迷手机（黄底）",
+      "module": "利弊分析",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "phrase": "streaming movies",
+      "meaning": "线上看电影（黄底）",
+      "module": "利弊分析",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "phrase": "rely heavily on",
+      "meaning": "严重依赖（红字）",
+      "module": "利弊分析",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "phrase": "cutting down screen time",
+      "meaning": "减少刷屏时间（黄底）",
+      "module": "利弊分析",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "phrase": "be conducive to",
+      "meaning": "有助于、有利于（红字）",
+      "module": "利弊分析",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "phrase": "be beneficial to",
+      "meaning": "有益于（红字）",
+      "module": "利弊分析",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "phrase": "be detrimental to",
+      "meaning": "对……有害（红字）",
+      "module": "利弊分析",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
+    },
+    {
+      "phrase": "take a toll on",
+      "meaning": "对……造成损耗/不良影响（红字）",
+      "module": "利弊分析",
+      "inApp": false,
+      "addedAt": "2027-01-01",
+      "source": "畅学口语 L4"
     }
   ]
 }
