@@ -1458,6 +1458,23 @@ const htmlTemplate = `<!DOCTYPE html>
     .tag-col { background: var(--cobalt-soft); color: var(--cobalt); border: 1px solid var(--cobalt-bd); }
     .tag-ex { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald-bd); }
     .tag-rel { background: var(--violet-soft); color: var(--violet); border: 1px solid var(--violet-bd); }
+    .tag-use { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald-bd); }
+    .swf-box {
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 8px;
+    }
+    .swf-prompt { font-size: 16px; font-weight: 800; color: var(--ink); margin: 8px 0 10px; line-height: 1.5; }
+    .swf-answer {
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+      margin-top: 8px;
+    }
+    .swf-en { font-size: 17px; font-weight: 900; color: var(--cobalt); line-height: 1.45; }
+    .swf-tip { font-size: 12.5px; color: var(--amber, #b45309); margin-top: 4px; font-weight: 700; }
+    .swf-ex { font-size: 13px; color: var(--ink-2); margin-top: 4px; line-height: 1.5; }
 
     .ex-target {
       color: var(--cobalt);
@@ -4051,6 +4068,21 @@ const htmlTemplate = `<!DOCTYPE html>
       </div>
 
       <div id="vocabDrawersHome">
+      <details class="drawer" id="swFlashDrawer">
+        <summary>
+          <span>⚡ 口语/写作词伙闪卡（已熟 <span id="swFlashProgressText">0/68</span> · 独立不占复习池）</span>
+          <span>点击展开 ▾</span>
+        </summary>
+        <div style="margin-top:10px;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
+            <button type="button" class="chip-btn active" data-swf-skill="all">全部</button>
+            <button type="button" class="chip-btn" data-swf-skill="speaking">🗣️ 口语</button>
+            <button type="button" class="chip-btn" data-swf-skill="writing">✍️ 写作</button>
+            <button type="button" class="btn btn-sm" id="btnSwFlashReset" style="margin-left:auto;">🔄 重置进度</button>
+          </div>
+          <div id="swFlashCardMount" class="swf-box"><span style="color:var(--muted);font-size:13px;">展开后自动加载词伙闪卡...</span></div>
+        </div>
+      </details>
       <details class="drawer" id="notebookDrawer">
         <summary>
           <span>📌 阅读生词本 · 短文生词速览（共 <span id="notebookCount">0</span> 词 · 云端同步）</span>
@@ -4830,6 +4862,7 @@ const htmlTemplate = `<!DOCTYPE html>
     <div class="rr-head">
       <div class="rr-tabs" id="appleRightRailTabs">
         <button type="button" class="rr-tab-btn active" data-rr="notebookDrawer">📌 阅读生词</button>
+        <button type="button" class="rr-tab-btn" data-rr="swFlashDrawer">⚡ 词伙</button>
         <button type="button" class="rr-tab-btn" data-rr="confusedPairsDrawer">🧩 易混</button>
       </div>
       <button type="button" class="rr-toggle-btn" id="btnRightRailToggle" title="收起右侧副栏">▶</button>
@@ -5897,6 +5930,8 @@ const CLIENT_SCRIPT = String.raw`
         dailyReviewRatio: 3,
         dailyNewGoal: 20,
         backlogFlattenedAt: 0,
+        swFlashMastered: [],
+        swFlashResetAt: 0,
         todayGateBypassDate: '',
         sentenceHistory: []
       });
@@ -6548,6 +6583,7 @@ const CLIENT_SCRIPT = String.raw`
         updateKPIs();
         updateScopeCounts();
         renderNotebookDrawer();
+        if (typeof refreshSwFlashUi === 'function') refreshSwFlashUi();
         return added;
       }
 
@@ -6689,6 +6725,7 @@ const CLIENT_SCRIPT = String.raw`
         updateKPIs();
         updateScopeCounts();
         renderNotebookDrawer();
+        if (typeof refreshSwFlashUi === 'function') refreshSwFlashUi();
         return added;
       }
 
@@ -10059,6 +10096,84 @@ const CLIENT_SCRIPT = String.raw`
         });
       }
 
+      const CURATED_WORD_USAGE = {
+        adapt: 'adapt to + n./doing（适应……，勿混 adopt 采取）',
+        adopt: '及物动词：直接加宾语（adopt a policy / eco-friendly lifestyles）',
+        affect: '及物动词：直接加宾语，不加 on（affect health）',
+        allocate: 'allocate A to B（把 A 分配给 B）',
+        associate: 'associate A with B / be associated with（与……相关联）',
+        attribute: 'attribute A to B / be attributable to（归因于）',
+        benefit: 'v. benefit from + n.（受益于）；n. benefit of / to',
+        compel: 'compel sb. to do（强迫某人做某事）',
+        consist: 'consist of + n.（由……组成，无被动语态）',
+        contribute: 'contribute to + n./doing（有助于/导致，to 为介词）',
+        depend: 'depend on + n./doing（取决于/依赖）',
+        devote: 'devote A to + n./doing（把 A 投入到，to 为介词）',
+        engage: 'engage in + n./doing（参与）；engage with（互动）',
+        focus: 'focus on + n./doing（集中于）',
+        impose: 'impose A on B（把 A 强加于/征收于 B）',
+        inflict: 'inflict damage/harm on B（对 B 造成破坏）',
+        interact: 'interact with sb.（与某人互动）',
+        lead: 'lead to + n./doing（导致，to 为介词，不是 to do）',
+        prevent: 'prevent sb. from doing（阻止某人做某事）',
+        rely: 'rely on + n./doing（依赖，副词常放后：rely heavily on）',
+        result: 'result in（导致结果）；result from（源自原因）',
+        suffer: 'suffer from + n.（遭受疾病/困难）',
+        admit: 'admit doing / that...（承认做过某事）',
+        avoid: 'avoid + n./doing（避免做某事，不接 to do）',
+        consider: 'consider doing / consider A as B（考虑做某事）',
+        delay: 'delay + n./doing（推迟做某事）',
+        suggest: 'suggest doing / that sb. (should) do（不接 sb. to do）',
+        available: 'be available to sb. / for sth.（可获得；有空）',
+        aware: 'be aware of + n.（意识到）',
+        capable: 'be capable of + n./doing（有能力做某事）',
+        conducive: 'be conducive to + n./doing（有助于，to 为介词）',
+        detrimental: 'be detrimental to + n./doing（对……有害）',
+        prone: 'be prone to + n./doing（易于/倾向于）',
+        responsible: 'be responsible for + n./doing（对……负责）',
+        sensitive: 'be sensitive to + n.（对……敏感）',
+        suitable: 'be suitable for + n./doing（适合于）',
+        superior: 'be superior to + n.（优于，不用 than）',
+        vulnerable: 'be vulnerable to + n.（易受……伤害）',
+        access: '不可数 [U]：have access to + n.（不加 a/an 和 -s）',
+        advice: '不可数 [U]：a piece of advice（不加 a/an 和 -s）',
+        equipment: '不可数 [U]：不加 a/an 和 -s',
+        evidence: '不可数 [U]：不加 a/an 和 -s',
+        information: '不可数 [U]：不加 a/an 和 -s',
+        progress: '不可数 [U]：make progress in（不加 a/an 和 -s）',
+        accommodation: '不可数 [U]：不加 -s（英式常作不可数）',
+        impact: 'have an impact on + n.（对……有影响）',
+        effect: 'have an effect on + n.（对……有影响）',
+        demand: 'demand for + n.（对……的需求）',
+        lack: 'n. a lack of + n.；v. 直接加宾语（不加 of）',
+        emphasis: 'put emphasis on + n.（重视/强调）',
+        research: '不可数 [U]：research into / on + n.'
+      };
+
+      function deriveWordUsageGuide(w) {
+        if (!w || !w.word) return '';
+        const lk = String(w.word).toLowerCase().trim();
+        if (CURATED_WORD_USAGE[lk]) return CURATED_WORD_USAGE[lk];
+        const rel = String(w.related || '');
+        const pos = String(w.pos || '').toLowerCase();
+        const col = String(w.collocation || '');
+        const tips = [];
+        const safeLk = lk.replace(/[.*+?^()|[\]\\{}]/g, '\\$&');
+        const prepMatch = col.match(new RegExp('\\b' + safeLk + '\\s+(to|on|in|for|of|with|from|at|by|into|about)\\b', 'i'));
+        if (prepMatch) tips.push('常配介词 ' + prepMatch[1].toLowerCase() + '（' + lk + ' ' + prepMatch[1].toLowerCase() + '）');
+        if (/\[U\]/i.test(rel) && !/\[C\]/i.test(rel)) tips.push('不可数名词：不加 a/an 和 -s');
+        else if (/\[C\]/i.test(rel) && !/\[U\]/i.test(rel)) tips.push('可数名词：单数加 a/an，泛指加 -s');
+        if (!tips.length) {
+          if (/\badv\./.test(pos)) tips.push('副词：放实义动词前、be/助动词后，或句首修饰整句');
+          else if (/\badj\./.test(pos)) tips.push('形容词：放名词前作定语，或 be/become 后作表语');
+          else if (/\bv\./.test(pos)) {
+            if (/\[VN\]|\[V n\]/i.test(rel)) tips.push('及物动词：直接加宾语（不乱加介词）');
+            else tips.push('动词：放主语后作谓语，注意第三人称单数与时态');
+          } else if (/\bn\./.test(pos)) tips.push('名词：可作主语或宾语，注意单复数与冠词 a/an/the');
+        }
+        return tips.join('；');
+      }
+
       function buildWordDetailExtraHtml(w) {
         if (!w) return '';
         const seen = new Set();
@@ -10144,8 +10259,10 @@ const CLIENT_SCRIPT = String.raw`
             '</div>'
           : '';
 
+        const useLine = deriveWordUsageGuide(w);
         const detailLinesHtml =
           (w.mnemonic ? '<div class="det-line"><span class="det-tag tag-mem">💡 记忆法</span><span>' + esc(w.mnemonic) + '</span></div>' : '') +
+          (useLine ? '<div class="det-line"><span class="det-tag tag-use">🧭 怎么用</span><span>' + esc(useLine) + '</span></div>' : '') +
           (w.collocation ? '<div class="det-line"><span class="det-tag tag-col">🔗 雅思搭配</span><span><strong>' + esc(w.collocation) + '</strong>' + (w.collocationTrans ? '（' + esc(w.collocationTrans) + '）' : '') + '</span></div>' : '') +
           (w.example_en ? '<div class="det-line"><span class="det-tag tag-ex">📝 例句</span><div><div>' + exEnHtml + ' <button type="button" class="audio-btn btn-sm" id="btnExSpeak" data-speak="' + esc(w.example_en) + '" style="min-height:28px;padding:2px 8px;font-size:12px;">🔊</button></div><div style="color:var(--muted);font-size:13px;">' + esc(w.example_zh) + '</div></div></div>' : '') +
           (w.related ? '<div class="det-line"><span class="det-tag tag-rel">🔀 关联对比</span><span>' + esc(w.related) + '</span></div>' : '') +
@@ -10161,8 +10278,10 @@ const CLIENT_SCRIPT = String.raw`
           let synColInner = '';
           if (synEntry) {
             const sExHtml = synEntry.example_en ? highlightExampleTarget(synEntry.example_en, synEntry.word) : '';
+            const sUseLine = deriveWordUsageGuide(synEntry);
             const sLines =
               (synEntry.mnemonic ? '<div class="det-line"><span class="det-tag tag-mem">💡 记忆法</span><span>' + esc(synEntry.mnemonic) + '</span></div>' : '') +
+              (sUseLine ? '<div class="det-line"><span class="det-tag tag-use">🧭 怎么用</span><span>' + esc(sUseLine) + '</span></div>' : '') +
               (synEntry.collocation ? '<div class="det-line"><span class="det-tag tag-col">🔗 雅思搭配</span><span><strong>' + esc(synEntry.collocation) + '</strong>' + (synEntry.collocationTrans ? '（' + esc(synEntry.collocationTrans) + '）' : '') + '</span></div>' : '') +
               (synEntry.example_en ? '<div class="det-line"><span class="det-tag tag-ex">📝 例句</span><div><div>' + sExHtml + ' <button type="button" class="audio-btn btn-sm" data-speak="' + esc(synEntry.example_en) + '" style="min-height:28px;padding:2px 8px;font-size:12px;">🔊</button></div><div style="color:var(--muted);font-size:13px;">' + esc(synEntry.example_zh) + '</div></div></div>' : '') +
               (synEntry.related ? '<div class="det-line"><span class="det-tag tag-rel">🔀 关联对比</span><span>' + esc(synEntry.related) + '</span></div>' : '') +
@@ -10353,6 +10472,7 @@ const CLIENT_SCRIPT = String.raw`
             }
             const tSt = getWordStatus(tw);
             slot.setAttribute('data-open-id', antId);
+            const tUse = deriveWordUsageGuide(tw);
             slot.innerHTML =
               '<div class="ant-inline-head">' +
                 '<strong style="font-size:15px;color:var(--cobalt);">' + esc(tw.word) + '</strong>' +
@@ -10362,6 +10482,7 @@ const CLIENT_SCRIPT = String.raw`
                 '<button type="button" class="btn btn-sm" data-ant-queue="' + esc(tw.id) + '" style="min-height:24px;padding:1px 8px;font-size:12px;margin-left:auto;">🎯 插队练</button>' +
               '</div>' +
               '<div style="margin-bottom:4px;">' + formatMeaningHtml(esc(tw.meaning || '')) + '</div>' +
+              (tUse ? '<div style="font-size:12.5px;color:var(--emerald);font-weight:700;">🧭 ' + esc(tUse) + '</div>' : '') +
               (tw.mnemonic ? '<div style="font-size:12.5px;color:var(--ink-2);">💡 ' + esc(tw.mnemonic) + '</div>' : '') +
               (tw.collocation ? '<div style="font-size:12.5px;color:var(--cobalt);font-weight:700;">🔗 ' + esc(tw.collocation) + (tw.collocationTrans ? '（' + esc(tw.collocationTrans) + '）' : '') + '</div>' : '') +
               (tw.example ? '<div style="font-size:12.5px;color:var(--ink-2);margin-top:3px;">📝 ' + esc(tw.example) + (tw.exampleTrans ? '<br>' + esc(tw.exampleTrans) : '') + '</div>' : '');
@@ -12001,7 +12122,8 @@ const CLIENT_SCRIPT = String.raw`
           return;
         }
         const extraRecogHtml = buildWordDetailExtraHtml(w);
-        const hasDetailLines = Boolean(w.mnemonic || w.collocation || w.example_en || w.related || extraRecogHtml);
+        const recogUseLine = deriveWordUsageGuide(w);
+        const hasDetailLines = Boolean(w.mnemonic || recogUseLine || w.collocation || w.example_en || w.related || extraRecogHtml);
         const st = getGroupProgressStats();
         const curNum = Math.min(st.activeTotal, st.recogDone + 1);
 
@@ -12040,6 +12162,7 @@ const CLIENT_SCRIPT = String.raw`
                     (hasDetailLines
                       ? '<div class="word-detail-divider"></div><div class="word-detail-body">' +
                           (w.mnemonic ? '<div class="det-line"><span class="det-tag tag-mem">💡 记忆法</span><span>' + esc(w.mnemonic) + '</span></div>' : '') +
+                          (recogUseLine ? '<div class="det-line"><span class="det-tag tag-use">🧭 怎么用</span><span>' + esc(recogUseLine) + '</span></div>' : '') +
                           (w.collocation ? '<div class="det-line"><span class="det-tag tag-col">🔗 雅思搭配</span><span><strong>' + esc(w.collocation) + '</strong>' + (w.collocationTrans ? '（' + esc(w.collocationTrans) + '）' : '') + '</span></div>' : '') +
                           (w.example_en ? '<div class="det-line"><span class="det-tag tag-ex">📝 例句</span><div><div>' + highlightExampleTarget(w.example_en, w.word) + '</div><div style="color:var(--muted);font-size:13px;">' + esc(w.example_zh) + '</div></div></div>' : '') +
                           (w.related ? '<div class="det-line"><span class="det-tag tag-rel">🔀 关联对比</span><span>' + esc(w.related) + '</span></div>' : '') +
@@ -12796,6 +12919,7 @@ const CLIENT_SCRIPT = String.raw`
                     ((w.mnemonic || w.collocation || w.example_en)
                       ? '<div class="word-detail-divider"></div><div class="word-detail-body">' +
                           (w.mnemonic ? '<div class="det-line"><span class="det-tag tag-mem">💡 记忆法</span><span>' + esc(w.mnemonic) + '</span></div>' : '') +
+                          (recogUseLine ? '<div class="det-line"><span class="det-tag tag-use">🧭 怎么用</span><span>' + esc(recogUseLine) + '</span></div>' : '') +
                           (w.collocation ? '<div class="det-line"><span class="det-tag tag-col">🔗 搭配</span><span><strong>' + esc(w.collocation) + '</strong>' + (w.collocationTrans ? '（' + esc(w.collocationTrans) + '）' : '') + '</span></div>' : '') +
                           (w.example_en ? '<div class="det-line"><span class="det-tag tag-ex">📝 例句</span><div><div>' + highlightExampleTarget(w.example_en, w.word) + '</div><div style="color:var(--muted);font-size:13px;">' + esc(w.example_zh) + '</div></div></div>' : '') +
                         '</div>'
@@ -13587,6 +13711,150 @@ const CLIENT_SCRIPT = String.raw`
         listEl.innerHTML = customHtml + coreHtml;
       }
 
+      // ===== Standalone Speaking/Writing Phrase Flashcards (isolated from 969-word SRS deck) =====
+      let swFlashData = null;
+      let swFlashSkill = 'all';
+      let swFlashQueue = [];
+      let swFlashRevealed = false;
+      let swFlashLoading = false;
+
+      function getSwFlashMasteredSet() {
+        if (!Array.isArray(appState.swFlashMastered)) appState.swFlashMastered = [];
+        return new Set(appState.swFlashMastered);
+      }
+
+      function rebuildSwFlashQueue() {
+        if (!Array.isArray(swFlashData)) return;
+        const mSet = getSwFlashMasteredSet();
+        swFlashQueue = swFlashData
+          .filter(c => (swFlashSkill === 'all' || c.skill === swFlashSkill) && !mSet.has(c.id))
+          .map(c => c.id);
+        swFlashRevealed = false;
+      }
+
+      function refreshSwFlashUi() {
+        const progEl = document.getElementById('swFlashProgressText');
+        const mount = document.getElementById('swFlashCardMount');
+        if (!Array.isArray(swFlashData)) {
+          if (progEl) progEl.textContent = (getSwFlashMasteredSet().size) + '/68';
+          return;
+        }
+        const scoped = swFlashData.filter(c => swFlashSkill === 'all' || c.skill === swFlashSkill);
+        const mSet = getSwFlashMasteredSet();
+        const doneCnt = scoped.filter(c => mSet.has(c.id)).length;
+        if (progEl) progEl.textContent = mSet.size + '/' + swFlashData.length;
+        if (!mount) return;
+        const validSet = new Set(scoped.map(c => c.id));
+        swFlashQueue = swFlashQueue.filter(id => validSet.has(id) && !mSet.has(id));
+        if (!swFlashQueue.length) {
+          mount.innerHTML =
+            '<div style="text-align:center;padding:10px 4px;">' +
+              '<div style="font-weight:900;color:var(--emerald);font-size:15px;">🎉 当前分类 ' + doneCnt + '/' + scoped.length + ' 条词伙已全部熟记！</div>' +
+              '<div style="font-size:12.5px;color:var(--muted);margin-top:4px;">可切换其他分类或点右上角「重置进度」再来一轮。</div>' +
+            '</div>';
+          return;
+        }
+        const card = swFlashData.find(c => c.id === swFlashQueue[0]);
+        if (!card) return;
+        mount.innerHTML =
+          '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+            '<span class="date-badge">' + (card.skill === 'speaking' ? '🗣️ 口语' : '✍️ 写作') + ' · ' + esc(card.cat) + '</span>' +
+            '<span style="margin-left:auto;font-size:12px;color:var(--muted);font-weight:700;">已熟 ' + doneCnt + '/' + scoped.length + ' · 余 ' + swFlashQueue.length + '</span>' +
+          '</div>' +
+          '<div class="swf-prompt">' + esc(card.zh) + '</div>' +
+          (!swFlashRevealed
+            ? '<button type="button" class="btn btn-primary btn-sm" id="btnSwfReveal">👀 看英文表达</button>'
+            : '<div class="swf-answer">' +
+                '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+                  '<span class="swf-en">' + esc(card.en) + '</span>' +
+                  '<button type="button" class="audio-btn btn-sm" data-speak="' + esc(card.en) + '" style="min-height:26px;padding:2px 8px;font-size:12px;">🔊 朗读</button>' +
+                '</div>' +
+                (card.tip ? '<div class="swf-tip">💡 ' + esc(card.tip) + '</div>' : '') +
+                (card.example ? '<div class="swf-ex">📝 ' + esc(card.example) + '</div>' : '') +
+                '<div class="btn-row" style="margin-top:10px;">' +
+                  '<button type="button" class="btn btn-success btn-sm" id="btnSwfKnow">✅ 熟了</button>' +
+                  '<button type="button" class="btn btn-danger btn-sm" id="btnSwfMiss">🔄 还没熟（随机回炉）</button>' +
+                '</div>' +
+              '</div>');
+        const revBtn = document.getElementById('btnSwfReveal');
+        if (revBtn) {
+          revBtn.addEventListener('click', () => {
+            swFlashRevealed = true;
+            refreshSwFlashUi();
+            if (card.en && typeof playEnglishAudio === 'function') {
+              playEnglishAudio(card.en.replace(/\.\.\./g, '').trim(), { repeat: 1 });
+            }
+          });
+        }
+        const knowBtn = document.getElementById('btnSwfKnow');
+        if (knowBtn) {
+          knowBtn.addEventListener('click', () => {
+            if (!Array.isArray(appState.swFlashMastered)) appState.swFlashMastered = [];
+            if (!appState.swFlashMastered.includes(card.id)) appState.swFlashMastered.push(card.id);
+            swFlashQueue = swFlashQueue.filter(id => id !== card.id);
+            swFlashRevealed = false;
+            markDirtyAndSync();
+            refreshSwFlashUi();
+          });
+        }
+        const missBtn = document.getElementById('btnSwfMiss');
+        if (missBtn) {
+          missBtn.addEventListener('click', () => {
+            swFlashQueue = swFlashQueue.filter(id => id !== card.id);
+            const win = 4 + Math.floor(Math.random() * 6); // 4-9 items later
+            const insertAt = Math.min(swFlashQueue.length, win);
+            swFlashQueue.splice(insertAt, 0, card.id);
+            swFlashRevealed = false;
+            refreshSwFlashUi();
+          });
+        }
+      }
+
+      function ensureSwFlashLoaded() {
+        if (Array.isArray(swFlashData)) { refreshSwFlashUi(); return; }
+        if (swFlashLoading) return;
+        swFlashLoading = true;
+        fetch('./data/sw-flashcards.json')
+          .then(r => r.json())
+          .then(list => {
+            swFlashData = Array.isArray(list) ? list : [];
+            rebuildSwFlashQueue();
+            refreshSwFlashUi();
+          })
+          .catch(() => {
+            const mount = document.getElementById('swFlashCardMount');
+            if (mount) mount.innerHTML = '<span style="color:var(--crimson);font-size:13px;">暂未加载到词伙数据，请联网刷新后重试。</span>';
+          })
+          .finally(() => { swFlashLoading = false; });
+      }
+
+      const swFlashDrawerEl = document.getElementById('swFlashDrawer');
+      if (swFlashDrawerEl) {
+        swFlashDrawerEl.addEventListener('toggle', e => {
+          if (e.target.open) ensureSwFlashLoaded();
+        });
+      }
+      document.querySelectorAll('[data-swf-skill]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          swFlashSkill = btn.getAttribute('data-swf-skill') || 'all';
+          document.querySelectorAll('[data-swf-skill]').forEach(b => b.classList.toggle('active', b === btn));
+          rebuildSwFlashQueue();
+          refreshSwFlashUi();
+        });
+      });
+      const swResetBtn = document.getElementById('btnSwFlashReset');
+      if (swResetBtn) {
+        swResetBtn.addEventListener('click', () => {
+          if (!confirm('重置口语/写作词伙闪卡的已熟记录吗？')) return;
+          appState.swFlashMastered = [];
+          appState.swFlashResetAt = Date.now();
+          rebuildSwFlashQueue();
+          markDirtyAndSync();
+          refreshSwFlashUi();
+          showToast('🔄 已重置词伙闪卡进度');
+        });
+      }
+
       const notebookDrawer = document.getElementById('notebookDrawer');
       if (notebookDrawer) {
         notebookDrawer.addEventListener('toggle', e => {
@@ -13666,6 +13934,7 @@ const CLIENT_SCRIPT = String.raw`
         markDirtyAndSync();
         updateKPIs();
         renderNotebookDrawer();
+        if (typeof refreshSwFlashUi === 'function') refreshSwFlashUi();
         showToast('🚨 已将生词本 ' + ids.length + ' 词设为 ☆重灾区（新增标记 ' + changed + ' 词）');
       });
       document.getElementById('btnCopyNotebook').addEventListener('click', () => {
@@ -13686,6 +13955,7 @@ const CLIENT_SCRIPT = String.raw`
         appState.customNotebook = [];
         markDirtyAndSync();
         renderNotebookDrawer();
+        if (typeof refreshSwFlashUi === 'function') refreshSwFlashUi();
         showToast('🧹 已清空生词本');
       });
 
@@ -19483,6 +19753,7 @@ const CLIENT_SCRIPT = String.raw`
         updateKPIs();
         updateScopeCounts();
         renderNotebookDrawer();
+        if (typeof refreshSwFlashUi === 'function') refreshSwFlashUi();
         renderConfusedPairsDrawer();
         renderSentenceHistory();
         renderBtUpgradeDrawer();
@@ -19967,6 +20238,7 @@ const CLIENT_SCRIPT = String.raw`
             });
             if (activeTab === 'vocabLookupDrawer') renderLookupList();
             else if (activeTab === 'notebookDrawer') renderNotebookDrawer();
+            else if (activeTab === 'swFlashDrawer') ensureSwFlashLoaded();
             else if (activeTab === 'confusedPairsDrawer') renderConfusedPairsDrawer();
           } else {
             drawers.forEach(d => {

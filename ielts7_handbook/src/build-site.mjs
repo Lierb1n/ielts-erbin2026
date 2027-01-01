@@ -1583,6 +1583,7 @@ const CORE_ASSETS = [
   './data/synonym-dict.json',
   './data/simon-intensive.json',
   './data/cam-listening.json',
+  './data/sw-flashcards.json',
   './manifest.json',
   './favicon.png',
   './apple-touch-icon.png',
@@ -1704,6 +1705,7 @@ const synonymPacksBuf = fs.readFileSync(path.join(ROOT, 'data', 'synonym-packs.j
 const synonymDictBuf = fs.readFileSync(path.join(ROOT, 'data', 'synonym-dict.json'));
 const simonIntensiveBuf = fs.readFileSync(path.join(ROOT, 'data', 'simon-intensive.json'));
 const camListeningBuf = fs.readFileSync(path.join(ROOT, 'data', 'cam-listening.json'));
+const swFlashcardsBuf = fs.readFileSync(path.join(ROOT, 'data', 'sw-flashcards.json'));
 const listeningMistakesPath = path.join(ROOT, 'data', 'listening-mistake-drills.json');
 const listeningMistakesBuf = fs.existsSync(listeningMistakesPath)
   ? fs.readFileSync(listeningMistakesPath)
@@ -1727,6 +1729,7 @@ const coreFiles = [
   { name: 'data/synonym-dict.json', data: synonymDictBuf },
   { name: 'data/simon-intensive.json', data: simonIntensiveBuf },
   { name: 'data/cam-listening.json', data: camListeningBuf },
+  { name: 'data/sw-flashcards.json', data: swFlashcardsBuf },
   { name: 'data/listening-mistake-drills.json', data: listeningMistakesBuf },
   { name: 'data/reading-mistake-drills.json', data: readingMistakesBuf },
   { name: 'manifest.json', data: Buffer.from(MANIFEST_JSON, 'utf8') },
