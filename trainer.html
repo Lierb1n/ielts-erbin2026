@@ -3212,6 +3212,61 @@
       .due-fday { padding: 10px 8px; }
       .due-fday-cnt { font-size: 16.5px; }
     }
+    .ant-link-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 0;
+      color: var(--cobalt);
+      font-weight: 800;
+      font-size: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(30, 64, 175, 0.35);
+      cursor: pointer;
+    }
+    .ant-link-btn:hover { text-decoration-color: var(--cobalt); }
+    .ant-inline-card {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--cobalt-bd);
+      background: var(--cobalt-soft);
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .ant-inline-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .flatten-cap-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .flatten-preview-box {
+      border: 1px solid var(--border);
+      background: var(--surface, #f8fafc);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .flatten-preview-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .fp-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink-2);
+    }
+    .fp-chip.is-zero { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+    .fp-chip.is-mid { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
+    .fp-chip.is-full { background: #fffbeb; border-color: #fde68a; color: #b45309; }
     .forecast-strip-wrap { margin: 0 0 8px; }
     .forecast-strip-bar {
       display: flex;
@@ -3462,8 +3517,11 @@
         border-radius: 8px;
         white-space: nowrap;
       }
-      .daily-plan-bar { padding: 6px 10px; margin-bottom: 6px; gap: 6px; }
-      .dp-stats { gap: 6px; font-size: 12px; }
+      .daily-plan-bar { flex-wrap: wrap; padding: 6px 10px; margin-bottom: 6px; gap: 6px; }
+      .dp-stats { flex: 1 1 auto; min-width: 0; gap: 6px; font-size: 12px; flex-wrap: wrap; }
+      .dp-actions { flex-wrap: wrap; gap: 6px; margin-left: auto; }
+      .dp-actions:has(#btnDpAdvanceDue) { flex: 1 1 100%; justify-content: space-between; margin-left: 0; }
+      #btnDpAdvanceDue { width: 100%; justify-content: center; padding: 6px 10px; font-size: 12.5px; }
       .dp-pill { padding: 2px 8px; font-size: 12px; white-space: nowrap; }
       .dp-progress-track { width: 44px; }
       #btnDpGoDue { display: none; }
@@ -4338,7 +4396,7 @@
               <button type="button" class="sync-btn primary" id="btnExportJson">💾 导出进度文件</button>
               <button type="button" class="sync-btn" id="btnImportJson">📥 导入进度文件</button>
               <button type="button" class="sync-btn" id="btnCopySync">📋 复制进度给反重力</button>
-              <button type="button" class="sync-btn" id="btnFlattenBacklog">🗓️ 展平积压欠账 (120词/天)</button>
+              <button type="button" class="sync-btn" id="btnFlattenBacklog">🗓️ 展平未来排期...</button>
               <button type="button" class="sync-btn" id="btnUndoFlatten" style="display:none;">↩️ 撤回上次展平</button>
               <button type="button" class="sync-btn" id="btnBackupCheckUpdate">🔄 检查更新</button>
             </div>
@@ -5214,6 +5272,30 @@
         <button type="button" class="btn" id="btnCloudGenKey">🎲 生成私人口令</button>
         <button type="button" class="btn" id="btnCloudCopyLink">🔗 复制三端绑定链接</button>
         <button type="button" class="btn" id="btnCloudDisconnect">🔌 仅本地保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Flatten Backlog Preview Modal -->
+  <div class="modal-backdrop" id="flattenModal" hidden>
+    <div class="modal-card">
+      <h3>🗓️ 自定义展平未来排期</h3>
+      <p style="margin:0 0 10px;font-size:13px;color:var(--muted);">绝不把未来词拉回今天；按优先级（重灾 → 遗忘 → 已掌握）重新均摊，不改遗忘曲线等级，且当天可撤回。</p>
+      <div class="flatten-cap-chips" id="flattenCapChips">
+        <button type="button" class="chip-btn" data-fcap="80">80 词/天</button>
+        <button type="button" class="chip-btn" data-fcap="100">100 词/天</button>
+        <button type="button" class="chip-btn" data-fcap="120">120 词/天</button>
+        <button type="button" class="chip-btn" data-fcap="150">150 词/天</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;">
+        <label for="flattenCapInput" style="font-size:12.5px;font-weight:800;color:var(--ink-2);white-space:nowrap;">每日上限：</label>
+        <input type="number" id="flattenCapInput" class="answer-input" min="30" max="300" step="10" style="width:110px;min-height:36px;padding:4px 10px;" />
+        <span style="font-size:12.5px;color:var(--muted);">词/天（30–300）</span>
+      </div>
+      <div class="flatten-preview-box" id="flattenPreviewBox"></div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="btnFlattenConfirm">✅ 确认展平</button>
+        <button type="button" class="btn" id="btnFlattenCancel">取消</button>
       </div>
     </div>
   </div>
@@ -11599,18 +11681,18 @@
         const pushTerm = (rawTerm) => {
           const cleaned = String(rawTerm || '').trim().toLowerCase();
           if (!cleaned) return;
-          const candidates = [cleaned, cleaned.replace(/\\s+to$/i, '').trim()].filter(Boolean);
+          const candidates = [cleaned, cleaned.replace(/\s+to$/i, '').trim()].filter(Boolean);
           for (const c of candidates) {
             const target = wordByLower.get(c);
             if (target && target.word.toLowerCase() !== w.word.toLowerCase() && !seen.has(target.word.toLowerCase())) {
               seen.add(target.word.toLowerCase());
-              antonyms.push({ word: target.word, ipa: target.ipa || '', meaning: target.meaning || '', speechText: target.speechText || target.word });
+              antonyms.push({ targetId: target.id, word: target.word, ipa: target.ipa || '', meaning: target.meaning || '', speechText: target.speechText || target.word });
               return;
             }
           }
           if (!seen.has(cleaned) && cleaned !== w.word.toLowerCase()) {
             seen.add(cleaned);
-            antonyms.push({ word: String(rawTerm).trim(), ipa: '', meaning: '', speechText: String(rawTerm).trim() });
+            antonyms.push({ targetId: '', word: String(rawTerm).trim(), ipa: '', meaning: '', speechText: String(rawTerm).trim() });
           }
         };
         if (w.relations && Array.isArray(w.relations.antonyms)) {
@@ -11619,25 +11701,35 @@
         if (w.related) {
           const m = String(w.related).match(/反义[：:]([^；;｜|]+)/);
           if (m && m[1]) {
-            for (const part of m[1].split(/[\\/／,，、]/)) {
-              const t = part.replace(/（[^）]*）/g, '').replace(/\\([^)]*\\)/g, '').trim();
-              if (t && /^[a-zA-Z][a-zA-Z\\s'-]*$/.test(t)) pushTerm(t);
+            for (const part of m[1].split(/[\/／,，、]/)) {
+              const t = part.replace(/（[^）]*）/g, '').replace(/\([^)]*\)/g, '').trim();
+              if (t && /^[a-zA-Z][a-zA-Z\s'-]*$/.test(t)) pushTerm(t);
             }
           }
         }
         const antonymHtml = antonyms.length
-          ? '<div class="det-line"><span class="det-tag tag-rel">🔄 反义词</span><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">' +
-              antonyms.map(ant =>
-                '<span style="display:inline-flex;align-items:center;gap:5px;">' +
-                  '<strong style="color:var(--cobalt);">' + esc(ant.word) + '</strong>' +
-                  (ant.ipa ? '<span style="color:var(--muted);font-size:12.5px;">' + esc(ant.ipa) + '</span>' : '') +
-                  (ant.meaning ? '<span style="color:var(--ink-2);font-size:13px;">（' + esc(ant.meaning) + '）</span>' : '') +
-                  '<button type="button" class="audio-btn btn-sm" data-speak="' + esc(ant.speechText) + '" data-speak-repeat="1" style="min-height:24px;padding:1px 7px;font-size:12px;">🔊</button>' +
-                '</span>'
-              ).join('') +
-            '</div></div>'
+          ? '<div class="det-line" style="flex-direction:column;align-items:stretch;gap:4px;">' +
+              '<div style="display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;">' +
+                '<span class="det-tag tag-rel">🔄 反义词</span>' +
+                '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">' +
+                  antonyms.map(ant => {
+                    const aSlug = encodeURIComponent(String(ant.word || '').toLowerCase().replace(/\s+/g, '-'));
+                    const linkEl = ant.targetId
+                      ? '<button type="button" class="ant-link-btn" data-ant-id="' + esc(ant.targetId) + '" title="点击展开完整词卡">' + esc(ant.word) + ' ↗</button>'
+                      : '<a href="https://dictionary.cambridge.org/dictionary/english-chinese-simplified/' + aSlug + '" target="_blank" rel="noopener" class="ant-link-btn" title="在剑桥词典查看">' + esc(ant.word) + ' ↗</a>';
+                    return '<span style="display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;">' +
+                      linkEl +
+                      (ant.ipa ? '<span style="color:var(--muted);font-size:12.5px;">' + esc(ant.ipa) + '</span>' : '') +
+                      (ant.meaning ? '<span style="color:var(--ink-2);font-size:13px;">（' + esc(ant.meaning) + '）</span>' : '') +
+                      '<button type="button" class="audio-btn btn-sm" data-speak="' + esc(ant.speechText) + '" data-speak-repeat="1" style="min-height:24px;padding:1px 7px;font-size:12px;">🔊</button>' +
+                    '</span>';
+                  }).join('') +
+                '</div>' +
+              '</div>' +
+              '<div class="ant-inline-card hidden" id="antInlineCardSlot"></div>' +
+            '</div>'
           : '';
-        const slug = encodeURIComponent(String(w.word || '').toLowerCase().replace(/\\s+/g, '-'));
+        const slug = encodeURIComponent(String(w.word || '').toLowerCase().replace(/\s+/g, '-'));
         const dictHtml =
           '<div class="det-line"><span class="det-tag tag-rel">📖 权威词典</span><span style="display:inline-flex;gap:12px;flex-wrap:wrap;font-size:12.5px;font-weight:700;">' +
             '<a href="https://www.collinsdictionary.com/dictionary/english/' + slug + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">柯林斯 ↗</a>' +
@@ -11862,6 +11954,48 @@
         }
 
         bindExplainCardHandlers(box);
+        box.querySelectorAll('[data-ant-id]').forEach(btn => {
+          btn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            const antId = btn.getAttribute('data-ant-id');
+            const slot = box.querySelector('#antInlineCardSlot');
+            const tw = wordById.get(antId);
+            if (!slot || !tw) return;
+            if (!slot.classList.contains('hidden') && slot.getAttribute('data-open-id') === antId) {
+              slot.classList.add('hidden');
+              slot.removeAttribute('data-open-id');
+              return;
+            }
+            const tSt = getWordStatus(tw);
+            slot.setAttribute('data-open-id', antId);
+            slot.innerHTML =
+              '<div class="ant-inline-head">' +
+                '<strong style="font-size:15px;color:var(--cobalt);">' + esc(tw.word) + '</strong>' +
+                (tw.ipa ? '<span style="color:var(--muted);font-size:12.5px;">' + esc(tw.ipa) + '</span>' : '') +
+                '<span class="date-badge">' + esc(STATUS_LABELS[tSt] || tSt) + '</span>' +
+                '<button type="button" class="audio-btn btn-sm" data-speak="' + esc(tw.speechText || tw.word) + '" style="min-height:24px;padding:1px 8px;font-size:12px;">🔊 朗读</button>' +
+                '<button type="button" class="btn btn-sm" data-ant-queue="' + esc(tw.id) + '" style="min-height:24px;padding:1px 8px;font-size:12px;margin-left:auto;">🎯 插队练</button>' +
+              '</div>' +
+              '<div style="margin-bottom:4px;">' + formatMeaningHtml(esc(tw.meaning || '')) + '</div>' +
+              (tw.mnemonic ? '<div style="font-size:12.5px;color:var(--ink-2);">💡 ' + esc(tw.mnemonic) + '</div>' : '') +
+              (tw.collocation ? '<div style="font-size:12.5px;color:var(--cobalt);font-weight:700;">🔗 ' + esc(tw.collocation) + (tw.collocationTrans ? '（' + esc(tw.collocationTrans) + '）' : '') + '</div>' : '') +
+              (tw.example ? '<div style="font-size:12.5px;color:var(--ink-2);margin-top:3px;">📝 ' + esc(tw.example) + (tw.exampleTrans ? '<br>' + esc(tw.exampleTrans) : '') + '</div>' : '');
+            slot.classList.remove('hidden');
+            const qBtn = slot.querySelector('[data-ant-queue]');
+            if (qBtn) {
+              qBtn.addEventListener('click', (e2) => {
+                e2.stopPropagation();
+                const ds = getDueSession();
+                if (!Array.isArray(ds.queue)) ds.queue = [];
+                ds.queue = [tw.id, ...ds.queue.filter(id => id !== tw.id)];
+                ds.totalTarget = (ds.passedIds || []).length + ds.queue.length;
+                ds.updatedAt = Date.now();
+                markDirtyAndSync();
+                showToast('🎯 已将「' + tw.word + '」插到队首，下一题就练它！');
+              });
+            }
+          });
+        });
         if (autoSpeakVocab && w && w.speechText) {
           playEnglishAudio(w.speechText, { repeat: 1, btn: document.getElementById('btnRevealSpeak'), isAuto: true });
         }
@@ -16042,27 +16176,20 @@
       });
 
       const FLATTEN_UNDO_KEY = 'ielts_flatten_undo_v1';
+      const FLATTEN_CAP_KEY = 'ielts_flatten_cap_v1';
 
-      function loadFlattenUndo() {
+      function getSavedFlattenCap() {
         try {
-          const raw = localStorage.getItem(FLATTEN_UNDO_KEY);
-          if (!raw) return null;
-          const obj = JSON.parse(raw);
-          if (!obj || obj.date !== getTodayKey() || !obj.items || typeof obj.items !== 'object') return null;
-          return obj;
+          const n = Number(localStorage.getItem(FLATTEN_CAP_KEY) || 100);
+          return (n >= 30 && n <= 300) ? Math.round(n) : 100;
         } catch (e) {
-          return null;
+          return 100;
         }
       }
 
-      function refreshUndoFlattenBtn() {
-        const btn = document.getElementById('btnUndoFlatten');
-        if (!btn) return;
-        btn.style.display = loadFlattenUndo() ? '' : 'none';
-      }
-
-      function flattenOverdueBacklog(perDay = 120, silent = false) {
+      function computeFlattenPlan(perDay = 100) {
         ensureTodayCounters();
+        const cap = Math.max(30, Math.min(300, Math.round(Number(perDay) || 100)));
         const now = Date.now();
         const todayStartMs = getTodayStartMs(now);
         const todayEndMs = todayStartMs + DAY_MS;
@@ -16070,7 +16197,7 @@
         const todayNewSet = new Set(appState.todayNewIds || []);
         const todayRevSet = new Set(appState.todayReviewIds || []);
         const todayDoneCount = todayRevSet.size;
-        const todayRemainingQuota = Math.max(0, perDay - todayDoneCount);
+        const todayRemainingQuota = Math.max(0, cap - todayDoneCount);
 
         const pendingToday = [];
         const futurePool = [];
@@ -16089,16 +16216,13 @@
             const effDay = Math.max(1, Math.floor((dueAt - todayStartMs) / DAY_MS));
             curFutureDayCounts[effDay] = (curFutureDayCounts[effDay] || 0) + 1;
           } else {
-            const d = Math.floor((dueAt - todayStartMs) / DAY_MS);
-            occupied[d] = (occupied[d] || 0) + 1;
+            const dd = Math.floor((dueAt - todayStartMs) / DAY_MS);
+            occupied[dd] = (occupied[dd] || 0) + 1;
           }
         }
 
         const maxUpcomingDay = Object.values(curFutureDayCounts).reduce((m, c) => Math.max(m, c), 0);
-        if (pendingToday.length <= todayRemainingQuota && maxUpcomingDay <= perDay) {
-          if (!silent) showToast('当前每天到期词均不超过 ' + perDay + ' 词，无需展平！');
-          return 0;
-        }
+        const needsRebalance = pendingToday.length > todayRemainingQuota || maxUpcomingDay > cap;
 
         const cmpPriority = (a, b) => {
           const sa = a.stat;
@@ -16118,24 +16242,39 @@
         const toScheduleFuture = [...pendingToday.slice(todayKeepCount), ...futurePool].sort(cmpPriority);
 
         const futureAssignments = [];
+        const finalDayCounts = { 0: keepToday.length };
         let d = 1;
         let maxDay = 1;
         for (const item of toScheduleFuture) {
-          while ((occupied[d] || 0) >= perDay) d++;
+          while ((occupied[d] || 0) >= cap) d++;
           futureAssignments.push({ item, dayOffset: d });
           occupied[d] = (occupied[d] || 0) + 1;
+          finalDayCounts[d] = (finalDayCounts[d] || 0) + 1;
           if (d > maxDay) maxDay = d;
         }
+        const dayChips = [];
+        for (let i = 0; i <= Math.min(maxDay, 14); i++) {
+          const dt = new Date(todayStartMs + i * DAY_MS);
+          const lbl = i === 0 ? '今天' : (i === 1 ? '明天' : (i === 2 ? '后天' : ((dt.getMonth() + 1) + '/' + dt.getDate())));
+          const cnt = i === 0 ? keepToday.length : (occupied[i] || 0);
+          dayChips.push({ i, lbl, cnt });
+        }
+        return { cap, now, todayStartMs, needsRebalance, keepToday, toScheduleFuture, futureAssignments, maxDay, dayChips };
+      }
 
-        if (!silent && !confirm('将重新均衡未来排期（今天保留 ' + keepToday.length + ' 词，其余 ' + toScheduleFuture.length + ' 词按优先级以每天 ≤ ' + perDay + ' 词排至明天起第 ' + maxDay + ' 天；不改遗忘曲线等级，且当天可撤回），确认执行？')) {
+      function flattenOverdueBacklog(perDay = 100, silent = false) {
+        const plan = computeFlattenPlan(perDay);
+        if (!plan.needsRebalance) {
+          if (!silent) showToast('当前每天到期词均不超过 ' + plan.cap + ' 词，无需展平！');
           return 0;
         }
-
+        const { cap, now, todayStartMs, keepToday, toScheduleFuture, futureAssignments } = plan;
         try {
           const items = {};
           for (const it of keepToday) items[it.w.id] = Number(it.stat.nextReviewAt || 0);
           for (const it of toScheduleFuture) items[it.w.id] = Number(it.stat.nextReviewAt || 0);
           localStorage.setItem(FLATTEN_UNDO_KEY, JSON.stringify({ date: getTodayKey(), createdAt: now, items }));
+          localStorage.setItem(FLATTEN_CAP_KEY, String(cap));
         } catch (e) {}
 
         if (!appState.statusMeta || typeof appState.statusMeta !== 'object') appState.statusMeta = {};
@@ -16167,8 +16306,106 @@
         renderDailyPlanBar();
         renderDueSubBadge();
         if (typeof renderDueReviewUi === 'function' && vocabSubMode === 'due') renderDueReviewUi();
-        showToast('✅ 展平完成：今天保留 ' + keepToday.length + ' 词，明天起 ' + toScheduleFuture.length + ' 词均已压平至 ≤ ' + perDay + ' 词/天！');
+        showToast('✅ 展平完成：今天保留 ' + keepToday.length + ' 词，明天起 ' + toScheduleFuture.length + ' 词已压平至 ≤ ' + cap + ' 词/天！');
         return toScheduleFuture.length;
+      }
+
+      function renderFlattenPreview(perDay) {
+        const box = document.getElementById('flattenPreviewBox');
+        const btnOk = document.getElementById('btnFlattenConfirm');
+        const chipsWrap = document.getElementById('flattenCapChips');
+        if (!box) return;
+        const plan = computeFlattenPlan(perDay);
+        if (chipsWrap) {
+          chipsWrap.querySelectorAll('[data-fcap]').forEach(c => {
+            c.classList.toggle('active', Number(c.getAttribute('data-fcap')) === plan.cap);
+          });
+        }
+        const chipsHtml = plan.dayChips.map(c => {
+          const cls = c.cnt === 0 ? 'is-zero' : (c.cnt >= plan.cap ? 'is-full' : 'is-mid');
+          return '<span class="fp-chip ' + cls + '">' + esc(c.lbl) + ' ' + c.cnt + '</span>';
+        }).join('');
+        box.innerHTML =
+          '<div style="font-weight:800;color:var(--ink);">' +
+            (plan.needsRebalance
+              ? ('展平后：今天保留 ' + plan.keepToday.length + ' 词 · 明天起 ' + plan.toScheduleFuture.length + ' 词排至第 ' + plan.maxDay + ' 天（≤ ' + plan.cap + ' 词/天）')
+              : ('✅ 当前每日到期词均已 ≤ ' + plan.cap + ' 词，无需展平')) +
+          '</div>' +
+          '<div class="flatten-preview-grid">' + chipsHtml + '</div>';
+        if (btnOk) btnOk.disabled = !plan.needsRebalance;
+      }
+
+      function openFlattenModal() {
+        const modal = document.getElementById('flattenModal');
+        const inp = document.getElementById('flattenCapInput');
+        if (!modal || !inp) return;
+        const cap = getSavedFlattenCap();
+        inp.value = String(cap);
+        renderFlattenPreview(cap);
+        modal.hidden = false;
+      }
+
+      function closeFlattenModal() {
+        const modal = document.getElementById('flattenModal');
+        if (modal) modal.hidden = true;
+      }
+
+      const flattenBtn = document.getElementById('btnFlattenBacklog');
+      if (flattenBtn) {
+        flattenBtn.addEventListener('click', openFlattenModal);
+      }
+      const flattenChips = document.getElementById('flattenCapChips');
+      if (flattenChips) {
+        flattenChips.querySelectorAll('[data-fcap]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const val = Number(btn.getAttribute('data-fcap')) || 100;
+            const inp = document.getElementById('flattenCapInput');
+            if (inp) inp.value = String(val);
+            renderFlattenPreview(val);
+          });
+        });
+      }
+      const flattenInp = document.getElementById('flattenCapInput');
+      if (flattenInp) {
+        flattenInp.addEventListener('input', () => {
+          renderFlattenPreview(Number(flattenInp.value) || 100);
+        });
+      }
+      const flattenConfirmBtn = document.getElementById('btnFlattenConfirm');
+      if (flattenConfirmBtn) {
+        flattenConfirmBtn.addEventListener('click', () => {
+          const inp = document.getElementById('flattenCapInput');
+          const cap = Math.max(30, Math.min(300, Math.round(Number(inp && inp.value) || 100)));
+          closeFlattenModal();
+          flattenOverdueBacklog(cap, false);
+        });
+      }
+      const flattenCancelBtn = document.getElementById('btnFlattenCancel');
+      if (flattenCancelBtn) {
+        flattenCancelBtn.addEventListener('click', closeFlattenModal);
+      }
+      const flattenModalEl = document.getElementById('flattenModal');
+      if (flattenModalEl) {
+        flattenModalEl.addEventListener('click', (e) => {
+          if (e.target === flattenModalEl) closeFlattenModal();
+        });
+      }
+      function loadFlattenUndo() {
+        try {
+          const raw = localStorage.getItem(FLATTEN_UNDO_KEY);
+          if (!raw) return null;
+          const obj = JSON.parse(raw);
+          if (!obj || obj.date !== getTodayKey() || !obj.items || typeof obj.items !== 'object') return null;
+          return obj;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function refreshUndoFlattenBtn() {
+        const btn = document.getElementById('btnUndoFlatten');
+        if (!btn) return;
+        btn.style.display = loadFlattenUndo() ? '' : 'none';
       }
 
       function undoLastFlatten() {
@@ -16210,12 +16447,6 @@
         showToast('↩️ 已撤回上次展平并同步到云端！');
       }
 
-      const flattenBtn = document.getElementById('btnFlattenBacklog');
-      if (flattenBtn) {
-        flattenBtn.addEventListener('click', () => {
-          flattenOverdueBacklog(120, false);
-        });
-      }
       const undoFlattenBtn = document.getElementById('btnUndoFlatten');
       if (undoFlattenBtn) {
         undoFlattenBtn.addEventListener('click', () => {
