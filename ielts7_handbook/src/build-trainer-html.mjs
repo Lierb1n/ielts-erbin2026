@@ -77,7 +77,7 @@ async function buildTrainerDataset() {
       if (/^(同义替换|同义对比|同义词|近义对比|近义词|关联近义|同义|近义|替换)[：:]/.test(c)) bucket = 'synonyms';
       else if (/^(形近区分|形近对比|形近提醒|形近|区分|对比)[：:]/.test(c)) bucket = 'confusables';
       else if (/^(关联同根词|同根|派生|名词|动词|形容词|副词|过去式|常见变体)[：:]/.test(c)) bucket = 'family';
-      else if (/^反义[：:]/.test(c)) bucket = 'antonyms';
+      else if (/^反义(?:词)?[：:]/.test(c)) bucket = 'antonyms';
       else if (/^(主题关联|对应|关联词组|关联|地球分层|主题)[：:]/.test(c)) bucket = 'topicLinks';
       if (!bucket) continue;
       const body = c.replace(/^[^：:]+[：:]/, '');
@@ -3432,6 +3432,86 @@ const htmlTemplate = `<!DOCTYPE html>
       gap: 8px;
       flex-wrap: wrap;
       margin-bottom: 4px;
+    }
+    .rel-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      width: 100%;
+    }
+    .rel-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+      line-height: 1.55;
+    }
+    .rel-row-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: var(--surface, #f1f5f9);
+      color: var(--ink-2, #475569);
+      border: 1px solid var(--border);
+      flex: 0 0 auto;
+    }
+    .rel-row-val {
+      flex: 1;
+      min-width: 0;
+      word-break: break-word;
+    }
+    .rel-ext-link {
+      color: var(--cobalt);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-style: dashed;
+      text-decoration-color: rgba(30, 64, 175, 0.35);
+    }
+    .rel-ext-link:hover {
+      text-decoration-style: solid;
+      text-decoration-color: var(--cobalt);
+    }
+    .usage-ex-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      width: 100%;
+    }
+    .usage-ex-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .usage-ex-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .usage-ex-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--emerald-soft, #ecfdf5);
+      color: var(--emerald, #047857);
+      border: 1px solid var(--emerald-bd, #a7f3d0);
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    @media (max-width: 768px) {
+      .rel-row { gap: 5px; }
+      .rel-row-label { font-size: 11px; padding: 1px 5px; }
+      .usage-ex-tag { font-size: 10.5px; }
+    }
+    @media (min-width: 1600px) {
+      .rel-rows { gap: 6px; }
+      .rel-row-label { font-size: 12px; }
+      .usage-ex-tag { font-size: 11.5px; }
     }
     .flatten-cap-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
     .flatten-preview-box {
@@ -10150,19 +10230,66 @@ const CLIENT_SCRIPT = String.raw`
         research: '不可数 [U]：research into / on + n.'
       };
 
+      let usageExamplesMap = {};
+      if (typeof fetch === 'function' && /^https?:$/i.test(location.protocol)) {
+        fetch('./data/usage-examples.json')
+          .then(r => (r && r.ok) ? r.json() : null)
+          .then(d => {
+            if (d && typeof d === 'object' && !Array.isArray(d)) usageExamplesMap = d;
+          })
+          .catch(() => {});
+      }
+
+      function buildExampleSectionHtml(w, opts = {}) {
+        if (!w) return '';
+        const lk = String(w.word || '').toLowerCase().trim();
+        const items = Array.isArray(usageExamplesMap[lk]) ? usageExamplesMap[lk].filter(it => it && it.en) : [];
+        if (items.length) {
+          const rows = items.map(it =>
+            '<div class="usage-ex-item">' +
+              '<div>' +
+                (it.tag ? '<span class="usage-ex-tag">' + esc(it.tag) + '</span>' : '') +
+                '<span>' + highlightExampleTarget(it.en, w.word) + '</span> ' +
+                '<button type="button" class="audio-btn btn-sm" data-speak="' + esc(it.en) + '" style="min-height:26px;padding:1px 7px;font-size:12px;">🔊</button>' +
+              '</div>' +
+              (it.zh ? '<div style="color:var(--muted);font-size:13px;">' + esc(it.zh) + '</div>' : '') +
+            '</div>'
+          ).join('');
+          return '<div class="det-line" style="align-items:flex-start;"><span class="det-tag tag-ex">📝 例句</span><div class="usage-ex-list">' + rows + '</div></div>';
+        }
+        if (!w.example_en) return '';
+        const btnAttr = opts.speakBtnId ? ' id="' + esc(opts.speakBtnId) + '"' : '';
+        return '<div class="det-line"><span class="det-tag tag-ex">📝 例句</span><div><div>' + highlightExampleTarget(w.example_en, w.word) + ' <button type="button" class="audio-btn btn-sm"' + btnAttr + ' data-speak="' + esc(w.example_en) + '" style="min-height:28px;padding:2px 8px;font-size:12px;">🔊</button></div><div style="color:var(--muted);font-size:13px;">' + esc(w.example_zh || '') + '</div></div></div>';
+      }
+
       function deriveWordUsageGuide(w) {
         if (!w || !w.word) return '';
         const lk = String(w.word).toLowerCase().trim();
         if (CURATED_WORD_USAGE[lk]) return CURATED_WORD_USAGE[lk];
         const rel = String(w.related || '');
+        const meaning = String(w.meaning || '');
         const pos = String(w.pos || '').toLowerCase();
         const col = String(w.collocation || '');
         const tips = [];
         const safeLk = lk.replace(/[.*+?^()|[\]\\{}]/g, '\\$&');
         const prepMatch = col.match(new RegExp('\\b' + safeLk + '\\s+(to|on|in|for|of|with|from|at|by|into|about)\\b', 'i'));
         if (prepMatch) tips.push('常配介词 ' + prepMatch[1].toLowerCase() + '（' + lk + ' ' + prepMatch[1].toLowerCase() + '）');
-        if (/\[U\]/i.test(rel) && !/\[C\]/i.test(rel)) tips.push('不可数名词：不加 a/an 和 -s');
+        if (/\[C\s*\/\s*U\]|\[U\s*\/\s*C\]/i.test(rel)) tips.push('可数/不可数 [C/U]');
+        else if (/\[U\]/i.test(rel) && !/\[C\]/i.test(rel)) tips.push('不可数名词：不加 a/an 和 -s');
         else if (/\[C\]/i.test(rel) && !/\[U\]/i.test(rel)) tips.push('可数名词：单数加 a/an，泛指加 -s');
+        const gramSeg = rel.split(/[；;｜|]/).map(s => s.trim()).find(s => /^语法[：:]/.test(s));
+        if (gramSeg) {
+          const gramBody = gramSeg.replace(/^语法[：:]/, '').trim();
+          const parenMatch = gramBody.match(/[（(]([^（）()]+)[）)]/);
+          if (parenMatch && parenMatch[1]) {
+            const inner = parenMatch[1].trim();
+            if (inner && /[a-zA-Z]/.test(inner)) tips.push('结构：' + inner);
+          }
+        }
+        if (!tips.some(t => t.indexOf('结构：') === 0)) {
+          const mPat = meaning.match(/[（(]\s*(\+\s*[^（）()]+)[）)]/);
+          if (mPat && mPat[1]) tips.push('结构：' + lk + ' ' + mPat[1].trim());
+        }
         if (!tips.length) {
           if (/\badv\./.test(pos)) tips.push('副词：放实义动词前、be/助动词后，或句首修饰整句');
           else if (/\badj\./.test(pos)) tips.push('形容词：放名词前作定语，或 be/become 后作表语');
@@ -10171,71 +10298,175 @@ const CLIENT_SCRIPT = String.raw`
             else tips.push('动词：放主语后作谓语，注意第三人称单数与时态');
           } else if (/\bn\./.test(pos)) tips.push('名词：可作主语或宾语，注意单复数与冠词 a/an/the');
         }
-        return tips.join('；');
+        return tips.join(' · ');
+      }
+
+      const LINKABLE_REL_LABEL_RE = /^(词形|同义词|近义词|同义替换|近义替换|同义表达|近义表达|同义|近义|反义词|反义|派生|易混|易混词|形近|形近词|形近辨析|形近区分|形近对比|形近提醒|对比|辨析|区分|同类词|关联|关联词|关联同根词|同根|美式拼写|英式拼写|美式对应|美拼|复数|名词|动词|形容词|副词|过去式|常见变体)$/;
+      const REL_NON_LINK_STOPWORDS = new Set([
+        'n','v','vt','vi','adj','adv','prep','conj','pron','pl','sg','sb','sth',
+        'to','of','in','on','for','with','from','by','at','into','onto','about',
+        'over','under','up','down','out','off','a','an','the','do','doing','done',
+        'be','being','been','or','and','as','vs','etc','eg','ie','us','uk','c','u'
+      ]);
+
+      function linkifyRelTermsHtml(rawText, selfLower) {
+        const text = String(rawText || '');
+        const tokenRe = /[A-Za-z][A-Za-z'-]*/g;
+        let out = '';
+        let lastIdx = 0;
+        let m;
+        while ((m = tokenRe.exec(text)) !== null) {
+          out += esc(text.slice(lastIdx, m.index));
+          const tok = m[0];
+          const low = tok.toLowerCase();
+          if (low.length <= 1 || REL_NON_LINK_STOPWORDS.has(low) || low === selfLower) {
+            out += esc(tok);
+          } else {
+            let target = wordByLower.get(low) || null;
+            if (!target) {
+              const stems = [];
+              if (low.endsWith('es') && low.length > 4) stems.push(low.slice(0, -2));
+              if (low.endsWith('s') && !low.endsWith('ss') && low.length > 3) stems.push(low.slice(0, -1));
+              if (low.endsWith('ed') && low.length > 4) stems.push(low.slice(0, -2), low.slice(0, -1));
+              if (low.endsWith('ing') && low.length > 5) stems.push(low.slice(0, -3), low.slice(0, -3) + 'e');
+              for (const st of stems) {
+                if (st === selfLower) continue;
+                const cand = wordByLower.get(st);
+                if (cand) { target = cand; break; }
+              }
+            }
+            if (target && target.word.toLowerCase() !== selfLower) {
+              out += '<button type="button" class="ant-link-btn" data-ant-id="' + esc(target.id) + '" title="点击展开词卡">' + esc(tok) + '</button>';
+            } else {
+              const slug = encodeURIComponent(low.replace(/\s+/g, '-'));
+              out += '<a href="https://dictionary.cambridge.org/dictionary/english-chinese-simplified/' + slug + '" target="_blank" rel="noopener" class="rel-ext-link" title="去剑桥词典查词">' + esc(tok) + '↗</a>';
+            }
+          }
+          lastIdx = m.index + tok.length;
+        }
+        out += esc(text.slice(lastIdx));
+        return out;
+      }
+
+      function buildRelatedRowsHtml(w) {
+        if (!w) return '';
+        const selfLower = String(w.word || '').toLowerCase().trim();
+        const rows = [];
+        const rawSegments = String(w.related || '').split(/[；;｜|]/).map(s => s.trim()).filter(Boolean);
+        let antonymRowIdx = -1;
+        const coveredLower = new Set();
+        const collectCovered = (txt) => {
+          const matches = String(txt || '').toLowerCase().match(/[a-z][a-z'-]*/g) || [];
+          for (const tok of matches) coveredLower.add(tok);
+        };
+        for (const seg of rawSegments) {
+          const lm = seg.match(/^([^：:]{1,12})[：:]\s*(.*)$/);
+          if (lm) {
+            const label = lm[1].trim();
+            const val = lm[2].trim();
+            if (!val) continue;
+            if (/^反义(?:词)?$/.test(label)) {
+              antonymRowIdx = rows.length;
+              collectCovered(val);
+            }
+            rows.push({ label, val, linkable: LINKABLE_REL_LABEL_RE.test(label) });
+          } else {
+            rows.push({ label: '', val: seg, linkable: false });
+          }
+        }
+        const graphAnts = (w.relations && Array.isArray(w.relations.antonyms)) ? w.relations.antonyms : [];
+        const extraAnts = [];
+        for (const a of graphAnts) {
+          const aStr = String(a || '').trim();
+          const aLow = aStr.toLowerCase();
+          if (!aLow || aLow === selfLower || coveredLower.has(aLow)) continue;
+          coveredLower.add(aLow);
+          extraAnts.push(aStr);
+        }
+        if (extraAnts.length) {
+          if (antonymRowIdx >= 0) {
+            rows[antonymRowIdx].val = rows[antonymRowIdx].val + ' / ' + extraAnts.join(' / ');
+          } else {
+            rows.push({ label: '反义词', val: extraAnts.join(' / '), linkable: true });
+          }
+        }
+        if (!rows.length) return '';
+        let hasLinkable = false;
+        const rowsHtml = rows.map(r => {
+          if (r.linkable) hasLinkable = true;
+          const valHtml = r.linkable ? linkifyRelTermsHtml(r.val, selfLower) : esc(r.val);
+          return '<div class="rel-row">' +
+            (r.label ? '<span class="rel-row-label">' + esc(r.label) + '</span>' : '') +
+            '<span class="rel-row-val">' + valHtml + '</span>' +
+          '</div>';
+        }).join('');
+        return '<div class="det-line" style="align-items:flex-start;">' +
+          '<span class="det-tag tag-rel">🔀 关联对比</span>' +
+          '<div class="rel-rows">' + rowsHtml + (hasLinkable ? '<div class="ant-inline-card hidden"></div>' : '') + '</div>' +
+        '</div>';
+      }
+
+      function bindRelLinkHandlers(container) {
+        if (!container) return;
+        container.querySelectorAll('[data-ant-id]').forEach(btn => {
+          if (btn.getAttribute('data-rel-bound') === '1') return;
+          btn.setAttribute('data-rel-bound', '1');
+          btn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            const antId = btn.getAttribute('data-ant-id');
+            const scope = btn.closest('.word-detail-body') || container;
+            const slot = scope.querySelector('.ant-inline-card');
+            const tw = wordById.get(antId);
+            if (!slot || !tw) return;
+            if (!slot.classList.contains('hidden') && slot.getAttribute('data-open-id') === antId) {
+              slot.classList.add('hidden');
+              slot.removeAttribute('data-open-id');
+              return;
+            }
+            const tSt = getWordStatus(tw);
+            slot.setAttribute('data-open-id', antId);
+            const tUse = deriveWordUsageGuide(tw);
+            const canQueue = vocabSubMode === 'due';
+            slot.innerHTML =
+              '<div class="ant-inline-head">' +
+                '<strong style="font-size:15px;color:var(--cobalt);">' + esc(tw.word) + '</strong>' +
+                (tw.ipa ? '<span style="color:var(--muted);font-size:12.5px;">' + esc(tw.ipa) + '</span>' : '') +
+                '<span class="date-badge">' + esc(STATUS_LABELS[tSt] || tSt) + '</span>' +
+                '<button type="button" class="audio-btn btn-sm" data-speak="' + esc(tw.speechText || tw.word) + '" style="min-height:24px;padding:1px 8px;font-size:12px;">🔊 朗读</button>' +
+                (canQueue ? '<button type="button" class="btn btn-sm" data-ant-queue="' + esc(tw.id) + '" style="min-height:24px;padding:1px 8px;font-size:12px;margin-left:auto;">🎯 插队练</button>' : '') +
+              '</div>' +
+              '<div style="margin-bottom:4px;">' + formatMeaningHtml(esc(tw.meaning || '')) + '</div>' +
+              (tUse ? '<div style="font-size:12.5px;color:var(--emerald);font-weight:700;">🧭 ' + esc(tUse) + '</div>' : '') +
+              (tw.mnemonic ? '<div style="font-size:12.5px;color:var(--ink-2);">💡 ' + esc(tw.mnemonic) + '</div>' : '') +
+              (tw.collocation ? '<div style="font-size:12.5px;color:var(--cobalt);font-weight:700;">🔗 ' + esc(tw.collocation) + (tw.collocationTrans ? '（' + esc(tw.collocationTrans) + '）' : '') + '</div>' : '') +
+              (tw.example_en ? '<div style="font-size:12.5px;color:var(--ink-2);margin-top:3px;">📝 ' + esc(tw.example_en) + (tw.example_zh ? '<br>' + esc(tw.example_zh) : '') + '</div>' : '');
+            slot.classList.remove('hidden');
+            const qBtn = slot.querySelector('[data-ant-queue]');
+            if (qBtn) {
+              qBtn.addEventListener('click', (e2) => {
+                e2.stopPropagation();
+                const ds = getDueSession();
+                if (!Array.isArray(ds.queue)) ds.queue = [];
+                if (!Array.isArray(ds.passedIds)) ds.passedIds = [];
+                ds.passedIds = ds.passedIds.filter(id => id !== tw.id);
+                ds.queue = [tw.id, ...ds.queue.filter(id => id !== tw.id)];
+                ds.totalTarget = ds.passedIds.length + ds.queue.length;
+                ds.updatedAt = Date.now();
+                markDirtyAndSync();
+                showToast('🎯 已将「' + tw.word + '」插到队首，下一题就练它！');
+              });
+            }
+          });
+        });
       }
 
       function buildWordDetailExtraHtml(w) {
         if (!w) return '';
-        const seen = new Set();
-        const antonyms = [];
-        const pushTerm = (rawTerm) => {
-          const cleaned = String(rawTerm || '').trim().toLowerCase();
-          if (!cleaned) return;
-          const candidates = [cleaned, cleaned.replace(/\s+to$/i, '').trim()].filter(Boolean);
-          for (const c of candidates) {
-            const target = wordByLower.get(c);
-            if (target && target.word.toLowerCase() !== w.word.toLowerCase() && !seen.has(target.word.toLowerCase())) {
-              seen.add(target.word.toLowerCase());
-              antonyms.push({ targetId: target.id, word: target.word, ipa: target.ipa || '', meaning: target.meaning || '', speechText: target.speechText || target.word });
-              return;
-            }
-          }
-          if (!seen.has(cleaned) && cleaned !== w.word.toLowerCase()) {
-            seen.add(cleaned);
-            antonyms.push({ targetId: '', word: String(rawTerm).trim(), ipa: '', meaning: '', speechText: String(rawTerm).trim() });
-          }
-        };
-        if (w.relations && Array.isArray(w.relations.antonyms)) {
-          for (const a of w.relations.antonyms) pushTerm(a);
-        }
-        if (w.related) {
-          const m = String(w.related).match(/反义[：:]([^；;｜|]+)/);
-          if (m && m[1]) {
-            for (const part of m[1].split(/[\/／,，、]/)) {
-              const t = part.replace(/（[^）]*）/g, '').replace(/\([^)]*\)/g, '').trim();
-              if (t && /^[a-zA-Z][a-zA-Z\s'-]*$/.test(t)) pushTerm(t);
-            }
-          }
-        }
-        const antonymHtml = antonyms.length
-          ? '<div class="det-line" style="flex-direction:column;align-items:stretch;gap:4px;">' +
-              '<div style="display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;">' +
-                '<span class="det-tag tag-rel">🔄 反义词</span>' +
-                '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">' +
-                  antonyms.map(ant => {
-                    const aSlug = encodeURIComponent(String(ant.word || '').toLowerCase().replace(/\s+/g, '-'));
-                    const linkEl = ant.targetId
-                      ? '<button type="button" class="ant-link-btn" data-ant-id="' + esc(ant.targetId) + '" title="点击展开完整词卡">' + esc(ant.word) + ' ↗</button>'
-                      : '<a href="https://dictionary.cambridge.org/dictionary/english-chinese-simplified/' + aSlug + '" target="_blank" rel="noopener" class="ant-link-btn" title="在剑桥词典查看">' + esc(ant.word) + ' ↗</a>';
-                    return '<span style="display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;">' +
-                      linkEl +
-                      (ant.ipa ? '<span style="color:var(--muted);font-size:12.5px;">' + esc(ant.ipa) + '</span>' : '') +
-                      (ant.meaning ? '<span style="color:var(--ink-2);font-size:13px;">（' + esc(ant.meaning) + '）</span>' : '') +
-                      '<button type="button" class="audio-btn btn-sm" data-speak="' + esc(ant.speechText) + '" data-speak-repeat="1" style="min-height:24px;padding:1px 7px;font-size:12px;">🔊</button>' +
-                    '</span>';
-                  }).join('') +
-                '</div>' +
-              '</div>' +
-              '<div class="ant-inline-card hidden" id="antInlineCardSlot"></div>' +
-            '</div>'
-          : '';
         const slug = encodeURIComponent(String(w.word || '').toLowerCase().replace(/\s+/g, '-'));
-        const dictHtml =
-          '<div class="det-line"><span class="det-tag tag-rel">📖 权威词典</span><span style="display:inline-flex;gap:12px;flex-wrap:wrap;font-size:12.5px;font-weight:700;">' +
-            '<a href="https://www.collinsdictionary.com/dictionary/english/' + slug + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">柯林斯 ↗</a>' +
-            '<a href="https://dictionary.cambridge.org/dictionary/english-chinese-simplified/' + slug + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">剑桥词典 ↗</a>' +
-          '</span></div>';
-        return antonymHtml + dictHtml;
+        return '<div class="det-line"><span class="det-tag tag-rel">📖 权威词典</span><span style="display:inline-flex;gap:12px;flex-wrap:wrap;font-size:12.5px;font-weight:700;">' +
+          '<a href="https://www.collinsdictionary.com/dictionary/english/' + slug + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">柯林斯 ↗</a>' +
+          '<a href="https://dictionary.cambridge.org/dictionary/english-chinese-simplified/' + slug + '" target="_blank" rel="noopener" style="color:var(--cobalt);text-decoration:none;">剑桥词典 ↗</a>' +
+        '</span></div>';
       }
 
       function renderVocabReveal({ topFeedbackHtml = '', verdictHtml = '', explainHtml = '', meaningHtml, isRevealedMiss = false, isCorrect = false, allowRetype = false, overrideLabel = '意思对/手误，算过', retypeWord = '', retypeAccepted = null, retypeSpeech = '', synPairWord = '', synPairAll = null }) {
@@ -10264,8 +10495,8 @@ const CLIENT_SCRIPT = String.raw`
           (w.mnemonic ? '<div class="det-line"><span class="det-tag tag-mem">💡 记忆法</span><span>' + esc(w.mnemonic) + '</span></div>' : '') +
           (useLine ? '<div class="det-line"><span class="det-tag tag-use">🧭 怎么用</span><span>' + esc(useLine) + '</span></div>' : '') +
           (w.collocation ? '<div class="det-line"><span class="det-tag tag-col">🔗 雅思搭配</span><span><strong>' + esc(w.collocation) + '</strong>' + (w.collocationTrans ? '（' + esc(w.collocationTrans) + '）' : '') + '</span></div>' : '') +
-          (w.example_en ? '<div class="det-line"><span class="det-tag tag-ex">📝 例句</span><div><div>' + exEnHtml + ' <button type="button" class="audio-btn btn-sm" id="btnExSpeak" data-speak="' + esc(w.example_en) + '" style="min-height:28px;padding:2px 8px;font-size:12px;">🔊</button></div><div style="color:var(--muted);font-size:13px;">' + esc(w.example_zh) + '</div></div></div>' : '') +
-          (w.related ? '<div class="det-line"><span class="det-tag tag-rel">🔀 关联对比</span><span>' + esc(w.related) + '</span></div>' : '') +
+          buildExampleSectionHtml(w, { speakBtnId: 'btnExSpeak' }) +
+          buildRelatedRowsHtml(w) +
           (w.note ? '<div class="det-line"><span class="det-tag tag-mem">⚠️ 提醒</span><span>' + esc(w.note) + '</span></div>' : '') +
           buildWordDetailExtraHtml(w);
 
@@ -10283,8 +10514,8 @@ const CLIENT_SCRIPT = String.raw`
               (synEntry.mnemonic ? '<div class="det-line"><span class="det-tag tag-mem">💡 记忆法</span><span>' + esc(synEntry.mnemonic) + '</span></div>' : '') +
               (sUseLine ? '<div class="det-line"><span class="det-tag tag-use">🧭 怎么用</span><span>' + esc(sUseLine) + '</span></div>' : '') +
               (synEntry.collocation ? '<div class="det-line"><span class="det-tag tag-col">🔗 雅思搭配</span><span><strong>' + esc(synEntry.collocation) + '</strong>' + (synEntry.collocationTrans ? '（' + esc(synEntry.collocationTrans) + '）' : '') + '</span></div>' : '') +
-              (synEntry.example_en ? '<div class="det-line"><span class="det-tag tag-ex">📝 例句</span><div><div>' + sExHtml + ' <button type="button" class="audio-btn btn-sm" data-speak="' + esc(synEntry.example_en) + '" style="min-height:28px;padding:2px 8px;font-size:12px;">🔊</button></div><div style="color:var(--muted);font-size:13px;">' + esc(synEntry.example_zh) + '</div></div></div>' : '') +
-              (synEntry.related ? '<div class="det-line"><span class="det-tag tag-rel">🔀 关联对比</span><span>' + esc(synEntry.related) + '</span></div>' : '') +
+              buildExampleSectionHtml(synEntry) +
+              buildRelatedRowsHtml(synEntry) +
               buildWordDetailExtraHtml(synEntry);
             synColInner =
               '<span class="syn4-col-tag is-syn">正确替换词</span>' +
@@ -10458,50 +10689,7 @@ const CLIENT_SCRIPT = String.raw`
         }
 
         bindExplainCardHandlers(box);
-        box.querySelectorAll('[data-ant-id]').forEach(btn => {
-          btn.addEventListener('click', (ev) => {
-            ev.stopPropagation();
-            const antId = btn.getAttribute('data-ant-id');
-            const slot = box.querySelector('#antInlineCardSlot');
-            const tw = wordById.get(antId);
-            if (!slot || !tw) return;
-            if (!slot.classList.contains('hidden') && slot.getAttribute('data-open-id') === antId) {
-              slot.classList.add('hidden');
-              slot.removeAttribute('data-open-id');
-              return;
-            }
-            const tSt = getWordStatus(tw);
-            slot.setAttribute('data-open-id', antId);
-            const tUse = deriveWordUsageGuide(tw);
-            slot.innerHTML =
-              '<div class="ant-inline-head">' +
-                '<strong style="font-size:15px;color:var(--cobalt);">' + esc(tw.word) + '</strong>' +
-                (tw.ipa ? '<span style="color:var(--muted);font-size:12.5px;">' + esc(tw.ipa) + '</span>' : '') +
-                '<span class="date-badge">' + esc(STATUS_LABELS[tSt] || tSt) + '</span>' +
-                '<button type="button" class="audio-btn btn-sm" data-speak="' + esc(tw.speechText || tw.word) + '" style="min-height:24px;padding:1px 8px;font-size:12px;">🔊 朗读</button>' +
-                '<button type="button" class="btn btn-sm" data-ant-queue="' + esc(tw.id) + '" style="min-height:24px;padding:1px 8px;font-size:12px;margin-left:auto;">🎯 插队练</button>' +
-              '</div>' +
-              '<div style="margin-bottom:4px;">' + formatMeaningHtml(esc(tw.meaning || '')) + '</div>' +
-              (tUse ? '<div style="font-size:12.5px;color:var(--emerald);font-weight:700;">🧭 ' + esc(tUse) + '</div>' : '') +
-              (tw.mnemonic ? '<div style="font-size:12.5px;color:var(--ink-2);">💡 ' + esc(tw.mnemonic) + '</div>' : '') +
-              (tw.collocation ? '<div style="font-size:12.5px;color:var(--cobalt);font-weight:700;">🔗 ' + esc(tw.collocation) + (tw.collocationTrans ? '（' + esc(tw.collocationTrans) + '）' : '') + '</div>' : '') +
-              (tw.example ? '<div style="font-size:12.5px;color:var(--ink-2);margin-top:3px;">📝 ' + esc(tw.example) + (tw.exampleTrans ? '<br>' + esc(tw.exampleTrans) : '') + '</div>' : '');
-            slot.classList.remove('hidden');
-            const qBtn = slot.querySelector('[data-ant-queue]');
-            if (qBtn) {
-              qBtn.addEventListener('click', (e2) => {
-                e2.stopPropagation();
-                const ds = getDueSession();
-                if (!Array.isArray(ds.queue)) ds.queue = [];
-                ds.queue = [tw.id, ...ds.queue.filter(id => id !== tw.id)];
-                ds.totalTarget = (ds.passedIds || []).length + ds.queue.length;
-                ds.updatedAt = Date.now();
-                markDirtyAndSync();
-                showToast('🎯 已将「' + tw.word + '」插到队首，下一题就练它！');
-              });
-            }
-          });
-        });
+        bindRelLinkHandlers(box);
         if (autoSpeakVocab && w && w.speechText) {
           playEnglishAudio(w.speechText, { repeat: 1, btn: document.getElementById('btnRevealSpeak'), isAuto: true });
         }
@@ -12164,8 +12352,8 @@ const CLIENT_SCRIPT = String.raw`
                           (w.mnemonic ? '<div class="det-line"><span class="det-tag tag-mem">💡 记忆法</span><span>' + esc(w.mnemonic) + '</span></div>' : '') +
                           (recogUseLine ? '<div class="det-line"><span class="det-tag tag-use">🧭 怎么用</span><span>' + esc(recogUseLine) + '</span></div>' : '') +
                           (w.collocation ? '<div class="det-line"><span class="det-tag tag-col">🔗 雅思搭配</span><span><strong>' + esc(w.collocation) + '</strong>' + (w.collocationTrans ? '（' + esc(w.collocationTrans) + '）' : '') + '</span></div>' : '') +
-                          (w.example_en ? '<div class="det-line"><span class="det-tag tag-ex">📝 例句</span><div><div>' + highlightExampleTarget(w.example_en, w.word) + '</div><div style="color:var(--muted);font-size:13px;">' + esc(w.example_zh) + '</div></div></div>' : '') +
-                          (w.related ? '<div class="det-line"><span class="det-tag tag-rel">🔀 关联对比</span><span>' + esc(w.related) + '</span></div>' : '') +
+                          buildExampleSectionHtml(w) +
+                          buildRelatedRowsHtml(w) +
                           extraRecogHtml +
                         '</div>'
                       : '') +
@@ -12221,6 +12409,7 @@ const CLIENT_SCRIPT = String.raw`
             executeSlashWithUndo(w, { sourceStage: 'recognize' });
           }, '⚡ 太熟斩词');
         }
+        bindRelLinkHandlers(pane);
       }
 
       function renderGroupDonePane() {

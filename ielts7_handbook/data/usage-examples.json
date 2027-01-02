@@ -1,0 +1,232 @@
+{
+  "aspiration": [
+    {
+      "tag": "aspiration to do",
+      "en": "She has a strong aspiration to study abroad.",
+      "zh": "她有强烈的出国留学抱负。"
+    },
+    {
+      "tag": "aspiration for sth",
+      "en": "Young people share high aspirations for a better life.",
+      "zh": "年轻人对更美好的生活抱有远大志向。"
+    }
+  ],
+  "amateur": [
+    {
+      "tag": "adj. 业余的",
+      "en": "He is an amateur photographer who loves nature.",
+      "zh": "他是一名热爱自然的业余摄影师。"
+    },
+    {
+      "tag": "n. 业余爱好者",
+      "en": "The local race welcomes amateurs of all ages.",
+      "zh": "当地比赛欢迎各个年龄段的业余爱好者参加。"
+    }
+  ],
+  "abandon": [
+    {
+      "tag": "abandon sth (放弃)",
+      "en": "The team had to abandon the plan due to rain.",
+      "zh": "由于下雨，团队不得不放弃这个计划。"
+    },
+    {
+      "tag": "abandon sb/place (遗弃)",
+      "en": "Many people abandoned the small village after the flood.",
+      "zh": "洪水过后，许多人离开了这个小村庄。"
+    }
+  ],
+  "access": [
+    {
+      "tag": "access to + n. (名词)",
+      "en": "Every child should have access to good education.",
+      "zh": "每个孩子都应该有机会接受良好教育。"
+    },
+    {
+      "tag": "access + n. (动词)",
+      "en": "Students can access the library books online anytime.",
+      "zh": "学生可以随时在线查阅图书馆书籍。"
+    }
+  ],
+  "accommodate": [
+    {
+      "tag": "容纳",
+      "en": "This hall can accommodate up to five hundred guests.",
+      "zh": "这个大厅最多可容纳五百名宾客。"
+    },
+    {
+      "tag": "适应/照顾",
+      "en": "The school changed its timetable to accommodate working parents.",
+      "zh": "学校调整了课程表，以照顾上班的家长。"
+    }
+  ],
+  "accomplish": [
+    {
+      "tag": "accomplish a goal/task",
+      "en": "With teamwork, we can accomplish this task on time.",
+      "zh": "通过团队合作，我们可以按时完成这项任务。"
+    }
+  ],
+  "account": [
+    {
+      "tag": "account for (解释/占比)",
+      "en": "Cars account for most of the air pollution here.",
+      "zh": "汽车造成了这里大部分的空气污染。"
+    },
+    {
+      "tag": "take ... into account",
+      "en": "Please take the weather into account before leaving.",
+      "zh": "出发前请把天气因素考虑进去。"
+    }
+  ],
+  "accumulate": [
+    {
+      "tag": "accumulate + n.",
+      "en": "She quickly accumulated useful experience in her first job.",
+      "zh": "她在第一份工作中迅速积累了有用经验。"
+    }
+  ],
+  "accurate": [
+    {
+      "tag": "accurate data/info",
+      "en": "Scientists need accurate data to make good decisions.",
+      "zh": "科学家需要准确的数据来做出正确判断。"
+    }
+  ],
+  "achieve": [
+    {
+      "tag": "achieve a goal",
+      "en": "Daily practice helps you achieve your target score.",
+      "zh": "每天练习能帮助你达成目标分数。"
+    }
+  ],
+  "acknowledge": [
+    {
+      "tag": "acknowledge + n./that",
+      "en": "The manager acknowledged that the report had some errors.",
+      "zh": "经理承认报告中存在一些错误。"
+    }
+  ],
+  "acquire": [
+    {
+      "tag": "acquire a skill/knowledge",
+      "en": "Children acquire a second language very easily.",
+      "zh": "儿童学习第二语言非常轻松。"
+    }
+  ],
+  "adapt": [
+    {
+      "tag": "adapt to + n.",
+      "en": "New students quickly adapt to life on campus.",
+      "zh": "新生很快适应了校园生活。"
+    },
+    {
+      "tag": "adapt sth for ...",
+      "en": "The book was adapted for a popular TV show.",
+      "zh": "这本书被改编成了一部热门电视剧。"
+    }
+  ],
+  "adequate": [
+    {
+      "tag": "adequate for + n.",
+      "en": "This room is adequate for a small meeting.",
+      "zh": "这个房间足够开一个小型会议。"
+    }
+  ],
+  "adjust": [
+    {
+      "tag": "adjust to + n.",
+      "en": "It took me a week to adjust to the cold.",
+      "zh": "我花了一周才适应这里的寒冷。"
+    },
+    {
+      "tag": "adjust + n. (调节)",
+      "en": "Please adjust the seat height before driving.",
+      "zh": "开车前请先调整座椅高度。"
+    }
+  ],
+  "adopt": [
+    {
+      "tag": "adopt a method/policy",
+      "en": "Many cities now adopt cleaner public transport.",
+      "zh": "许多城市现在采用更环保的公共交通。"
+    }
+  ],
+  "advocate": [
+    {
+      "tag": "v. advocate + n./doing",
+      "en": "Doctors advocate exercising for thirty minutes every day.",
+      "zh": "医生提倡每天锻炼三十分钟。"
+    },
+    {
+      "tag": "n. advocate for/of",
+      "en": "He is a strong advocate for green energy.",
+      "zh": "他是绿色能源的坚定倡导者。"
+    }
+  ],
+  "affect": [
+    {
+      "tag": "affect + n. (不加 on)",
+      "en": "Lack of sleep can affect your memory badly.",
+      "zh": "睡眠不足会严重影响你的记忆力。"
+    }
+  ],
+  "afford": [
+    {
+      "tag": "afford to do",
+      "en": "Few students can afford to rent a flat alone.",
+      "zh": "很少有学生能负担得起独自租房。"
+    },
+    {
+      "tag": "afford + n.",
+      "en": "We cannot afford a long delay on this project.",
+      "zh": "我们承受不起这个项目的长时间延误。"
+    }
+  ],
+  "allocate": [
+    {
+      "tag": "allocate A to B",
+      "en": "The government will allocate more money to rural schools.",
+      "zh": "政府将把更多资金分配给乡村学校。"
+    }
+  ],
+  "alter": [
+    {
+      "tag": "alter + n.",
+      "en": "Online shopping has altered how people buy clothes.",
+      "zh": "网购改变了人们买衣服的方式。"
+    }
+  ],
+  "alternative": [
+    {
+      "tag": "alternative to + n. (名词)",
+      "en": "Cycling is a healthy alternative to driving.",
+      "zh": "骑行是开车的一个健康替代方式。"
+    },
+    {
+      "tag": "adj. 替代的",
+      "en": "We should consider alternative ways to save energy.",
+      "zh": "我们应该考虑其他节约能源的方法。"
+    }
+  ],
+  "ambitious": [
+    {
+      "tag": "ambitious plan/goal",
+      "en": "The city launched an ambitious plan to plant trees.",
+      "zh": "该市启动了一项雄心勃勃的植树计划。"
+    }
+  ],
+  "analyze": [
+    {
+      "tag": "analyze + n.",
+      "en": "Researchers carefully analyze the survey results each year.",
+      "zh": "研究人员每年都会仔细分析调查结果。"
+    }
+  ],
+  "anticipate": [
+    {
+      "tag": "anticipate + n./doing",
+      "en": "We anticipate a sharp rise in travel this summer.",
+      "zh": "我们预计今年夏天旅行人数会大幅增加。"
+    }
+  ]
+}
